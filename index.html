@@ -821,12 +821,13 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 </div>
 <div class="tab-panel" id="panel-activity">
   <div class="toolbar">
+    <select id="activityFolder" title="Folder"></select>
     <select id="activityDir"><option value="all">All transfers</option><option value="in">Incoming</option><option value="out">Outgoing</option><option value="internal">Between my wallets</option></select>
     <input type="text" id="activityFilter" placeholder="Filter wallet, account, token, memo…" style="flex:1;min-width:140px" />
     <button class="secondary icon" id="activityRefreshBtn">Refresh</button>
   </div>
   <div class="last-refresh" id="activityStatus" style="margin-bottom:8px"></div>
-  <div class="empty" style="padding:0 0 10px">The latest 25 transfers of every token for each wallet in the selected folder, merged and sorted by time. A transfer between two of your wallets is shown once.</div>
+  <div class="empty" style="padding:0 0 10px">The latest 25 transfers of every token for each wallet in the folder you pick here, merged and sorted by time. Load more fetches older ones. A transfer between two of your wallets is shown once.</div>
   <div class="stack" id="activityList"></div>
 </div>
 
@@ -1070,9 +1071,9 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 
 <details><summary>Activity</summary>
 <ul>
-<li>Every transfer from your wallets in one list, newest first, grouped by day. It follows the selected folder.</li>
+<li>Every transfer from your wallets in one list, newest first, grouped by day. Use the folder box at the top to view one folder, Ungrouped or all wallets.</li>
 <li>Filter by Incoming, Outgoing or Between my wallets, or search a wallet, account, token or memo. A transfer between two of your own wallets is listed once.</li>
-<li>It uses the latest 25 transfers of every token per wallet, so a very active wallet can push older ones out. Refresh reloads them. Rows from a saved copy are marked Cached.</li>
+<li>It starts with the latest 25 transfers of every token per wallet. <b>Load more</b> first shows rows already fetched, then fetches the next 25 older transfers for each wallet in the folder. Older rows last until the next refresh. Rows from a saved copy are marked Cached.</li>
 </ul></details>
 
 <details><summary>Keys &amp; Permissions</summary>
@@ -1417,7 +1418,7 @@ function ensureNodeLists(){
 const STORAGE_KEY='wax-tracker-v8';
 const STALE_MS=10*60*1000;
 
-let state={wallets:[],labels:{},notes:{},pins:{},collapsed:{},snapshots:[],autoRefresh:0,defaultCollapsed:true,showTransfers:true,hideDust:false,showShare:true,hideZeroLiq:false,compact:false,alertCritical:false,alertHigh:false,watchTokens:[],watchNfts:[],alertSent:{},autoSnap:false,accent:"#00d4aa",quickFilter:"all",stickyTotals:false,focusMode:false,keepPinnedOpen:false,reviewed:{},sessionBase:null,tokenUsd:true,activityWatch:true,seenActivity:{},rpcNodes:null,hyperionNodes:null,lightNodes:null,tags:{},folders:[],folderFilter:"all",theme:"dark",defaultInterval:0,intervals:{}};
+let state={wallets:[],labels:{},notes:{},pins:{},collapsed:{},snapshots:[],autoRefresh:0,defaultCollapsed:true,showTransfers:true,hideDust:false,showShare:true,hideZeroLiq:false,compact:false,alertCritical:false,alertHigh:false,watchTokens:[],watchNfts:[],alertSent:{},autoSnap:false,accent:"#00d4aa",quickFilter:"all",stickyTotals:false,focusMode:false,keepPinnedOpen:false,reviewed:{},sessionBase:null,tokenUsd:true,activityWatch:true,seenActivity:{},rpcNodes:null,hyperionNodes:null,lightNodes:null,activityFolder:'all',tags:{},folders:[],folderFilter:"all",theme:"dark",defaultInterval:0,intervals:{}};
 const _defState=JSON.parse(JSON.stringify(state));
 try{
   const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
@@ -2825,10 +2826,52 @@ function updateCacheInfo(){
 }
 
 // Activity: every tracked wallet's recent transfers, merged and sorted by time
-let actLimit=100;
+let actLimit=100, actLoading=false;
+function activityWallets(){
+  const ff=state.activityFolder||'all';
+  if(ff==='all') return state.wallets;
+  if(ff==='none') return state.wallets.filter(n=>!walletFolders(n).length);
+  return state.wallets.filter(n=>walletFolders(n).some(f=>f.id===ff));
+}
+function fillActivityFolders(){
+  const sel=$('activityFolder'); if(!sel) return;
+  let ff=state.activityFolder||'all';
+  if(ff!=='all'&&ff!=='none'&&!state.folders.some(f=>f.id===ff)) ff=state.activityFolder='all';
+  let h='<option value="all">All wallets ('+state.wallets.length+')</option><option value="none">Ungrouped ('+state.wallets.filter(n=>!walletFolders(n).length).length+')</option>';
+  for(const f of state.folders) h+='<option value="'+esc(f.id)+'">📁 '+esc(f.name)+' ('+(f.wallets||[]).filter(n=>state.wallets.includes(n)).length+')</option>';
+  sel.innerHTML=h; sel.value=ff;
+}
+async function fetchTransferPage(name,skip){
+  return withFallback(getHyperionList(), async base=>{
+    const data=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter=*:transfer&limit=25&sort=desc&skip='+skip,null,20000);
+    const acts=Array.isArray(data.actions)?data.actions:[];
+    const rows=acts.map(a=>{ const d=(a.act&&a.act.data)||{};
+      const q=typeof d.quantity==='string'?d.quantity:(Array.isArray(d.asset_ids)?d.asset_ids.length+' NFT'+(d.asset_ids.length===1?'':'s'):'');
+      return {from:d.from,to:d.to,quantity:q,memo:d.memo||'',ts:a.timestamp||a['@timestamp']||null,contract:(a.act&&a.act.account)||'',nft:Array.isArray(d.asset_ids)}; }).filter(x=>x.from&&x.to&&x.quantity);
+    return {rows,count:acts.length};
+  });
+}
+async function loadOlderTransfers(){
+  if(actLoading) return; actLoading=true;
+  const st=$('activityStatus'); const targets=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!dataCache[n].xferDone);
+  let done=0, failed=0; st.textContent='Loading older transfers 0/'+targets.length+'…';
+  await runPool(targets,4,async n=>{
+    const d=dataCache[n];
+    try{
+      const skip=d.xferSkip==null?25:d.xferSkip;
+      const pg=await fetchTransferPage(n,skip);
+      const have=new Set(d.transfers.map(x=>[x.ts,x.from,x.to,x.quantity,x.contract||'',x.memo||''].join('|')));
+      for(const r of pg.rows){ const k=[r.ts,r.from,r.to,r.quantity,r.contract||'',r.memo||''].join('|'); if(!have.has(k)){ have.add(k); d.transfers.push(r); } }
+      d.xferSkip=skip+pg.count; if(pg.count<25) d.xferDone=true;
+    }catch(e){ failed++; }
+    done++; st.textContent='Loading older transfers '+done+'/'+targets.length+'…';
+  });
+  actLoading=false; actLimit+=100; renderActivity();
+  if(failed) toast(failed+' wallet'+(failed===1?'':'s')+' could not load older transfers. Try again.');
+}
 function activityRows(){
   const rows=[], seen=new Map(), tracked=new Set(state.wallets);
-  for(const name of scopeWallets()){
+  for(const name of activityWallets()){
     const d=dataCache[name]; if(!d||!Array.isArray(d.transfers)) continue;
     for(const tx of d.transfers){
       if(!tx||!tx.ts||!tx.quantity) continue;
@@ -2844,9 +2887,10 @@ function activityRows(){
 }
 function renderActivity(){
   const el=$('activityList'); if(!el) return;
+  fillActivityFolders();
   const dir=$('activityDir')?$('activityDir').value:'all';
   const q=($('activityFilter')?$('activityFilter').value:'').trim().toLowerCase();
-  const loaded=scopeWallets().filter(n=>dataCache[n]&&Array.isArray(dataCache[n].transfers)).length;
+  const loaded=activityWallets().filter(n=>dataCache[n]&&Array.isArray(dataCache[n].transfers)).length;
   if(!state.showTransfers){ el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">Recent transfers are turned off. Turn them on in Settings, Display.</div>'; $('activityStatus').textContent=''; return; }
   let rows=activityRows();
   if(dir!=='all') rows=rows.filter(r=>dir==='internal'?r.internal:(!r.internal&&((dir==='in')===state.wallets.includes(r.to)&&(dir==='in'?true:state.wallets.includes(r.from)))));
@@ -2864,10 +2908,13 @@ function renderActivity(){
       '<div class="meta" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(r.internal?'':mine+' ↔ ')+other+(r.memo?' · '+esc(r.memo):'')+'</div></div>'+
       '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(new Date(r.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))+'</span></div>';
   }
-  if(rows.length>actLimit) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px">Show more ('+(rows.length-actLimit)+' left)</button>';
+  const pending=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!dataCache[n].xferDone).length;
+  if(rows.length>actLimit) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px">Load more ('+(rows.length-actLimit)+' already loaded)</button>';
+  else if(pending) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px">Load more (older transfers)</button>';
+  else html+='<div class="empty" style="text-align:center;padding:12px 0">No older transfers available for these wallets.</div>';
   el.innerHTML=html;
   $('activityStatus').textContent=rows.length+' transfer'+(rows.length===1?'':'s')+' from '+loaded+' wallet'+(loaded===1?'':'s');
-  const mb=$('actMoreBtn'); if(mb) mb.onclick=()=>{ actLimit+=100; renderActivity(); };
+  const mb=$('actMoreBtn'); if(mb) mb.onclick=()=>{ if(rows.length>actLimit){ actLimit+=100; renderActivity(); } else loadOlderTransfers(); };
 }
 
 // Events
@@ -2887,6 +2934,7 @@ $('refreshBtn').addEventListener('click',refreshAll);
 $('refreshStaleBtn').addEventListener('click',refreshStale);
 $('scanChildrenBtn').addEventListener('click',scanAllChildren);
 if($('keysSyncBtn')) $('keysSyncBtn').addEventListener('click',lookupAllKeys);
+if($('activityFolder')) $('activityFolder').addEventListener('change',e=>{ state.activityFolder=e.target.value; saveState(); actLimit=100; renderActivity(); });
 if($('activityDir')) $('activityDir').addEventListener('change',()=>{ actLimit=100; renderActivity(); });
 if($('activityFilter')) $('activityFilter').addEventListener('input',()=>{ actLimit=100; renderActivity(); });
 if($('activityRefreshBtn')) $('activityRefreshBtn').addEventListener('click',async()=>{ await refreshAll(); renderActivity(); });
