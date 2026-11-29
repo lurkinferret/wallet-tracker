@@ -689,13 +689,12 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 </div>
 
 <div class="totals">
-  <div class="total-card" style="border-color:rgba(0,212,170,.4)"><div class="label">Net worth</div><div class="value" id="totalNetWorth">—</div><div class="sub" id="totalNetWorthSub">WAX + priced tokens</div></div>
+  <div class="total-card" style="border-color:rgba(0,212,170,.4)"><div class="label">WAX value</div><div class="value" id="totalNetWorth">—</div><div class="sub" id="totalNetWorthSub">WAX + priced tokens</div></div>
   <div class="total-card"><div class="label">Wallets</div><div class="value" id="totalWallets">0</div><div class="sub" id="totalAlerts"></div></div>
   <div class="total-card"><div class="label">Liquid</div><div class="value" id="totalLiquid">0</div><div class="sub" id="totalLiquidUsd"></div></div>
   <div class="total-card"><div class="label">Staked</div><div class="value" id="totalStaked">0</div><div class="sub" id="totalStakedUsd"></div></div>
   <div class="total-card"><div class="label">Total WAX</div><div class="value" id="totalWax">0</div><div class="sub" id="totalWaxUsd"></div></div>
   <div class="total-card"><div class="label">NFTs</div><div class="value" id="totalNfts">0</div></div>
-  <div class="total-card"><div class="label">Token USD</div><div class="value" id="totalTokenUsd">—</div><div class="sub">priced only</div></div>
   <div class="total-card"><div class="label">Token types</div><div class="value" id="totalTokens">0</div></div>
 </div>
 
@@ -902,11 +901,9 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
       </div>
   </div></details>
 
-  <details class="settings-group"><summary>Token USD prices</summary><div class="panel-card-body">
-      <label class="toggle-row"><input type="checkbox" id="tokenUsdChk" checked /> Show USD for known tokens</label>
-      <div class="empty" style="padding:6px 0 0">Only tokens on the built-in allowlist are priced (WAX, TLM, Farmers World, WUF, BUZZ, HEL, HONEY, CHEESE and others). Sources: Binance, CoinGecko, Alcor, GeckoTerminal.</div>
-      <div class="empty" style="padding:4px 0 0" id="tokenPriceStatus">Prices load on refresh.</div>
-      <button class="secondary icon" id="refreshPricesBtn" style="margin-top:6px">Refresh prices</button>
+  <details class="settings-group"><summary>WAX price</summary><div class="panel-card-body">
+      <div class="empty" style="padding:0 0 6px">USD values are shown for WAX only. Other tokens are listed by amount. The price comes from Binance.</div>
+      <button class="secondary icon" id="refreshPricesBtn">Refresh WAX price</button>
   </div></details>
 
   <details class="settings-group"><summary>Activity</summary><div class="panel-card-body">
@@ -1011,9 +1008,9 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 
 <details><summary>Totals row</summary>
 <ul>
-<li>One compact row at the top: Net worth, Wallets, Liquid, Staked, Total WAX, NFTs, Token USD and Token types. Swipe sideways for the rest.</li>
+<li>One compact row at the top: WAX value, Wallets, Liquid, Staked, Total WAX, NFTs and Token types. Swipe sideways for the rest.</li>
 <li>It follows the folder you have selected. Pick a folder and the row shows only that folder. The wallet count card shows the folder name.</li>
-<li>Net worth needs a WAX price. USD only counts tokens on the built-in price list.</li>
+<li>WAX value is (liquid + staked) times the WAX price, so it needs a WAX price. Other tokens are shown by amount only, with no USD value.</li>
 </ul></details>
 
 <details><summary>Wallet cards</summary>
@@ -1022,6 +1019,7 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 <li>Badges: <b>Live</b> means just fetched from a node. <b>Cached</b> with a date means a saved copy, shown when a node could not be reached. <b>High use</b> flags resources at 70% or more. <b>Stale</b> means older than 10 minutes.</li>
 <li>Buttons: Pin, refresh (↻), Remove (with an 8 second Undo), and <b>More</b> for Label, Tags, Folder, Interval, Note, Copy name, Copy links, Report and Reviewed.</li>
 <li>If tokens or NFTs could not load, the card keeps the last saved values and says so, instead of showing zero.</li>
+<li><b>Recent transfers</b> show the latest 25 transfers of every token, not just WAX. Other tokens carry a contract tag, and NFT transfers show a count. Only WAX transfers trigger the new-activity badge, so airdrop spam does not. The filter box searches memo, account, token and contract.</li>
 <li><b>Compact</b> switches the list to one line per wallet.</li>
 <li>Tick the boxes to select several wallets, then use the bar that appears: Expand, Collapse, Pin, Label, Tags, Folder, Health CSV, Remove.</li>
 </ul></details>
@@ -1101,7 +1099,7 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 
 <details><summary>Prices</summary>
 <ul>
-<li>WAX price comes from Binance. Other tokens are priced only if on the built-in list, using Binance, CoinGecko, Alcor or GeckoTerminal. If Binance is blocked on your network, WAX shows as unavailable. Unlisted tokens show no USD value, not a guess.</li>
+<li>USD is shown for WAX only, using the Binance price. If Binance is blocked on your network, WAX shows as unavailable. Other tokens have no USD value.</li>
 </ul></details>
 
 <details><summary>Backup and saved data</summary>
@@ -1269,7 +1267,7 @@ function slimForCache(d){
   return {account:d.account,
     tokens:(Array.isArray(d.tokens)?d.tokens:[]).filter(t=>Number(t.amount)>0).slice(0,60),
     nfts:{assets:d.nfts&&d.nfts.assets,collections:(d.nfts&&Array.isArray(d.nfts.collections)?d.nfts.collections:[]).slice(0,40)},
-    transfers:(Array.isArray(d.transfers)?d.transfers:[]).slice(0,8), loadedAt:d.loadedAt, newestIn:d.newestIn};
+    transfers:(Array.isArray(d.transfers)?d.transfers:[]).slice(0,15), loadedAt:d.loadedAt, newestIn:d.newestIn};
 }
 function saveCacheSoon(){
   clearTimeout(cacheTimer);
@@ -1431,41 +1429,6 @@ if(state.defaultCollapsed) state.wallets.forEach(n=>{ if(state.collapsed[n]===un
 
 let dataCache={}, waxPrice=null, tokenPrices={}, lastRefreshAt=null, autoTimer=null, labelEditName=null, noteEditName=null;
 // allowlist: symbol -> { coingecko id or binance pair }
-const PRICE_ALLOW = {
-  // Binance / CoinGecko
-  WAX:   { binance: 'WAXPUSDT', coingecko: 'wax' },
-  WAXP:  { binance: 'WAXPUSDT', coingecko: 'wax' },
-  TLM:   { coingecko: 'alien-worlds', binance: 'TLMUSDT', alcor: true },
-  BRWL:  { coingecko: 'blockchain-brawlers' },
-  AETHER:{ coingecko: 'aether-games', alcor: true },
-  WAXE:  { coingecko: 'waxe' },
-  LSWAX: { coingecko: 'waxfusion-staked-wax' },
-  // High-volume WAX DEX (Alcor) — priced in WAX then converted to USD
-  WUF:   { alcor: true, geckoterminal: 'WUF' },
-  FWF:   { alcor: true },
-  FWW:   { alcor: true },
-  FWG:   { alcor: true },
-  BUZZ:  { alcor: true, geckoterminal: 'BUZZ' },
-  HEL:   { alcor: true },
-  HONEY: { alcor: true },
-  CHEESE:{ alcor: true },
-  NBMCON:{ alcor: true },
-  NBMMIN:{ alcor: true },
-  INDEX: { alcor: true },
-  TOMATOE:{ alcor: true },
-  DMT:   { alcor: true },
-  CRW:   { alcor: true },
-  CRF:   { alcor: true },
-  CRG:   { alcor: true },
-  // GeckoTerminal fallbacks
-  LAPIS: { geckoterminal: 'LAPIS', alcor: true },
-  MINE:  { geckoterminal: 'MINE', alcor: true },
-  // Stables
-  USDT:  { coingecko: 'tether', stable: 1 },
-  USDC:  { coingecko: 'usd-coin', stable: 1 },
-  WAXUSDT: { coingecko: 'tether', stable: 1 },
-  WAXUSDC: { coingecko: 'usd-coin', stable: 1 }
-};
 let filterText='', sortMode='pinned', tokenFilters={}, nftFilters={}, selected={};
 
 const $=id=>document.getElementById(id);
@@ -1689,8 +1652,9 @@ async function getRecentTransfers(name){
   if(!state.showTransfers) return [];
   try{
     return await withFallback(getHyperionList(), async base=>{
-      const data=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter=eosio.token:transfer&limit=8&sort=desc');
-      return (Array.isArray(data.actions)?data.actions:[]).map(a=>{ const d=(a.act&&a.act.data)||{}; return {from:d.from,to:d.to,quantity:d.quantity,memo:d.memo||'',ts:a.timestamp||a['@timestamp']||null}; });
+      const data=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter=*:transfer&limit=25&sort=desc');
+      return (Array.isArray(data.actions)?data.actions:[]).map(a=>{ const d=(a.act&&a.act.data)||{}; const q=typeof d.quantity==='string'?d.quantity:(Array.isArray(d.asset_ids)?d.asset_ids.length+' NFT'+(d.asset_ids.length===1?'':'s'):'');
+        return {from:d.from,to:d.to,quantity:q,memo:d.memo||'',ts:a.timestamp||a['@timestamp']||null,contract:(a.act&&a.act.account)||'',nft:Array.isArray(d.asset_ids)}; }).filter(x=>x.from&&x.to&&x.quantity);
     });
   }catch(e){ return []; }
 }
@@ -1703,7 +1667,7 @@ async function loadWallet(name){
   // activity: newest inbound transfer
   let newestIn=null;
   for(const tx of (transfers||[])){
-    if(tx.to===name && tx.ts){
+    if(tx.to===name && tx.ts && (!tx.contract||tx.contract==='eosio.token')){
       const t=new Date(tx.ts).getTime();
       if(!newestIn || t>newestIn) newestIn=t;
     }
@@ -1745,110 +1709,11 @@ async function fetchWaxPrice(){
   }catch(e){
     $('pricePill').textContent='WAX price unavailable';
   }
-  if(state.tokenUsd) await fetchTokenPrices();
-}
-async function fetchTokenPrices(){
-  if(!state.tokenUsd) return;
-  // Stables first
-  for(const [sym, cfg] of Object.entries(PRICE_ALLOW)){
-    if(cfg.stable!=null) tokenPrices[sym]=cfg.stable;
-  }
-  // Binance pairs
-  for(const [sym, cfg] of Object.entries(PRICE_ALLOW)){
-    if(!cfg.binance) continue;
-    try{
-      const data=await fetchJSON('https://api.binance.com/api/v3/ticker/price?symbol='+cfg.binance,null,6000);
-      if(data&&data.price) tokenPrices[sym]=parseFloat(data.price);
-    }catch(e){}
-  }
-  // CoinGecko batch
-  const ids=[...new Set(Object.values(PRICE_ALLOW).map(c=>c.coingecko).filter(Boolean))];
-  if(ids.length){
-    try{
-      const data=await fetchJSON('https://api.coingecko.com/api/v3/simple/price?ids='+encodeURIComponent(ids.join(','))+'&vs_currencies=usd',null,8000);
-      if(data){
-        for(const [sym, cfg] of Object.entries(PRICE_ALLOW)){
-          if(cfg.coingecko && data[cfg.coingecko] && data[cfg.coingecko].usd!=null){
-            tokenPrices[sym]=Number(data[cfg.coingecko].usd);
-          }
-        }
-      }
-    }catch(e){}
-  }
-  // Alcor markets — last_price is quote token in WAX when base is WAX
-  try{
-    const markets=await fetchJSON('https://alcor.exchange/api/markets',null,10000);
-    if(Array.isArray(markets) && (tokenPrices.WAX||waxPrice)){
-      const waxUsd=tokenPrices.WAX||waxPrice;
-      const best={};
-      for(const m of markets){
-        const base=(m.base_token&&m.base_token.symbol&&m.base_token.symbol.name)||'';
-        const quote=(m.quote_token&&m.quote_token.symbol&&m.quote_token.symbol.name)||'';
-        const last=Number(m.last_price);
-        if(!Number.isFinite(last)||last<=0) continue;
-        const vol=Number(m.volume24)||0;
-        const week=Number(m.volumeWeek)||0;
-        // Prefer WAX as base: price of quote in WAX
-        if(base==='WAX' && PRICE_ALLOW[quote] && PRICE_ALLOW[quote].alcor){
-          const score=vol*1000+week;
-          if(!best[quote] || score>(best[quote].score||0)){
-            best[quote]={usd:last*waxUsd, score};
-          }
-        }
-        // Also handle inverted pairs (token as base, WAX as quote) if present
-        if(quote==='WAX' && PRICE_ALLOW[base] && PRICE_ALLOW[base].alcor){
-          const priceInWax=last>0?(1/last):0;
-          const score=vol*1000+week;
-          if(priceInWax>0 && (!best[base] || score>(best[base].score||0))){
-            best[base]={usd:priceInWax*waxUsd, score};
-          }
-        }
-      }
-      for(const [sym, info] of Object.entries(best)){
-        if(info.usd>0) tokenPrices[sym]=info.usd;
-      }
-    }
-  }catch(e){}
-
-  // GeckoTerminal (WAX DEX / Alcor) for tokens without CEX listings
-  for(const [sym, cfg] of Object.entries(PRICE_ALLOW)){
-    if(!cfg.geckoterminal) continue;
-    try{
-      const data=await fetchJSON('https://api.geckoterminal.com/api/v2/search/pools?query='+encodeURIComponent(cfg.geckoterminal)+'&network=wax&page=1',null,8000);
-      const pools=data&&data.data;
-      if(!Array.isArray(pools)||!pools.length) continue;
-      // Prefer pool whose name starts with SYMBOL / WAX
-      let best=null;
-      for(const p of pools){
-        const name=(p.attributes&&p.attributes.name)||'';
-        const usd=p.attributes&&p.attributes.base_token_price_usd;
-        if(usd==null) continue;
-        const up=name.toUpperCase();
-        if(up.startsWith(sym.toUpperCase()+' /') || up.startsWith(sym.toUpperCase()+'/')){
-          best=parseFloat(usd); break;
-        }
-        if(best==null) best=parseFloat(usd);
-      }
-      if(best!=null&&Number.isFinite(best)) tokenPrices[sym]=best;
-    }catch(e){}
-  }
-  // Mirror WAXP <-> WAX
-  if(tokenPrices.WAX!=null) tokenPrices.WAXP=tokenPrices.WAX;
-  if(tokenPrices.WAXP!=null && tokenPrices.WAX==null) tokenPrices.WAX=tokenPrices.WAXP;
-  updatePriceStatus();
-}
-function updatePriceStatus(){
-  const el=$('tokenPriceStatus');
-  if(!el) return;
-  const keys=Object.keys(tokenPrices).filter(k=>tokenPrices[k]!=null).sort();
-  if(!keys.length){ el.textContent='No token prices loaded yet.'; return; }
-  el.textContent=keys.map(k=>k+': $'+(tokenPrices[k]>=0.01?Number(tokenPrices[k]).toPrecision(4):Number(tokenPrices[k]).toFixed(6))).join(' · ');
 }
 function tokenUsdValue(symbol, amount){
-  if(!state.tokenUsd) return null;
-  const p=tokenPrices[String(symbol||'').toUpperCase()];
-  if(p==null||!Number.isFinite(Number(amount))) return null;
-  return p*Number(amount);
+  const sym=String(symbol||'').toUpperCase();
+  if(sym!=='WAX'||waxPrice==null||!Number.isFinite(Number(amount))) return null;
+  return waxPrice*Number(amount);
 }
 
 function orderedWallets(){
@@ -1920,8 +1785,6 @@ function printReport(){
     const nft=Number(d.nfts&&d.nfts.assets)||0; nfts+=nft;
     if(Array.isArray(d.tokens)){
       for(const t of d.tokens){
-        const u=typeof tokenUsdValue==='function'?tokenUsdValue(t.symbol, Number(t.amount)):null;
-        if(u!=null) tokenUsdSum+=u;
       }
     }
     const cpu=pct(d.account.cpu_limit&&d.account.cpu_limit.used,d.account.cpu_limit&&d.account.cpu_limit.max);
@@ -1960,18 +1823,17 @@ function printReport(){
     '<h1>WAX Portfolio Report</h1>'+
     '<div class="meta">Generated '+esc(when)+' · '+state.wallets.length+' wallets · no logins · public data only</div>'+
     '<div class="cards">'+
-      '<div class="card"><div class="l">Net worth</div><div class="v">'+fu(netWorth)+'</div></div>'+
+      '<div class="card"><div class="l">WAX value</div><div class="v">'+fu(netWorth)+'</div></div>'+
       '<div class="card"><div class="l">Total WAX</div><div class="v">'+f(total)+'</div></div>'+
       '<div class="card"><div class="l">Liquid</div><div class="v">'+f(liquid)+'</div></div>'+
       '<div class="card"><div class="l">Staked</div><div class="v">'+f(staked)+'</div></div>'+
       '<div class="card"><div class="l">NFTs</div><div class="v">'+f(nfts,0)+'</div></div>'+
-      '<div class="card"><div class="l">Token USD</div><div class="v">'+fu(tokenUsdSum||null)+'</div></div>'+
     '</div>'+
     '<h2>Wallets</h2>'+
     '<table><thead><tr><th>Account</th><th style="text-align:right">Liquid</th><th style="text-align:right">Staked</th><th style="text-align:right">Total</th><th style="text-align:right">NFTs</th><th style="text-align:right">CPU</th><th style="text-align:right">NET</th><th style="text-align:right">RAM</th></tr></thead><tbody>'+
     table+
     '</tbody></table>'+
-    '<p class="meta" style="margin-top:24px">Net worth = (liquid+staked)×WAX price + allowlisted token USD. Unpriced tokens omitted.</p>'+
+    '<p class="meta" style="margin-top:24px">WAX value = (liquid+staked)×WAX price. Other tokens are listed without USD values.</p>'+
     '<button onclick="window.print()" style="margin-top:12px;padding:8px 14px">Print / Save as PDF</button>'+
     '</body></html>';
   const w=window.open('','_blank');
@@ -2001,8 +1863,6 @@ function renderTotals(){
     nfts+=Number(d.nfts&&d.nfts.assets)||0; tokens+=Array.isArray(d.tokens)?d.tokens.length:0;
     if(Array.isArray(d.tokens)){
       for(const t of d.tokens){
-        const u=typeof tokenUsdValue==='function'?tokenUsdValue(t.symbol, Number(t.amount)):null;
-        if(u!=null) tokenUsdSum+=u;
       }
     }
     const cpu=pct(d.account.cpu_limit&&d.account.cpu_limit.used,d.account.cpu_limit&&d.account.cpu_limit.max);
@@ -2023,7 +1883,6 @@ function renderTotals(){
     if(v==null||!Number.isFinite(v)) return '—';
     return '$'+(v>=0.01?v.toLocaleString(undefined,{maximumFractionDigits:2}):v.toFixed(4));
   }
-  if($('totalTokenUsd')) $('totalTokenUsd').textContent=tokenUsdSum>0?fmtUsd(tokenUsdSum):'—';
   const waxUsdPart=(waxPrice!=null&&Number.isFinite(waxPrice))?(total*waxPrice):null;
   let net=null;
   if(waxUsdPart!=null) net=waxUsdPart+tokenUsdSum;
@@ -2034,10 +1893,10 @@ function renderTotals(){
       const parts=[];
       if(waxUsdPart!=null) parts.push('WAX '+fmtUsd(waxUsdPart));
       if(tokenUsdSum>0) parts.push('tokens '+fmtUsd(tokenUsdSum));
-      if($('totalNetWorthSub')) $('totalNetWorthSub').textContent=parts.join(' + ')||'WAX + priced tokens';
+      if($('totalNetWorthSub')) $('totalNetWorthSub').textContent=parts.join(' + ')||'(liquid + staked) × WAX price';
     } else {
       $('totalNetWorth').textContent='—';
-      if($('totalNetWorthSub')) $('totalNetWorthSub').textContent=waxPrice==null?'Need WAX price':'WAX + priced tokens';
+      if($('totalNetWorthSub')) $('totalNetWorthSub').textContent=waxPrice==null?'Need WAX price':'(liquid + staked) × WAX price';
     }
   }
   // deltas vs last snapshot
@@ -2197,14 +2056,14 @@ function renderWallet(name){
   const memoQ=(tokenFilters[name+'_memo']||'').toLowerCase();
   if(state.showTransfers){
     let transfers=Array.isArray(d.transfers)?d.transfers:[];
-    if(memoQ) transfers=transfers.filter(tx=>String(tx.memo||'').toLowerCase().includes(memoQ)||String(tx.from||'').includes(memoQ)||String(tx.to||'').includes(memoQ));
+    if(memoQ) transfers=transfers.filter(tx=>String(tx.memo||'').toLowerCase().includes(memoQ)||String(tx.quantity||'').toLowerCase().includes(memoQ)||String(tx.contract||'').includes(memoQ)||String(tx.from||'').includes(memoQ)||String(tx.to||'').includes(memoQ));
     txHtml=transfers.map(tx=>{
       const inbound=tx.to===name; const dir=inbound?'IN':'OUT'; const cls=inbound?'dir-in':'dir-out';
       const other=inbound?tx.from:tx.to; const when=tx.ts?new Date(tx.ts).toLocaleString():'';
       const memo=tx.memo?String(tx.memo).slice(0,80):'';
       const hit=memoQ && memo.toLowerCase().includes(memoQ);
       return '<div class="tx-row'+(hit?' memo-hit':'')+'"><div><span class="'+cls+'">'+dir+'</span> '+(tx.quantity||'')+
-        ' <span class="tx-meta">↔ '+(other||'')+'</span>'+
+        ' <span class="tx-meta">↔ '+esc(other||'')+'</span>'+(tx.contract&&tx.contract!=='eosio.token'?' <span class="src-badge" title="Token contract">'+esc(tx.contract)+'</span>':'')+
         (memo?'<div class="tx-meta">'+memo.replace(/</g,'&lt;')+'</div>':'')+
         (when?'<div class="tx-meta">'+when+'</div>':'')+'</div></div>';
     }).join('')||'<div class="empty">No matching transfers</div>';
@@ -2386,12 +2245,6 @@ function renderAgg(){
   });
   if(q) rows=rows.filter(r=>r.symbol.toLowerCase().includes(q)||Object.keys(r.wallets).some(w=>w.includes(q)));
   const el=$('aggList');
-  let pricedUsd=0;
-  for(const r of rows){
-    const u=typeof tokenUsdValue==='function'?tokenUsdValue(r.symbol, r.amount):null;
-    if(u!=null) pricedUsd+=u;
-  }
-  if($('aggTokenUsd')) $('aggTokenUsd').textContent=pricedUsd>0?('$'+(pricedUsd>=0.01?pricedUsd.toLocaleString(undefined,{maximumFractionDigits:2}):pricedUsd.toFixed(4))):'—';
   if($('aggSymCount')) $('aggSymCount').textContent=String(rows.length);
   if(!rows.length){ el.innerHTML='<div class="empty">No token data yet.</div>'; if($('aggStatus')) $('aggStatus').textContent=''; return; }
   el.innerHTML=rows.slice(0,200).map(r=>{
@@ -3224,14 +3077,6 @@ if($('healthRefreshBtn')) $('healthRefreshBtn').addEventListener('click',refresh
 if($('compareRunBtn')) $('compareRunBtn').addEventListener('click', renderCompare);
 if($('compareA')) $('compareA').addEventListener('change', renderCompare);
 if($('compareB')) $('compareB').addEventListener('change', renderCompare);
-if($('tokenUsdChk')){
-  $('tokenUsdChk').checked=state.tokenUsd!==false;
-  $('tokenUsdChk').addEventListener('change', async e=>{
-    state.tokenUsd=!!e.target.checked; saveState();
-    if(state.tokenUsd) await fetchTokenPrices();
-    render();
-  });
-}
 if($('refreshPricesBtn')) $('refreshPricesBtn').addEventListener('click', async ()=>{
   await fetchWaxPrice();
   render();
