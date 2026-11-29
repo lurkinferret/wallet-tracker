@@ -4,6 +4,14 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
+<meta name="theme-color" content="#070b10" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="WAX Tracker" />
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEX0lEQVR42tVWz28VVRT+zrkzd2bee30lJRrFVippCxhoDTaNKRTjj8RAAhKNcWtcGEncuvBfYMHGlSZqYowLFy4wBMMKazS1EmljrFiqoWkpWPrL/njvzcy997h4r8B7byrddOHkbObMne/c75x7z3coyO/CTj6MHX48EO10gJ1mAPqfpygbngkCiGwXhggEONkeAyJUYigF39tWDCIYA2MRBs3rGYRGixPZ/6Q8sgtJCiYAGWtos3ZMSFJpK8qBvUjS5jXKC/P331hho2LfeCH56H330rPqyhitrMPzsFUQZqRWHmtLPv3AnD1Di6t8dRJhALm/vp4Bg5y4wUMgyFN77KlBKsdQvCUDxVSq2JPPSXc7nLODh5p3wo0OAg+PQ4BSxR3rlUIOzm1+YrACK9DmX04kF7qhPpQqAKnhcRIB1QEyiO6biESBGp3Awgqsc/s7ZH8HKikUgwnW0UaZNsqwFkxgRpxId7s72AnrsLzGI79JFKAaY9P4QXwSUKB5blH9MgntIRe6oT5OUlJM1lE+TM6dTc6/R8U8WUcec5y6o4fREkF7anxKzdylUFMdfkOKqj4n6rsxMCNO7VCvFCKAaKOSvnPKvvmiff359OwZKsUASS60x/uQGCilrozBuhpCfYrqqyAiuYB/vn4vS+7AXlpZc093mteO4+9l3Fkyp4+6w/toZU162t3BThiLpVUenZBIQ+RhRRYg0HxrUV27Ae0hCu3xPsSl9K0TaC3AOYigJZe+fRJx2R7rRaGWH565i0A/eEC3YLDJo5YlY9yRHtd/2L4ygNUStI/Ax+qGfbnfDvTaIz2wForV8Hit8s0Xzc8XM28QraybEwMItORCO3AAbS3Ih+rbUZ6clb4upMY90yUdj0L7WC35H36NOIFSGQzqTlHVIBT4PLegrk1Be4i0dD2B1CIx/meX9CcXUUlgrOzbg1wI7avxP3l2ngJNIs1ojIwIBCYSqOGx6qFCOUFr3rs0om7M8s073jc/ophHJYETKFbfj5N1YMqE4uwm4ESiQF2dpPlleAzFWN3wP78svieB9r+4jOU1KAXFWPhHjV6XMIDL7le8ZZsMfZ5b4F//QrGAtqJ3cYSvTyMXINI8dcu78AN2t6CYVxM3eWYekQYkE0r5hdYMNxEEZCzdXrJHunlyNjj3JYytkgOz+n3a9nRARJ//im8vwvca7tc9o9zjHc0KAufgK9E+lWMpREgNpVa0V9MsJkqNKAXt0XpZooCSFKkFMyAPVTSCMbK7tfzuqwg1gFoDYKpTRCI4Vy0yAKQm+vgCzy+L5zXEyNJkxVSO9U8TEmo4qe2gQQuJxFfVBgwiilMqxWAmauSQqckMY+mPafgKzZIsABNVEn/mLpzUToRAQl1jUw/YNBcRYJ0Uwri/B57KFn0mlBO1VqY4rc0fVYoizVMW5ds7MyBERPvwGJlDBQHGUmK2M1NtMXgRUWIQC5pyWvMQgXmbo+NWczf91wa3PZL9C/Y54vqnZbenAAAAAElFTkSuQmCC" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<link rel="manifest" href="manifest.webmanifest" />
 
 <style>
 :root{
@@ -653,9 +661,62 @@ body.theme-contrast .total-card .value, body.theme-contrast .token-row .amt{colo
 .guide-modal ul{margin:0;padding:0 14px 12px 30px;color:var(--text-secondary);font-size:.82rem;line-height:1.5}
 .guide-modal li{margin-bottom:5px}
 .guide-modal code,.guide-modal kbd{font-family:var(--mono);font-size:.75rem;background:var(--surface3);border-radius:4px;padding:0 5px}
+.agg-row>:first-child{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
+.agg-row .holders{white-space:normal;word-break:break-word;line-height:1.5;margin-top:3px}
+.agg-row .holder{white-space:nowrap}
+.agg-row a.sym{color:var(--text);text-decoration:none}.agg-row a.sym:hover{color:var(--accent);text-decoration:underline}
 @media (max-width:640px){.node-row{flex-wrap:wrap}.toast{left:16px;right:16px;transform:translateY(20px);max-width:none}.toast.show{transform:none}}
 body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2:#e8ebf0;--surface3:#dfe3ea;--border:#bfc7d3;--border-soft:#d3d9e2}
+/* ===== visual polish ===== */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-variant-numeric:tabular-nums}
+button,select,input,.wallet-card,.tab,.agg-row,.tx-row,.token-row,.nft-row,.child-row,.total-card{transition:background .15s ease,border-color .15s ease,box-shadow .15s ease,transform .08s ease,color .15s ease}
+button:active:not(:disabled){transform:scale(.97)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
+.wallet-card.has-folder{position:relative}
+.wallet-card.has-folder::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--fc);z-index:2;pointer-events:none}
+.wallet-card.has-folder:hover{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.folder-chip{background:transparent!important;color:var(--fc,var(--warning))!important;border-color:var(--fc,var(--warning))!important;display:inline-flex;align-items:center;gap:5px}
+.fdot{width:8px;height:8px;border-radius:50%;background:var(--fc,var(--warning));display:inline-block;flex:none}
+.folder-bar button[style*="--fc"]{display:inline-flex;align-items:center;gap:6px}
+.folder-bar button[style*="--fc"].active{border-color:var(--fc);box-shadow:0 0 0 1px var(--fc) inset}
+.section-label{position:sticky;top:0;z-index:3;background:var(--bg);padding:8px 2px 6px;margin-top:10px;border-bottom:1px solid var(--border-soft)}
+.list-scroll .section-label{background:var(--surface)}
+.tx-row:hover,.agg-row:hover,.token-row:hover,.nft-row:hover{transform:translateY(-1px)}
+.tabs{scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab.active{box-shadow:inset 0 -2px 0 var(--accent)}
+.wallet-card.collapsed .wallet-header{cursor:pointer}
+#sortDirBtn.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+#toTop{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;width:42px;height:42px;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;font-size:1.1rem;opacity:0;pointer-events:none;transform:translateY(10px);box-shadow:var(--shadow)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+@media (min-width:900px){#toTop{bottom:24px}}
+.empty{border-radius:12px}
+.wallet-card .res-fill{background-image:linear-gradient(90deg,rgba(255,255,255,.0),rgba(255,255,255,.18))}
+@media (pointer:coarse){
+  button.secondary,button.danger,button.icon,select,input[type=text],input[type=search]{min-height:42px}
+  .wallet-header button{min-height:38px}
+  .tab{padding-top:12px;padding-bottom:12px}
+}
+@media (max-width:640px){
+  .more-actions-row,#moreBar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+  .total-card{scroll-snap-align:start}
+  .totals{scroll-snap-type:x proximity}
+}
+@keyframes shimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
+.wallet-card.loading,.skeleton{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);background-size:400px 100%;background-repeat:no-repeat;animation:shimmer 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body.theme-light .section-label{background:var(--bg)}
+
+.chg{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.chg.up{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.chg.down{color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent)}
+.chg-up{color:var(--accent)}.chg-down{color:var(--danger)}
+.node-status{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.node-status .ndot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.node-status.warn .ndot{background:var(--warning)}.node-status.bad .ndot{background:var(--danger)}
 </style>
+
 
 
 
@@ -666,6 +727,7 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
   <div>
     <h1>WAX <span>Multi-Wallet</span> Tracker</h1>
     <div class="badge">No login · Public data · Saved in this browser</div>
+    <div class="node-status good" id="nodeStatus" role="button" tabindex="0" title="Node status"></div>
     <div class="price-pill" id="pricePill">WAX price: …</div>
   </div>
   <div class="controls">
@@ -693,6 +755,7 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
   <div class="total-card"><div class="label">Wallets</div><div class="value" id="totalWallets">0</div><div class="sub" id="totalAlerts"></div></div>
   <div class="total-card"><div class="label">Liquid</div><div class="value" id="totalLiquid">0</div><div class="sub" id="totalLiquidUsd"></div></div>
   <div class="total-card"><div class="label">Staked</div><div class="value" id="totalStaked">0</div><div class="sub" id="totalStakedUsd"></div></div>
+  <div class="total-card"><div class="label" id="totalChangeLabel">Change</div><div class="value" id="totalChange">—</div></div>
   <div class="total-card"><div class="label">Total WAX</div><div class="value" id="totalWax">0</div><div class="sub" id="totalWaxUsd"></div></div>
   <div class="total-card"><div class="label">NFTs</div><div class="value" id="totalNfts">0</div></div>
   <div class="total-card"><div class="label">Token types</div><div class="value" id="totalTokens">0</div></div>
@@ -704,9 +767,10 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
   <button type="button" class="tab" data-tab="health">Resource health</button>
   <button type="button" class="tab" data-tab="compare">Compare</button>
   <button type="button" class="tab" data-tab="keys">Keys &amp; Permissions</button>
+  <button type="button" class="tab" data-tab="nfts">NFTs</button>
   <button type="button" class="tab" data-tab="activity">Activity</button>
   <button type="button" class="tab" data-tab="children">Children</button>
-  <button type="button" class="tab" data-tab="snapshots">Snapshots</button>
+  <button type="button" class="tab" data-tab="snapshots">Changes</button>
   <button type="button" class="tab" data-tab="settings">Settings</button>
 </div>
 
@@ -723,21 +787,44 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
       <option value="unreviewed">Unreviewed</option>
       <option value="hasnfts">Has NFTs</option>
       <option value="nonfts">No NFTs</option>
+      <option value="refund">Unstaking refund</option>
+      <option value="refundready">Refund ready</option>
+      <option value="novote">Not voting</option>
     </select>
     <select id="sortSelect">
-      <option value="pinned">Pinned first</option>
-      <option value="added">Added order</option>
-      <option value="name">Name</option>
-      <option value="liquid">Liquid</option>
-      <option value="total">Total WAX</option>
-      <option value="nfts">NFTs</option>
-      <option value="age">Age</option>
-      <option value="cpu">Highest CPU use</option>
-      <option value="net">Highest NET use</option>
-      <option value="ram">Highest RAM use</option>
-      <option value="staked">Most staked</option>
-      <option value="label">Labels</option>
+      <optgroup label="Basics">
+        <option value="pinned">Pinned first</option>
+        <option value="added">Added order</option>
+        <option value="name">Name</option>
+        <option value="label">Labels</option>
+        <option value="folder">Folder</option>
+      </optgroup>
+      <optgroup label="Balances">
+        <option value="liquid">Liquid</option>
+        <option value="total">Total WAX</option>
+        <option value="staked">Most staked</option>
+        <option value="stakedpct">Staked share %</option>
+        <option value="refund">Unstaking refund</option>
+        <option value="refundsoon">Refund ready soonest</option>
+        <option value="chggain">Biggest gain (Changes period)</option>
+        <option value="chgloss">Biggest loss (Changes period)</option>
+      </optgroup>
+      <optgroup label="Resources">
+        <option value="worst">Worst resource use</option>
+        <option value="cpu">Highest CPU use</option>
+        <option value="net">Highest NET use</option>
+        <option value="ram">Highest RAM use</option>
+      </optgroup>
+      <optgroup label="Holdings and activity">
+        <option value="nfts">NFTs</option>
+        <option value="tokentypes">Most token types</option>
+        <option value="activity">Latest transfer</option>
+        <option value="children">Most child accounts</option>
+        <option value="age">Account age</option>
+        <option value="stalest">Stalest data first</option>
+      </optgroup>
     </select>
+    <button class="secondary icon" id="sortDirBtn" title="Reverse the order">⇅ Reverse</button>
     <button class="secondary icon" id="expandAllBtn">Expand</button>
     <button class="secondary icon" id="collapseAllBtn">Collapse</button>
     <button class="secondary icon" id="viewToggleBtn">Compact</button>
@@ -771,6 +858,8 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 
 <div class="tab-panel" id="panel-portfolio">
   <div class="toolbar">
+    <select id="tokenFolder" title="Folder"></select>
+    <select id="tokenSort" title="Sort"><option value="amount">Largest amount</option><option value="amountasc">Smallest amount</option><option value="name">Name A–Z</option><option value="holders">Most holders</option><option value="holdersasc">Fewest holders</option><option value="watched">Watched first</option></select>
     <input type="text" id="tokenSearch" class="filter-input" placeholder="Search token or find holders…" />
     <button class="secondary icon" id="rebuildAggBtn">Rebuild</button>
     <div class="spacer"></div>
@@ -779,7 +868,7 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
   <div class="panel-card">
     <div class="panel-card-header"><strong>Aggregated tokens across tracked wallets</strong></div>
     <div class="panel-card-body">
-      <div class="list-scroll" id="aggList" style="max-height:480px"><div class="empty">Load wallets, then open this tab or hit Rebuild.</div></div>
+      <div class="list-scroll" id="aggList" style="max-height:75vh"><div class="empty">Load wallets, then open this tab or hit Rebuild.</div></div>
     </div>
   </div>
 </div>
@@ -798,6 +887,10 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
       <option value="net">Sort: NET</option>
       <option value="ram">Sort: RAM</option>
       <option value="name">Sort: name</option>
+      <option value="staked">Sort: most staked</option>
+      <option value="liquid">Sort: most liquid</option>
+      <option value="label">Sort: label</option>
+      <option value="folder">Sort: folder</option>
     </select>
     <button class="secondary icon" id="healthRefreshBtn">Refresh all</button>
     <div class="spacer"></div>
@@ -819,21 +912,34 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
     <div class="empty">Pick two tracked wallets to compare balances, resources, and NFTs.</div>
   </div>
 </div>
+<div class="tab-panel" id="panel-nfts">
+  <div class="toolbar">
+    <select id="nftFolder" title="Folder"></select>
+    <select id="nftSort" title="Sort"><option value="most">Most NFTs</option><option value="fewest">Fewest NFTs</option><option value="name">Name A–Z</option><option value="holders">Most holders</option><option value="holdersasc">Fewest holders</option><option value="watched">Watched first</option></select>
+    <input type="text" id="nftSearch" class="filter-input" placeholder="Search collection or find holders…" />
+    <div class="spacer"></div>
+    <span class="last-refresh" id="nftAggStatus"></span>
+  </div>
+  <div class="panel-card"><div class="panel-card-header"><strong>NFT collections across tracked wallets</strong></div><div class="panel-card-body"><div class="list-scroll" id="nftAggList" style="max-height:75vh"><div class="empty">Load wallets first.</div></div></div></div>
+</div>
+
 <div class="tab-panel" id="panel-activity">
   <div class="toolbar">
     <select id="activityFolder" title="Folder"></select>
-    <select id="activityDir"><option value="all">All transfers</option><option value="in">Incoming</option><option value="out">Outgoing</option><option value="internal">Between my wallets</option></select>
+    <select id="activitySort" title="Sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="largest">Largest amount</option><option value="wallet">By wallet</option><option value="token">By token</option></select>
+    <select id="activityDir"><option value="all">All transfers</option><option value="in">Incoming</option><option value="out">Outgoing</option><option value="internal">Between my wallets</option><option value="mint">NFT mints</option></select>
     <input type="text" id="activityFilter" placeholder="Filter wallet, account, token, memo…" style="flex:1;min-width:140px" />
     <button class="secondary icon" id="activityRefreshBtn">Refresh</button>
   </div>
   <div class="last-refresh" id="activityStatus" style="margin-bottom:8px"></div>
-  <div class="empty" style="padding:0 0 10px">The latest 25 transfers of every token for each wallet in the folder you pick here, merged and sorted by time. Load more fetches older ones. A transfer between two of your wallets is shown once.</div>
+  <div class="empty" style="padding:0 0 10px">The latest 25 transfers of every token, plus NFT mints, for each wallet in the folder you pick here, merged and sorted by time. Load more fetches older ones. A transfer between two of your wallets is shown once.</div>
   <div class="stack" id="activityList"></div>
 </div>
 
 <div class="tab-panel" id="panel-children">
   <div class="toolbar">
     <button class="secondary icon" id="scanChildrenBtn">Scan all (re-sync)</button>
+    <select id="childSort" title="Sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="untracked">Untracked first</option></select>
     <div class="spacer"></div>
     <span class="last-refresh" id="childrenStatus"></span>
   </div>
@@ -841,6 +947,19 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 </div>
 
 <div class="tab-panel" id="panel-snapshots">
+  <div class="panel-card" style="margin-bottom:10px">
+    <div class="panel-card-header"><strong>Changes since last time</strong></div>
+    <div class="panel-card-body">
+      <div class="toolbar" style="margin:0 0 8px">
+        <select id="chgPeriod"><option value="visit">Since my last visit</option><option value="24h">Last 24 hours</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option></select>
+        <select id="chgFolder" title="Folder"></select>
+        <select id="chgSort" title="Sort"><option value="gain">Biggest gain</option><option value="loss">Biggest loss</option><option value="abs">Largest move</option><option value="pct">Largest % move</option><option value="total">Highest total</option><option value="name">Name A–Z</option></select>
+      </div>
+      <div class="empty" style="padding:0 0 8px" id="chgSummary"></div>
+      <div class="list-scroll" id="chgList" style="max-height:60vh"></div>
+      <div class="empty" style="padding:6px 0 0">Compares each wallet's total WAX (liquid, staked and refunding) with its value at the start of the period. History is recorded each time a wallet loads live data and is saved in this browser.</div>
+    </div>
+  </div>
   <div class="toolbar">
     <button class="secondary icon" id="takeSnapshotBtn">Take snapshot</button>
     <button class="secondary icon" id="clearSnapshotsBtn">Clear history</button>
@@ -860,6 +979,8 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 <div class="tab-panel" id="panel-keys">
   <div class="toolbar">
     <button class="secondary icon" id="keysSyncBtn">Look up shared keys (all)</button>
+    <select id="keysSort" title="Sort"><option value="wallet">Wallet order</option><option value="name">Name A–Z</option><option value="keys">Most keys</option><option value="perms">Most permissions</option><option value="shared">Most shared keys</option><option value="folder">Folder</option></select>
+    <input type="text" id="keysSearch" placeholder="Search wallet or key…" style="max-width:220px" />
     <div class="spacer"></div>
     <span class="last-refresh" id="keysStatus"></span>
   </div>
@@ -982,6 +1103,7 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
   </div></details>
 </div>
 
+<button id="toTop" class="secondary" aria-label="Back to top" title="Back to top">↑</button>
 <div id="toast" class="toast"><span id="toastMsg"></span><button id="toastBtn" class="secondary icon" style="display:none"></button></div>
 
 <div class="hint">Click a wallet to expand · Pin what matters · <strong>More</strong> reveals bulk import, exports, and extra filters · Full options live in Settings</div>
@@ -998,9 +1120,10 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
     <button type="button" data-tab="portfolio"><span class="ico">◎</span>Tokens</button>
     <button type="button" data-tab="health"><span class="ico">▤</span>Health</button>
     <button type="button" data-tab="compare"><span class="ico">⇄</span>Compare</button>
+    <button type="button" data-tab="nfts"><span class="ico">▣</span>NFTs</button>
     <button type="button" data-tab="activity"><span class="ico">⇅</span>Activity</button>
     <button type="button" data-tab="keys"><span class="ico">⚿</span>Keys</button>
-    <button type="button" data-tab="snapshots"><span class="ico">◔</span>Snaps</button>
+    <button type="button" data-tab="snapshots"><span class="ico">◔</span>Changes</button>
     <button type="button" data-tab="settings"><span class="ico">⚙</span>Settings</button>
   </div>
 </nav>
@@ -1051,12 +1174,15 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 <ul>
 <li>The filter box searches name, label, note, tags and folders. Type <code>tag:farm</code> to search tags only.</li>
 <li>Quick filter: Pinned, Alerts, Stale, New activity, Reviewed, Unreviewed, Has NFTs, No NFTs.</li>
-<li>Sort: Pinned first, Added order, Name, Liquid, Total WAX, NFTs, Age, Labels, Highest CPU, NET or RAM use, Most staked.</li>
+<li>Sort (Tracked tab), in groups: <b>Basics</b> (Pinned first, Added order, Name, Labels, Folder), <b>Balances</b> (Liquid, Total WAX, Most staked, Staked share %, Unstaking refund), <b>Resources</b> (Worst, CPU, NET or RAM use) and <b>Holdings and activity</b> (NFTs, Most token types, Latest transfer, Most child accounts, Account age, Stalest data first). <b>Reverse</b> flips any order. Sorting by Folder or Labels adds a heading per group. Your choice is remembered.</li>
+<li>Other tabs have their own sort box: Tokens (largest, smallest, name, most or fewest holders, watched first), Activity (newest, oldest, largest amount, by wallet, by token) and Children (newest, oldest, name, untracked first).</li>
 </ul></details>
 
 <details><summary>Portfolio tokens</summary>
 <ul>
 <li>Adds up every token across tracked wallets. Search a token to see which wallets hold it. Watched tokens stay on top.</li>
+<li>Every wallet holding a token is listed under it, largest first.</li>
+<li>The folder box picks All wallets, one folder or Ungrouped. <b>Sorted by folder</b> shows a section per folder, each with its own token totals. A wallet in two folders counts in both sections.</li>
 </ul></details>
 
 <details><summary>Resource health</summary>
@@ -1069,11 +1195,33 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 <li>Pick two tracked wallets to compare balances, resources and NFTs side by side.</li>
 </ul></details>
 
+<details><summary>NFTs tab</summary>
+<ul>
+<li>All NFT collections across your wallets, with the number held and every wallet holding them, like the Tokens tab. Tap a collection name to open it on AtomicHub.</li>
+<li>The folder box picks All wallets, one folder, Ungrouped or <b>Sorted by folder</b> (a section per folder, each with its own NFT totals). Sort by most, fewest, name, or most or fewest holders. Watched collections go first.</li>
+</ul></details>
+
+<details><summary>Unstaking refunds and voting</summary>
+<ul>
+<li>A wallet with a pending unstake shows a <b>Refund</b> badge with the time left (3 days after the request), turning to <b>Refund ready</b> when it can be claimed.</li>
+<li>A <b>Not voting</b> badge means the wallet has staked WAX but no proxy and no producers chosen. Expanded cards show who it votes for.</li>
+<li>Quick filter has Unstaking refund, Refund ready and Not voting. Sort has Refund ready soonest.</li>
+</ul></details>
+
+<details><summary>Add to your home screen</summary>
+<ul>
+<li><b>iPhone:</b> open the hosted page in Safari, tap Share, then Add to Home Screen. It opens full screen with its own icon.</li>
+<li><b>Android (Chrome):</b> menu, then Install app or Add to Home screen.</li>
+<li>The icon is built into the page. The extra icon files and manifest in the download are optional and only improve the Android install.</li>
+<li>Your data stays in the browser it was saved in. The home-screen copy on iPhone can start empty, so import a backup there.</li>
+</ul></details>
+
 <details><summary>Activity</summary>
 <ul>
+<li>NFT mints into your wallets are listed too, with the NFT name, collection, template and asset number.</li>
 <li>Every transfer from your wallets in one list, newest first, grouped by day. Use the folder box at the top to view one folder, Ungrouped or all wallets.</li>
-<li>Filter by Incoming, Outgoing or Between my wallets, or search a wallet, account, token or memo. A transfer between two of your own wallets is listed once.</li>
-<li>It starts with the latest 25 transfers of every token per wallet. <b>Load more</b> first shows rows already fetched, then fetches the next 25 older transfers for each wallet in the folder. Older rows last until the next refresh. Rows from a saved copy are marked Cached.</li>
+<li>Filter by Incoming, Outgoing, Between my wallets or NFT mints, or search a wallet, account, token or memo. A transfer between two of your own wallets is listed once.</li>
+<li>It starts with the latest 25 transfers of every token per wallet. <b>Load more</b> first shows rows already fetched, then fetches the next 25 older transfers for each wallet in the folder. Older rows are saved in this browser, so they survive a refresh or reload (up to 200 per wallet). Rows from a saved copy are marked Cached.</li>
 </ul></details>
 
 <details><summary>Keys &amp; Permissions</summary>
@@ -1091,9 +1239,23 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 <li><b>Track</b> or <b>Track all</b> adds children to your tracked wallets.</li>
 </ul></details>
 
+<details><summary>Changes since last time</summary>
+<ul>
+<li>The <b>Changes</b> tab compares each wallet's total WAX (liquid, staked and refunding) with its value at the start of a period: since your last visit, 24 hours, 7 days or 30 days. Pick a folder and a sort (biggest gain or loss, largest move, % move).</li>
+<li>Tap a wallet row on the Changes tab to open its history chart for the selected period; tap again to close it.</li>
+<li>History is recorded every time a wallet loads live data and is saved in this browser. A "first record" tag means the history is shorter than the period you chose.</li>
+<li>Wallet cards show a green ▲ or red ▼ pill, the totals row shows the change for the selected folder, and Tracked can sort by biggest gain or loss.</li>
+</ul></details>
+
+<details><summary>Node status</summary>
+<ul>
+<li>The pill in the header shows how many RPC, Hyperion and Light API nodes are currently usable, plus the last node that answered and how fast. Green is healthy, amber means some nodes are paused after errors, red means every RPC node is down.</li>
+<li>Tap it to open the Endpoints settings and run a health check.</li>
+</ul></details>
+
 <details><summary>Snapshots</summary>
 <ul>
-<li><b>Take snapshot</b> saves your total WAX at that moment. With two or more you get a trend chart. Auto-snapshot can run after each full refresh (Settings, Display).</li>
+<li>Snapshots live at the bottom of the Changes tab. <b>Take snapshot</b> saves your total WAX at that moment. With two or more you get a trend chart. Auto-snapshot can run after each full refresh (Settings, Display).</li>
 </ul></details>
 
 <details><summary>Refreshing and auto-refresh</summary>
@@ -1133,6 +1295,7 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 <details><summary>Display and shortcuts</summary>
 <ul>
 <li>Theme: Dark, Light (soft grey) or High contrast. Accent colour is adjustable.</li>
+<li>Each folder has its own colour. It shows as a dot on the folder button and chip, and as a coloured stripe on the left of its wallet cards. Day and folder headings stay pinned while you scroll a list, and a round arrow button takes you back to the top.</li>
 <li><b>Focus mode</b> keeps one card expanded. Totals bar pinning is optional and only applies on large screens.</li>
 <li>Shortcuts: <kbd>Ctrl+K</kbd> or <kbd>/</kbd> opens the command palette to jump to a wallet, folder or tab. <kbd>r</kbd> refresh, <kbd>a</kbd> add, <kbd>s</kbd> snapshot.</li>
 </ul></details>
@@ -1191,7 +1354,7 @@ async function withFallback(urls,runner){
   let last=null;
   for(const base of orderNodes(urls).slice(0,6)){
     const t0=Date.now();
-    try{ const r=await runner(base); noteOk(base,Date.now()-t0); return r; }
+    try{ const r=await runner(base); const ms=Date.now()-t0; noteOk(base,ms); lastNode={url:base,ms:ms,t:Date.now()}; return r; }
     catch(e){ if(e&&e.definitive){ noteOk(base,Date.now()-t0); throw e; } noteFail(base,e); last=e; }
   }
   throw last||new Error('All endpoints failed');
@@ -1288,14 +1451,14 @@ function slimForCache(d){
   return {account:d.account,
     tokens:(Array.isArray(d.tokens)?d.tokens:[]).filter(t=>Number(t.amount)>0).slice(0,60),
     nfts:{assets:d.nfts&&d.nfts.assets,collections:(d.nfts&&Array.isArray(d.nfts.collections)?d.nfts.collections:[]).slice(0,40)},
-    transfers:(Array.isArray(d.transfers)?d.transfers:[]).slice(0,15), loadedAt:d.loadedAt, newestIn:d.newestIn};
+    transfers:(Array.isArray(d.transfers)?d.transfers:[]).slice(0,15),mints:(Array.isArray(d.mints)?d.mints:[]).slice(0,10), loadedAt:d.loadedAt, newestIn:d.newestIn};
 }
 function saveCacheSoon(){
   clearTimeout(cacheTimer);
   cacheTimer=setTimeout(()=>{ try{ const o={}; for(const n of state.wallets){ const s=slimForCache(dataCache[n]); if(s) o[n]=s; } localStorage.setItem(CACHE_KEY,JSON.stringify(o)); }catch(e){} },1500);
 }
 function loadCaches(){
-  try{ const o=JSON.parse(localStorage.getItem(CACHE_KEY)||'{}'); for(const n of state.wallets){ if(o[n]&&o[n].account) dataCache[n]=Object.assign({},o[n],{fromCache:true}); } }catch(e){}
+  try{ const o=JSON.parse(localStorage.getItem(CACHE_KEY)||'{}'); for(const n of state.wallets){ if(o[n]&&o[n].account){ dataCache[n]=Object.assign({},o[n],{fromCache:true}); } } }catch(e){}
   try{ keyCache=JSON.parse(localStorage.getItem(KEYCACHE)||'{}')||{}; }catch(e){ keyCache={}; }
   try{ childCache=JSON.parse(localStorage.getItem(CHILDCACHE)||'{}')||{}; }catch(e){ childCache={}; }
 }
@@ -1314,6 +1477,8 @@ function walletTags(name){
   const t=state.tags[name];
   return Array.isArray(t)?t.filter(Boolean):[];
 }
+const FOLDER_HUES=[162,205,265,330,22,48,95,185,300,10];
+function folderColor(f){ let h=0; const id=String(f&&f.id||''); for(let i=0;i<id.length;i++) h=(h*31+id.charCodeAt(i))>>>0; return 'hsl('+FOLDER_HUES[h%FOLDER_HUES.length]+' 70% 62%)'; }
 function walletFolders(name){ return (state.folders||[]).filter(f=>f&&Array.isArray(f.wallets)&&f.wallets.includes(name)); }
 function walletFolder(name){ return walletFolders(name)[0]||null; }
 function newFolderId(){ return 'f_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
@@ -1352,7 +1517,7 @@ function renderFolderBar(){
   let html='<button type="button" data-folder-filter="all" class="'+(state.folderFilter==='all'?'active':'')+'">All ('+state.wallets.length+')</button>';
   html+='<button type="button" data-folder-filter="none" class="'+(state.folderFilter==='none'?'active':'')+'">Ungrouped ('+ungrouped+')</button>';
   for(const f of state.folders){
-    html+='<button type="button" data-folder-filter="'+esc(f.id)+'" class="'+(state.folderFilter===f.id?'active':'')+'">📁 '+esc(f.name||'Folder')+' ('+(counts[f.id]||0)+')</button>';
+    html+='<button type="button" data-folder-filter="'+esc(f.id)+'" class="'+(state.folderFilter===f.id?'active':'')+'" style="--fc:'+folderColor(f)+'"><i class="fdot"></i>'+esc(f.name||'Folder')+' ('+(counts[f.id]||0)+')</button>';
   }
   html+='<button type="button" id="addFolderBtn">+ Folder</button>';
   if(state.folderFilter!=='all'&&state.folderFilter!=='none'){
@@ -1418,7 +1583,7 @@ function ensureNodeLists(){
 const STORAGE_KEY='wax-tracker-v8';
 const STALE_MS=10*60*1000;
 
-let state={wallets:[],labels:{},notes:{},pins:{},collapsed:{},snapshots:[],autoRefresh:0,defaultCollapsed:true,showTransfers:true,hideDust:false,showShare:true,hideZeroLiq:false,compact:false,alertCritical:false,alertHigh:false,watchTokens:[],watchNfts:[],alertSent:{},autoSnap:false,accent:"#00d4aa",quickFilter:"all",stickyTotals:false,focusMode:false,keepPinnedOpen:false,reviewed:{},sessionBase:null,tokenUsd:true,activityWatch:true,seenActivity:{},rpcNodes:null,hyperionNodes:null,lightNodes:null,activityFolder:'all',tags:{},folders:[],folderFilter:"all",theme:"dark",defaultInterval:0,intervals:{}};
+let state={wallets:[],labels:{},notes:{},pins:{},collapsed:{},snapshots:[],autoRefresh:0,defaultCollapsed:true,showTransfers:true,hideDust:false,showShare:true,hideZeroLiq:false,compact:false,alertCritical:false,alertHigh:false,watchTokens:[],watchNfts:[],alertSent:{},autoSnap:false,accent:"#00d4aa",quickFilter:"all",stickyTotals:false,focusMode:false,keepPinnedOpen:false,reviewed:{},sessionBase:null,tokenUsd:true,activityWatch:true,seenActivity:{},rpcNodes:null,hyperionNodes:null,lightNodes:null,activityFolder:'all',tokenFolder:'all',nftFolder:'all',nftSort:'most',chgPeriod:'24h',chgFolder:'all',chgSort:'gain',keysSort:'wallet',sortMode:'pinned',sortRev:false,tokenSort:'amount',activitySort:'newest',childSort:'newest',tags:{},folders:[],folderFilter:"all",theme:"dark",defaultInterval:0,intervals:{}};
 const _defState=JSON.parse(JSON.stringify(state));
 try{
   const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
@@ -1450,7 +1615,7 @@ if(state.defaultCollapsed) state.wallets.forEach(n=>{ if(state.collapsed[n]===un
 
 let dataCache={}, waxPrice=null, tokenPrices={}, lastRefreshAt=null, autoTimer=null, labelEditName=null, noteEditName=null;
 // allowlist: symbol -> { coingecko id or binance pair }
-let filterText='', sortMode='pinned', tokenFilters={}, nftFilters={}, selected={};
+let filterText='', sortMode=(state.sortMode||'pinned'), tokenFilters={}, nftFilters={}, selected={};
 
 const $=id=>document.getElementById(id);
 function relTime(ts){
@@ -1630,7 +1795,7 @@ function saveState(){
     snapshots:state.snapshots.slice(-40),autoRefresh:state.autoRefresh,defaultCollapsed:state.defaultCollapsed,
     showTransfers:state.showTransfers,hideDust:state.hideDust,showShare:state.showShare,hideZeroLiq:state.hideZeroLiq,compact:state.compact,
     alertCritical:state.alertCritical,alertHigh:state.alertHigh,watchTokens:state.watchTokens,watchNfts:state.watchNfts,alertSent:state.alertSent,autoSnap:state.autoSnap,accent:state.accent,quickFilter:state.quickFilter,stickyTotals:state.stickyTotals,focusMode:state.focusMode,keepPinnedOpen:state.keepPinnedOpen,reviewed:state.reviewed,tokenUsd:state.tokenUsd,activityWatch:state.activityWatch,seenActivity:state.seenActivity,tags:state.tags,folders:state.folders,folderFilter:state.folderFilter,theme:state.theme,defaultInterval:state.defaultInterval,intervals:state.intervals,
-    rpcNodes:state.rpcNodes,hyperionNodes:state.hyperionNodes,lightNodes:state.lightNodes
+    rpcNodes:state.rpcNodes,hyperionNodes:state.hyperionNodes,lightNodes:state.lightNodes,activityFolder:state.activityFolder,tokenFolder:state.tokenFolder,chgPeriod:state.chgPeriod,chgFolder:state.chgFolder,chgSort:state.chgSort,keysSort:state.keysSort,nftFolder:state.nftFolder,nftSort:state.nftSort,sortMode:state.sortMode,sortRev:state.sortRev,tokenSort:state.tokenSort,activitySort:state.activitySort,childSort:state.childSort
   })); }catch(e){ try{ toast('Browser storage is full. Recent changes may not be saved.'); }catch(_){} }
 }
 function showError(msg){ const box=$('errorBox'); box.textContent=msg||''; box.style.display=msg?'block':'none'; }
@@ -1681,10 +1846,11 @@ async function getRecentTransfers(name){
 }
 async function loadWallet(name){
   const account=await getAccount(name);
-  let [tokens,nfts,transfers]=await Promise.all([getTokens(name),getNftSummary(name),getRecentTransfers(name)]);
+  let [tokens,nfts,transfers,mints]=await Promise.all([getTokens(name),getNftSummary(name),getRecentTransfers(name),getRecentMints(name)]);
   const prevD=dataCache[name]; const partial=[];
   if(tokens===null){ tokens=(prevD&&prevD.tokens)||[]; partial.push('tokens'); }
   if(nfts===null){ nfts=(prevD&&prevD.nfts)||{collections:[],assets:0}; partial.push('NFTs'); }
+  if(mints===null){ mints=(prevD&&prevD.mints)||[]; partial.push('mints'); }
   // activity: newest inbound transfer
   let newestIn=null;
   for(const tx of (transfers||[])){
@@ -1699,7 +1865,7 @@ async function loadWallet(name){
     if(prev && newestIn>prev) hasNewActivity=true;
     if(!prev || newestIn>prev) state.seenActivity[name]=newestIn;
   }
-  return {account,tokens,nfts,transfers,loadedAt:Date.now(),newestIn,hasNewActivity,partial,fromCache:false};
+  return {account,tokens,nfts,transfers,mints,loadedAt:Date.now(),newestIn,hasNewActivity,partial,fromCache:false};
 }
 
 function parseWaxAmount(str){ if(!str) return 0; return parseFloat(String(str).split(' ')[0])||0; }
@@ -1753,12 +1919,24 @@ function orderedWallets(){
   else if(qf==='reviewed') list=list.filter(n=>!!state.reviewed[n]);
   else if(qf==='unreviewed') list=list.filter(n=>!state.reviewed[n]);
   else if(qf==='hasnfts') list=list.filter(n=>{ const d=dataCache[n]; return d&&d.nfts&&Number(d.nfts.assets)>0; });
+  else if(qf==='refund') list=list.filter(n=>{ const d=dataCache[n]; return d&&d.account&&!!refundInfo(d.account); });
+  else if(qf==='refundready') list=list.filter(n=>{ const d=dataCache[n]; const r=d&&d.account&&refundInfo(d.account); return !!r&&(r.ms==null||r.ms<=0); });
+  else if(qf==='novote') list=list.filter(n=>{ const d=dataCache[n]; return d&&d.account&&voteInfo(d.account).notVoting; });
   else if(qf==='nonfts') list=list.filter(n=>{ const d=dataCache[n]; return d&&d.nfts&&Number(d.nfts.assets)===0; });
   else if(qf==='activity') list=list.filter(n=>{ const d=dataCache[n]; return d&&d.hasNewActivity; });
   const ff=state.folderFilter||'all';
   if(ff==='none') list=list.filter(n=>!walletFolders(n).length);
   else if(ff!=='all') list=list.filter(n=>walletFolders(n).some(f=>f.id===ff));
-  const score=name=>{ const d=dataCache[name]; if(!d||!d.account) return -1; const s=accountStats(d.account); if(sortMode==='liquid') return s.liquid; if(sortMode==='total') return s.total; if(sortMode==='nfts') return Number(d.nfts&&d.nfts.assets)||0; if(sortMode==='staked') return s.staked; if(sortMode==='cpu'||sortMode==='net'||sortMode==='ram'){ const r=walletResource(name); return r?r[sortMode]:-1; } return 0; };
+  const score=name=>{ const d=dataCache[name]; if(!d||!d.account) return -1; const s=accountStats(d.account); if(sortMode==='liquid') return s.liquid; if(sortMode==='total') return s.total; if(sortMode==='nfts') return Number(d.nfts&&d.nfts.assets)||0; if(sortMode==='staked') return s.staked; if(sortMode==='cpu'||sortMode==='net'||sortMode==='ram'){ const r=walletResource(name); return r?r[sortMode]:-1; }
+    if(sortMode==='worst'){ const r=walletResource(name); return r?Math.max(r.cpu,r.net,r.ram):-1; }
+    if(sortMode==='refund') return s.refund;
+    if(sortMode==='chggain'||sortMode==='chgloss'){ const c=walletChange(name,state.chgPeriod||'24h'); return c?(sortMode==='chggain'?c.delta:-c.delta):-1e15; }
+    if(sortMode==='refundsoon'){ const r=refundInfo(d.account); return r&&r.ms!=null?1e13-r.ms:(r?1e12:0); }
+    if(sortMode==='stakedpct') return s.total>0?s.staked/s.total:0;
+    if(sortMode==='tokentypes') return (Array.isArray(d.tokens)?d.tokens.filter(t=>Number(t.amount)>0).length:0);
+    if(sortMode==='activity'){ let m=0; for(const x of (d.transfers||[]).concat(d.mints||[])){ const v=Date.parse(String(x.ts).endsWith('Z')?x.ts:x.ts+'Z')||0; if(v>m) m=v; } return m; }
+    if(sortMode==='children') return childCache[name]?childCache[name].list.length:0;
+    return 0; };
   list.sort((a,b)=>{
     if(sortMode==='label'){ const la=(state.labels[a]||'zzz').toLowerCase(), lb=(state.labels[b]||'zzz').toLowerCase(); if(la!==lb) return la.localeCompare(lb); return a.localeCompare(b); }
     if(sortMode==='pinned'||sortMode==='added'){ const pa=state.pins[a]?1:0,pb=state.pins[b]?1:0; if(pb!==pa) return pb-pa; return 0; }
@@ -1769,8 +1947,11 @@ function orderedWallets(){
       const tb=(db&&db.account&&db.account.created)?new Date(db.account.created).getTime():0;
       return ta-tb; // oldest first
     }
-    return score(b)-score(a);
+    if(sortMode==='stalest'){ const ta=(dataCache[a]&&dataCache[a].loadedAt)||0, tb=(dataCache[b]&&dataCache[b].loadedAt)||0; return ta-tb; }
+    if(sortMode==='folder'){ const fa=walletFolders(a)[0], fb=walletFolders(b)[0]; const ra=fa?0:1, rb=fb?0:1; if(ra!==rb) return ra-rb; if(fa&&fb&&fa.name!==fb.name) return String(fa.name).localeCompare(String(fb.name)); return a.localeCompare(b); }
+    return score(b)-score(a)||a.localeCompare(b);
   });
+  if(state.sortRev&&sortMode!=='pinned'&&sortMode!=='added') list.reverse();
   return list;
 }
 
@@ -2001,10 +2182,10 @@ function renderWallet(name){
   const pinHtml=pin?'<span class="pin-badge">📌</span>':'';
 
   if(d===null||d===undefined){
-    return '<div class="wallet-card collapsed'+(pin?' pinned':'')+(sel?' selected':'')+'"><div class="wallet-header"><div style="display:flex;gap:8px;align-items:flex-start;flex:1;min-width:160px"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' onclick="event.stopPropagation()" /><div data-toggle="'+name+'" style="cursor:pointer;display:flex;gap:8px;flex:1"><span class="chev">▶</span><div><div class="wallet-name">'+pinHtml+name+' '+labelHtml+'</div><div class="wallet-meta">Loading…</div></div></div></div><div class="wallet-actions"><button class="danger" data-remove="'+name+'">Remove</button></div></div><div class="wallet-body"><div class="loading"><div class="spinner"></div>Loading…</div></div></div>';
+    return '<div class="wallet-card collapsed'+(pin?' pinned':'')+(sel?' selected':'')+(walletFolders(name).length?' has-folder':'')+'"'+(walletFolders(name).length?' style="--fc:'+folderColor(walletFolders(name)[0])+'"':'')+'><div class="wallet-header"><div style="display:flex;gap:8px;align-items:flex-start;flex:1;min-width:160px"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' onclick="event.stopPropagation()" /><div data-toggle="'+name+'" style="cursor:pointer;display:flex;gap:8px;flex:1"><span class="chev">▶</span><div><div class="wallet-name">'+pinHtml+name+' '+labelHtml+'</div><div class="wallet-meta">Loading…</div></div></div></div><div class="wallet-actions"><button class="danger" data-remove="'+name+'">Remove</button></div></div><div class="wallet-body"><div class="loading"><div class="spinner"></div>Loading…</div></div></div>';
   }
   if(d.error){
-    return '<div class="wallet-card'+(pin?' pinned':'')+(sel?' selected':'')+'"><div class="wallet-header"><div style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' /><div class="wallet-name">'+pinHtml+name+' '+labelHtml+'</div></div><div class="wallet-actions"><button class="secondary icon" data-refresh="'+name+'">Retry</button><button class="danger" data-remove="'+name+'">Remove</button></div></div><div class="wallet-body"><div class="error" style="margin:0">Failed: '+d.error+'</div></div></div>';
+    return '<div class="wallet-card'+(pin?' pinned':'')+(sel?' selected':'')+(walletFolders(name).length?' has-folder':'')+'"'+(walletFolders(name).length?' style="--fc:'+folderColor(walletFolders(name)[0])+'"':'')+'><div class="wallet-header"><div style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' /><div class="wallet-name">'+pinHtml+name+' '+labelHtml+'</div></div><div class="wallet-actions"><button class="secondary icon" data-refresh="'+name+'">Retry</button><button class="danger" data-remove="'+name+'">Remove</button></div></div><div class="wallet-body"><div class="error" style="margin:0">Failed: '+d.error+'</div></div></div>';
   }
 
   const acc=d.account, s=accountStats(acc);
@@ -2040,7 +2221,8 @@ function renderWallet(name){
   const pt=portfolioTotal(); const sharePct=pt>0?(s.total/pt)*100:0;
   const shareHtml=state.showShare&&pt>0?'<span class="share">'+sharePct.toFixed(1)+'% of portfolio</span>':'';
   const proxy=(acc.voter_info&&acc.voter_info.proxy)?acc.voter_info.proxy:'';
-  const voterStaked=acc.voter_info?Number(acc.voter_info.staked)||0:0;
+  const voterStaked=acc.voter_info?(Number(acc.voter_info.staked)||0)/1e8:0;
+  const vInfo=voteInfo(acc);
 
   const tf=(tokenFilters[name]||'').toLowerCase();
   const nf=(nftFilters[name]||'').toLowerCase();
@@ -2090,15 +2272,15 @@ function renderWallet(name){
     }).join('')||'<div class="empty">No matching transfers</div>';
   }
 
-  return '<div class="wallet-card'+(isCollapsed?' collapsed':'')+(pin?' pinned':'')+(sel?' selected':'')+(state.reviewed[name]?' reviewed':'')+'">'+
+  return '<div class="wallet-card'+(isCollapsed?' collapsed':'')+(pin?' pinned':'')+(sel?' selected':'')+(state.reviewed[name]?' reviewed':'')+(walletFolders(name).length?' has-folder':'')+'"'+(walletFolders(name).length?' style="--fc:'+folderColor(walletFolders(name)[0])+'"':'')+'>'+
     '<div class="wallet-header"><div style="display:flex;gap:8px;align-items:flex-start;flex:1;min-width:180px">'+
       '<input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' onclick="event.stopPropagation()" />'+
       '<div data-toggle="'+name+'" style="cursor:pointer;display:flex;gap:8px;flex:1"><span class="chev">▶</span><div>'+
-        '<div class="wallet-name">'+pinHtml+name+' '+walletFolders(name).map(function(f){return '<span class="folder-chip">📁 '+esc(f.name)+'</span>';}).join(' ')+' '+labelHtml+' '+walletTags(name).map(function(t){return '<span class="tag-chip">'+esc(t)+'</span>';}).join(' ')+' '+health+' '+stale+' '+srcBadge+(state.reviewed[name]?' <span class="reviewed-badge">Reviewed</span>':'')+(d.hasNewActivity?' <span class="activity-pill">New activity</span>':'')+'</div>'+
+        '<div class="wallet-name">'+pinHtml+name+' '+walletFolders(name).map(function(f){return '<span class="folder-chip" style="--fc:'+folderColor(f)+'"><i class="fdot"></i>'+esc(f.name)+'</span>';}).join(' ')+' '+labelHtml+' '+walletTags(name).map(function(t){return '<span class="tag-chip">'+esc(t)+'</span>';}).join(' ')+' '+health+' '+stale+' '+srcBadge+statusPills(d)+changePill(name)+(state.reviewed[name]?' <span class="reviewed-badge">Reviewed</span>':'')+(d.hasNewActivity?' <span class="activity-pill">New activity</span>':'')+'</div>'+
         (note?'<div class="note">'+esc(note)+'</div>':'')+
         '<div class="wallet-meta"><span>Liq <strong>'+formatNum(s.liquid,4)+'</strong></span><span>Tot <strong style="color:var(--accent)">'+formatNum(s.total,4)+'</strong></span>'+(waxPrice!=null?'<span>'+usd(s.total)+'</span>':'')+' '+shareHtml+
         '<span>NFT <strong>'+nftTotal.toLocaleString()+'</strong></span><span>'+created+(age?' · '+age:'')+'</span>'+(loaded?'<span class="meta">↻ '+loaded+'</span>':'')+
-        (proxy?'<span>Proxy <strong>'+proxy+'</strong></span>':'')+(voterStaked?'<span>Vote stake '+voterStaked+'</span>':'')+
+        (proxy?'<span>Proxy <strong>'+esc(proxy)+'</strong></span>':'')+(voterStaked?'<span>Vote stake '+formatNum(voterStaked,4)+' WAX</span>':'')+(!proxy&&vInfo.prods?'<span>Votes for <strong>'+vInfo.prods+'</strong> producer'+(vInfo.prods===1?'':'s')+'</span>':'')+
         '</div>'+(state.showShare&&pt>0?'<div class="bar-track" style="max-width:200px;margin-top:4px"><div class="bar-fill" style="width:'+sharePct+'%"></div></div>':'')+
       '</div></div></div>'+
       '<div class="wallet-actions">'+
@@ -2227,6 +2409,10 @@ function render(){
     const groups={}; for(const n of list){ const g=state.labels[n]||'Unlabeled'; (groups[g]=groups[g]||[]).push(n); }
     let html=''; Object.keys(groups).sort((a,b)=>a==='Unlabeled'?1:b==='Unlabeled'?-1:a.localeCompare(b)).forEach(g=>{ html+='<div class="section-label">'+esc(g)+' · '+groups[g].length+'</div>'+groups[g].map(renderWallet).join(''); });
     container.innerHTML=html;
+  } else if(sortMode==='folder'){
+    const groups={}, order=[]; for(const n of list){ const f=walletFolders(n)[0]; const g=f?f.name:'Ungrouped'; if(!groups[g]){ groups[g]=[]; order.push(g); } groups[g].push(n); }
+    let html=''; order.forEach(g=>{ html+='<div class="section-label">'+esc(g)+' · '+groups[g].length+'</div>'+groups[g].map(renderWallet).join(''); });
+    container.innerHTML=html;
   } else if(sortMode==='pinned'){
     const pinned=list.filter(n=>state.pins[n]), rest=list.filter(n=>!state.pins[n]);
     let html=''; if(pinned.length){ html+='<div class="section-label">Pinned</div>'+pinned.map(renderWallet).join(''); if(rest.length) html+='<div class="section-label">Others</div>'; }
@@ -2238,7 +2424,7 @@ function render(){
   if(totals) totals.classList.toggle('sticky', !!state.stickyTotals);
   if($('focusModeBtn')) $('focusModeBtn').textContent=state.focusMode?'Focus: on':'Focus';
 
-  renderAgg(); renderHealth(); renderSnaps(); if($('panel-activity')&&$('panel-activity').classList.contains('active')) renderActivity();
+  renderChangeTotal(); renderAgg(); renderNftAgg(); renderHealth(); renderSnaps(); if($('panel-snapshots')&&$('panel-snapshots').classList.contains('active')) renderChanges(); renderNodeStatus(); if($('panel-activity')&&$('panel-activity').classList.contains('active')) renderActivity();
   if(typeof renderWatchTokens==='function') renderWatchTokens();
   if(typeof renderWatchNfts==='function') renderWatchNfts();
   if(typeof fillCompareSelects==='function') fillCompareSelects();
@@ -2246,10 +2432,22 @@ function render(){
   if(typeof renderFolderBar==='function') renderFolderBar();
 }
 
-function renderAgg(){
-  const q=($('tokenSearch').value||'').trim().toLowerCase();
+function aggWallets(mode){
+  if(mode==='all'||mode==='byfolder') return state.wallets;
+  if(mode==='none') return state.wallets.filter(n=>!walletFolders(n).length);
+  return state.wallets.filter(n=>walletFolders(n).some(f=>f.id===mode));
+}
+function fillTokenFolders(){
+  const sel=$('tokenFolder'); if(!sel) return;
+  let m=state.tokenFolder||'all';
+  if(!['all','none','byfolder'].includes(m)&&!state.folders.some(f=>f.id===m)) m=state.tokenFolder='all';
+  let h='<option value="all">All wallets ('+state.wallets.length+')</option><option value="byfolder">Sorted by folder</option><option value="none">Ungrouped ('+state.wallets.filter(n=>!walletFolders(n).length).length+')</option>';
+  for(const f of state.folders) h+='<option value="'+esc(f.id)+'">📁 '+esc(f.name)+' ('+(f.wallets||[]).filter(n=>state.wallets.includes(n)).length+')</option>';
+  sel.innerHTML=h; sel.value=m;
+}
+function aggRows(names,q){
   const map={};
-  for(const name of state.wallets){
+  for(const name of names){
     const d=dataCache[name]; if(!d||!Array.isArray(d.tokens)) continue;
     for(const t of d.tokens){
       const sym=t.symbol||'?'; const amt=Number(t.amount)||0; if(amt<=0) continue;
@@ -2258,22 +2456,270 @@ function renderAgg(){
       map[sym].amount+=amt; map[sym].wallets[name]=(map[sym].wallets[name]||0)+amt;
     }
   }
+  const ts=state.tokenSort||'amount';
+  const wt=x=>state.watchTokens.includes(String(x.symbol||'').toUpperCase())?1:0;
+  const hc=x=>Object.keys(x.wallets).length;
   let rows=Object.values(map).sort((a,b)=>{
-    const aw=state.watchTokens.includes(String(a.symbol||'').toUpperCase())?1:0;
-    const bw=state.watchTokens.includes(String(b.symbol||'').toUpperCase())?1:0;
-    if(bw!==aw) return bw-aw;
+    if(ts==='amountasc') return a.amount-b.amount;
+    if(ts==='name') return String(a.symbol).localeCompare(String(b.symbol));
+    if(ts==='holders') return hc(b)-hc(a)||b.amount-a.amount;
+    if(ts==='holdersasc') return hc(a)-hc(b)||b.amount-a.amount;
+    if(ts==='amount'||ts==='watched'){ const d=wt(b)-wt(a); if(d&&(ts==='watched'||true)) return d; }
     return b.amount-a.amount;
   });
   if(q) rows=rows.filter(r=>r.symbol.toLowerCase().includes(q)||Object.keys(r.wallets).some(w=>w.includes(q)));
+  return rows;
+}
+function aggRowHtml(r){
+  const holders=Object.keys(r.wallets).length;
+  const all=Object.entries(r.wallets).sort((a,b)=>b[1]-a[1]).map(([w,a])=>'<span class="holder">'+esc(w)+': '+formatNum(a,4)+'</span>').join(' · ');
+  const watched=state.watchTokens.includes(String(r.symbol||'').toUpperCase());
+  const usdV=tokenUsdValue(r.symbol, r.amount);
+  const usdStr=usdV!=null?(usdV>=0.01?'$'+usdV.toLocaleString(undefined,{maximumFractionDigits:2}):'$'+usdV.toFixed(4)):'';
+  return '<div class="agg-row'+(watched?' watched':'')+'"><div><span class="sym">'+esc(r.symbol)+(watched?' ★':'')+(usdStr?'<span class="token-usd"> · '+usdStr+'</span>':'')+'</span> <span class="meta">'+holders+' wallet'+(holders>1?'s':'')+'</span><div class="meta holders">'+all+'</div></div><div class="amt">'+formatNum(r.amount,4)+'</div></div>';
+}
+function renderAgg(){
+  const q=($('tokenSearch').value||'').trim().toLowerCase();
+  fillTokenFolders(); if($('tokenSort')) $('tokenSort').value=state.tokenSort||'amount';
+  const mode=state.tokenFolder||'all';
   const el=$('aggList');
+  if(mode==='byfolder'){
+    let html='', types=new Set(), any=false;
+    const groups=state.folders.map(f=>({title:'📁 '+f.name,names:state.wallets.filter(n=>(f.wallets||[]).includes(n))}));
+    groups.push({title:'Ungrouped',names:state.wallets.filter(n=>!walletFolders(n).length)});
+    for(const g of groups){
+      if(!g.names.length) continue;
+      const rows=aggRows(g.names,q); if(!rows.length&&q) continue;
+      rows.forEach(r=>types.add(r.symbol)); any=any||rows.length>0;
+      html+='<div class="section-label">'+esc(g.title)+' · '+g.names.length+' wallet'+(g.names.length===1?'':'s')+' · '+rows.length+' token type'+(rows.length===1?'':'s')+'</div>'+(rows.length?rows.slice(0,200).map(aggRowHtml).join(''):'<div class="empty">No token data yet.</div>');
+    }
+    el.innerHTML=html||'<div class="empty">No token data yet.</div>';
+    if($('aggSymCount')) $('aggSymCount').textContent=String(types.size);
+    if($('aggStatus')) $('aggStatus').textContent=any?types.size+' token types':'';
+    return;
+  }
+  const rows=aggRows(aggWallets(mode),q);
   if($('aggSymCount')) $('aggSymCount').textContent=String(rows.length);
   if(!rows.length){ el.innerHTML='<div class="empty">No token data yet.</div>'; if($('aggStatus')) $('aggStatus').textContent=''; return; }
-  el.innerHTML=rows.slice(0,200).map(r=>{
-    const holders=Object.keys(r.wallets).length;
-    const top=Object.entries(r.wallets).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w,a])=>w+': '+formatNum(a,4)).join(' · ');
-    const watched=state.watchTokens.includes(String(r.symbol||'').toUpperCase()); const usdV=tokenUsdValue(r.symbol, r.amount); const usdStr=usdV!=null?(usdV>=0.01?'$'+usdV.toLocaleString(undefined,{maximumFractionDigits:2}):'$'+usdV.toFixed(4)):''; return '<div class="agg-row'+(watched?' watched':'')+'"><div><span class="sym">'+r.symbol+(watched?' ★':'')+(usdStr?'<span class="token-usd"> · '+usdStr+'</span>':'')+'</span> <span class="meta">'+holders+' wallet'+(holders>1?'s':'')+'</span><div class="meta">'+top+'</div></div><div class="amt">'+formatNum(r.amount,4)+'</div></div>';
-  }).join('');
+  el.innerHTML=rows.slice(0,200).map(aggRowHtml).join('');
   $('aggStatus').textContent=rows.length+' token types';
+}
+
+/* ---- NFT portfolio (by collection) ---- */
+function nftWallets(mode){
+  if(mode==='all'||mode==='byfolder') return state.wallets;
+  if(mode==='none') return state.wallets.filter(n=>!walletFolders(n).length);
+  return state.wallets.filter(n=>walletFolders(n).some(f=>f.id===mode));
+}
+function fillNftFolders(){
+  const sel=$('nftFolder'); if(!sel) return;
+  let m=state.nftFolder||'all';
+  if(!['all','none','byfolder'].includes(m)&&!state.folders.some(f=>f.id===m)) m=state.nftFolder='all';
+  let h='<option value="all">All wallets ('+state.wallets.length+')</option><option value="byfolder">Sorted by folder</option><option value="none">Ungrouped ('+state.wallets.filter(n=>!walletFolders(n).length).length+')</option>';
+  for(const f of state.folders) h+='<option value="'+esc(f.id)+'">📁 '+esc(f.name)+' ('+(f.wallets||[]).filter(n=>state.wallets.includes(n)).length+')</option>';
+  sel.innerHTML=h; sel.value=m;
+}
+function nftRows(names,q){
+  const map={};
+  for(const n of names){
+    const d=dataCache[n]; if(!d||!d.nfts||!Array.isArray(d.nfts.collections)) continue;
+    for(const c of d.nfts.collections){
+      const id=String((c.collection&&c.collection.collection_name)||c.collection_name||''); if(!id) continue;
+      const cnt=Number(c.assets)||0; if(cnt<=0) continue;
+      const disp=String((c.collection&&c.collection.name)||'');
+      const r=map[id]||(map[id]={id,name:disp,count:0,wallets:{}});
+      r.count+=cnt; r.wallets[n]=(r.wallets[n]||0)+cnt;
+    }
+  }
+  const so=state.nftSort||'most';
+  const wt=r=>state.watchNfts.map(x=>String(x).toLowerCase()).includes(r.id.toLowerCase())?1:0;
+  const hc=r=>Object.keys(r.wallets).length;
+  let rows=Object.values(map).sort((a,b)=>{
+    if(so==='fewest') return a.count-b.count;
+    if(so==='name') return (a.name||a.id).toLowerCase().localeCompare((b.name||b.id).toLowerCase());
+    if(so==='holders') return hc(b)-hc(a)||b.count-a.count;
+    if(so==='holdersasc') return hc(a)-hc(b)||b.count-a.count;
+    if(so==='most'||so==='watched'){ const d=wt(b)-wt(a); if(d) return d; }
+    return b.count-a.count;
+  });
+  if(q) rows=rows.filter(r=>r.id.toLowerCase().includes(q)||r.name.toLowerCase().includes(q)||Object.keys(r.wallets).some(w=>w.includes(q)));
+  return rows;
+}
+function nftRowHtml(r){
+  const holders=Object.keys(r.wallets).length;
+  const all=Object.entries(r.wallets).sort((a,b)=>b[1]-a[1]).map(([w,c])=>'<span class="holder">'+esc(w)+': '+c.toLocaleString()+'</span>').join(' · ');
+  const watched=state.watchNfts.map(x=>String(x).toLowerCase()).includes(r.id.toLowerCase());
+  const link='https://wax.atomichub.io/explorer/collection/wax-mainnet/'+encodeURIComponent(r.id);
+  return '<div class="agg-row'+(watched?' watched':'')+'"><div><a class="sym" href="'+link+'" target="_blank" rel="noopener">'+esc(r.name||r.id)+(watched?' ★':'')+'</a> '+(r.name&&r.name!==r.id?'<span class="meta">'+esc(r.id)+'</span> ':'')+'<span class="meta">'+holders+' wallet'+(holders>1?'s':'')+'</span><div class="meta holders">'+all+'</div></div><div class="amt">'+r.count.toLocaleString()+'</div></div>';
+}
+function renderNftAgg(){
+  const el=$('nftAggList'); if(!el) return;
+  const q=($('nftSearch').value||'').trim().toLowerCase();
+  fillNftFolders(); if($('nftSort')) $('nftSort').value=state.nftSort||'most';
+  const mode=state.nftFolder||'all'; const st=$('nftAggStatus');
+  const sum=rows=>rows.reduce((a,r)=>a+r.count,0);
+  if(mode==='byfolder'){
+    let html='', any=false, tot=0;
+    const groups=state.folders.map(f=>({title:'📁 '+f.name,names:state.wallets.filter(n=>(f.wallets||[]).includes(n))}));
+    groups.push({title:'Ungrouped',names:state.wallets.filter(n=>!walletFolders(n).length)});
+    for(const g of groups){
+      if(!g.names.length) continue;
+      const rows=nftRows(g.names,q); if(!rows.length&&q) continue;
+      any=any||rows.length>0; tot+=sum(rows);
+      html+='<div class="section-label">'+esc(g.title)+' · '+g.names.length+' wallet'+(g.names.length===1?'':'s')+' · '+rows.length+' collection'+(rows.length===1?'':'s')+' · '+sum(rows).toLocaleString()+' NFTs</div>'+(rows.length?rows.slice(0,300).map(nftRowHtml).join(''):'<div class="empty">No NFT data yet.</div>');
+    }
+    el.innerHTML=html||'<div class="empty">No NFT data yet.</div>';
+    st.textContent=any?tot.toLocaleString()+' NFTs (folders can overlap)':''; return;
+  }
+  const rows=nftRows(nftWallets(mode),q);
+  if(!rows.length){ el.innerHTML='<div class="empty">No NFT data yet. Refresh to load.</div>'; st.textContent=''; return; }
+  el.innerHTML=rows.slice(0,300).map(nftRowHtml).join('')+(rows.length>300?'<div class="empty">Showing 300 of '+rows.length+' collections.</div>':'');
+  st.textContent=rows.length+' collection'+(rows.length===1?'':'s')+' · '+sum(rows).toLocaleString()+' NFTs';
+}
+
+/* ---- unstaking refund and voting ---- */
+function refundInfo(acc){
+  const rr=acc&&acc.refund_request; if(!rr) return null;
+  const amt=(parseFloat(String(rr.cpu_amount||'0'))||0)+(parseFloat(String(rr.net_amount||'0'))||0);
+  const t=rr.request_time?Date.parse(String(rr.request_time).endsWith('Z')?rr.request_time:rr.request_time+'Z'):NaN;
+  const unlock=isNaN(t)?null:t+3*24*3600*1000;
+  return {amount:amt,unlock,ms:unlock==null?null:unlock-Date.now()};
+}
+function leftText(ms){ if(ms<=0) return 'ready'; const h=Math.floor(ms/3600000), d=Math.floor(h/24); return d>0?d+'d '+(h%24)+'h':(h>0?h+'h':Math.max(1,Math.floor(ms/60000))+'m'); }
+function voteInfo(acc){
+  const v=acc&&acc.voter_info; const st=accountStats(acc);
+  const proxy=v&&v.proxy?String(v.proxy):''; const prods=v&&Array.isArray(v.producers)?v.producers.length:0;
+  return {proxy,prods,staked:st.staked,voting:!!proxy||prods>0,notVoting:st.staked>0&&!proxy&&prods===0};
+}
+function statusPills(d){
+  if(!d||!d.account) return '';
+  let h=''; const r=refundInfo(d.account), v=voteInfo(d.account);
+  if(r) h+=' <span class="'+(r.ms!=null&&r.ms<=0?'ok-pill':'warn-pill')+'" title="Unstaking '+formatNum(r.amount,4)+' WAX">'+(r.ms==null?'Refund pending':(r.ms<=0?'Refund ready':'Refund '+leftText(r.ms)))+'</span>';
+  if(v.notVoting) h+=' <span class="warn-pill" title="Staked but not voting for producers or a proxy">Not voting</span>';
+  return h;
+}
+
+/* ---- changes since last time (per-wallet history) ---- */
+const HISTKEY='wax-hist-v1';
+let hist={}, visitPrev=0, histTimer=null, lastNode=null;
+function loadHist(){
+  let o={}; try{ o=JSON.parse(localStorage.getItem(HISTKEY)||'{}')||{}; }catch(e){}
+  hist=(o.h&&typeof o.h==='object')?o.h:{};
+  const now=Date.now(), seen=Number(o.lastSeen)||0;
+  visitPrev=(seen&&now-seen>15*60*1000)?seen:(Number(o.prev)||0);
+  o.prev=visitPrev; o.lastSeen=now; o.h=hist;
+  try{ localStorage.setItem(HISTKEY,JSON.stringify(o)); }catch(e){}
+  setInterval(()=>{ saveHist(); },60000);
+}
+function saveHist(){
+  try{ localStorage.setItem(HISTKEY,JSON.stringify({h:hist,prev:visitPrev,lastSeen:Date.now()})); }catch(e){ try{ toast('Browser storage is full. Change history was not saved.'); }catch(_){} }
+}
+function saveHistSoon(){ clearTimeout(histTimer); histTimer=setTimeout(saveHist,1500); }
+function recordHist(name){
+  const d=dataCache[name]; if(!d||!d.account||d.fromCache) return;
+  const total=+accountStats(d.account).total.toFixed(4), t=Math.floor(Date.now()/1000);
+  let arr=Array.isArray(hist[name])?hist[name]:(hist[name]=[]);
+  const last=arr[arr.length-1];
+  if(last&&t-last[0]<600&&last[1]===total) return;
+  if(last&&t-last[0]<120){ last[0]=t; last[1]=total; } else arr.push([t,total]);
+  if(arr.length>150){
+    const cut=t-14*86400, keep=[], dayLast={};
+    for(const p of arr){ if(p[0]<cut) dayLast[Math.floor(p[0]/86400)]=p; else keep.push(p); }
+    arr=Object.keys(dayLast).sort((a,b)=>a-b).map(k=>dayLast[k]).concat(keep);
+    if(arr.length>150) arr=arr.slice(arr.length-150);
+    hist[name]=arr;
+  }
+  saveHistSoon();
+}
+function histBaseline(name,period){
+  const arr=hist[name]; if(!arr||!arr.length) return null;
+  const nowT=Date.now()/1000; let target;
+  if(period==='visit'){ if(!visitPrev) return null; target=visitPrev/1000; }
+  else target=nowT-({'24h':86400,'7d':604800,'30d':2592000}[period]||86400);
+  let base=null; for(const p of arr){ if(p[0]<=target) base=p; else break; }
+  let partial=false; if(!base){ base=arr[0]; partial=true; }
+  return {value:base[1],ts:base[0],partial};
+}
+function walletChange(name,period){
+  const d=dataCache[name]; if(!d||!d.account) return null;
+  const cur=accountStats(d.account).total, b=histBaseline(name,period); if(!b) return null;
+  if(Date.now()/1000-b.ts<300) return null;
+  const delta=cur-b.value;
+  return {delta:Math.abs(delta)<0.00005?0:delta,pct:b.value>0?delta/b.value*100:null,base:b.value,cur,ts:b.ts,partial:b.partial};
+}
+function periodName(p){ return ({visit:'last visit','24h':'24 hours','7d':'7 days','30d':'30 days'})[p]||'24 hours'; }
+function fmtDelta(x){ return (x>0?'+':x<0?'−':'')+formatNum(Math.abs(x),4); }
+function sinceText(ts){ const m=Math.round((Date.now()/1000-ts)/60); if(m<90) return m+' min ago'; const h=Math.round(m/60); if(h<48) return h+' h ago'; return Math.round(h/24)+' d ago'; }
+function changePill(name){
+  const c=walletChange(name,state.chgPeriod||'24h'); if(!c||c.delta===0) return '';
+  return ' <span class="chg '+(c.delta>0?'up':'down')+'" title="Total WAX change over '+periodName(state.chgPeriod||'24h')+' (baseline '+sinceText(c.ts)+(c.partial?', first record':'')+')">'+(c.delta>0?'▲ ':'▼ ')+formatNum(Math.abs(c.delta),2)+'</span>';
+}
+function renderChangeTotal(){
+  const el=$('totalChange'); if(!el) return;
+  const per=state.chgPeriod||'24h'; let sum=0,n=0;
+  for(const name of scopeWallets()){ const c=walletChange(name,per); if(c){ sum+=c.delta; n++; } }
+  $('totalChangeLabel').textContent='Change · '+({visit:'last visit','24h':'24h','7d':'7d','30d':'30d'})[per];
+  el.textContent=n?fmtDelta(sum):'—'; el.style.color=n?(sum>0?'var(--accent)':sum<0?'var(--danger)':''):'';
+}
+function fillChangeFolders(){
+  const sel=$('chgFolder'); if(!sel) return;
+  let m=state.chgFolder||'all';
+  if(!['all','none'].includes(m)&&!state.folders.some(f=>f.id===m)) m=state.chgFolder='all';
+  let h='<option value="all">All wallets ('+state.wallets.length+')</option><option value="none">Ungrouped</option>';
+  for(const f of state.folders) h+='<option value="'+esc(f.id)+'">📁 '+esc(f.name)+'</option>';
+  sel.innerHTML=h; sel.value=m;
+}
+function renderChanges(){
+  const el=$('chgList'); if(!el) return;
+  fillChangeFolders(); $('chgPeriod').value=state.chgPeriod||'24h'; $('chgSort').value=state.chgSort||'gain';
+  const per=state.chgPeriod||'24h', fm=state.chgFolder||'all';
+  const names=fm==='all'?state.wallets:fm==='none'?state.wallets.filter(n=>!walletFolders(n).length):state.wallets.filter(n=>walletFolders(n).some(f=>f.id===fm));
+  let rows=[], none=0;
+  for(const n of names){ const c=walletChange(n,per); if(c) rows.push({n,c}); else if(dataCache[n]&&dataCache[n].account) none++; }
+  const so=state.chgSort||'gain';
+  rows.sort((a,b)=>so==='loss'?a.c.delta-b.c.delta:so==='abs'?Math.abs(b.c.delta)-Math.abs(a.c.delta):so==='pct'?(Math.abs(b.c.pct||0)-Math.abs(a.c.pct||0)):so==='name'?a.n.localeCompare(b.n):so==='total'?b.c.cur-a.c.cur:b.c.delta-a.c.delta);
+  const sum=rows.reduce((a,r)=>a+r.c.delta,0), changed=rows.filter(r=>r.c.delta!==0).length;
+  const sm=$('chgSummary');
+  if(per==='visit'&&!visitPrev){ sm.textContent='No earlier visit recorded yet. Come back later and this will show what changed.'; el.innerHTML=''; return; }
+  if(!rows.length){ sm.textContent='No history for this period yet. Changes appear after wallets have been refreshed at least twice, a few minutes apart.'; el.innerHTML=''; return; }
+  sm.innerHTML='<strong style="color:'+(sum>0?'var(--accent)':sum<0?'var(--danger)':'inherit')+'">'+fmtDelta(sum)+' WAX</strong> over '+esc(periodName(per))+' · '+changed+' of '+rows.length+' wallets changed'+(none?' · '+none+' without history':'');
+  el.innerHTML=rows.map(r=>{
+    const c=r.c, cls=c.delta>0?'chg-up':c.delta<0?'chg-down':'';
+    return '<div class="agg-row chg-row" data-chg="'+esc(r.n)+'" style="cursor:pointer" title="Tap for history chart"><div><span class="sym">'+esc(r.n)+'</span>'+(state.labels[r.n]?' <span class="meta">'+esc(state.labels[r.n])+'</span>':'')+'<div class="meta holders">'+formatNum(c.base,4)+' → '+formatNum(c.cur,4)+' WAX · since '+sinceText(c.ts)+(c.partial?' (first record)':'')+'</div></div><div class="amt '+cls+'">'+fmtDelta(c.delta)+(c.pct!=null&&c.delta!==0?'<div class="meta" style="text-align:right">'+(c.pct>0?'+':'')+c.pct.toFixed(1)+'%</div>':'')+'</div></div>'+(chgOpen===r.n?histChartHtml(r.n):'');
+  }).join('');
+  el.onclick=e=>{ const row=e.target.closest('.chg-row'); if(!row) return; const n=row.getAttribute('data-chg'); chgOpen=(chgOpen===n?null:n); renderChanges(); };
+}
+let chgOpen=null;
+function histChartHtml(name){
+  const per=state.chgPeriod||'24h', b=histBaseline(name,per);
+  let pts=(hist[name]||[]).slice();
+  if(b){ const cut=b.ts; const inside=pts.filter(p=>p[0]>cut); pts=[[b.ts,b.value]].concat(inside); }
+  if(pts.length<2) return '<div class="meta" style="padding:6px 4px 10px">Not enough history yet to draw a chart. Refresh again later.</div>';
+  const W=320,H=110,pl=6,pr=6,pt=8,pb=8, t0=pts[0][0], t1=pts[pts.length-1][0]||t0+1;
+  let lo=Math.min(...pts.map(p=>p[1])), hi=Math.max(...pts.map(p=>p[1])); if(hi===lo){ hi+=1; lo-=1; }
+  const X=ts=>pl+(ts-t0)/Math.max(1,t1-t0)*(W-pl-pr), Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  const line=pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
+  const up=pts[pts.length-1][1]>=pts[0][1], col=up?'var(--accent)':'var(--danger)';
+  const d=ts=>new Date(ts*1000).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  return '<div class="chg-chart" style="padding:4px 4px 12px"><div class="meta" style="margin-bottom:2px">'+esc(periodName(per))+(b&&b.partial?' (history starts here)':'')+'</div><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:100%;height:auto;display:block" role="img" aria-label="Total WAX history for '+esc(name)+'"><polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/></svg>'+
+    '<div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>'+d(t0)+'</span><span>Low '+formatNum(lo>0&&hi-lo===2&&false?0:Math.min(...pts.map(p=>p[1])),2)+' · High '+formatNum(Math.max(...pts.map(p=>p[1])),2)+' WAX</span><span>'+d(t1)+'</span></div></div>';
+}
+
+/* ---- node status ---- */
+function renderNodeStatus(){
+  const el=$('nodeStatus'); if(!el) return;
+  const now=Date.now(); let anyDown=false, rpcAllDown=false, parts=[], tip=[];
+  for(const [k,lab] of [['rpc','RPC'],['hyperion','Hyperion'],['light','Light']]){
+    let urls=[]; try{ urls=enabledUrls(k); }catch(e){}
+    const down=urls.filter(u=>nh(u).cool>now);
+    if(down.length) anyDown=true; if(k==='rpc'&&urls.length&&down.length===urls.length) rpcAllDown=true;
+    parts.push(lab+' '+(urls.length-down.length)+'/'+urls.length);
+    down.forEach(u=>tip.push(lab+' paused: '+u.replace(/^https?:\/\//,'')+' ('+(nh(u).err||'error')+')'));
+  }
+  const last=lastNode&&now-lastNode.t<10*60*1000?' · last '+lastNode.url.replace(/^https?:\/\//,'')+' '+lastNode.ms+' ms':'';
+  el.className='node-status '+(rpcAllDown?'bad':anyDown?'warn':'good');
+  el.innerHTML='<i class="ndot"></i>'+esc(parts.join(' · ')+last);
+  el.title=(tip.length?tip.join('\n')+'\n':'All enabled nodes available.\n')+'Tap to open endpoint settings.';
 }
 
 
@@ -2471,6 +2917,9 @@ function renderHealth(){
   if(th>0) rows=rows.filter(r=>r.cpu>=th||r.net>=th||r.ram>=th);
   rows.sort((a,b)=>{
     if(sort==='name') return a.name.localeCompare(b.name);
+    if(sort==='staked'||sort==='liquid'){ const sa=accountStats(dataCache[a.name].account), sb=accountStats(dataCache[b.name].account); return sb[sort]-sa[sort]; }
+    if(sort==='label') return (state.labels[a.name]||'\uffff').toLowerCase().localeCompare((state.labels[b.name]||'\uffff').toLowerCase())||a.name.localeCompare(b.name);
+    if(sort==='folder'){ const fa=walletFolders(a.name)[0], fb=walletFolders(b.name)[0]; if(!!fa!==!!fb) return fa?-1:1; if(fa&&fb&&fa.name!==fb.name) return String(fa.name).localeCompare(String(fb.name)); return a.name.localeCompare(b.name); }
     if(sort==='cpu') return b.cpu-a.cpu;
     if(sort==='net') return b.net-a.net;
     if(sort==='ram') return b.ram-a.ram;
@@ -2538,7 +2987,7 @@ function takeSnapshot(){
 
 async function loadInto(name){
   const prev=dataCache[name];
-  try{ dataCache[name]=await loadWallet(name); saveCacheSoon(); return true; }
+  try{ dataCache[name]=await loadWallet(name); attachXfer(name); recordHist(name); saveCacheSoon(); return true; }
   catch(e){
     const msg=(e&&e.message)||String(e);
     if(prev&&prev.account&&!(e&&e.definitive)) dataCache[name]=Object.assign({},prev,{fromCache:true,staleError:msg});
@@ -2598,7 +3047,7 @@ function removeWallet(name){
   const idx=state.wallets.indexOf(name); if(idx<0) return;
   const saved={idx,label:state.labels[name],note:state.notes[name],collapsed:state.collapsed[name],pin:state.pins[name],tags:state.tags[name],reviewed:state.reviewed[name],interval:state.intervals&&state.intervals[name],data:dataCache[name],folders:state.folders.filter(f=>(f.wallets||[]).includes(name)).map(f=>f.id)};
   state.wallets=state.wallets.filter(w=>w!==name);
-  delete dataCache[name]; delete state.labels[name]; delete state.notes[name]; delete state.collapsed[name]; delete state.pins[name]; delete state.tags[name]; delete state.reviewed[name]; if(state.intervals) delete state.intervals[name]; delete tokenFilters[name]; delete nftFilters[name]; delete selected[name];
+  delete dataCache[name]; delete state.labels[name]; delete state.notes[name]; delete state.collapsed[name]; delete state.pins[name]; delete state.tags[name]; delete state.reviewed[name]; if(state.intervals) delete state.intervals[name]; delete tokenFilters[name]; delete nftFilters[name]; delete selected[name]; if(xferStore[name]){ delete xferStore[name]; saveXferStore(); }
   for(const f of state.folders) f.wallets=(f.wallets||[]).filter(n=>n!==name);
   saveState(); saveCacheSoon(); render();
   toast('Removed '+name+'.','Undo',()=>{
@@ -2664,9 +3113,10 @@ function activateTab(name){
   if(name==='portfolio') renderAgg();
   if(name==='health') renderHealth();
   if(name==='compare') renderCompare();
-  if(name==='snapshots') renderSnaps();
+  if(name==='snapshots'){ renderSnaps(); renderChanges(); }
   if(name==='children') renderChildren();
   if(name==='activity') renderActivity();
+  if(name==='nfts') renderNftAgg();
   if(name==='keys') renderKeys();
   if(name==='settings' && typeof renderNodeLists==='function') renderNodeLists();
 }
@@ -2711,10 +3161,12 @@ async function resyncChildren(parent){
 }
 function renderChildren(){
   const listEl=$('childList'), status=$('childrenStatus'); if(!listEl) return;
+  if($('childSort')) $('childSort').value=state.childSort||'newest';
   if(!state.wallets.length){ listEl.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">Add tracked wallets first.</div>'; status.textContent=''; return; }
   let html='', total=0;
   for(const parent of state.wallets){
-    const c=childCache[parent], err=childErr[parent], kids=c?c.list:[]; total+=kids.length;
+    const c=childCache[parent], err=childErr[parent]; const kids=c?c.list.slice():[]; total+=kids.length;
+    const cs=state.childSort||'newest'; kids.sort((x,y)=>cs==='name'?x.name.localeCompare(y.name):cs==='oldest'?(Date.parse(x.createdAt||0)||0)-(Date.parse(y.createdAt||0)||0):cs==='untracked'?(state.wallets.includes(x.name)?1:0)-(state.wallets.includes(y.name)?1:0)||x.name.localeCompare(y.name):(Date.parse(y.createdAt||0)||0)-(Date.parse(x.createdAt||0)||0));
     const badge=childLive[parent]?'<span class="src-badge live">Live</span>':(c?'<span class="src-badge cached">Cached · '+esc(dayStr(c.at))+'</span>':'');
     const warn=c&&!c.complete?'<span class="src-badge warn" title="Only partial-history nodes answered, so older children may be missing. Re-sync later.">Partial history</span>':'';
     const untracked=kids.some(k=>!state.wallets.includes(k.name));
@@ -2772,7 +3224,17 @@ function renderKeys(){
   const loaded=state.wallets.filter(n=>dataCache[n]&&dataCache[n].account);
   if(!loaded.length){ el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">Load wallets first.</div>'; return; }
   const km=allKeys(); let html='';
-  for(const n of loaded){
+  const q=(($('keysSearch')&&$('keysSearch').value)||'').trim().toLowerCase();
+  const ks=state.keysSort||'wallet';
+  let list=loaded.filter(n=>!q||n.toLowerCase().includes(q)||(state.labels[n]||'').toLowerCase().includes(q)||walletPerms(n).some(p=>p.keys.some(k=>k.key.toLowerCase().includes(q))));
+  const nKeys=n=>walletPerms(n).reduce((a,p)=>a+p.keys.length,0), nShared=n=>{ let c=0; walletPerms(n).forEach(p=>p.keys.forEach(k=>{ if(Array.from(km[k.key]||[]).some(x=>x!==n)||(keyCache[k.key]&&keyCache[k.key].names.some(x=>x!==n))) c++; })); return c; };
+  if(ks==='name') list=list.slice().sort((a,b)=>a.localeCompare(b));
+  else if(ks==='keys') list=list.slice().sort((a,b)=>nKeys(b)-nKeys(a));
+  else if(ks==='perms') list=list.slice().sort((a,b)=>walletPerms(b).length-walletPerms(a).length);
+  else if(ks==='shared') list=list.slice().sort((a,b)=>nShared(b)-nShared(a));
+  else if(ks==='folder') list=list.slice().sort((a,b)=>{ const fa=walletFolders(a)[0], fb=walletFolders(b)[0]; if(!!fa!==!!fb) return fa?-1:1; return (fa&&fb&&fa.name!==fb.name)?String(fa.name).localeCompare(String(fb.name)):a.localeCompare(b); });
+  if(!list.length){ el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">No wallets match.</div>'; return; }
+  for(const n of list){
     const d=dataCache[n]; const src=d.fromCache?'<span class="src-badge cached">Cached · '+esc(dayStr(d.loadedAt))+'</span>':'<span class="src-badge live">Live</span>';
     html+='<div class="child-group"><div class="child-group-header"><span>'+esc(n)+'</span><span class="meta">'+src+'</span></div><div class="child-group-body">';
     const perms=walletPerms(n);
@@ -2825,6 +3287,41 @@ function updateCacheInfo(){
   el.textContent=nk+' key lookup'+(nk===1?'':'s')+' and '+nc+' child account'+(nc===1?'':'s')+' saved.';
 }
 
+
+/* older transfers and mints survive refresh/reload */
+const XFERKEY='wax-xfer-v1'; let xferStore={};
+function loadXferStore(){ try{ xferStore=JSON.parse(localStorage.getItem(XFERKEY)||'{}')||{}; }catch(e){ xferStore={}; } }
+function saveXferStore(){ try{ localStorage.setItem(XFERKEY,JSON.stringify(xferStore)); }catch(e){ toast('Browser storage is full. Older transfers were not saved.'); } }
+function xk(x){ return [x.ts,x.from,x.to,x.quantity,x.contract||'',x.memo||'',x.assetId||''].join('|'); }
+function mergeRows(base,extra){ const have=new Set(base.map(xk)); for(const r of extra){ const k=xk(r); if(!have.has(k)){ have.add(k); base.push(r); } } return base; }
+function persistXfer(name){
+  const d=dataCache[name]; if(!d||!d.account) return;
+  if((d.xferSkip||25)<=25&&(d.mintSkip||25)<=25){ delete xferStore[name]; return; }
+  xferStore[name]={rows:(d.transfers||[]).slice(0,200),mrows:(d.mints||[]).slice(0,200),skip:d.xferSkip||25,done:!!d.xferDone,mskip:d.mintSkip||25,mdone:!!d.mintDone};
+}
+function attachXfer(name){
+  const d=dataCache[name], st=xferStore[name]; if(!d||!st) return;
+  const freshT=(d.transfers||[]).slice(), freshM=(d.mints||[]).slice();
+  const oldT=new Set((st.rows||[]).map(xk)), oldM=new Set((st.mrows||[]).map(xk));
+  const newT=freshT.filter(r=>!oldT.has(xk(r))).length, newM=freshM.filter(r=>!oldM.has(xk(r))).length;
+  d.transfers=mergeRows(freshT,st.rows||[]); d.mints=mergeRows(freshM,st.mrows||[]);
+  d.xferSkip=(st.skip||25)+newT; d.xferDone=!!st.done; d.mintSkip=(st.mskip||25)+newM; d.mintDone=!!st.mdone;
+}
+function normMint(a){
+  const d=(a.act&&a.act.data)||{}; if(!d.new_asset_owner) return null;
+  let nm=''; const im=d.immutable_data||d.immutable_template_data;
+  if(Array.isArray(im)){ const f=im.find(x=>x&&x.key==='name'); if(f&&f.value) nm=String(Array.isArray(f.value)?f.value[1]:f.value); }
+  else if(im&&typeof im==='object'&&im.name) nm=String(im.name);
+  return {kind:'mint',ts:a.timestamp||a['@timestamp']||null,from:String(d.authorized_minter||''),to:String(d.new_asset_owner),quantity:'1 NFT',memo:'',contract:'atomicassets',collection:String(d.collection_name||''),schema:String(d.schema_name||''),template:d.template_id!=null?String(d.template_id):'',assetId:String(d.asset_id||''),name:nm.slice(0,60)};
+}
+async function fetchMintPage(name,skip){
+  return withFallback(getHyperionList(), async base=>{
+    const data=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter=atomicassets:logmint&limit=25&sort=desc&skip='+skip,null,20000);
+    const acts=Array.isArray(data.actions)?data.actions:[];
+    return {rows:acts.map(normMint).filter(r=>r&&r.ts),count:acts.length};
+  });
+}
+async function getRecentMints(name){ try{ return (await fetchMintPage(name,0)).rows; }catch(e){ return null; } }
 // Activity: every tracked wallet's recent transfers, merged and sorted by time
 let actLimit=100, actLoading=false;
 function activityWallets(){
@@ -2853,19 +3350,22 @@ async function fetchTransferPage(name,skip){
 }
 async function loadOlderTransfers(){
   if(actLoading) return; actLoading=true;
-  const st=$('activityStatus'); const targets=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!dataCache[n].xferDone);
+  const st=$('activityStatus'); const targets=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!(dataCache[n].xferDone&&dataCache[n].mintDone));
   let done=0, failed=0; st.textContent='Loading older transfers 0/'+targets.length+'…';
   await runPool(targets,4,async n=>{
     const d=dataCache[n];
     try{
-      const skip=d.xferSkip==null?25:d.xferSkip;
-      const pg=await fetchTransferPage(n,skip);
-      const have=new Set(d.transfers.map(x=>[x.ts,x.from,x.to,x.quantity,x.contract||'',x.memo||''].join('|')));
-      for(const r of pg.rows){ const k=[r.ts,r.from,r.to,r.quantity,r.contract||'',r.memo||''].join('|'); if(!have.has(k)){ have.add(k); d.transfers.push(r); } }
-      d.xferSkip=skip+pg.count; if(pg.count<25) d.xferDone=true;
+      const [tp,mp]=await Promise.all([
+        d.xferDone?Promise.resolve(null):fetchTransferPage(n,d.xferSkip==null?25:d.xferSkip),
+        d.mintDone?Promise.resolve(null):fetchMintPage(n,d.mintSkip==null?25:d.mintSkip).catch(()=>null)
+      ]);
+      if(tp){ mergeRows(d.transfers,tp.rows); d.xferSkip=(d.xferSkip==null?25:d.xferSkip)+tp.count; if(tp.count<25) d.xferDone=true; }
+      if(mp){ d.mints=mergeRows(Array.isArray(d.mints)?d.mints:[],mp.rows); d.mintSkip=(d.mintSkip==null?25:d.mintSkip)+mp.count; if(mp.count<25) d.mintDone=true; }
+      persistXfer(n);
     }catch(e){ failed++; }
     done++; st.textContent='Loading older transfers '+done+'/'+targets.length+'…';
   });
+  saveXferStore();
   actLoading=false; actLimit+=100; renderActivity();
   if(failed) toast(failed+' wallet'+(failed===1?'':'s')+' could not load older transfers. Try again.');
 }
@@ -2873,45 +3373,61 @@ function activityRows(){
   const rows=[], seen=new Map(), tracked=new Set(state.wallets);
   for(const name of activityWallets()){
     const d=dataCache[name]; if(!d||!Array.isArray(d.transfers)) continue;
-    for(const tx of d.transfers){
+    for(const tx of d.transfers.concat(Array.isArray(d.mints)?d.mints:[])){
       if(!tx||!tx.ts||!tx.quantity) continue;
-      const key=[tx.ts,tx.from,tx.to,tx.quantity,tx.contract||'',tx.memo||''].join('|');
+      const key=xk(tx);
       if(seen.has(key)){ const r=seen.get(key); if(!r.wallets.includes(name)) r.wallets.push(name); continue; }
-      const r={ts:tx.ts,time:Date.parse(String(tx.ts).endsWith('Z')?tx.ts:tx.ts+'Z')||0,from:tx.from,to:tx.to,quantity:tx.quantity,memo:tx.memo||'',contract:tx.contract||'',wallets:[name],cached:!!d.fromCache};
+      const r={ts:tx.ts,time:Date.parse(String(tx.ts).endsWith('Z')?tx.ts:tx.ts+'Z')||0,from:tx.from,to:tx.to,quantity:tx.quantity,memo:tx.memo||'',contract:tx.contract||'',wallets:[name],cached:!!d.fromCache,kind:tx.kind||'',name:tx.name||'',collection:tx.collection||'',template:tx.template||'',assetId:tx.assetId||''};
       seen.set(key,r); rows.push(r);
     }
   }
-  rows.sort((a,b)=>b.time-a.time);
-  for(const r of rows) r.internal=r.wallets.length>1||(tracked.has(r.from)&&tracked.has(r.to));
+  const so=state.activitySort||'newest';
+  const num=r=>parseFloat(String(r.quantity).replace(/,/g,''))||0, sym=r=>(String(r.quantity).split(' ').slice(1).join(' ')||r.name||'').toUpperCase();
+  rows.sort((a,b)=>{
+    if(so==='oldest') return a.time-b.time;
+    if(so==='largest') return num(b)-num(a)||b.time-a.time;
+    if(so==='wallet') return String(a.wallets[0]).localeCompare(String(b.wallets[0]))||b.time-a.time;
+    if(so==='token') return sym(a).localeCompare(sym(b))||b.time-a.time;
+    return b.time-a.time;
+  });
+  for(const r of rows) r.internal=r.kind!=='mint'&&(r.wallets.length>1||(tracked.has(r.from)&&tracked.has(r.to)));
   return rows;
 }
 function renderActivity(){
   const el=$('activityList'); if(!el) return;
-  fillActivityFolders();
+  fillActivityFolders(); if($('activitySort')) $('activitySort').value=state.activitySort||'newest';
   const dir=$('activityDir')?$('activityDir').value:'all';
   const q=($('activityFilter')?$('activityFilter').value:'').trim().toLowerCase();
   const loaded=activityWallets().filter(n=>dataCache[n]&&Array.isArray(dataCache[n].transfers)).length;
   if(!state.showTransfers){ el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">Recent transfers are turned off. Turn them on in Settings, Display.</div>'; $('activityStatus').textContent=''; return; }
   let rows=activityRows();
-  if(dir!=='all') rows=rows.filter(r=>dir==='internal'?r.internal:(!r.internal&&((dir==='in')===state.wallets.includes(r.to)&&(dir==='in'?true:state.wallets.includes(r.from)))));
-  if(q) rows=rows.filter(r=>[r.from,r.to,r.quantity,r.memo,r.contract].concat(r.wallets,r.wallets.map(w=>state.labels[w]||'')).join(' ').toLowerCase().includes(q));
+  if(dir==='mint') rows=rows.filter(r=>r.kind==='mint');
+  else if(dir!=='all') rows=rows.filter(r=>r.kind!=='mint'&&(dir==='internal'?r.internal:(!r.internal&&((dir==='in')===state.wallets.includes(r.to)&&(dir==='in'?true:state.wallets.includes(r.from))))));
+  if(q) rows=rows.filter(r=>[r.from,r.to,r.quantity,r.memo,r.contract,r.name,r.collection].concat(r.wallets,r.wallets.map(w=>state.labels[w]||'')).join(' ').toLowerCase().includes(q));
   if(!rows.length){ el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">'+(loaded?'No transfers match.':'No transfer data yet. Refresh to load.')+'</div>'; $('activityStatus').textContent=loaded+' wallet'+(loaded===1?'':'s')+' loaded'; return; }
+  const so2=state.activitySort||'newest';
   let html='', lastDay='';
   for(const r of rows.slice(0,actLimit)){
     const day=new Date(r.time).toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'short',day:'numeric'});
-    if(day!==lastDay){ html+='<div class="section-label">'+esc(day)+'</div>'; lastDay=day; }
+    if((so2==='newest'||so2==='oldest')&&day!==lastDay){ html+='<div class="section-label">'+esc(day)+'</div>'; lastDay=day; }
     const tr=state.wallets.includes(r.to), fr=state.wallets.includes(r.from);
     const label=r.internal?'<span class="dir-in" style="color:var(--muted)">BETWEEN</span>':(tr?'<span class="dir-in">IN</span>':'<span class="dir-out">OUT</span>');
     const mine=r.wallets.map(w=>esc(w)).join(' · ');
     const other=r.internal?(esc(r.from)+' → '+esc(r.to)):(tr?esc(r.from):esc(r.to));
+    if(r.kind==='mint'){
+      html+='<div class="tx-row"><div style="min-width:0;flex:1 1 auto"><div><span class="dir-in">MINT</span> <b>'+esc(r.name||'NFT')+'</b>'+(r.collection?' <span class="src-badge">'+esc(r.collection)+'</span>':'')+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
+        '<div class="meta" style="white-space:normal;word-break:break-word">'+mine+(r.from&&r.from!==r.wallets[0]?' ← '+esc(r.from):'')+(r.template?' · template #'+esc(r.template):'')+(r.assetId?' · asset #'+esc(r.assetId):'')+'</div></div>'+
+        '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(new Date(r.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))+'</span></div>';
+      continue;
+    }
     html+='<div class="tx-row"><div style="min-width:0;flex:1 1 auto"><div>'+label+' <b>'+esc(r.quantity)+'</b>'+(r.contract&&r.contract!=='eosio.token'?' <span class="src-badge">'+esc(r.contract)+'</span>':'')+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
       '<div class="meta" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(r.internal?'':mine+' ↔ ')+other+(r.memo?' · '+esc(r.memo):'')+'</div></div>'+
       '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(new Date(r.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))+'</span></div>';
   }
-  const pending=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!dataCache[n].xferDone).length;
+  const pending=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!(dataCache[n].xferDone&&dataCache[n].mintDone)).length;
   if(rows.length>actLimit) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px">Load more ('+(rows.length-actLimit)+' already loaded)</button>';
   else if(pending) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px">Load more (older transfers)</button>';
-  else html+='<div class="empty" style="text-align:center;padding:12px 0">No older transfers available for these wallets.</div>';
+  else html+='<div class="empty" style="text-align:center;padding:12px 0">No older transfers or mints available for these wallets.</div>';
   el.innerHTML=html;
   $('activityStatus').textContent=rows.length+' transfer'+(rows.length===1?'':'s')+' from '+loaded+' wallet'+(loaded===1?'':'s');
   const mb=$('actMoreBtn'); if(mb) mb.onclick=()=>{ if(rows.length>actLimit){ actLimit+=100; renderActivity(); } else loadOlderTransfers(); };
@@ -2935,11 +3451,22 @@ $('refreshStaleBtn').addEventListener('click',refreshStale);
 $('scanChildrenBtn').addEventListener('click',scanAllChildren);
 if($('keysSyncBtn')) $('keysSyncBtn').addEventListener('click',lookupAllKeys);
 if($('activityFolder')) $('activityFolder').addEventListener('change',e=>{ state.activityFolder=e.target.value; saveState(); actLimit=100; renderActivity(); });
+if($('tokenSort')) $('tokenSort').addEventListener('change',e=>{ state.tokenSort=e.target.value; saveState(); renderAgg(); });
+if($('activitySort')) $('activitySort').addEventListener('change',e=>{ state.activitySort=e.target.value; saveState(); actLimit=100; renderActivity(); });
+if($('childSort')) $('childSort').addEventListener('change',e=>{ state.childSort=e.target.value; saveState(); renderChildren(); });
 if($('activityDir')) $('activityDir').addEventListener('change',()=>{ actLimit=100; renderActivity(); });
 if($('activityFilter')) $('activityFilter').addEventListener('input',()=>{ actLimit=100; renderActivity(); });
 if($('activityRefreshBtn')) $('activityRefreshBtn').addEventListener('click',async()=>{ await refreshAll(); renderActivity(); });
 $('filterInput').addEventListener('input',e=>{ filterText=e.target.value||''; render(); });
-$('sortSelect').addEventListener('change',e=>{ sortMode=e.target.value; render(); });
+$('chgPeriod').addEventListener('change',e=>{ state.chgPeriod=e.target.value; saveState(); renderChanges(); render(); });
+$('chgFolder').addEventListener('change',e=>{ state.chgFolder=e.target.value; saveState(); renderChanges(); });
+$('chgSort').addEventListener('change',e=>{ state.chgSort=e.target.value; saveState(); renderChanges(); });
+if($('keysSort')){ $('keysSort').value=state.keysSort||'wallet'; $('keysSort').addEventListener('change',e=>{ state.keysSort=e.target.value; saveState(); renderKeys(); }); }
+if($('keysSearch')) $('keysSearch').addEventListener('input',renderKeys);
+if($('nodeStatus')){ const go=()=>{ activateTab('settings'); document.querySelectorAll('#panel-settings details').forEach(d=>{ if(d.querySelector('summary')&&/Endpoints/.test(d.querySelector('summary').textContent)){ d.open=true; d.scrollIntoView({block:'start'}); } }); }; $('nodeStatus').addEventListener('click',go); $('nodeStatus').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); }); setInterval(renderNodeStatus,3000); renderNodeStatus(); }
+$('sortSelect').value=sortMode;
+if($('sortDirBtn')){ $('sortDirBtn').classList.toggle('active',!!state.sortRev); $('sortDirBtn').addEventListener('click',()=>{ state.sortRev=!state.sortRev; $('sortDirBtn').classList.toggle('active',state.sortRev); saveState(); render(); }); }
+$('sortSelect').addEventListener('change',e=>{ sortMode=e.target.value; state.sortMode=sortMode; saveState(); render(); });
 $('expandAllBtn').addEventListener('click',()=>{ state.wallets.forEach(n=>state.collapsed[n]=false); saveState(); render(); });
 $('collapseAllBtn').addEventListener('click',()=>{
   state.wallets.forEach(n=>{
@@ -2961,6 +3488,10 @@ $('bulkPinBtn').addEventListener('click',()=>{ Object.keys(selected).forEach(n=>
 $('bulkRemoveBtn').addEventListener('click',()=>{ const names=Object.keys(selected).filter(n=>selected[n]); if(!names.length) return; if(!confirm('Remove '+names.length+' wallet(s)?')) return; names.forEach(removeWallet); selected={}; render(); });
 $('bulkClearSelBtn').addEventListener('click',()=>{ selected={}; render(); });
 $('tokenSearch').addEventListener('input',renderAgg);
+$('nftSearch').addEventListener('input',renderNftAgg);
+$('nftFolder').addEventListener('change',e=>{ state.nftFolder=e.target.value; saveState(); renderNftAgg(); });
+$('nftSort').addEventListener('change',e=>{ state.nftSort=e.target.value; saveState(); renderNftAgg(); });
+$('tokenFolder').addEventListener('change',e=>{ state.tokenFolder=e.target.value; saveState(); renderAgg(); });
 $('rebuildAggBtn').addEventListener('click',renderAgg);
 $('takeSnapshotBtn').addEventListener('click',takeSnapshot);
 $('clearSnapshotsBtn').addEventListener('click',()=>{ if(!state.snapshots.length) return; if(!confirm('Clear snapshot history?')) return; state.snapshots=[]; saveState(); renderSnaps(); });
@@ -3209,6 +3740,7 @@ if($('lightNodeAddBtn')) $('lightNodeAddBtn').addEventListener('click', ()=>{ ad
 if($('lightNodeInput')) $('lightNodeInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ addNode('light', e.target.value); e.target.value=''; }});
 if($('lightNodeResetBtn')) $('lightNodeResetBtn').addEventListener('click', ()=>{ state.lightNodes=defaultNodes('light'); saveState(); renderNodeLists(); });
 if($('checkNodesBtn')) $('checkNodesBtn').addEventListener('click', checkNodeHealth);
+if($('toTop')){ $('toTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'})); window.addEventListener('scroll',()=>$('toTop').classList.toggle('show',window.scrollY>700),{passive:true}); }
 if($('toastBtn')) $('toastBtn').addEventListener('click', ()=>{ const f=toastFn; toastFn=null; $('toast').classList.remove('show'); if(f) f(); });
 
 if($('activityWatchChk')){
@@ -3218,7 +3750,7 @@ if($('activityWatchChk')){
 // Simplify toggles
 if($('moreHeaderBtn')) $('moreHeaderBtn').addEventListener('click',()=>{ const b=$('headerMoreBar'); if(b) b.classList.toggle('open'); });
 if($('toolbarMoreBtn')) $('toolbarMoreBtn').addEventListener('click',()=>{ const b=$('toolbarMoreBar'); if(b) b.classList.toggle('open'); });
-ensureNodeLists(); loadCaches(); applyTheme(); applyAccent();
+ensureNodeLists(); loadHist(); loadXferStore(); loadCaches(); state.wallets.forEach(attachXfer); applyTheme(); applyAccent();
 if($('autoRefreshSelect')) $('autoRefreshSelect').value=String(state.autoRefresh||0);
 setupAutoRefresh(); wireListClicks(); updateCacheInfo(); render(); fetchWaxPrice(); if(state.wallets.length) refreshAll();
 })();
