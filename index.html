@@ -633,7 +633,7 @@ body.theme-contrast .total-card .value, body.theme-contrast .token-row .amt{colo
 .node-tag{font-family:var(--font,inherit);font-size:.6rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border:1px solid var(--border-soft);border-radius:999px;padding:0 6px;margin-left:4px}
 .ok-dot,.bad-dot,.muted-dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
 .ok-dot{background:#2ecc71}.bad-dot{background:var(--danger)}.muted-dot{background:var(--border)}
-.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:95;background:var(--surface3);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);max-width:min(92vw,520px);font-size:.85rem;transition:opacity .2s,transform .2s}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:95;background:var(--surface3);color:inherit;border:1px solid var(--border);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);max-width:min(92vw,520px);font-size:.85rem;transition:opacity .2s,transform .2s}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .perm-row{display:flex;flex-direction:column;gap:4px;padding:8px 10px;background:var(--bg);border:1px solid var(--border-soft);border-radius:8px;font-size:.8rem}
 .perm-key{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:.72rem;word-break:break-all}
@@ -664,7 +664,7 @@ body.theme-contrast .total-card .value, body.theme-contrast .token-row .amt{colo
 .agg-row>:first-child{overflow:visible!important;text-overflow:clip!important;white-space:normal!important}
 .agg-row .holders{white-space:normal;word-break:break-word;line-height:1.5;margin-top:3px}
 .agg-row .holder{white-space:nowrap}
-.agg-row a.sym{color:var(--text);text-decoration:none}.agg-row a.sym:hover{color:var(--accent);text-decoration:underline}
+.agg-row a.sym{color:inherit;text-decoration:none}.agg-row a.sym:hover{color:var(--accent);text-decoration:underline}
 @media (max-width:640px){.node-row{flex-wrap:wrap}.toast{left:16px;right:16px;transform:translateY(20px);max-width:none}.toast.show{transform:none}}
 body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2:#e8ebf0;--surface3:#dfe3ea;--border:#bfc7d3;--border-soft:#d3d9e2}
 /* ===== visual polish ===== */
@@ -707,10 +707,43 @@ input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
 .wallet-card.loading,.skeleton{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);background-size:400px 100%;background-repeat:no-repeat;animation:shimmer 1.2s linear infinite}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 body.theme-light .section-label{background:var(--bg)}
+.offline-pill{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:var(--surface2);border:1px solid var(--warning);color:var(--warning);font-size:12px;z-index:60}
+.offline-pill[hidden]{display:none}
+.attention{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.attention[hidden]{display:none}
+.att-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:2px}
+.att-ok{font-size:12px;color:var(--muted)}
+.att-chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:inherit;cursor:pointer}
+.att-chip.crit{border-color:var(--danger);color:var(--danger)}
+.att-chip.warn{border-color:var(--warning);color:var(--warning)}
+.att-chip.ok{border-color:var(--accent);color:var(--accent)}
+.att-chip.info{border-color:var(--accent2,var(--accent))}
+.att-chip.on{background:var(--accent);color:#04120d;border-color:var(--accent)}
+.kb-focus{outline:2px solid var(--accent);outline-offset:2px}
+body.swipe-on .wallet-card,body.swipe-on .compact-row{touch-action:pan-y}
+.wallet-card.swiping,.compact-row.swiping{transition:none;position:relative}
+.wallet-card:not(.swiping),.compact-row:not(.swiping){transition:transform .18s}
+.wallet-card[data-swipe]::after,.compact-row[data-swipe]::after{content:attr(data-swipe);position:absolute;top:50%;right:12px;transform:translateY(-50%);font-size:12px;font-weight:700;color:var(--muted);pointer-events:none}
+.swipe-ready[data-swipe]::after{color:var(--accent)}
+.skip-link{position:absolute;left:-9999px;top:8px;background:var(--accent);color:#04120d;padding:8px 14px;border-radius:8px;z-index:100}
+.skip-link:focus{left:8px}
+@media (forced-colors:active){button,.att-chip,.tab,select,input{border:1px solid ButtonText}.kb-focus{outline:3px solid Highlight}}
+.pull-ind{position:fixed;top:8px;left:50%;transform:translate(-50%,0);opacity:0;padding:4px 12px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);font-size:12px;z-index:50;pointer-events:none;transition:opacity .15s}
+body.dense{font-size:13px}
+body.dense .wallets{gap:6px}
+body.dense .wallet-header{padding:7px 10px}
+body.dense .wallet-body{padding:7px 10px}
+body.dense .wallet-meta{gap:8px}
+body.dense .agg-row{padding:4px 0}
+body.dense .panel-card-body{padding:10px}
+body.dense .total-card{padding:6px 10px}
+body.dense .toolbar{gap:6px}
 
 .chg{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
 .chg.up{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .chg.down{color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent)}
+.backup-banner[hidden]{display:none}
+.backup-banner{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 12px;margin:0 0 10px;border:1px solid var(--warning);border-radius:10px;font-size:12px}
 .chg-up{color:var(--accent)}.chg-down{color:var(--danger)}
 .node-status{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:3px 10px;border-radius:999px;border:1px solid var(--border);cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .node-status .ndot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
@@ -722,7 +755,9 @@ body.theme-light .section-label{background:var(--bg)}
 
 </head>
 <body>
-<div class="container">
+<a class="skip-link" href="#mainContent">Skip to content</a>
+<div class="container" id="mainContent" tabindex="-1">
+<div class="backup-banner" id="backupBanner" hidden><span id="backupText"></span> <button class="secondary icon" id="backupNowBtn">Back up now</button> <button class="secondary icon" id="backupSnoozeBtn">Remind me in a week</button></div>
 <header>
   <div>
     <h1>WAX <span>Multi-Wallet</span> Tracker</h1>
@@ -745,6 +780,7 @@ body.theme-light .section-label{background:var(--bg)}
   <button class="secondary icon" id="bulkBtn">Bulk add</button>
   <button class="secondary icon" id="importBtn">Import</button>
   <button class="secondary icon" id="refreshStaleBtn">Refresh stale</button>
+  <button class="secondary icon" id="selectShownBtn">Select all shown</button>
   <button class="secondary icon" id="exportJsonBtn">JSON backup</button>
   <button class="secondary icon" id="exportCsvBtn">CSV</button>
   <button class="secondary icon" id="clearBtn">Clear all</button>
@@ -841,6 +877,7 @@ body.theme-light .section-label{background:var(--bg)}
     <button class="secondary icon" id="printReportBtn">Print report</button>
     <button class="secondary icon" id="exportBtn">Export TXT</button>
   </div>
+  <div class="attention" id="attentionStrip" role="region" aria-label="Needs attention" hidden></div>
   <div class="bulk-bar" id="bulkBar">
     <span id="selectedCount">0 selected</span>
     <button class="secondary icon" id="bulkExpandBtn">Expand</button>
@@ -850,6 +887,11 @@ body.theme-light .section-label{background:var(--bg)}
     <button class="secondary icon" id="bulkTagBtn">Tags</button>
     <button class="secondary icon" id="bulkFolderBtn">Folder</button>
     <button class="secondary icon" id="exportHealthBtn">Health CSV</button>
+    <button class="secondary icon" id="bulkSelectAllBtn">Select all shown</button>
+    <button class="secondary icon" id="bulkRefreshBtn">Refresh</button>
+    <button class="secondary icon" id="bulkUnpinBtn">Unpin</button>
+    <button class="secondary icon" id="bulkReviewBtn">Mark reviewed</button>
+    <button class="secondary icon" id="bulkCopyBtn">Copy names</button>
     <button class="danger" id="bulkRemoveBtn">Remove selected</button>
     <button class="secondary icon" id="bulkClearSelBtn">Clear selection</button>
   </div>
@@ -957,6 +999,7 @@ body.theme-light .section-label{background:var(--bg)}
       </div>
       <div class="empty" style="padding:0 0 8px" id="chgSummary"></div>
       <div class="list-scroll" id="chgList" style="max-height:60vh"></div>
+      <div class="toolbar" style="margin:8px 0 4px"><strong style="font-size:12px">Portfolio value</strong><select id="chgUnit"><option value="wax">WAX</option><option value="usd">USD</option></select></div><div id="chgPortfolio"></div>
       <div class="empty" style="padding:6px 0 0">Compares each wallet's total WAX (liquid, staked and refunding) with its value at the start of the period. History is recorded each time a wallet loads live data and is saved in this browser.</div>
     </div>
   </div>
@@ -995,6 +1038,11 @@ body.theme-light .section-label{background:var(--bg)}
       <label class="toggle-row">Theme
         <select id="themeSelect"><option value="dark">Dark</option><option value="light">Light (soft grey)</option><option value="contrast">High contrast</option></select>
       </label>
+      <label class="toggle-row">Density
+        <select id="densitySelect"><option value="comfortable">Comfortable</option><option value="compact">Compact (more on screen)</option></select>
+      </label>
+      <label class="toggle-row"><input type="checkbox" id="swipeChk" checked /> Swipe wallet cards: right to pin, left to refresh (touch)</label>
+      <label class="toggle-row"><input type="checkbox" id="hapticChk" checked /> Haptic feedback on supported phones</label>
       <label class="toggle-row"><input type="checkbox" id="defaultCollapsedChk" /> New wallets start collapsed</label>
       <label class="toggle-row"><input type="checkbox" id="showTransfersChk" checked /> Show recent transfers</label>
       <label class="toggle-row"><input type="checkbox" id="hideDustChk" /> Hide dust tokens (&lt; 0.0001)</label>
@@ -1047,7 +1095,13 @@ body.theme-light .section-label{background:var(--bg)}
   <details class="settings-group"><summary>Alerts</summary><div class="panel-card-body">
       <label class="toggle-row"><input type="checkbox" id="alertCriticalChk" /> Browser notify on critical resources (90% or more)</label>
       <label class="toggle-row"><input type="checkbox" id="alertHighChk" /> Also notify on high usage (70% or more)</label>
-      <div class="empty" style="padding:4px 0 0">Needs notification permission. At most once per wallet per hour.</div>
+      <label class="toggle-row"><input type="checkbox" id="alDropChk" /> Alert when a wallet drops by</label>
+      <div class="toolbar" style="margin:0 0 4px"><input type="number" id="alDropPct" min="1" max="100" step="1" style="max-width:80px" /> <span class="meta">% or more in 24 hours</span></div>
+      <label class="toggle-row"><input type="checkbox" id="alRefundChk" /> Alert when an unstaking refund is ready</label>
+      <label class="toggle-row"><input type="checkbox" id="alInboundChk" /> Alert on new incoming transfers</label>
+      <div class="empty" style="padding:4px 0 0">Alerts appear as a notice in the page and, if you allow it, as browser notifications. They only fire while this page is open and refreshing; for true background alerts the VPS version is needed. Each event alerts once.</div>
+      <div class="toolbar" style="margin:8px 0 4px"><strong style="font-size:12px">Recent alerts</strong><div class="spacer"></div><button class="secondary icon" id="alClearBtn">Clear</button></div>
+      <div id="alertLog"></div>
   </div></details>
 
   <details class="settings-group"><summary>Token watchlist</summary><div class="panel-card-body">
@@ -1093,16 +1147,51 @@ body.theme-light .section-label{background:var(--bg)}
         <button class="secondary icon" id="exportJsonBtn2">Export JSON backup</button>
         <button class="secondary icon" id="importJsonBtn">Import JSON backup</button>
       </div>
-      <div class="empty" style="padding:6px 0 0">Includes wallets, labels, notes, tags, folders, pins, snapshots, node lists and saved lookups.</div>
+      <div class="empty" style="padding:6px 0 0">Includes wallets, labels, notes, tags, folders, pins, snapshots, balance history, node lists and saved lookups. A banner reminds you when a backup is due.</div>
+      <div class="toolbar" style="margin:8px 0 0">
+        <button class="secondary icon" id="csvWalletsBtn">Wallets CSV</button>
+        <button class="secondary icon" id="csvActivityBtn">Activity CSV</button>
+        <button class="secondary icon" id="csvTokensBtn">Tokens CSV</button>
+        <button class="secondary icon" id="csvNftsBtn">NFTs CSV</button>
+        <button class="secondary icon" id="csvChangesBtn">Changes CSV</button>
+      </div>
+  </div></details>
+
+  <details class="settings-group"><summary>Storage</summary><div class="panel-card-body">
+      <div id="storageOut"></div>
+      <div class="toolbar" style="margin:8px 0 0">
+        <button class="secondary icon" id="storageRefreshBtn">Recalculate</button>
+        <button class="secondary icon" id="trimCachesBtn">Trim caches</button>
+        <button class="danger" id="clearHistBtn">Erase balance history</button>
+      </div>
+      <div class="empty" style="padding:6px 0 0">Everything is stored in this browser, which allows roughly 5 MB. Trimming caches is safe; they refill on the next refresh. Erasing history cannot be undone.</div>
+  </div></details>
+
+  <details class="settings-group"><summary>Share a summary</summary><div class="panel-card-body">
+      <div class="toolbar" style="margin:0">
+        <select id="shareFolder"></select>
+        <button class="secondary icon" id="shareDownloadBtn">Download summary page</button>
+        <button class="secondary icon" id="shareCopyBtn">Copy text summary</button>
+      </div>
+      <div class="empty" style="padding:6px 0 0">Creates a static, read-only snapshot of a folder (balances only) that you can send or host anywhere. It does not update and does not include notes, tags or your settings.</div>
+  </div></details>
+
+  <details class="settings-group"><summary>Self-test</summary><div class="panel-card-body">
+      <div class="toolbar" style="margin:0"><button class="secondary icon" id="selfTestBtn">Run self-test</button></div>
+      <div class="empty" style="padding:6px 0 0">Calls each kind of endpoint the tracker uses and shows what works, so an empty tab can be traced to its cause.</div>
+      <div id="selfTestOut"></div>
   </div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
-        <span class="kbd">Ctrl+K</span> command · <span class="kbd">/</span> command · <span class="kbd">r</span> refresh · <span class="kbd">a</span> add · <span class="kbd">s</span> snapshot
+        <span class="kbd">Ctrl+K</span> command · <span class="kbd">/</span> command · <span class="kbd">r</span> refresh · <span class="kbd">a</span> add · <span class="kbd">s</span> snapshot · <span class="kbd">e</span> expand all · <span class="kbd">c</span> collapse all<br><span class="kbd">j</span>/<span class="kbd">k</span> next/previous wallet · <span class="kbd">o</span> or <span class="kbd">Enter</span> open/close · <span class="kbd">p</span> pin · <span class="kbd">x</span> select · <span class="kbd">f</span> refresh it · <span class="kbd">1</span>–<span class="kbd">9</span> switch tab · <span class="kbd">?</span> guide · <span class="kbd">Esc</span> clear
       </div>
   </div></details>
 </div>
 
+<div class="modal-backdrop" id="confirmBackdrop"><div class="modal" role="alertdialog" aria-labelledby="confirmTitle"><h3 id="confirmTitle"></h3><p id="confirmMsg"></p><div class="modal-actions"><button class="secondary" id="confirmCancel">Cancel</button><button id="confirmOk">Confirm</button></div></div></div>
+<div class="pull-ind" id="pullInd" aria-hidden="true">Pull to refresh</div>
+<div class="offline-pill" id="offlinePill" role="status" hidden>Offline · showing saved data</div>
 <button id="toTop" class="secondary" aria-label="Back to top" title="Back to top">↑</button>
 <div id="toast" class="toast"><span id="toastMsg"></span><button id="toastBtn" class="secondary icon" style="display:none"></button></div>
 
@@ -1237,6 +1326,43 @@ body.theme-light .section-label{background:var(--bg)}
 <li>Accounts that each wallet created. <b>Re-sync</b> fetches the list again. <b>Scan all</b> does every wallet.</li>
 <li>Lists are saved and only ever grow. A <b>Partial history</b> warning means only partial-history nodes answered, so older children may be missing. Re-sync later to fix it.</li>
 <li><b>Track</b> or <b>Track all</b> adds children to your tracked wallets.</li>
+</ul></details>
+
+<details><summary>Offline use</summary>
+<ul>
+<li>When hosted from the site folder (with <code>sw.js</code> beside <code>index.html</code>), the app opens instantly and works with no connection. After the first online visit it keeps a copy of itself, and your saved balances show as Cached.</li>
+<li>An "Offline" notice appears when the connection drops, and refresh buttons explain instead of failing. A new version of the file is picked up the next time you open it online.</li>
+<li>The single HTML file on its own cannot work offline from a link; use the site folder for that.</li>
+</ul></details>
+
+<details><summary>Needs attention, swipe and keyboard</summary>
+<ul>
+<li>The <b>Needs attention</b> strip above the wallet list counts critical or high resources, refunds ready, wallets not voting, new activity, stale or failed data and wallets down 10% or more in a day. Tap a chip to filter the list to those wallets; tap it again to clear. Counts follow the selected folder.</li>
+<li><b>Swipe</b> a wallet card on a touch screen: right to pin or unpin, left to refresh. Phones that support it give a small vibration (iPhones do not). Turn either off in Settings, Display.</li>
+<li><b>Keyboard:</b> <b>j</b>/<b>k</b> move between wallets, <b>o</b> or Enter opens and closes, <b>p</b> pins, <b>x</b> selects, <b>f</b> refreshes that wallet, <b>1</b> to <b>9</b> switch tabs, <b>?</b> opens this guide, <b>Esc</b> clears. Arrow keys also move between tabs.</li>
+<li><b>Accessibility:</b> screen-reader labels on tabs, wallets, checkboxes and usage bars, a skip link, dialogs that trap and restore focus, and a High contrast theme under Settings, Display.</li>
+</ul></details>
+
+<details><summary>Quality-of-life tools</summary>
+<ul>
+<li><b>Pull to refresh:</b> on a phone, pull down at the top of the Wallets tab. It refreshes stale or failed wallets, or everything if none are stale. The Refresh stale button shows how many need it.</li>
+<li><b>Select all shown</b> picks every wallet in the current filter. The bulk bar can then refresh, pin, unpin, label, tag, move to a folder, mark reviewed, copy names or remove them.</li>
+<li><b>Quick search</b> (Ctrl+K or /): wallets, folders, token symbols, NFT collections, or search Activity for any text.</li>
+<li><b>Density</b> (Settings, Display): Compact fits more on screen.</li>
+<li><b>Times</b> show as "5m ago" for recent items, with the full date in the tooltip.</li>
+<li><b>Storage</b> (Settings): shows how much of the roughly 5 MB browser storage is used, with Trim caches (safe) and Erase balance history.</li>
+<li>Destructive actions ask for confirmation in the page, explain what is deleted, and most can be undone right afterwards.</li>
+<li>Errors are written in plain language, for example "Could not reach any WAX node".</li>
+</ul></details>
+
+<details><summary>Alerts, backups and exports</summary>
+<ul>
+<li><b>Alerts</b> (Settings): notify on a balance drop of X% in 24h, an unstaking refund that is ready, or a new incoming transfer. They fire while the page is open and refreshing, once per event, and a Recent alerts list keeps the last 30.</li>
+<li><b>Backup reminder:</b> a banner appears if you have not exported a JSON backup for two days (first time) or two weeks. Backups now include your balance history.</li>
+<li><b>CSV export</b> (Settings, Backup): wallets, activity, tokens, NFTs and changes.</li>
+<li><b>Portfolio value</b> on the Changes tab charts the total for the selected folder and period in WAX or USD, using recorded WAX prices.</li>
+<li><b>Share a summary</b> (Settings): downloads a static read-only page or copies a text summary for a folder.</li>
+<li><b>Self-test</b> (Settings): checks every endpoint type and shows what works.</li>
 </ul></details>
 
 <details><summary>Changes since last time</summary>
@@ -1545,12 +1671,13 @@ function renderFolderBar(){
   if($('deleteFolderBtn')) $('deleteFolderBtn').onclick=()=>{
     const f=state.folders.find(x=>x.id===state.folderFilter);
     if(!f) return;
-    if(!confirm('Delete folder "'+f.name+'"? Wallets stay tracked and stay in their other folders.')) return;
+    confirmBox('Delete folder "'+f.name+'"?','Wallets stay tracked and stay in their other folders. You can undo right after.','Delete folder',()=>{
     const keep=state.folders.slice(), wallets=f.wallets.slice();
     state.folders=state.folders.filter(x=>x.id!==f.id);
     state.folderFilter='all';
     saveState(); renderFolderBar(); render();
     toast('Folder "'+f.name+'" deleted.','Undo',()=>{ state.folders=keep; saveState(); renderFolderBar(); render(); });
+    });
   };
 }
 function promptTags(name){
@@ -1688,6 +1815,12 @@ function cmdItems(q){
     {id:'tab-children', label:'Go to Children', run:()=>activateTab('children')},
     {id:'tab-snapshots', label:'Go to Snapshots', run:()=>activateTab('snapshots')},
     {id:'tab-settings', label:'Go to Settings', run:()=>activateTab('settings')},
+    {id:'tab-nfts', label:'Go to NFTs', run:()=>activateTab('nfts')},
+    {id:'tab-activity', label:'Go to Activity', run:()=>activateTab('activity')},
+    {id:'tab-keys', label:'Go to Keys & Permissions', run:()=>activateTab('keys')},
+    {id:'act-density', label:'Toggle compact density', run:()=>{ setDensity(ui.density==='compact'?'comfortable':'compact'); }},
+    {id:'act-select', label:'Select all shown wallets', run:()=>{ activateTab('main'); orderedWallets().forEach(n=>selected[n]=true); render(); }},
+    {id:'act-backup', label:'Export JSON backup', run:()=>exportJson()},
   ];
   for(const a of actions){
     if(!q || a.label.toLowerCase().includes(q)) items.push({...a, kind:'Action'});
@@ -1726,6 +1859,11 @@ function cmdItems(q){
         run:()=>{ state.folderFilter=f.id; activateTab('main'); saveState(); renderFolderBar(); render(); }
       });
     }
+  }
+  if(q.length>=2){
+    try{ for(const r of aggRows(state.wallets,q).slice(0,4)) items.push({id:'tok-'+r.symbol,label:'Token: '+r.symbol+' ('+Object.keys(r.wallets).length+' holders)',kind:'Token',run:()=>{ activateTab('portfolio'); const i=$('tokenSearch'); if(i){ i.value=r.symbol; i.dispatchEvent(new Event('input')); } }}); }catch(e){}
+    try{ for(const r of nftRows(state.wallets,q).slice(0,4)) items.push({id:'nft-'+r.id,label:'NFT collection: '+(r.name||r.id)+' ('+r.count+')',kind:'NFT',run:()=>{ activateTab('nfts'); const i=$('nftSearch'); if(i){ i.value=r.id; i.dispatchEvent(new Event('input')); } }}); }catch(e){}
+    items.push({id:'act-search',label:'Search Activity for "'+q+'"',kind:'Search',run:()=>{ activateTab('activity'); const i=$('activityFilter'); if(i){ i.value=q; i.dispatchEvent(new Event('input')); } }});
   }
   return items.slice(0,40);
 }
@@ -1890,7 +2028,7 @@ async function fetchWaxPrice(){
     const data=await fetchJSON('https://api.binance.com/api/v3/ticker/price?symbol=WAXPUSDT',null,8000);
     if(data&&data.price){
       waxPrice=parseFloat(data.price);
-      tokenPrices.WAX=waxPrice;
+      tokenPrices.WAX=waxPrice; try{ recordPx(waxPrice); }catch(e){}
       $('pricePill').innerHTML='WAX ≈ <strong>$'+waxPrice.toFixed(6)+'</strong>';
     }
   }catch(e){
@@ -2185,7 +2323,7 @@ function renderWallet(name){
     return '<div class="wallet-card collapsed'+(pin?' pinned':'')+(sel?' selected':'')+(walletFolders(name).length?' has-folder':'')+'"'+(walletFolders(name).length?' style="--fc:'+folderColor(walletFolders(name)[0])+'"':'')+'><div class="wallet-header"><div style="display:flex;gap:8px;align-items:flex-start;flex:1;min-width:160px"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' onclick="event.stopPropagation()" /><div data-toggle="'+name+'" style="cursor:pointer;display:flex;gap:8px;flex:1"><span class="chev">▶</span><div><div class="wallet-name">'+pinHtml+name+' '+labelHtml+'</div><div class="wallet-meta">Loading…</div></div></div></div><div class="wallet-actions"><button class="danger" data-remove="'+name+'">Remove</button></div></div><div class="wallet-body"><div class="loading"><div class="spinner"></div>Loading…</div></div></div>';
   }
   if(d.error){
-    return '<div class="wallet-card'+(pin?' pinned':'')+(sel?' selected':'')+(walletFolders(name).length?' has-folder':'')+'"'+(walletFolders(name).length?' style="--fc:'+folderColor(walletFolders(name)[0])+'"':'')+'><div class="wallet-header"><div style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' /><div class="wallet-name">'+pinHtml+name+' '+labelHtml+'</div></div><div class="wallet-actions"><button class="secondary icon" data-refresh="'+name+'">Retry</button><button class="danger" data-remove="'+name+'">Remove</button></div></div><div class="wallet-body"><div class="error" style="margin:0">Failed: '+d.error+'</div></div></div>';
+    return '<div class="wallet-card'+(pin?' pinned':'')+(sel?' selected':'')+(walletFolders(name).length?' has-folder':'')+'"'+(walletFolders(name).length?' style="--fc:'+folderColor(walletFolders(name)[0])+'"':'')+'><div class="wallet-header"><div style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' /><div class="wallet-name">'+pinHtml+name+' '+labelHtml+'</div></div><div class="wallet-actions"><button class="secondary icon" data-refresh="'+name+'">Retry</button><button class="danger" data-remove="'+name+'">Remove</button></div></div><div class="wallet-body"><div class="error" style="margin:0">Failed: '+esc(friendlyError(d.error))+'</div></div></div>';
   }
 
   const acc=d.account, s=accountStats(acc);
@@ -2217,7 +2355,7 @@ function renderWallet(name){
   const loaded=d.loadedAt?(typeof relTime==='function'?relTime(d.loadedAt):new Date(d.loadedAt).toLocaleTimeString()):'';
   const health=healthPills(cpuPct,netPct,ramPct);
   const stale=isStale(d)?'<span class="stale-pill">Stale</span>':'';
-  const srcBadge=(d.fromCache?'<span class="src-badge cached" title="'+esc(d.staleError?('Live refresh failed: '+d.staleError):'Saved copy. Refresh for live data.')+'">Cached · '+esc(dayStr(d.loadedAt))+'</span>':'<span class="src-badge live">Live</span>')+(d.partial&&d.partial.length?' <span class="src-badge warn" title="Node did not answer; the last saved values are shown.">'+esc(d.partial.join(', '))+' unavailable</span>':'');
+  const srcBadge=(d.fromCache?'<span class="src-badge cached" title="'+esc(d.staleError?('Live refresh failed: '+d.staleError):'Saved copy. Refresh for live data.')+'">Cached · '+esc(relAgo(d.loadedAt))+'</span>':'<span class="src-badge live">Live</span>')+(d.partial&&d.partial.length?' <span class="src-badge warn" title="Node did not answer; the last saved values are shown.">'+esc(d.partial.join(', '))+' unavailable</span>':'');
   const pt=portfolioTotal(); const sharePct=pt>0?(s.total/pt)*100:0;
   const shareHtml=state.showShare&&pt>0?'<span class="share">'+sharePct.toFixed(1)+'% of portfolio</span>':'';
   const proxy=(acc.voter_info&&acc.voter_info.proxy)?acc.voter_info.proxy:'';
@@ -2424,7 +2562,7 @@ function render(){
   if(totals) totals.classList.toggle('sticky', !!state.stickyTotals);
   if($('focusModeBtn')) $('focusModeBtn').textContent=state.focusMode?'Focus: on':'Focus';
 
-  renderChangeTotal(); renderAgg(); renderNftAgg(); renderHealth(); renderSnaps(); if($('panel-snapshots')&&$('panel-snapshots').classList.contains('active')) renderChanges(); renderNodeStatus(); if($('panel-activity')&&$('panel-activity').classList.contains('active')) renderActivity();
+  renderChangeTotal(); try{ renderBackupBanner(); updateStaleBtn(); renderAttention(); a11yPass(); }catch(e){} renderAgg(); renderNftAgg(); renderHealth(); renderSnaps(); if($('panel-snapshots')&&$('panel-snapshots').classList.contains('active')) renderChanges(); renderNodeStatus(); if($('panel-activity')&&$('panel-activity').classList.contains('active')) renderActivity();
   if(typeof renderWatchTokens==='function') renderWatchTokens();
   if(typeof renderWatchNfts==='function') renderWatchNfts();
   if(typeof fillCompareSelects==='function') fillCompareSelects();
@@ -2432,6 +2570,7 @@ function render(){
   if(typeof renderFolderBar==='function') renderFolderBar();
 }
 
+let pxHist=[];
 function aggWallets(mode){
   if(mode==='all'||mode==='byfolder') return state.wallets;
   if(mode==='none') return state.wallets.filter(n=>!walletFolders(n).length);
@@ -2604,15 +2743,15 @@ const HISTKEY='wax-hist-v1';
 let hist={}, visitPrev=0, histTimer=null, lastNode=null;
 function loadHist(){
   let o={}; try{ o=JSON.parse(localStorage.getItem(HISTKEY)||'{}')||{}; }catch(e){}
-  hist=(o.h&&typeof o.h==='object')?o.h:{};
+  hist=(o.h&&typeof o.h==='object')?o.h:{}; pxHist=Array.isArray(o.px)?o.px:[];
   const now=Date.now(), seen=Number(o.lastSeen)||0;
   visitPrev=(seen&&now-seen>15*60*1000)?seen:(Number(o.prev)||0);
-  o.prev=visitPrev; o.lastSeen=now; o.h=hist;
+  o.prev=visitPrev; o.lastSeen=now; o.h=hist; o.px=pxHist;
   try{ localStorage.setItem(HISTKEY,JSON.stringify(o)); }catch(e){}
   setInterval(()=>{ saveHist(); },60000);
 }
 function saveHist(){
-  try{ localStorage.setItem(HISTKEY,JSON.stringify({h:hist,prev:visitPrev,lastSeen:Date.now()})); }catch(e){ try{ toast('Browser storage is full. Change history was not saved.'); }catch(_){} }
+  try{ localStorage.setItem(HISTKEY,JSON.stringify({h:hist,px:pxHist,prev:visitPrev,lastSeen:Date.now()})); }catch(e){ try{ toast('Browser storage is full. Change history was not saved.'); }catch(_){} }
 }
 function saveHistSoon(){ clearTimeout(histTimer); histTimer=setTimeout(saveHist,1500); }
 function recordHist(name){
@@ -2671,7 +2810,7 @@ function fillChangeFolders(){
 }
 function renderChanges(){
   const el=$('chgList'); if(!el) return;
-  fillChangeFolders(); $('chgPeriod').value=state.chgPeriod||'24h'; $('chgSort').value=state.chgSort||'gain';
+  fillChangeFolders(); renderPortfolio(); $('chgPeriod').value=state.chgPeriod||'24h'; $('chgSort').value=state.chgSort||'gain';
   const per=state.chgPeriod||'24h', fm=state.chgFolder||'all';
   const names=fm==='all'?state.wallets:fm==='none'?state.wallets.filter(n=>!walletFolders(n).length):state.wallets.filter(n=>walletFolders(n).some(f=>f.id===fm));
   let rows=[], none=0;
@@ -2720,6 +2859,376 @@ function renderNodeStatus(){
   el.className='node-status '+(rpcAllDown?'bad':anyDown?'warn':'good');
   el.innerHTML='<i class="ndot"></i>'+esc(parts.join(' · ')+last);
   el.title=(tip.length?tip.join('\n')+'\n':'All enabled nodes available.\n')+'Tap to open endpoint settings.';
+}
+
+/* ---- extras: self-test, alerts, backup reminder, CSV, portfolio chart, share summary ---- */
+function csvCell(v){ v=String(v==null?'':v); return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+function downloadText(name,text,type){
+  const blob=new Blob([text],{type:type||'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function csvDownload(name,header,rows){
+  if(!rows.length){ toast('Nothing to export yet.'); return; }
+  downloadText(name,[header].concat(rows).map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv'); toast('Saved '+name);
+}
+function exportWalletsCsv(){
+  const rows=state.wallets.map(n=>{ const d=dataCache[n]; const r=walletResource(n); const s=d&&d.account?accountStats(d.account):null;
+    return [n,state.labels[n]||'',walletFolders(n).map(f=>f.name).join('; '),walletTags(n).join('; '),s?s.liquid:'',s?s.staked:'',s?s.refund:'',s?s.total:'',s&&waxPrice!=null?(s.total*waxPrice).toFixed(2):'',r?r.cpu:'',r?r.net:'',r?r.ram:'',d&&d.nfts?d.nfts.assets:'',d&&d.loadedAt?new Date(d.loadedAt).toISOString():'']; });
+  csvDownload('wax-wallets.csv',['account','label','folders','tags','liquid_wax','staked_wax','refund_wax','total_wax','total_usd','cpu_pct','net_pct','ram_pct','nfts','loaded_at'],rows);
+}
+function exportActivityCsv(){
+  csvDownload('wax-activity.csv',['time','from','to','quantity','contract','memo','tracked_wallets','kind'],activityRows().map(r=>[r.ts,r.from,r.to,r.quantity,r.contract,r.memo,r.wallets.join('; '),r.kind||'transfer']));
+}
+function exportTokensCsv(){
+  csvDownload('wax-tokens.csv',['symbol','contract','total_amount','holders','wallets'],aggRows(aggWallets('all'),'').map(r=>[r.symbol,r.contract,r.amount,Object.keys(r.wallets).length,Object.entries(r.wallets).map(e=>e[0]+':'+e[1]).join('; ')]));
+}
+function exportNftsCsv(){
+  csvDownload('wax-nfts.csv',['collection','name','total_assets','holders','wallets'],nftRows(nftWallets('all'),'').map(r=>[r.id,r.name,r.count,Object.keys(r.wallets).length,Object.entries(r.wallets).map(e=>e[0]+':'+e[1]).join('; ')]));
+}
+function exportChangesCsv(){
+  const per=state.chgPeriod||'24h', rows=[];
+  for(const n of state.wallets){ const c=walletChange(n,per); if(c) rows.push([n,per,c.base,c.cur,c.delta,c.pct==null?'':c.pct.toFixed(2),new Date(c.ts*1000).toISOString()]); }
+  csvDownload('wax-changes-'+per+'.csv',['account','period','start_wax','now_wax','change_wax','change_pct','baseline_time'],rows);
+}
+
+/* price history + backup bookkeeping */
+function recordPx(p){ if(!Number.isFinite(p)) return; const t=Math.floor(Date.now()/1000), l=pxHist[pxHist.length-1]; if(l&&t-l[0]<900) return; pxHist.push([t,p]); if(pxHist.length>600) pxHist=pxHist.filter((_,i)=>i%2===0||i>pxHist.length-100); saveHistSoon(); }
+function pxAt(ts){ let v=null; for(const p of pxHist){ if(p[0]<=ts) v=p[1]; else break; } if(v==null&&pxHist.length) v=pxHist[0][1]; return v!=null?v:waxPrice; }
+const BKKEY='wax-backup-v1'; let bk={first:Date.now(),last:0,snooze:0};
+function loadBk(){ try{ Object.assign(bk,JSON.parse(localStorage.getItem(BKKEY)||'{}')); }catch(e){} if(!bk.first) bk.first=Date.now(); saveBk(); }
+function saveBk(){ try{ localStorage.setItem(BKKEY,JSON.stringify(bk)); }catch(e){} }
+function markBackup(){ bk.last=Date.now(); bk.snooze=0; saveBk(); renderBackupBanner(); }
+function renderBackupBanner(){
+  const el=$('backupBanner'); if(!el) return; const now=Date.now(), day=86400000;
+  const due=state.wallets.length>0&&now>bk.snooze&&(bk.last?now-bk.last>14*day:now-bk.first>2*day);
+  el.hidden=!due; if(due) $('backupText').textContent=bk.last?'Your last backup was '+Math.floor((now-bk.last)/day)+' days ago. Clearing browser data would erase wallets, folders and history.':'You have not backed up yet. Clearing browser data would erase wallets, folders and history.';
+}
+
+/* alerts */
+const ALKEY='wax-alerts-v1'; let al={drop:false,dropPct:10,refund:false,inbound:false,seen:{},log:[]};
+function loadAl(){ try{ const o=JSON.parse(localStorage.getItem(ALKEY)||'{}'); Object.assign(al,o); if(!al.seen||typeof al.seen!=='object') al.seen={}; if(!Array.isArray(al.log)) al.log=[]; }catch(e){} }
+function saveAl(){ try{ localStorage.setItem(ALKEY,JSON.stringify(al)); }catch(e){} }
+function alertOnce(key,title,body){
+  if(al.seen[key]) return; al.seen[key]=Date.now();
+  const ks=Object.keys(al.seen); if(ks.length>300) ks.sort((a,b)=>al.seen[a]-al.seen[b]).slice(0,100).forEach(k=>delete al.seen[k]);
+  al.log.unshift({t:Date.now(),title,body}); al.log=al.log.slice(0,30); saveAl();
+  try{ if(typeof Notification!=='undefined'&&Notification.permission==='granted') new Notification(title,{body,tag:key}); }catch(e){}
+  toast(title+': '+body); renderAlertLog();
+}
+function runAlerts(name){
+  const d=dataCache[name]; if(!d||!d.account||d.fromCache) return;
+  if(al.drop){ const c=walletChange(name,'24h'); if(c&&c.pct!=null&&c.delta<0&&c.pct<=-Math.abs(al.dropPct||10)) alertOnce('drop:'+name+':'+new Date().toISOString().slice(0,10),'Balance drop: '+name,c.pct.toFixed(1)+'% in 24h ('+formatNum(c.base,2)+' → '+formatNum(c.cur,2)+' WAX)'); }
+  if(al.refund){ const r=refundInfo(d.account); if(r&&r.ms!=null&&r.ms<=0) alertOnce('refund:'+name+':'+(d.account.refund_request.request_time||''),'Refund ready: '+name,formatNum(r.amount,4)+' WAX can be claimed'); }
+  if(al.inbound&&d.hasNewActivity&&d.newestIn) alertOnce('in:'+name+':'+d.newestIn,'New incoming transfer: '+name,'Check the Activity tab');
+}
+function renderAlertLog(){
+  const el=$('alertLog'); if(!el) return;
+  el.innerHTML=al.log.length?al.log.map(a=>'<div class="meta" style="padding:2px 0"><strong>'+esc(a.title)+'</strong> · '+esc(a.body)+' · '+esc(new Date(a.t).toLocaleString())+'</div>').join(''):'<div class="meta">No alerts yet.</div>';
+}
+
+/* portfolio chart (WAX or USD over the selected period) */
+function portfolioSeries(names,per){
+  let start=0; if(per==='visit') start=visitPrev?visitPrev/1000:0; else start=Date.now()/1000-({'24h':86400,'7d':604800,'30d':2592000}[per]||86400);
+  const arrs=names.map(n=>hist[n]).filter(a=>a&&a.length); if(!arrs.length) return [];
+  const ts=new Set(); arrs.forEach(a=>a.forEach(p=>{ if(p[0]>=start) ts.add(p[0]); })); ts.add(Math.floor(start)); 
+  const list=Array.from(ts).sort((a,b)=>a-b), first=Math.min(...arrs.map(a=>a[0][0]));
+  const out=[]; for(const t of list){ if(t<first&&out.length===0&&t!==list[list.length-1]&&t<first) continue; let sum=0; for(const a of arrs){ let v=a[0][1]; for(const p of a){ if(p[0]<=t) v=p[1]; else break; } sum+=v; } out.push([t,sum]); }
+  return out;
+}
+function renderPortfolio(){
+  const el=$('chgPortfolio'); if(!el) return; const unit=$('chgUnit')?$('chgUnit').value:'wax', per=state.chgPeriod||'24h', fm=state.chgFolder||'all';
+  const names=fm==='all'?state.wallets:fm==='none'?state.wallets.filter(n=>!walletFolders(n).length):state.wallets.filter(n=>walletFolders(n).some(f=>f.id===fm));
+  let pts=portfolioSeries(names,per);
+  if(unit==='usd'){ pts=pts.map(p=>[p[0],p[1]*(pxAt(p[0])||0)]); if(!pxHist.length&&waxPrice==null){ el.innerHTML='<div class="meta">USD needs the WAX price, which could not be loaded.</div>'; return; } }
+  if(pts.length<2){ el.innerHTML='<div class="meta">Not enough history for a portfolio chart yet.</div>'; return; }
+  const W=320,H=120,m=6, t0=pts[0][0], t1=pts[pts.length-1][0];
+  let lo=Math.min(...pts.map(p=>p[1])), hi=Math.max(...pts.map(p=>p[1])); if(hi===lo){ hi+=1; lo-=1; }
+  const X=t=>m+(t-t0)/Math.max(1,t1-t0)*(W-2*m), Y=v=>m+(hi-v)/(hi-lo)*(H-2*m);
+  const up=pts[pts.length-1][1]>=pts[0][1], col=up?'var(--accent)':'var(--danger)', f=v=>unit==='usd'?'$'+formatNum(v,2):formatNum(v,2)+' WAX';
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Portfolio value over time"><polyline points="'+pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/></svg><div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>Low '+f(lo)+'</span><span>Now '+f(pts[pts.length-1][1])+'</span><span>High '+f(hi)+'</span></div>';
+}
+
+/* shareable summary */
+function summaryRows(fm){
+  const names=fm==='all'?state.wallets:fm==='none'?state.wallets.filter(n=>!walletFolders(n).length):state.wallets.filter(n=>walletFolders(n).some(f=>f.id===fm));
+  return names.map(n=>{ const d=dataCache[n]; const s=d&&d.account?accountStats(d.account):null; return {n,label:state.labels[n]||'',s}; }).filter(r=>r.s);
+}
+function summaryTitle(fm){ return fm==='all'?'All wallets':fm==='none'?'Ungrouped wallets':((state.folders.find(f=>f.id===fm)||{}).name||'Folder'); }
+function buildSummaryHtml(fm){
+  const rows=summaryRows(fm), tot=rows.reduce((a,r)=>a+r.s.total,0), liq=rows.reduce((a,r)=>a+r.s.liquid,0), stk=rows.reduce((a,r)=>a+r.s.staked,0);
+  const when=new Date().toLocaleString(), usdT=waxPrice!=null?'$'+formatNum(tot*waxPrice,2):'';
+  return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WAX summary · '+esc(summaryTitle(fm))+'</title><style>:root{--bg:#f6f7f9;--fg:#15181d;--mut:#6a7380;--bd:#d9dde3;--ac:#0a7d5a}@media(prefers-color-scheme:dark){:root{--bg:#12151a;--fg:#e8ebef;--mut:#9aa4b2;--bd:#2a313b;--ac:#3ddc97}}body{margin:0;padding:20px max(16px,env(safe-area-inset-left));background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,sans-serif}main{max-width:720px;margin:auto}h1{font-size:20px;margin:0}.m{color:var(--mut);font-size:12px}.t{display:flex;flex-wrap:wrap;gap:16px;margin:14px 0}.t div{min-width:110px}.t b{display:block;font-size:18px;color:var(--ac)}.w{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}th:first-child,td:first-child{text-align:left}</style></head><body><main><h1>'+esc(summaryTitle(fm))+'</h1><div class="m">Read-only snapshot, generated '+esc(when)+' · '+rows.length+' wallets · public chain data</div><div class="t"><div>Total WAX<b>'+formatNum(tot,2)+'</b></div><div>Liquid<b>'+formatNum(liq,2)+'</b></div><div>Staked<b>'+formatNum(stk,2)+'</b></div>'+(usdT?'<div>Value<b>'+esc(usdT)+'</b></div>':'')+'</div><div class="w"><table><thead><tr><th>Account</th><th>Liquid</th><th>Staked</th><th>Total</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.n)+(r.label?' <span class="m">'+esc(r.label)+'</span>':'')+'</td><td>'+formatNum(r.s.liquid,2)+'</td><td>'+formatNum(r.s.staked,2)+'</td><td>'+formatNum(r.s.total,2)+'</td></tr>').join('')+'</tbody></table></div><p class="m">Static copy, it does not update. Balances were read from public WAX nodes.</p></main></body></html>';
+}
+function buildSummaryText(fm){
+  const rows=summaryRows(fm), tot=rows.reduce((a,r)=>a+r.s.total,0);
+  return summaryTitle(fm)+' · '+new Date().toLocaleString()+'\nTotal: '+formatNum(tot,2)+' WAX'+(waxPrice!=null?' (≈ $'+formatNum(tot*waxPrice,2)+')':'')+'\n'+rows.map(r=>r.n+(r.label?' ('+r.label+')':'')+': '+formatNum(r.s.total,2)+' WAX').join('\n');
+}
+function fillShareFolders(){
+  const sel=$('shareFolder'); if(!sel) return; const cur=sel.value||'all';
+  sel.innerHTML='<option value="all">All wallets</option><option value="none">Ungrouped</option>'+state.folders.map(f=>'<option value="'+esc(f.id)+'">📁 '+esc(f.name)+'</option>').join(''); sel.value=Array.from(sel.options).some(o=>o.value===cur)?cur:'all';
+}
+
+/* self-test */
+async function runSelfTest(){
+  const out=$('selfTestOut'), btn=$('selfTestBtn'); btn.disabled=true; out.innerHTML='<div class="meta">Running…</div>';
+  const A=encodeURIComponent;
+  const tests=[
+    ['RPC node (get_info)',()=>withFallback(getRpcList(),b=>fetchJSON(b+'/v1/chain/get_info',null,10000)),r=>r&&r.head_block_num?'block '+r.head_block_num:null],
+    ['Account lookup',()=>getAccount('eosio'),r=>r&&r.account_name?'ok':null],
+    ['Hyperion: token balances',()=>withFallback(getHyperionList(),b=>fetchJSON(b+'/v2/state/get_tokens?account=eosio.token',null,12000)),r=>r&&Array.isArray(r.tokens)?r.tokens.length+' tokens':null],
+    ['Hyperion: transfers',()=>withFallback(getHyperionList(),b=>fetchJSON(b+'/v2/history/get_actions?account=eosio.token&filter=*:transfer&limit=1&sort=desc',null,15000)),r=>r&&Array.isArray(r.actions)?r.actions.length+' rows':null],
+    ['Hyperion: NFT mints',()=>withFallback(getHyperionList(),b=>fetchJSON(b+'/v2/history/get_actions?account=atomicassets&filter=atomicassets:logmint&limit=1&sort=desc',null,15000)),r=>r&&Array.isArray(r.actions)?r.actions.length+' rows':null],
+    ['Hyperion: created accounts',()=>withFallback(getHyperionList(),b=>fetchJSON(b+'/v2/history/get_created_accounts?account=eosio&limit=1',null,15000)),r=>r&&(Array.isArray(r.accounts)||Array.isArray(r))?'ok':null],
+    ['Light API (keys)',()=>withFallback(getLightList(),b=>fetchJSON(b+'/api/account/wax/eosio',null,12000)),r=>r&&typeof r==='object'?'ok':null],
+    ['AtomicAssets',()=>fetchJSON(ATOMIC+'/atomicassets/v1/accounts/eosio',null,12000),r=>r&&r.success!==false?'ok':null],
+    ['WAX price',()=>fetchJSON('https://api.binance.com/api/v3/ticker/price?symbol=WAXPUSDT',null,8000),r=>r&&r.price?'$'+Number(r.price).toFixed(5):null],
+    ['Browser storage',async()=>{ localStorage.setItem('wax-selftest','1'); localStorage.removeItem('wax-selftest'); return true; },()=>'ok']
+  ];
+  const rows=[]; const draw=()=>{ out.innerHTML=rows.join(''); };
+  for(const [name,fn,chk] of tests){
+    const t0=Date.now();
+    try{ const r=await fn(); const note=chk(r); rows.push('<div class="meta" style="padding:3px 0">'+(note?'<span style="color:var(--accent)">✓</span> ':'<span style="color:var(--danger)">✗</span> ')+'<strong>'+esc(name)+'</strong> · '+esc(note||'unexpected response')+' · '+(Date.now()-t0)+' ms</div>'); }
+    catch(e){ rows.push('<div class="meta" style="padding:3px 0"><span style="color:var(--danger)">✗</span> <strong>'+esc(name)+'</strong> · '+esc((e&&e.message)||'failed')+'</div>'); }
+    draw();
+  }
+  const bad=rows.filter(r=>r.includes('✗')).length;
+  rows.push('<div class="meta" style="padding-top:6px"><strong>'+(bad?bad+' check'+(bad>1?'s':'')+' failed. Features that depend on them may be empty. Try again, or enable more nodes under Endpoints.':'All checks passed.')+'</strong></div>'); draw(); btn.disabled=false; renderNodeStatus();
+}
+
+function initExtras(){
+  loadBk(); loadAl(); renderBackupBanner(); fillShareFolders(); renderAlertLog();
+  const on=(id,ev,fn)=>{ const e=$(id); if(e) e.addEventListener(ev,fn); };
+  on('selfTestBtn','click',runSelfTest);
+  on('csvWalletsBtn','click',exportWalletsCsv); on('csvActivityBtn','click',exportActivityCsv); on('csvTokensBtn','click',exportTokensCsv); on('csvNftsBtn','click',exportNftsCsv); on('csvChangesBtn','click',exportChangesCsv);
+  on('backupNowBtn','click',()=>{ exportJson(); }); on('backupSnoozeBtn','click',()=>{ bk.snooze=Date.now()+7*86400000; saveBk(); renderBackupBanner(); });
+  on('chgUnit','change',renderPortfolio);
+  on('shareDownloadBtn','click',()=>{ const fm=$('shareFolder').value; if(!summaryRows(fm).length){ toast('No loaded wallets in that folder.'); return; } downloadText('wax-summary-'+summaryTitle(fm).replace(/[^\w]+/g,'-').toLowerCase()+'.html',buildSummaryHtml(fm),'text/html'); });
+  on('shareCopyBtn','click',()=>{ const txt=buildSummaryText($('shareFolder').value); const done=()=>toast('Summary copied.'); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,()=>{ downloadText('wax-summary.txt',txt); }); else downloadText('wax-summary.txt',txt); });
+  const bind=(id,key)=>{ const e=$(id); if(!e) return; e.checked=!!al[key]; e.addEventListener('change',async()=>{ al[key]=e.checked; saveAl(); if(e.checked&&typeof Notification!=='undefined'&&Notification.permission==='default'){ try{ await Notification.requestPermission(); }catch(x){} } }); };
+  bind('alDropChk','drop'); bind('alRefundChk','refund'); bind('alInboundChk','inbound');
+  const dp=$('alDropPct'); if(dp){ dp.value=al.dropPct; dp.addEventListener('change',()=>{ const v=Number(dp.value); al.dropPct=v>0&&v<=100?v:10; dp.value=al.dropPct; saveAl(); }); }
+  on('alClearBtn','click',()=>{ al.log=[]; saveAl(); renderAlertLog(); });
+}
+
+/* ---- quality of life ---- */
+const UIKEY='wax-ui-v1'; let ui={density:'comfortable'};
+function loadUi(){ try{ Object.assign(ui,JSON.parse(localStorage.getItem(UIKEY)||'{}')); }catch(e){} applyDensity(); }
+function saveUi(){ try{ localStorage.setItem(UIKEY,JSON.stringify(ui)); }catch(e){} }
+function applyDensity(){ document.body.classList.toggle('dense',ui.density==='compact'); const s=$('densitySelect'); if(s) s.value=ui.density; }
+function setDensity(v){ ui.density=v==='compact'?'compact':'comfortable'; saveUi(); applyDensity(); }
+
+function friendlyError(msg){
+  const m=String(msg||'').toLowerCase();
+  if(/account not found|unknown account|unknown key/.test(m)) return 'This account does not exist on WAX. Check the spelling, then remove it or retry.';
+  if(/429|too many|rate/.test(m)) return 'The nodes are limiting requests right now. Wait a minute and retry.';
+  if(/abort|timeout|timed out/.test(m)) return 'The nodes were too slow to answer. Retry, or enable more nodes under Settings → Endpoints.';
+  if(/failed to fetch|networkerror|load failed|network/.test(m)) return 'Could not reach any WAX node. Check your connection, then retry. Saved data is shown where available.';
+  if(/\b5\d\d\b/.test(m)) return 'A node had a problem and the others did not answer. Retry in a moment.';
+  if(/all endpoints failed/.test(m)) return 'None of the enabled nodes answered. Run the self-test in Settings to see which ones work.';
+  return String(msg||'Something went wrong. Retry.');
+}
+function relAgo(ts){ if(!ts) return '—'; const d=Date.now()-ts; return d<7*86400000?relTime(ts):dayStr(ts); }
+function actTime(ms){ const d=Date.now()-ms; if(d>=0&&d<86400000) return relTime(ms); return new Date(ms).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }
+
+/* in-page confirmation (replaces native confirm) */
+let confirmFn=null;
+function confirmBox(title,msg,okLabel,fn,safe){
+  const bd=$('confirmBackdrop'); if(!bd){ if(window.confirm(title+'\n'+msg)) fn(); return; }
+  $('confirmTitle').textContent=title; $('confirmMsg').textContent=msg; const ok=$('confirmOk'); ok.textContent=okLabel||'Confirm'; ok.className=safe?'':'danger'; confirmFn=fn; bd.classList.add('open'); setTimeout(()=>ok.focus(),30);
+}
+function closeConfirm(run){ const bd=$('confirmBackdrop'); if(bd) bd.classList.remove('open'); const f=confirmFn; confirmFn=null; if(run&&f) f(); }
+
+/* pull to refresh */
+function initPull(){
+  let y0=null, pulling=false, ready=false; const ind=$('pullInd'); if(!ind) return;
+  const active=()=>document.getElementById('panel-main')&&document.getElementById('panel-main').classList.contains('active')&&window.scrollY<=0;
+  document.addEventListener('touchstart',e=>{ if(e.touches.length===1&&active()&&!document.querySelector('.modal-backdrop.open,.cmd-backdrop.open')){ y0=e.touches[0].clientY; } else y0=null; pulling=false; ready=false; },{passive:true});
+  document.addEventListener('touchmove',e=>{ if(y0==null) return; const dy=e.touches[0].clientY-y0; if(dy>12&&window.scrollY<=0){ pulling=true; ready=dy>90; ind.style.transform='translate(-50%,'+Math.min(60,dy/2)+'px)'; ind.style.opacity=Math.min(1,dy/90); ind.textContent=ready?'Release to refresh':'Pull to refresh'; } else if(dy<0){ y0=null; ind.style.opacity=0; } },{passive:true});
+  document.addEventListener('touchend',()=>{ if(pulling&&ready){ ind.textContent='Refreshing…'; buzz(20); const stale=state.wallets.some(n=>{ const d=dataCache[n]; return !d||!d.account||isStale(d)||d.error||d.fromCache; }); (stale?refreshStale():refreshAll()).finally(()=>{ ind.style.opacity=0; }); setTimeout(()=>{ ind.style.opacity=0; ind.style.transform='translate(-50%,0)'; },900); } else { ind.style.opacity=0; ind.style.transform='translate(-50%,0)'; } y0=null; pulling=false; ready=false; },{passive:true});
+}
+function staleCount(){ return state.wallets.filter(n=>{ const d=dataCache[n]; return !d||!d.account||isStale(d)||d.error||d.fromCache; }).length; }
+function updateStaleBtn(){ const b=$('refreshStaleBtn'); if(!b) return; const n=staleCount(); b.textContent=n?'Refresh stale ('+n+')':'Refresh stale'; b.disabled=!n&&state.wallets.length>0&&false; }
+
+/* bulk extras */
+function selNames(){ return Object.keys(selected).filter(k=>selected[k]&&state.wallets.includes(k)); }
+function initBulkExtras(){
+  const on=(id,fn)=>{ const e=$(id); if(e) e.addEventListener('click',fn); };
+  on('selectShownBtn',()=>{ const l=orderedWallets(); l.forEach(n=>selected[n]=true); render(); toast('Selected '+l.length+' wallet'+(l.length===1?'':'s')+'.'); });
+  on('bulkSelectAllBtn',()=>{ orderedWallets().forEach(n=>selected[n]=true); render(); });
+  on('bulkRefreshBtn',async()=>{ const l=selNames(); if(!l.length) return; await runPool(l,6,n=>loadInto(n)); lastRefreshAt=Date.now(); render(); toast('Refreshed '+l.length+' wallet'+(l.length===1?'':'s')+'.'); });
+  on('bulkUnpinBtn',()=>{ selNames().forEach(n=>{ delete state.pins[n]; }); saveState(); render(); });
+  on('bulkReviewBtn',()=>{ const l=selNames(); const t=Date.now(); l.forEach(n=>{ state.reviewed[n]=t; }); saveState(); render(); toast('Marked '+l.length+' as reviewed.'); });
+  on('bulkCopyBtn',()=>{ const txt=selNames().join('\n'); if(!txt) return; const done=()=>toast('Copied '+selNames().length+' names.'); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,()=>downloadText('wax-selected.txt',txt)); else downloadText('wax-selected.txt',txt); });
+}
+
+/* storage meter */
+function storageInfo(){
+  const rows=[]; let total=0;
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!/^wax-/.test(k)) continue; const sz=(k.length+(localStorage.getItem(k)||'').length)*2; rows.push({k,sz}); total+=sz; } }catch(e){}
+  rows.sort((a,b)=>b.sz-a.sz); return {rows,total};
+}
+const STORE_LABELS={'wax-tracker-v8':'Wallets and settings','wax-tracker-cache-v1':'Balance cache','wax-keycache-v1':'Key lookups','wax-childcache-v1':'Child lists','wax-xfer-v1':'Older transfers','wax-hist-v1':'Balance and price history','wax-alerts-v1':'Alerts','wax-backup-v1':'Backup reminder','wax-ui-v1':'Interface preferences'};
+function kb(n){ return n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB'; }
+function renderStorage(){
+  const el=$('storageOut'); if(!el) return; const {rows,total}=storageInfo(), quota=5*1024*1024, pc=Math.min(100,Math.round(total/quota*100));
+  el.innerHTML='<div class="meta" style="margin:4px 0">'+kb(total)+' used of roughly 5 MB browser storage ('+pc+'%)</div><div class="bar-track"><div class="bar-fill" style="width:'+pc+'%;background:'+(pc>=85?'var(--danger)':pc>=65?'var(--warning)':'var(--accent)')+'"></div></div>'+
+    '<div style="margin-top:6px">'+rows.map(r=>'<div class="meta" style="display:flex;justify-content:space-between;gap:8px;padding:2px 0"><span>'+esc(STORE_LABELS[r.k]||r.k)+'</span><span>'+kb(r.sz)+'</span></div>').join('')+'</div>'+
+    (pc>=80?'<div class="warn-line" style="margin-top:6px">Storage is nearly full. Use Trim caches to free space, or saves may start failing.</div>':'');
+}
+function trimCaches(){
+  keyCache={}; try{ saveKeyCache(); }catch(e){} childCache={}; try{ saveChildCache(); }catch(e){}
+  try{ for(const k of Object.keys(xferStore)) delete xferStore[k]; saveXferStore(); }catch(e){}
+  try{ localStorage.removeItem('wax-tracker-cache-v1'); }catch(e){}
+  try{ updateCacheInfo(); }catch(e){} renderStorage(); toast('Caches cleared. Wallets, folders and history are untouched.');
+}
+function initStorage(){
+  const on=(id,fn)=>{ const e=$(id); if(e) e.addEventListener('click',fn); };
+  on('trimCachesBtn',()=>confirmBox('Trim caches?','This clears saved key lookups, child lists, older transfers and the balance cache. Your wallets, folders, labels, notes and balance history are kept. Data reloads on the next refresh.','Trim caches',trimCaches,true));
+  on('clearHistBtn',()=>confirmBox('Erase balance history?','This permanently deletes the recorded balance and price history used by Changes and the portfolio chart. Wallets and settings are kept. Export a backup first if you may want it.','Erase history',()=>{ hist={}; pxHist=[]; saveHist(); renderStorage(); renderChanges(); render(); toast('Balance history erased.'); }));
+  on('storageRefreshBtn',renderStorage);
+  const ds=$('densitySelect'); if(ds) ds.addEventListener('change',e=>setDensity(e.target.value));
+  const cb=$('confirmBackdrop'); if(cb){ $('confirmOk').addEventListener('click',()=>closeConfirm(true)); $('confirmCancel').addEventListener('click',()=>closeConfirm(false)); cb.addEventListener('click',e=>{ if(e.target===cb) closeConfirm(false); }); document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&cb.classList.contains('open')) closeConfirm(false); }); }
+}
+function initQol(){
+  loadUi(); initPull(); initBulkExtras(); initStorage(); renderStorage(); updateStaleBtn();
+  setInterval(()=>{ if(lastRefreshAt&&$('lastRefresh')) $('lastRefresh').textContent='Updated '+relTime(lastRefreshAt); updateStaleBtn(); },30000);
+}
+
+/* ---- attention strip, swipe, haptics, keyboard, accessibility ---- */
+function buzz(ms){ try{ if(ui.haptics!==false&&navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} }
+function attentionCounts(){
+  const c={ready:0,novote:0,high:0,crit:0,stale:0,act:0,fall:0};
+  for(const n of scopeWallets()){
+    const d=dataCache[n];
+    if(!d||d.error||!d.account||isStale(d)||d.fromCache){ c.stale++; if(!d||!d.account) continue; }
+    const r=refundInfo(d.account); if(r&&r.ms!=null&&r.ms<=0) c.ready++;
+    if(voteInfo(d.account).notVoting) c.novote++;
+    const w=walletResource(n); if(w){ const m=Math.max(w.cpu,w.net,w.ram); if(m>=90) c.crit++; else if(m>=70) c.high++; }
+    if(d.hasNewActivity) c.act++;
+    const ch=walletChange(n,'24h'); if(ch&&ch.pct!=null&&ch.pct<=-10) c.fall++;
+  }
+  return c;
+}
+function renderAttention(){
+  const el=$('attentionStrip'); if(!el) return;
+  if(!state.wallets.length){ el.innerHTML=''; el.hidden=true; return; }
+  const c=attentionCounts(), cur=state.quickFilter||'all', P=(n,w)=>n+' '+w+(n===1?'':'s');
+  const chips=[
+    [c.crit,'crit','alerts',P(c.crit,'wallet')+' at critical resources','Resources 90% or more'],
+    [c.high,'warn','alerts',P(c.high,'wallet')+' with high resources','Resources 70% or more'],
+    [c.ready,'ok','refundready',c.ready+' refund'+(c.ready===1?'':'s')+' ready','Unstaking finished, ready to claim'],
+    [c.novote,'warn','novote',c.novote+' not voting','Staked but not voting'],
+    [c.act,'info','activity',c.act+' with new activity','New incoming transfers'],
+    [c.stale,'warn','stale',c.stale+' stale or failed','Old, cached or failed data'],
+    [c.fall,'crit',null,c.fall+' down 10%+ today','Dropped 10% or more in 24 hours (see Changes)']
+  ].filter(x=>x[0]>0);
+  el.hidden=false;
+  if(!chips.length){ el.innerHTML='<span class="att-ok" role="status">✓ Nothing needs attention</span>'; return; }
+  el.innerHTML='<span class="att-title">Needs attention</span>'+chips.map(x=>'<button type="button" class="att-chip '+x[1]+((x[2]&&cur===x[2])?' on':'')+'" '+(x[2]?'data-att="'+x[2]+'" aria-pressed="'+(cur===x[2])+'"':'data-att-chg="1"')+' title="'+esc(x[4])+'">'+esc(x[3])+'</button>').join('');
+}
+function initAttention(){
+  const el=$('attentionStrip'); if(!el) return;
+  el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+    if(b.hasAttribute('data-att-chg')){ activateTab('snapshots'); const s=$('chgSort'); if(s){ s.value='loss'; s.dispatchEvent(new Event('change')); } const p=$('chgPeriod'); if(p){ p.value='24h'; p.dispatchEvent(new Event('change')); } return; }
+    const v=b.getAttribute('data-att'), q=$('quickFilter'); if(!q) return; q.value=(q.value===v)?'all':v; q.dispatchEvent(new Event('change')); });
+}
+
+/* swipe actions on wallet cards */
+function cardName(card){ const i=card&&card.querySelector('[data-select]'); return i?i.getAttribute('data-select'):null; }
+function initSwipe(){
+  const host=$('wallets'); if(!host) return; let st=null;
+  host.addEventListener('touchstart',e=>{
+    if(ui.swipe===false||e.touches.length!==1){ st=null; return; }
+    const card=e.target.closest('.wallet-card,.compact-row'); if(!card||e.target.closest('button,input,select,textarea,a,label,.token-list,.nft-list')){ st=null; return; }
+    st={card,x:e.touches[0].clientX,y:e.touches[0].clientY,lock:false,dx:0};
+  },{passive:true});
+  host.addEventListener('touchmove',e=>{
+    if(!st) return; const dx=e.touches[0].clientX-st.x, dy=e.touches[0].clientY-st.y;
+    if(!st.lock){ if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){ st=null; return; } if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)*1.5) st.lock=true; else return; }
+    st.dx=dx; const c=st.card; c.classList.add('swiping'); c.style.transform='translateX('+Math.max(-120,Math.min(120,dx*0.6))+'px)';
+    const nm=cardName(c); c.setAttribute('data-swipe',dx>0?(state.pins[nm]?'Unpin':'Pin'):'Refresh'); c.classList.toggle('swipe-ready',Math.abs(dx)>=90);
+  },{passive:true});
+  host.addEventListener('touchend',()=>{
+    if(!st) return; const c=st.card, dx=st.dx, lock=st.lock; st=null; if(!lock) return;
+    const nm=cardName(c); c.style.transform=''; c.classList.remove('swiping','swipe-ready'); c.removeAttribute('data-swipe');
+    if(Math.abs(dx)<90||!nm) return; buzz(20);
+    if(dx>0){ if(state.pins[nm]) delete state.pins[nm]; else state.pins[nm]=true; saveState(); render(); toast((state.pins[nm]?'Pinned ':'Unpinned ')+nm+'.'); }
+    else { toast('Refreshing '+nm+'…'); loadInto(nm).then(()=>{ lastRefreshAt=Date.now(); render(); }); }
+  },{passive:true});
+  host.addEventListener('touchcancel',()=>{ if(st){ st.card.style.transform=''; st.card.classList.remove('swiping','swipe-ready'); st=null; } },{passive:true});
+}
+
+/* keyboard cursor over wallet cards */
+let kbName=null;
+function kbCards(){ return Array.from(document.querySelectorAll('#wallets .wallet-card,#wallets .compact-row')); }
+function kbApply(scroll){
+  document.querySelectorAll('.kb-focus').forEach(x=>x.classList.remove('kb-focus'));
+  if(!kbName) return; const c=kbCards().find(x=>cardName(x)===kbName); if(!c){ return; }
+  c.classList.add('kb-focus'); c.setAttribute('tabindex','-1'); if(scroll){ c.scrollIntoView({block:'nearest',behavior:'smooth'}); try{ c.focus({preventScroll:true}); }catch(e){} }
+}
+function kbMove(dir){
+  const cards=kbCards(); if(!cards.length) return; let i=cards.findIndex(x=>cardName(x)===kbName); i=i<0?(dir>0?0:cards.length-1):Math.max(0,Math.min(cards.length-1,i+dir)); kbName=cardName(cards[i]); kbApply(true);
+}
+function initKeys(){
+  document.addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    const t=e.target, tag=((t&&t.tagName)||'').toLowerCase(); if(tag==='input'||tag==='textarea'||tag==='select'||(t&&t.isContentEditable)) return;
+    if(document.querySelector('.modal-backdrop.open,.cmd-backdrop.open')) return;
+    const main=$('panel-main')&&$('panel-main').classList.contains('active'), k=e.key;
+    if(k==='?'){ e.preventDefault(); $('guideModal').classList.add('open'); return; }
+    if(/^[1-9]$/.test(k)){ const tabs=document.querySelectorAll('.tabs .tab'); const tb=tabs[Number(k)-1]; if(tb){ e.preventDefault(); activateTab(tb.getAttribute('data-tab')); } return; }
+    if(!main) return;
+    if(k==='j'||k==='ArrowDown'&&t&&t.classList&&t.classList.contains('kb-focus')){ e.preventDefault(); kbMove(1); return; }
+    if(k==='k'||k==='ArrowUp'&&t&&t.classList&&t.classList.contains('kb-focus')){ e.preventDefault(); kbMove(-1); return; }
+    if(!kbName||!state.wallets.includes(kbName)) return;
+    if(k==='p'){ e.preventDefault(); if(state.pins[kbName]) delete state.pins[kbName]; else state.pins[kbName]=true; saveState(); render(); toast((state.pins[kbName]?'Pinned ':'Unpinned ')+kbName+'.'); }
+    else if(k==='x'){ e.preventDefault(); selected[kbName]=!selected[kbName]; if(!selected[kbName]) delete selected[kbName]; render(); }
+    else if(k==='o'||(k==='Enter'&&t&&t.classList&&t.classList.contains('kb-focus'))){ e.preventDefault(); state.collapsed[kbName]=!state.collapsed[kbName]; saveState(); render(); }
+    else if(k==='f'){ e.preventDefault(); const n=kbName; toast('Refreshing '+n+'…'); loadInto(n).then(()=>{ lastRefreshAt=Date.now(); render(); }); }
+    else if(k==='Escape'){ kbName=null; kbApply(false); }
+  });
+}
+
+/* accessibility */
+function a11yTabs(name){
+  document.querySelectorAll('.tabs .tab').forEach(t=>{ const on=t.getAttribute('data-tab')===name; t.setAttribute('aria-selected',on?'true':'false'); t.tabIndex=on?0:-1; });
+  document.querySelectorAll('#mobileNav button').forEach(b=>{ if(b.getAttribute('data-tab')===name) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+}
+function a11yPass(){
+  document.querySelectorAll('input[data-select]').forEach(i=>{ if(!i.hasAttribute('aria-label')) i.setAttribute('aria-label','Select '+i.getAttribute('data-select')); });
+  document.querySelectorAll('#wallets .wallet-card,#wallets .compact-row').forEach(c=>{ const n=cardName(c); if(n){ c.setAttribute('role','group'); c.setAttribute('aria-label','Wallet '+n); } });
+  document.querySelectorAll('[data-refresh]').forEach(b=>{ if(!b.hasAttribute('aria-label')) b.setAttribute('aria-label',(b.textContent.trim()||'Refresh')+' '+b.getAttribute('data-refresh')); });
+  document.querySelectorAll('[data-remove]').forEach(b=>{ if(!b.hasAttribute('aria-label')) b.setAttribute('aria-label','Remove '+b.getAttribute('data-remove')); });
+  document.querySelectorAll('.bar-track').forEach(b=>{ if(b.getAttribute('role')) return; const f=b.querySelector('.bar-fill'); const w=f&&parseFloat(f.style.width); if(w!=null&&!isNaN(w)){ b.setAttribute('role','progressbar'); b.setAttribute('aria-valuemin','0'); b.setAttribute('aria-valuemax','100'); b.setAttribute('aria-valuenow',String(Math.round(w))); const l=b.previousElementSibling; b.setAttribute('aria-label',(l&&l.textContent.trim())||'Usage'); } });
+  kbApply(false);
+}
+function initA11y(){
+  const tl=document.querySelector('.tabs'); if(tl){ tl.setAttribute('role','tablist'); tl.setAttribute('aria-label','Sections'); document.querySelectorAll('.tabs .tab').forEach(t=>t.setAttribute('role','tab')); }
+  document.querySelectorAll('.tab-panel').forEach(p=>p.setAttribute('role','tabpanel'));
+  const ts=$('toast'); if(ts){ ts.setAttribute('role','status'); ts.setAttribute('aria-live','polite'); }
+  const eb=$('errorBox'); if(eb) eb.setAttribute('role','alert');
+  const ns=$('nodeStatus'); if(ns) ns.setAttribute('aria-live','off');
+  document.querySelectorAll('.modal-backdrop .modal').forEach(m=>{ m.setAttribute('role',m.getAttribute('role')||'dialog'); m.setAttribute('aria-modal','true'); const h=m.querySelector('h3'); if(h&&!m.hasAttribute('aria-label')) m.setAttribute('aria-label',h.textContent); });
+  a11yTabs((document.querySelector('.tabs .tab.active')||{getAttribute:()=>'main'}).getAttribute('data-tab'));
+  /* focus handling for dialogs: move focus in, trap Tab, restore on close */
+  const opener=new Map();
+  const obs=new MutationObserver(ms=>{ for(const m of ms){ const el=m.target; if(!(el.classList.contains('modal-backdrop')||el.classList.contains('cmd-backdrop'))) continue; const open=el.classList.contains('open'), was=opener.has(el);
+    if(open&&!was){ opener.set(el,document.activeElement); const f=el.querySelector('textarea,input:not([type=hidden]),select,button'); if(f) setTimeout(()=>{ try{ f.focus(); }catch(e){} },40); }
+    else if(!open&&was){ const o=opener.get(el); opener.delete(el); if(o&&o.focus&&document.contains(o)) try{ o.focus({preventScroll:true}); }catch(e){} } } });
+  document.querySelectorAll('.modal-backdrop,.cmd-backdrop').forEach(b=>obs.observe(b,{attributes:true,attributeFilter:['class']}));
+  document.addEventListener('keydown',e=>{ if(e.key!=='Tab') return; const el=document.querySelector('.modal-backdrop.open,.cmd-backdrop.open'); if(!el) return; const f=Array.from(el.querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')).filter(x=>!x.disabled&&x.offsetParent!==null); if(!f.length) return; const first=f[0], last=f[f.length-1]; if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); } else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); } else if(!el.contains(document.activeElement)){ e.preventDefault(); first.focus(); } });
+  /* arrow keys move between tabs */
+  if(tl) tl.addEventListener('keydown',e=>{ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return; const tabs=Array.from(tl.querySelectorAll('.tab')); let i=tabs.indexOf(document.activeElement); if(i<0) return; i=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length; e.preventDefault(); tabs[i].focus(); activateTab(tabs[i].getAttribute('data-tab')); });
+  const sw=$('swipeChk'); if(sw){ sw.checked=ui.swipe!==false; sw.addEventListener('change',()=>{ ui.swipe=sw.checked; saveUi(); document.body.classList.toggle('swipe-on',ui.swipe!==false); }); }
+  const hp=$('hapticChk'); if(hp){ hp.checked=ui.haptics!==false; hp.addEventListener('change',()=>{ ui.haptics=hp.checked; saveUi(); if(hp.checked) buzz(15); }); }
+  document.body.classList.toggle('swipe-on',ui.swipe!==false);
+}
+function initA11yAll(){ initAttention(); initSwipe(); initKeys(); initA11y(); renderAttention(); a11yPass(); }
+
+/* ---- offline ---- */
+function updateOnline(){ const p=$('offlinePill'); if(p) p.hidden=navigator.onLine!==false; }
+function initOffline(){
+  updateOnline(); window.addEventListener('online',()=>{ updateOnline(); toast('Back online.'); }); window.addEventListener('offline',updateOnline);
+  try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 
 
@@ -2871,7 +3380,7 @@ function renderCompare(){
   if(nameA===nameB){ box.innerHTML='<div class="empty">Choose two different wallets.</div>'; return; }
   const dA=dataCache[nameA], dB=dataCache[nameB];
   function side(name, d){
-    if(!d||!d.account) return '<div class="compare-card"><h4>'+name+'</h4><div class="empty">'+(d&&d.error?d.error:'No data — refresh first')+'</div></div>';
+    if(!d||!d.account) return '<div class="compare-card"><h4>'+name+'</h4><div class="empty">'+(d&&d.error?esc(friendlyError(d.error)):'No data — refresh first')+'</div></div>';
     const s=accountStats(d.account);
     const cpu=pct(d.account.cpu_limit&&d.account.cpu_limit.used,d.account.cpu_limit&&d.account.cpu_limit.max);
     const net=pct(d.account.net_limit&&d.account.net_limit.used,d.account.net_limit&&d.account.net_limit.max);
@@ -2987,7 +3496,7 @@ function takeSnapshot(){
 
 async function loadInto(name){
   const prev=dataCache[name];
-  try{ dataCache[name]=await loadWallet(name); attachXfer(name); recordHist(name); saveCacheSoon(); return true; }
+  try{ dataCache[name]=await loadWallet(name); attachXfer(name); recordHist(name); try{ runAlerts(name); }catch(e){} saveCacheSoon(); return true; }
   catch(e){
     const msg=(e&&e.message)||String(e);
     if(prev&&prev.account&&!(e&&e.definitive)) dataCache[name]=Object.assign({},prev,{fromCache:true,staleError:msg});
@@ -3001,10 +3510,11 @@ async function refreshOne(name){
   render();
   const ok=await loadInto(name);
   if(ok) lastRefreshAt=Date.now();
-  else showError('Could not load '+name+': '+((dataCache[name]&&(dataCache[name].error||dataCache[name].staleError))||'error'));
+  else showError('Could not load '+name+': '+friendlyError((dataCache[name]&&(dataCache[name].error||dataCache[name].staleError))||'error'));
   render();
 }
 async function refreshAll(){
+  if(navigator.onLine===false){ showError('You are offline. Showing saved data; refresh when you are back online.'); return; }
   showError('');
   state.wallets.forEach(n=>{ if(!dataCache[n]) dataCache[n]=null; if(state.defaultCollapsed&&state.collapsed[n]===undefined) state.collapsed[n]=true; });
   render();
@@ -3023,6 +3533,7 @@ async function refreshAll(){
   lastRefreshAt=Date.now(); saveState(); render(); if(state.autoSnap) try{takeSnapshot();}catch(e){}
 }
 async function refreshStale(){
+  if(navigator.onLine===false){ showError('You are offline. Showing saved data; refresh when you are back online.'); return; }
   const staleNames=state.wallets.filter(n=>{ const d=dataCache[n]; return !d||!d.account||isStale(d)||d.error||d.fromCache; });
   if(!staleNames.length){ showError('No stale wallets.'); return; }
   showError('');
@@ -3087,8 +3598,8 @@ function exportCsv(){
 }
 function exportJson(){
   const st=JSON.parse(JSON.stringify(state)); delete st.sessionBase;
-  const blob=new Blob([JSON.stringify({version:9,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache},null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-tracker-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  const blob=new Blob([JSON.stringify({version:9,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist}},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-tracker-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); try{ markBackup(); }catch(e){}
 }
 function parseImport(text){
   const lines=String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean); const names=[]; const labelsMap={};
@@ -3114,6 +3625,8 @@ function activateTab(name){
   if(name==='health') renderHealth();
   if(name==='compare') renderCompare();
   if(name==='snapshots'){ renderSnaps(); renderChanges(); }
+  if(name==='settings'){ try{ renderStorage(); }catch(e){} }
+  try{ a11yTabs(name); }catch(e){}
   if(name==='children') renderChildren();
   if(name==='activity') renderActivity();
   if(name==='nfts') renderNftAgg();
@@ -3271,15 +3784,15 @@ function wireListClicks(){
     const t=e.target.closest('button'); if(!t) return;
     const g=a=>t.getAttribute(a);
     if(g('data-add-child')){ const n=g('data-add-child'); if(NAME_RE.test(n)&&!state.wallets.includes(n)){ addNames([n]); toast('Tracking '+n+'.'); setTimeout(()=>{ renderChildren(); renderKeys(); },50); } }
-    else if(g('data-add-all-children')){ const p=g('data-add-all-children'); const c=childCache[p]; if(c){ const names=c.list.map(x=>x.name).filter(n=>!state.wallets.includes(n)); if(names.length>50&&!confirm('Track '+names.length+' accounts?')) return; addNames(names); setTimeout(renderChildren,50); } }
+    else if(g('data-add-all-children')){ const p=g('data-add-all-children'); const c=childCache[p]; if(c){ const names=c.list.map(x=>x.name).filter(n=>!state.wallets.includes(n)); const go=()=>{ addNames(names); setTimeout(renderChildren,50); }; if(names.length>50) confirmBox('Track '+names.length+' accounts?','Each one is loaded from the network, which can take a while.','Track them',go,true); else go(); } }
     else if(g('data-resync-children')){ const p=g('data-resync-children'); t.disabled=true; await resyncChildren(p); renderChildren(); }
     else if(g('data-find-key')){ t.disabled=true; await lookupKey(g('data-find-key')); renderKeys(); }
-    else if(g('data-track-all')){ const c=keyCache[g('data-track-all')]; if(c){ const names=c.names.filter(n=>!state.wallets.includes(n)); if(names.length>50&&!confirm('Track '+names.length+' accounts?')) return; addNames(names); setTimeout(renderKeys,50); } }
+    else if(g('data-track-all')){ const c=keyCache[g('data-track-all')]; if(c){ const names=c.names.filter(n=>!state.wallets.includes(n)); const go=()=>{ addNames(names); setTimeout(renderKeys,50); }; if(names.length>50) confirmBox('Track '+names.length+' accounts?','Each one is loaded from the network, which can take a while.','Track them',go,true); else go(); } }
   };
   if($('childList')) $('childList').addEventListener('click',handler);
   if($('keysList')) $('keysList').addEventListener('click',handler);
-  if($('clearKeyCacheBtn')) $('clearKeyCacheBtn').addEventListener('click',()=>{ if(!confirm('Clear all saved key lookups?')) return; keyCache={}; saveKeyCache(); updateCacheInfo(); renderKeys(); });
-  if($('clearChildCacheBtn')) $('clearChildCacheBtn').addEventListener('click',()=>{ if(!confirm('Clear all saved child lists?')) return; childCache={}; saveChildCache(); updateCacheInfo(); renderChildren(); });
+  if($('clearKeyCacheBtn')) $('clearKeyCacheBtn').addEventListener('click',()=>{ confirmBox('Clear key lookups?','Saved shared-key results are deleted and can be looked up again later.','Clear',()=>{ keyCache={}; saveKeyCache(); updateCacheInfo(); renderKeys(); },true); });
+  if($('clearChildCacheBtn')) $('clearChildCacheBtn').addEventListener('click',()=>{ confirmBox('Clear child lists?','Saved child-account lists are deleted and can be scanned again later.','Clear',()=>{ childCache={}; saveChildCache(); updateCacheInfo(); renderChildren(); },true); });
 }
 function updateCacheInfo(){
   const el=$('cacheInfo'); if(!el) return;
@@ -3417,12 +3930,12 @@ function renderActivity(){
     if(r.kind==='mint'){
       html+='<div class="tx-row"><div style="min-width:0;flex:1 1 auto"><div><span class="dir-in">MINT</span> <b>'+esc(r.name||'NFT')+'</b>'+(r.collection?' <span class="src-badge">'+esc(r.collection)+'</span>':'')+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
         '<div class="meta" style="white-space:normal;word-break:break-word">'+mine+(r.from&&r.from!==r.wallets[0]?' ← '+esc(r.from):'')+(r.template?' · template #'+esc(r.template):'')+(r.assetId?' · asset #'+esc(r.assetId):'')+'</div></div>'+
-        '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(new Date(r.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))+'</span></div>';
+        '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(actTime(r.time))+'</span></div>';
       continue;
     }
     html+='<div class="tx-row"><div style="min-width:0;flex:1 1 auto"><div>'+label+' <b>'+esc(r.quantity)+'</b>'+(r.contract&&r.contract!=='eosio.token'?' <span class="src-badge">'+esc(r.contract)+'</span>':'')+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
       '<div class="meta" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(r.internal?'':mine+' ↔ ')+other+(r.memo?' · '+esc(r.memo):'')+'</div></div>'+
-      '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(new Date(r.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))+'</span></div>';
+      '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(actTime(r.time))+'</span></div>';
   }
   const pending=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!(dataCache[n].xferDone&&dataCache[n].mintDone)).length;
   if(rows.length>actLimit) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px">Load more ('+(rows.length-actLimit)+' already loaded)</button>';
@@ -3464,6 +3977,7 @@ $('chgSort').addEventListener('change',e=>{ state.chgSort=e.target.value; saveSt
 if($('keysSort')){ $('keysSort').value=state.keysSort||'wallet'; $('keysSort').addEventListener('change',e=>{ state.keysSort=e.target.value; saveState(); renderKeys(); }); }
 if($('keysSearch')) $('keysSearch').addEventListener('input',renderKeys);
 if($('nodeStatus')){ const go=()=>{ activateTab('settings'); document.querySelectorAll('#panel-settings details').forEach(d=>{ if(d.querySelector('summary')&&/Endpoints/.test(d.querySelector('summary').textContent)){ d.open=true; d.scrollIntoView({block:'start'}); } }); }; $('nodeStatus').addEventListener('click',go); $('nodeStatus').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); }); setInterval(renderNodeStatus,3000); renderNodeStatus(); }
+initExtras(); initQol(); initA11yAll(); initOffline(); if($('shareFolder')){ $('shareFolder').addEventListener('focus',fillShareFolders); $('shareFolder').addEventListener('mousedown',fillShareFolders); }
 $('sortSelect').value=sortMode;
 if($('sortDirBtn')){ $('sortDirBtn').classList.toggle('active',!!state.sortRev); $('sortDirBtn').addEventListener('click',()=>{ state.sortRev=!state.sortRev; $('sortDirBtn').classList.toggle('active',state.sortRev); saveState(); render(); }); }
 $('sortSelect').addEventListener('change',e=>{ sortMode=e.target.value; state.sortMode=sortMode; saveState(); render(); });
@@ -3481,11 +3995,11 @@ $('exportCsvBtn').addEventListener('click',exportCsv);
 $('exportJsonBtn').addEventListener('click',exportJson);
 $('exportJsonBtn2').addEventListener('click',exportJson);
 $('exportBtn').addEventListener('click',()=>{ const blob=new Blob([state.wallets.join('\n')],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-wallets.txt'; a.click(); URL.revokeObjectURL(a.href); });
-$('clearBtn').addEventListener('click',()=>{ if(!state.wallets.length) return; if(!confirm('Remove all tracked wallets?')) return; state.wallets=[]; state.labels={}; state.notes={}; state.collapsed={}; state.pins={}; state.tags={}; state.reviewed={}; state.folders.forEach(f=>f.wallets=[]); selected={}; dataCache={}; tokenFilters={}; nftFilters={}; saveState(); saveCacheSoon(); render(); });
+$('clearBtn').addEventListener('click',()=>{ if(!state.wallets.length) return; confirmBox('Remove all '+state.wallets.length+' tracked wallets?','Their labels, notes, tags and folder memberships are deleted. Balance history stays in this browser until you erase it. Export a backup first if unsure.','Remove all',()=>{ state.wallets=[]; state.labels={}; state.notes={}; state.collapsed={}; state.pins={}; state.tags={}; state.reviewed={}; state.folders.forEach(f=>f.wallets=[]); selected={}; dataCache={}; tokenFilters={}; nftFilters={}; saveState(); saveCacheSoon(); render(); }); });
 $('bulkExpandBtn').addEventListener('click',()=>{ Object.keys(selected).forEach(n=>{ if(selected[n]) state.collapsed[n]=false; }); saveState(); render(); });
 $('bulkCollapseBtn').addEventListener('click',()=>{ Object.keys(selected).forEach(n=>{ if(selected[n]) state.collapsed[n]=true; }); saveState(); render(); });
 $('bulkPinBtn').addEventListener('click',()=>{ Object.keys(selected).forEach(n=>{ if(selected[n]) state.pins[n]=true; }); saveState(); render(); });
-$('bulkRemoveBtn').addEventListener('click',()=>{ const names=Object.keys(selected).filter(n=>selected[n]); if(!names.length) return; if(!confirm('Remove '+names.length+' wallet(s)?')) return; names.forEach(removeWallet); selected={}; render(); });
+$('bulkRemoveBtn').addEventListener('click',()=>{ const names=Object.keys(selected).filter(n=>selected[n]); if(!names.length) return; confirmBox('Remove '+names.length+' wallet'+(names.length===1?'':'s')+'?','Labels, notes, tags and folder memberships for them are deleted. Each removal can be undone right after.','Remove',()=>{ names.forEach(removeWallet); selected={}; render(); }); });
 $('bulkClearSelBtn').addEventListener('click',()=>{ selected={}; render(); });
 $('tokenSearch').addEventListener('input',renderAgg);
 $('nftSearch').addEventListener('input',renderNftAgg);
@@ -3494,7 +4008,7 @@ $('nftSort').addEventListener('change',e=>{ state.nftSort=e.target.value; saveSt
 $('tokenFolder').addEventListener('change',e=>{ state.tokenFolder=e.target.value; saveState(); renderAgg(); });
 $('rebuildAggBtn').addEventListener('click',renderAgg);
 $('takeSnapshotBtn').addEventListener('click',takeSnapshot);
-$('clearSnapshotsBtn').addEventListener('click',()=>{ if(!state.snapshots.length) return; if(!confirm('Clear snapshot history?')) return; state.snapshots=[]; saveState(); renderSnaps(); });
+$('clearSnapshotsBtn').addEventListener('click',()=>{ if(!state.snapshots.length) return; confirmBox('Clear snapshots?','All saved snapshots are deleted. Per-wallet balance history used by Changes is not affected.','Clear snapshots',()=>{ state.snapshots=[]; saveState(); renderSnaps(); }); });
 $('autoRefreshSelect').addEventListener('change',e=>{ state.autoRefresh=Number(e.target.value)||0; saveState(); setupAutoRefresh(); });
 $('defaultCollapsedChk').checked=!!state.defaultCollapsed; $('defaultCollapsedChk').addEventListener('change',e=>{ state.defaultCollapsed=!!e.target.checked; saveState(); });
 $('showTransfersChk').checked=!!state.showTransfers; $('showTransfersChk').addEventListener('change',e=>{ state.showTransfers=!!e.target.checked; saveState(); if(state.wallets.length) refreshAll(); else render(); });
@@ -3545,6 +4059,7 @@ $('jsonImportConfirm').addEventListener('click',()=>{
     const labelsMap=data.labels||{};
     const st=(data.state&&typeof data.state==='object')?data.state:{};
     const obj=(o)=>(o&&typeof o==='object'&&!Array.isArray(o))?o:{};
+    if(data.hist&&data.hist.h&&typeof data.hist.h==='object'){ for(const k of Object.keys(data.hist.h)){ const a=data.hist.h[k]; if(!Array.isArray(a)||!/^[a-z1-5.]{1,12}$/.test(k)) continue; const m=new Map((hist[k]||[]).map(x=>[x[0],x])); for(const q of a){ if(Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])) m.set(q[0],[q[0],q[1]]); } hist[k]=Array.from(m.values()).sort((x,y)=>x[0]-y[0]).slice(-150); } if(Array.isArray(data.hist.px)&&!pxHist.length) pxHist=data.hist.px.filter(q=>Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])).slice(-600); saveHist(); }
     Object.assign(state.notes,obj(data.notes),obj(st.notes)); Object.assign(state.pins,obj(data.pins),obj(st.pins));
     Object.assign(state.tags,obj(st.tags)); Object.assign(state.reviewed,obj(st.reviewed));
     if(Array.isArray(st.folders)){
