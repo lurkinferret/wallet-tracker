@@ -704,6 +704,7 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
   <button type="button" class="tab" data-tab="health">Resource health</button>
   <button type="button" class="tab" data-tab="compare">Compare</button>
   <button type="button" class="tab" data-tab="keys">Keys &amp; Permissions</button>
+  <button type="button" class="tab" data-tab="activity">Activity</button>
   <button type="button" class="tab" data-tab="children">Children</button>
   <button type="button" class="tab" data-tab="snapshots">Snapshots</button>
   <button type="button" class="tab" data-tab="settings">Settings</button>
@@ -818,6 +819,17 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
     <div class="empty">Pick two tracked wallets to compare balances, resources, and NFTs.</div>
   </div>
 </div>
+<div class="tab-panel" id="panel-activity">
+  <div class="toolbar">
+    <select id="activityDir"><option value="all">All transfers</option><option value="in">Incoming</option><option value="out">Outgoing</option><option value="internal">Between my wallets</option></select>
+    <input type="text" id="activityFilter" placeholder="Filter wallet, account, token, memo…" style="flex:1;min-width:140px" />
+    <button class="secondary icon" id="activityRefreshBtn">Refresh</button>
+  </div>
+  <div class="last-refresh" id="activityStatus" style="margin-bottom:8px"></div>
+  <div class="empty" style="padding:0 0 10px">The latest 25 transfers of every token for each wallet in the selected folder, merged and sorted by time. A transfer between two of your wallets is shown once.</div>
+  <div class="stack" id="activityList"></div>
+</div>
+
 <div class="tab-panel" id="panel-children">
   <div class="toolbar">
     <button class="secondary icon" id="scanChildrenBtn">Scan all (re-sync)</button>
@@ -985,6 +997,7 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
     <button type="button" data-tab="portfolio"><span class="ico">◎</span>Tokens</button>
     <button type="button" data-tab="health"><span class="ico">▤</span>Health</button>
     <button type="button" data-tab="compare"><span class="ico">⇄</span>Compare</button>
+    <button type="button" data-tab="activity"><span class="ico">⇅</span>Activity</button>
     <button type="button" data-tab="keys"><span class="ico">⚿</span>Keys</button>
     <button type="button" data-tab="snapshots"><span class="ico">◔</span>Snaps</button>
     <button type="button" data-tab="settings"><span class="ico">⚙</span>Settings</button>
@@ -1053,6 +1066,13 @@ body.theme-light{--bg:#e6e9ef;--bg-elevated:#eef0f4;--surface:#f0f2f6;--surface2
 <details><summary>Compare</summary>
 <ul>
 <li>Pick two tracked wallets to compare balances, resources and NFTs side by side.</li>
+</ul></details>
+
+<details><summary>Activity</summary>
+<ul>
+<li>Every transfer from your wallets in one list, newest first, grouped by day. It follows the selected folder.</li>
+<li>Filter by Incoming, Outgoing or Between my wallets, or search a wallet, account, token or memo. A transfer between two of your own wallets is listed once.</li>
+<li>It uses the latest 25 transfers of every token per wallet, so a very active wallet can push older ones out. Refresh reloads them. Rows from a saved copy are marked Cached.</li>
 </ul></details>
 
 <details><summary>Keys &amp; Permissions</summary>
@@ -2111,7 +2131,7 @@ function renderWallet(name){
         '<div><div class="res-row"><span>RAM</span><span>'+ramPct+'% · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB</span></div><div class="res-bar"><div class="res-fill '+barClass(ramPct)+'" style="width:'+ramPct+'%"></div></div></div></div>'+
       refundHtml+
       (state.showTransfers?('<div class="section-title" style="margin-top:10px">Recent transfers</div><input class="mini-input" data-memo-filter="'+name+'" placeholder="Filter memo / account…" value="'+(tokenFilters[name+'_memo']||'').replace(/"/g,'&quot;')+'" /><div class="list-scroll">'+txHtml+'</div>'):'')+
-      '<div class="link-row"><a href="https://wax.atomichub.io/profile/'+name+'" target="_blank" rel="noopener">AtomicHub</a><a href="https://waxblock.io/account/'+name+'" target="_blank" rel="noopener">waxblock</a></div>'+
+      '<div class="link-row"><a href="https://www.yscdex.com/#/account" target="_blank" rel="noopener" title="Opens the YSCDEX account page. It does not take a wallet name, so connect your wallet there.">YSCDEX</a><a href="https://wax.atomichub.io/profile/'+name+'" target="_blank" rel="noopener">AtomicHub</a><a href="https://waxblock.io/account/'+name+'" target="_blank" rel="noopener">waxblock</a></div>'+
     '</div><div>'+
       '<div class="section-title"><span>NFTs · '+nftTotal.toLocaleString()+'</span></div>'+
       '<input class="mini-input" data-nft-filter="'+name+'" placeholder="Filter collections…" value="'+(nftFilters[name]||'').replace(/"/g,'&quot;')+'" />'+
@@ -2217,7 +2237,7 @@ function render(){
   if(totals) totals.classList.toggle('sticky', !!state.stickyTotals);
   if($('focusModeBtn')) $('focusModeBtn').textContent=state.focusMode?'Focus: on':'Focus';
 
-  renderAgg(); renderHealth(); renderSnaps();
+  renderAgg(); renderHealth(); renderSnaps(); if($('panel-activity')&&$('panel-activity').classList.contains('active')) renderActivity();
   if(typeof renderWatchTokens==='function') renderWatchTokens();
   if(typeof renderWatchNfts==='function') renderWatchNfts();
   if(typeof fillCompareSelects==='function') fillCompareSelects();
@@ -2645,6 +2665,7 @@ function activateTab(name){
   if(name==='compare') renderCompare();
   if(name==='snapshots') renderSnaps();
   if(name==='children') renderChildren();
+  if(name==='activity') renderActivity();
   if(name==='keys') renderKeys();
   if(name==='settings' && typeof renderNodeLists==='function') renderNodeLists();
 }
@@ -2803,6 +2824,52 @@ function updateCacheInfo(){
   el.textContent=nk+' key lookup'+(nk===1?'':'s')+' and '+nc+' child account'+(nc===1?'':'s')+' saved.';
 }
 
+// Activity: every tracked wallet's recent transfers, merged and sorted by time
+let actLimit=100;
+function activityRows(){
+  const rows=[], seen=new Map(), tracked=new Set(state.wallets);
+  for(const name of scopeWallets()){
+    const d=dataCache[name]; if(!d||!Array.isArray(d.transfers)) continue;
+    for(const tx of d.transfers){
+      if(!tx||!tx.ts||!tx.quantity) continue;
+      const key=[tx.ts,tx.from,tx.to,tx.quantity,tx.contract||'',tx.memo||''].join('|');
+      if(seen.has(key)){ const r=seen.get(key); if(!r.wallets.includes(name)) r.wallets.push(name); continue; }
+      const r={ts:tx.ts,time:Date.parse(String(tx.ts).endsWith('Z')?tx.ts:tx.ts+'Z')||0,from:tx.from,to:tx.to,quantity:tx.quantity,memo:tx.memo||'',contract:tx.contract||'',wallets:[name],cached:!!d.fromCache};
+      seen.set(key,r); rows.push(r);
+    }
+  }
+  rows.sort((a,b)=>b.time-a.time);
+  for(const r of rows) r.internal=r.wallets.length>1||(tracked.has(r.from)&&tracked.has(r.to));
+  return rows;
+}
+function renderActivity(){
+  const el=$('activityList'); if(!el) return;
+  const dir=$('activityDir')?$('activityDir').value:'all';
+  const q=($('activityFilter')?$('activityFilter').value:'').trim().toLowerCase();
+  const loaded=scopeWallets().filter(n=>dataCache[n]&&Array.isArray(dataCache[n].transfers)).length;
+  if(!state.showTransfers){ el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">Recent transfers are turned off. Turn them on in Settings, Display.</div>'; $('activityStatus').textContent=''; return; }
+  let rows=activityRows();
+  if(dir!=='all') rows=rows.filter(r=>dir==='internal'?r.internal:(!r.internal&&((dir==='in')===state.wallets.includes(r.to)&&(dir==='in'?true:state.wallets.includes(r.from)))));
+  if(q) rows=rows.filter(r=>[r.from,r.to,r.quantity,r.memo,r.contract].concat(r.wallets,r.wallets.map(w=>state.labels[w]||'')).join(' ').toLowerCase().includes(q));
+  if(!rows.length){ el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">'+(loaded?'No transfers match.':'No transfer data yet. Refresh to load.')+'</div>'; $('activityStatus').textContent=loaded+' wallet'+(loaded===1?'':'s')+' loaded'; return; }
+  let html='', lastDay='';
+  for(const r of rows.slice(0,actLimit)){
+    const day=new Date(r.time).toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+    if(day!==lastDay){ html+='<div class="section-label">'+esc(day)+'</div>'; lastDay=day; }
+    const tr=state.wallets.includes(r.to), fr=state.wallets.includes(r.from);
+    const label=r.internal?'<span class="dir-in" style="color:var(--muted)">BETWEEN</span>':(tr?'<span class="dir-in">IN</span>':'<span class="dir-out">OUT</span>');
+    const mine=r.wallets.map(w=>esc(w)).join(' · ');
+    const other=r.internal?(esc(r.from)+' → '+esc(r.to)):(tr?esc(r.from):esc(r.to));
+    html+='<div class="tx-row"><div style="min-width:0;flex:1 1 auto"><div>'+label+' <b>'+esc(r.quantity)+'</b>'+(r.contract&&r.contract!=='eosio.token'?' <span class="src-badge">'+esc(r.contract)+'</span>':'')+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
+      '<div class="meta" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(r.internal?'':mine+' ↔ ')+other+(r.memo?' · '+esc(r.memo):'')+'</div></div>'+
+      '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(new Date(r.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}))+'</span></div>';
+  }
+  if(rows.length>actLimit) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px">Show more ('+(rows.length-actLimit)+' left)</button>';
+  el.innerHTML=html;
+  $('activityStatus').textContent=rows.length+' transfer'+(rows.length===1?'':'s')+' from '+loaded+' wallet'+(loaded===1?'':'s');
+  const mb=$('actMoreBtn'); if(mb) mb.onclick=()=>{ actLimit+=100; renderActivity(); };
+}
+
 // Events
 $('addBtn').addEventListener('click',addWallet);
 $('walletInput').addEventListener('keydown',e=>{ if(e.key==='Enter') addWallet(); });
@@ -2820,6 +2887,9 @@ $('refreshBtn').addEventListener('click',refreshAll);
 $('refreshStaleBtn').addEventListener('click',refreshStale);
 $('scanChildrenBtn').addEventListener('click',scanAllChildren);
 if($('keysSyncBtn')) $('keysSyncBtn').addEventListener('click',lookupAllKeys);
+if($('activityDir')) $('activityDir').addEventListener('change',()=>{ actLimit=100; renderActivity(); });
+if($('activityFilter')) $('activityFilter').addEventListener('input',()=>{ actLimit=100; renderActivity(); });
+if($('activityRefreshBtn')) $('activityRefreshBtn').addEventListener('click',async()=>{ await refreshAll(); renderActivity(); });
 $('filterInput').addEventListener('input',e=>{ filterText=e.target.value||''; render(); });
 $('sortSelect').addEventListener('change',e=>{ sortMode=e.target.value; render(); });
 $('expandAllBtn').addEventListener('click',()=>{ state.wallets.forEach(n=>state.collapsed[n]=false); saveState(); render(); });
