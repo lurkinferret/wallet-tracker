@@ -736,6 +736,8 @@ details.help[open] summary{color:var(--text)}
 .help-body{margin-top:var(--s2);line-height:1.5}
 .spark{vertical-align:middle;margin-left:4px}
 .toast{z-index:500!important}
+.res-fill.over{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 4px,transparent 4px 8px)!important;box-shadow:0 0 0 1px var(--danger)}
+.over-note{color:var(--danger);font-weight:700;white-space:nowrap}
 @media (max-width:640px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}
 .spark{flex:0 0 auto;display:inline-block;white-space:nowrap}
 @media (max-width:480px){.spark{width:36px;height:14px;margin-left:2px}}
@@ -1132,7 +1134,7 @@ body.dense .toolbar{gap:6px}
         <select id="themeSelect"><option value="dark">Dark</option><option value="light">Light (soft grey)</option><option value="contrast">High contrast</option></select>
       </label>
       <label class="toggle-row">Accent colour
-        <select id="accentSelect"><option value="green">Green</option><option value="blue">Blue</option><option value="violet">Violet</option><option value="amber">Amber</option><option value="rose">Rose</option></select>
+        <select id="accentSelect"><option value="green">Green</option><option value="blue">Blue</option><option value="violet">Violet</option><option value="amber">Amber</option><option value="rose">Rose</option><option value="custom">Custom (picker below)</option></select>
       </label>
       <label class="toggle-row">Density
         <select id="densitySelect"><option value="comfortable">Comfortable</option><option value="compact">Compact (more on screen)</option></select>
@@ -1149,7 +1151,7 @@ body.dense .toolbar{gap:6px}
       <label class="toggle-row"><input type="checkbox" id="stickyTotalsChk" /> Pin totals bar to top (large screens only)</label>
       <label class="toggle-row"><input type="checkbox" id="focusModeChk" /> Focus mode (one expanded card)</label>
       <label class="toggle-row"><input type="checkbox" id="keepPinnedOpenChk" /> Keep pinned expanded when collapsing all</label>
-      <label class="toggle-row">Accent
+      <label class="toggle-row">Custom accent colour
         <input type="color" id="accentColor" value="#00d4aa" style="width:42px;height:28px;border:none;background:transparent;padding:0;cursor:pointer" />
       </label>
   </div></details>
@@ -1195,6 +1197,7 @@ body.dense .toolbar{gap:6px}
       <label class="toggle-row"><input type="checkbox" id="alDropChk" /> Alert when a wallet drops by</label>
       <div class="toolbar" style="margin:0 0 4px"><input type="number" id="alDropPct" min="1" max="100" step="1" style="max-width:80px" /> <span class="meta">% or more in 24 hours</span></div>
       <label class="toggle-row"><input type="checkbox" id="alRefundChk" /> Alert when an unstaking refund is ready</label>
+      <label class="toggle-row"><input type="checkbox" id="alOverChk" /> Alert when a resource goes over its limit</label>
       <label class="toggle-row"><input type="checkbox" id="alInboundChk" /> Alert on new incoming transfers</label>
       <div class="empty" style="padding:4px 0 0">Alerts appear as a notice in the page and, if you allow it, as browser notifications. They only fire while this page is open and refreshing; for true background alerts the VPS version is needed. Each event alerts once.</div>
       <div class="toolbar" style="margin:8px 0 4px"><strong style="font-size:12px">Recent alerts</strong><div class="spacer"></div><button class="secondary icon" id="alClearBtn">Clear</button></div>
@@ -1431,6 +1434,9 @@ body.dense .toolbar{gap:6px}
 <details><summary>Account page and lookup</summary>
 <ul>
 <li><b>Look up</b> (top of Wallets) opens any WAX account without saving it: balances, value, CPU/NET/RAM, voting, recent activity, tokens and NFTs in one view. Nothing is stored unless you tap <b>Save to my wallets</b>.</li>
+<li>Reach it from <b>Look up</b> on Wallets, the <b>More</b> sheet, or Ctrl+K (type any name and choose "Look up …").</li>
+<li>A wallet using more than 100% of CPU, NET or RAM gets an <b>Over limit</b> badge and a red chip in Needs attention. Turn on "Alert when a resource goes over its limit" in Settings, Alerts to be notified.</li>
+<li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
 <li>Each wallet card has an <b>Account</b> link that opens the same page, and names in its recent activity are tappable to look those accounts up too.</li>
 </ul></details>
 
@@ -1441,7 +1447,7 @@ body.dense .toolbar{gap:6px}
 <li><b>How this works:</b> long explanations are tucked behind a small ⓘ toggle at the top of each tab.</li>
 <li><b>Chips and charts:</b> wallet names show as coloured chips matching their folder, and each wallet card shows a 7-day sparkline of its total.</li>
 <li><b>Motion:</b> new rows glow briefly after a refresh, totals pulse when they change, and loading shows placeholder rows. Everything respects your device's reduced-motion setting.</li>
-<li><b>Appearance</b> (Settings, Display): theme including Auto, accent colour, and density. <b>Replay quick tour</b> restarts the first-run walkthrough.</li>
+<li><b>Appearance</b> (Settings, Display): theme including Auto, accent presets (or <b>Custom</b> with the colour picker below it), and density. Resource bars that go past 100% show the real percentage and how much is over. <b>Replay quick tour</b> restarts the first-run walkthrough.</li>
 </ul></details>
 
 <details><summary>Offline use</summary>
@@ -1937,11 +1943,13 @@ function cmdItems(q){
     {id:'tab-keys', label:'Go to Keys & Permissions', run:()=>activateTab('keys')},
     {id:'act-density', label:'Toggle compact density', run:()=>{ setDensity(ui.density==='compact'?'comfortable':'compact'); }},
     {id:'act-select', label:'Select all shown wallets', run:()=>{ activateTab('main'); orderedWallets().forEach(n=>selected[n]=true); render(); }},
+    {id:'act-lookup', label:'Look up an account…', run:()=>openAcct('')},
     {id:'act-backup', label:'Export JSON backup', run:()=>exportJson()},
   ];
   for(const a of actions){
     if(!q || a.label.toLowerCase().includes(q)) items.push({...a, kind:'Action'});
   }
+  if(q&&isValidName(q)&&!state.wallets.includes(q)) items.unshift({id:'lk-'+q,label:'Look up '+q,kind:'Account',run:()=>openAcct(q)});
   for(const name of state.wallets){
     const lab=state.labels[name]||'';
     const tags=typeof walletTags==='function'?walletTags(name).join(' '):'';
@@ -2132,7 +2140,7 @@ function accountStats(acc){
   const refund=acc.refund_request?parseWaxAmount(acc.refund_request.cpu_amount)+parseWaxAmount(acc.refund_request.net_amount):0;
   return {liquid,cpuStaked,netStaked,staked,refund,total:liquid+staked+refund};
 }
-function pct(used,max){ if(!max||max<=0) return 0; return Math.min(100,Math.round((used/max)*100)); }
+function pct(used,max){ if(!max||max<=0) return 0; return Math.max(0,Math.round((used/max)*100)); }
 function barClass(p){ if(p>=90) return 'crit'; if(p>=70) return 'warn'; return ''; }
 function formatNum(n,digits){ if(n==null||!Number.isFinite(Number(n))) return '—'; return Number(n).toLocaleString(undefined,{maximumFractionDigits:digits!=null?digits:2}); }
 function usd(n){ if(waxPrice==null||!Number.isFinite(n)) return ''; const v=n*waxPrice; if(v>0&&v<0.01) return '≈ $'+v.toFixed(4); return '≈ $'+v.toLocaleString(undefined,{maximumFractionDigits:2}); }
@@ -2409,6 +2417,7 @@ function renderTotals(){
 }
 
 function healthPills(cpuPct,netPct,ramPct){
+  if(cpuPct>100||netPct>100||ramPct>100) return '<span class="crit-pill">Over limit</span>';
   if(cpuPct>=90||netPct>=90||ramPct>=90) return '<span class="crit-pill">Critical</span>';
   if(cpuPct>=70||netPct>=70||ramPct>=70) return '<span class="warn-pill">High use</span>';
   return '<span class="ok-pill">OK</span>';
@@ -2564,9 +2573,9 @@ function renderWallet(name){
         '<div class="stat"><div class="k">NET Staked</div><div class="v">'+formatNum(s.netStaked,4)+'</div></div>'+
         '<div class="stat"><div class="k">Refunding</div><div class="v">'+formatNum(s.refund,4)+'</div></div></div>'+
       '<div class="section-title">Resources</div><div class="resources">'+
-        '<div><div class="res-row"><span>CPU</span><span>'+cpuPct+'%</span></div><div class="res-bar"><div class="res-fill '+barClass(cpuPct)+'" style="width:'+cpuPct+'%"></div></div></div>'+
-        '<div><div class="res-row"><span>NET</span><span>'+netPct+'%</span></div><div class="res-bar"><div class="res-fill '+barClass(netPct)+'" style="width:'+netPct+'%"></div></div></div>'+
-        '<div><div class="res-row"><span>RAM</span><span>'+ramPct+'% · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB</span></div><div class="res-bar"><div class="res-fill '+barClass(ramPct)+'" style="width:'+ramPct+'%"></div></div></div></div>'+
+        resBarHtml('CPU',cpuPct,acc.cpu_limit&&acc.cpu_limit.used,acc.cpu_limit&&acc.cpu_limit.max,'us')+
+        resBarHtml('NET',netPct,acc.net_limit&&acc.net_limit.used,acc.net_limit&&acc.net_limit.max,'b')+
+        resBarHtml('RAM',ramPct,acc.ram_usage,acc.ram_quota,'b',' · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB')+'</div>'+
       refundHtml+
       (state.showTransfers?('<div class="section-title" style="margin-top:10px">Recent transfers</div><input class="mini-input" data-memo-filter="'+name+'" placeholder="Filter memo / account…" value="'+(tokenFilters[name+'_memo']||'').replace(/"/g,'&quot;')+'" /><div class="list-scroll">'+txHtml+'</div>'):'')+
       '<div class="link-row"><a href="https://www.yscdex.com/#/account" target="_blank" rel="noopener" title="Opens the YSCDEX account page. It does not take a wallet name, so connect your wallet there.">YSCDEX</a><a href="https://wax.atomichub.io/profile/'+name+'" target="_blank" rel="noopener">AtomicHub</a><a href="#" data-open-acct="'+name+'" title="Open the account page">Account</a><a href="#" data-open-activity="'+name+'" title="Show this wallet in the Activity tab">Activity</a></div>'+
@@ -3025,7 +3034,7 @@ function renderBackupBanner(){
 }
 
 /* alerts */
-const ALKEY='wax-alerts-v1'; let al={drop:false,dropPct:10,refund:false,inbound:false,seen:{},log:[]};
+const ALKEY='wax-alerts-v1'; let al={over:false,drop:false,dropPct:10,refund:false,inbound:false,seen:{},log:[]};
 function loadAl(){ try{ const o=JSON.parse(localStorage.getItem(ALKEY)||'{}'); Object.assign(al,o); if(!al.seen||typeof al.seen!=='object') al.seen={}; if(!Array.isArray(al.log)) al.log=[]; }catch(e){} }
 function saveAl(){ try{ localStorage.setItem(ALKEY,JSON.stringify(al)); }catch(e){} }
 function alertOnce(key,title,body){
@@ -3039,6 +3048,7 @@ function runAlerts(name){
   const d=dataCache[name]; if(!d||!d.account||d.fromCache) return;
   if(al.drop){ const c=walletChange(name,'24h'); if(c&&c.pct!=null&&c.delta<0&&c.pct<=-Math.abs(al.dropPct||10)) alertOnce('drop:'+name+':'+new Date().toISOString().slice(0,10),'Balance drop: '+name,c.pct.toFixed(1)+'% in 24h ('+formatNum(c.base,2)+' → '+formatNum(c.cur,2)+' WAX)'); }
   if(al.refund){ const r=refundInfo(d.account); if(r&&r.ms!=null&&r.ms<=0) alertOnce('refund:'+name+':'+(d.account.refund_request.request_time||''),'Refund ready: '+name,formatNum(r.amount,4)+' WAX can be claimed'); }
+  if(al.over){ const a=d.account, rs=[['CPU',a.cpu_limit&&a.cpu_limit.used,a.cpu_limit&&a.cpu_limit.max],['NET',a.net_limit&&a.net_limit.used,a.net_limit&&a.net_limit.max],['RAM',a.ram_usage,a.ram_quota]].filter(x=>x[2]>0&&x[1]>x[2]); if(rs.length) alertOnce('over:'+name+':'+new Date().toISOString().slice(0,13),'Over resource limit: '+name,rs.map(x=>x[0]+' '+Math.round(x[1]/x[2]*100)+'%').join(' · ')); }
   if(al.inbound&&d.hasNewActivity&&d.newestIn) alertOnce('in:'+name+':'+d.newestIn,'New incoming transfer: '+name,'Check the Activity tab');
 }
 function renderAlertLog(){
@@ -3125,7 +3135,7 @@ function initExtras(){
   on('shareDownloadBtn','click',()=>{ const fm=$('shareFolder').value; if(!summaryRows(fm).length){ toast('No loaded wallets in that folder.'); return; } downloadText('wax-summary-'+summaryTitle(fm).replace(/[^\w]+/g,'-').toLowerCase()+'.html',buildSummaryHtml(fm),'text/html'); });
   on('shareCopyBtn','click',()=>{ const txt=buildSummaryText($('shareFolder').value); const done=()=>toast('Summary copied.'); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done,()=>{ downloadText('wax-summary.txt',txt); }); else downloadText('wax-summary.txt',txt); });
   const bind=(id,key)=>{ const e=$(id); if(!e) return; e.checked=!!al[key]; e.addEventListener('change',async()=>{ al[key]=e.checked; saveAl(); if(e.checked&&typeof Notification!=='undefined'&&Notification.permission==='default'){ try{ await Notification.requestPermission(); }catch(x){} } }); };
-  bind('alDropChk','drop'); bind('alRefundChk','refund'); bind('alInboundChk','inbound');
+  bind('alDropChk','drop'); bind('alRefundChk','refund'); bind('alInboundChk','inbound'); bind('alOverChk','over');
   const dp=$('alDropPct'); if(dp){ dp.value=al.dropPct; dp.addEventListener('change',()=>{ const v=Number(dp.value); al.dropPct=v>0&&v<=100?v:10; dp.value=al.dropPct; saveAl(); }); }
   on('alClearBtn','click',()=>{ al.log=[]; saveAl(); renderAlertLog(); });
 }
@@ -3217,13 +3227,13 @@ function initQol(){
 /* ---- attention strip, swipe, haptics, keyboard, accessibility ---- */
 function buzz(ms){ try{ if(ui.haptics!==false&&navigator.vibrate) navigator.vibrate(ms||15); }catch(e){} }
 function attentionCounts(){
-  const c={ready:0,novote:0,high:0,crit:0,stale:0,act:0,fall:0};
+  const c={ready:0,novote:0,high:0,crit:0,over:0,stale:0,act:0,fall:0};
   for(const n of scopeWallets()){
     const d=dataCache[n];
     if(!d||d.error||!d.account||isStale(d)||d.fromCache){ c.stale++; if(!d||!d.account) continue; }
     const r=refundInfo(d.account); if(r&&r.ms!=null&&r.ms<=0) c.ready++;
     if(voteInfo(d.account).notVoting) c.novote++;
-    const w=walletResource(n); if(w){ const m=Math.max(w.cpu,w.net,w.ram); if(m>=90) c.crit++; else if(m>=70) c.high++; }
+    const w=walletResource(n); if(w){ const m=Math.max(w.cpu,w.net,w.ram); if(m>100) c.over++; else if(m>=90) c.crit++; else if(m>=70) c.high++; }
     if(d.hasNewActivity) c.act++;
     const ch=walletChange(n,'24h'); if(ch&&ch.pct!=null&&ch.pct<=-10) c.fall++;
   }
@@ -3234,6 +3244,7 @@ function renderAttention(){
   if(!state.wallets.length){ el.innerHTML=''; el.hidden=true; return; }
   const c=attentionCounts(), cur=state.quickFilter||'all', P=(n,w)=>n+' '+w+(n===1?'':'s');
   const chips=[
+    [c.over,'crit','alerts',P(c.over,'wallet')+' over a resource limit','Using more than 100% of CPU, NET or RAM'],
     [c.crit,'crit','alerts',P(c.crit,'wallet')+' at critical resources','Resources 90% or more'],
     [c.high,'warn','alerts',P(c.high,'wallet')+' with high resources','Resources 70% or more'],
     [c.ready,'ok','refundready',c.ready+' refund'+(c.ready===1?'':'s')+' ready','Unstaking finished, ready to claim'],
@@ -3400,19 +3411,26 @@ function initMoreSheet(){
   MORE_TABS.forEach(t=>{ const b=inner.querySelector('button[data-tab="'+t[0]+'"]'); if(b) b.classList.add('nav-more-item'); });
   const more=document.createElement('button'); more.type='button'; more.id='moreNavBtn'; more.setAttribute('aria-haspopup','dialog'); more.innerHTML='<span class="ico">⋯</span>More'; inner.appendChild(more);
   const sheet=document.createElement('div'); sheet.className='modal-backdrop'; sheet.id='navSheet';
-  sheet.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="More sections"><h3>More</h3><div class="sheet-grid">'+MORE_TABS.map(t=>'<button type="button" class="sheet-tile" data-go="'+t[0]+'"><span class="ico">'+t[1]+'</span>'+t[2]+'</button>').join('')+'</div></div>';
+  sheet.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="More sections"><h3>More</h3><div class="sheet-grid">'+MORE_TABS.map(t=>'<button type="button" class="sheet-tile" data-go="'+t[0]+'"><span class="ico">'+t[1]+'</span>'+t[2]+'</button>').join('')+'<button type="button" class="sheet-tile" data-lookup="1"><span class="ico">⌕</span>Look up</button></div></div>';
   document.body.appendChild(sheet);
   more.addEventListener('click',()=>sheet.classList.add('open'));
-  sheet.addEventListener('click',e=>{ const g=e.target.closest('[data-go]'); if(g){ sheet.classList.remove('open'); activateTab(g.getAttribute('data-go')); return; } if(e.target===sheet) sheet.classList.remove('open'); });
+  sheet.addEventListener('click',e=>{ if(e.target.closest('[data-lookup]')){ sheet.classList.remove('open'); openAcct(''); return; } const g=e.target.closest('[data-go]'); if(g){ sheet.classList.remove('open'); activateTab(g.getAttribute('data-go')); return; } if(e.target===sheet) sheet.classList.remove('open'); });
   const cur=(document.querySelector('.tabs .tab.active')||{getAttribute:()=>'main'}).getAttribute('data-tab'); syncMoreBtn(cur);
 }
 /* accent colour + auto theme */
 const ACCENTS={green:['#00d4aa','#00b894','rgba(0,212,170,.12)'],blue:['#5aa9ff','#3d8ee6','rgba(90,169,255,.14)'],violet:['#a78bfa','#8b6df0','rgba(167,139,250,.14)'],amber:['#f5b942','#dca02a','rgba(245,185,66,.14)'],rose:['#ff7aa2','#e85f88','rgba(255,122,162,.14)']};
-function applyAccent(){ const a=ACCENTS[ui.accent]||ACCENTS.green, r=document.documentElement.style; r.setProperty('--accent',a[0]); r.setProperty('--accent-dim',a[1]); r.setProperty('--accent-soft',a[2]); const s=$('accentSelect'); if(s) s.value=ui.accent||'green'; }
+function accentKey(){ if(ui.accent==='custom'||ACCENTS[ui.accent]) return ui.accent; const c=String(state.accent||'').toLowerCase(); return c&&c!=='#00d4aa'?'custom':'green'; }
+function applyAccent(){
+  const k=accentKey(), r=document.documentElement.style, pk=$('accentColor');
+  if(k==='custom'){ const c=state.accent||'#00d4aa'; r.setProperty('--accent',c); r.setProperty('--accent-dim',c); r.setProperty('--accent-soft','color-mix(in srgb,'+c+' 14%,transparent)'); }
+  else { const a=ACCENTS[k]; r.setProperty('--accent',a[0]); r.setProperty('--accent-dim',a[1]); r.setProperty('--accent-soft',a[2]); if(pk) pk.value=a[0]; }
+  const s=$('accentSelect'); if(s) s.value=k;
+}
 function initAppearance(){
   const ts=$('themeSelect'); if(ts&&!ts.querySelector('option[value="auto"]')){ const o=document.createElement('option'); o.value='auto'; o.textContent='Auto (match device)'; ts.appendChild(o); ts.value=state.theme||'dark'; }
   if(window.matchMedia) try{ matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{ if(state.theme==='auto') applyTheme(); }); }catch(e){}
   applyAccent(); const as=$('accentSelect'); if(as) as.addEventListener('change',e=>{ ui.accent=e.target.value; saveUi(); applyAccent(); });
+  const pk=$('accentColor'); if(pk) pk.addEventListener('input',e=>{ ui.accent='custom'; state.accent=e.target.value||'#00d4aa'; saveUi(); applyAccent(); saveState(); });
 }
 /* first-run tour */
 const TOUR=[
@@ -3454,7 +3472,7 @@ document.addEventListener('click',function(e){
 });
 
 /* in-app account page: look up any wallet without saving it */
-let acctName='', acctSeq=0;
+let acctName='', acctSeq=0, acctRows=[], acctSkip=25, acctDone=false, acctBusy=false;
 function acctRowsHtml(name,rows){
   if(!rows.length) return '<div class="empty">No recent activity found.</div>';
   return rows.map(r=>{
@@ -3467,7 +3485,7 @@ function acctRowsHtml(name,rows){
 function acctHtml(name,d,rows){
   const acc=d.account, s=accountStats(acc), saved=state.wallets.includes(name), v=voteInfo(acc);
   const cpu=pct(acc.cpu_limit&&acc.cpu_limit.used,acc.cpu_limit&&acc.cpu_limit.max), net=pct(acc.net_limit&&acc.net_limit.used,acc.net_limit&&acc.net_limit.max), ram=pct(acc.ram_usage,acc.ram_quota);
-  const bar=(l,p,x)=>'<div><div class="res-row"><span>'+l+'</span><span>'+p+'%'+(x||'')+'</span></div><div class="res-bar"><div class="res-fill '+barClass(p)+'" style="width:'+p+'%"></div></div></div>';
+  const L=acc.cpu_limit||{}, N=acc.net_limit||{}, bar=(l,p,x)=>l==='CPU'?resBarHtml(l,p,L.used,L.max,'us'):l==='NET'?resBarHtml(l,p,N.used,N.max,'b'):resBarHtml(l,p,acc.ram_usage,acc.ram_quota,'b',x);
   const stat=(k,val)=>'<div class="stat"><div class="k">'+k+'</div><div class="v">'+val+'</div></div>';
   const toks=(d.tokens||[]).slice().sort((a,b)=>(tokenUsdValue(b.symbol,Number(b.amount))||0)-(tokenUsdValue(a.symbol,Number(a.amount))||0)).slice(0,30).map(t=>{ const pr=Number(t.precision)||4; return '<div class="token-row"><span class="sym">'+esc(t.symbol||'?')+'</span><span class="amt">'+formatNum(t.amount,pr>4?4:pr)+'</span></div>'; }).join('')||'<div class="empty">No tokens</div>';
   const cols=(Array.isArray(d.nfts&&d.nfts.collections)?d.nfts.collections:[]).map(c=>({n:(c.collection&&c.collection.collection_name)||c.collection_name||'—',a:Number(c.assets)||0})).filter(c=>c.a>0).sort((a,b)=>b.a-a.a);
@@ -3476,20 +3494,39 @@ function acctHtml(name,d,rows){
     '<div class="stat-grid" style="margin-bottom:10px">'+stat('Total WAX',formatNum(s.total,4))+stat('Value',usd(s.total)||'—')+stat('Liquid',formatNum(s.liquid,4))+stat('Staked',formatNum(s.staked,4))+stat('Refunding',formatNum(s.refund,4))+'</div>'+
     '<div class="meta" style="margin-bottom:10px">'+(acc.created?'Created '+esc(String(acc.created).slice(0,10))+' · ':'')+(v.proxy?'Votes via proxy <b>'+esc(v.proxy)+'</b>':v.prods?'Votes for <b>'+v.prods+'</b> producer'+(v.prods===1?'':'s'):v.staked>0?'Not voting':'No stake')+(d.fromCache?' · saved data':'')+'</div>'+
     '<div class="section-title">Resources</div><div class="resources">'+bar('CPU',cpu)+bar('NET',net)+bar('RAM',ram,' · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB')+'</div>'+
-    '<div class="section-title" style="margin-top:12px">Recent activity</div><div class="list-scroll">'+acctRowsHtml(name,rows)+'</div>'+
+    '<div class="section-title" style="margin-top:12px">Recent activity</div><div class="list-scroll" id="acctActList">'+acctRowsHtml(name,rows)+'</div><div id="acctMoreWrap">'+acctMoreHtml()+'</div>'+
     '<div class="acct-cols"><div><div class="section-title" style="margin-top:12px">Tokens</div><div class="list-scroll">'+toks+'</div></div><div><div class="section-title" style="margin-top:12px">NFTs · '+(Number(d.nfts&&d.nfts.assets)||cols.reduce((a,c)=>a+c.a,0)).toLocaleString()+'</div><div class="list-scroll">'+nftHtml+'</div></div></div>';
+}
+function acctMoreHtml(){ return acctDone?'<div class="meta" style="text-align:center;padding:8px 0">No older activity</div>':'<button type="button" class="secondary" id="acctMore" style="width:100%;margin-top:8px"'+(acctBusy?' disabled':'')+'>'+(acctBusy?'Loading…':'Load older ('+acctRows.length+' shown)')+'</button>'; }
+function acctMergeRows(rows){
+  const seen=new Set(acctRows.map(r=>(r.trx||'')+'|'+(r.kind||'')+'|'+(r.name||'')+'|'+(r.quantity||'')+'|'+r.ts+'|'+(r.from||'')+'|'+(r.to||'')));
+  for(const r of rows){ const k=(r.trx||'')+'|'+(r.kind||'')+'|'+(r.name||'')+'|'+(r.quantity||'')+'|'+r.ts+'|'+(r.from||'')+'|'+(r.to||''); if(!seen.has(k)){ seen.add(k); acctRows.push(r); } }
+  acctRows=acctRows.filter(r=>r.ts).sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+}
+function acctRefreshList(){ const l=$('acctActList'); if(l) l.innerHTML=acctRowsHtml(acctName,acctRows); const w=$('acctMoreWrap'); if(w) w.innerHTML=acctMoreHtml(); }
+async function acctLoadMore(){
+  if(acctBusy||acctDone) return; const my=acctSeq, name=acctName; acctBusy=true; acctRefreshList();
+  try{
+    const [a,b]=await Promise.all([fetchTransferPage(name,acctSkip).catch(()=>null), fetchActPage(name,acctSkip).catch(()=>null)]);
+    if(my!==acctSeq) return;
+    if(!a&&!b){ toast('Could not load older activity'); }
+    else{
+      acctMergeRows(((a&&a.rows)||[]).map(t=>Object.assign({kind:'tr'},t)).concat((b&&b.rows)||[]));
+      acctSkip+=25; if((!a||a.count<25)&&(!b||b.count<25)) acctDone=true;
+    }
+  }finally{ if(my===acctSeq){ acctBusy=false; acctRefreshList(); } }
 }
 async function loadAcct(name){
   const my=++acctSeq, body=$('acctBody'); acctName=name; if($('acctInput')) $('acctInput').value=name;
   if(!body) return;
-  body.innerHTML=skelRows(6);
+  body.innerHTML=skelRows(6); acctRows=[]; acctSkip=25; acctDone=false; acctBusy=false;
   try{
     const had=Object.prototype.hasOwnProperty.call(state.seenActivity,name);
     const [d,more]=await Promise.all([loadWallet(name), fetchActPage(name,0).then(r=>r.rows).catch(()=>[])]);
     if(!state.wallets.includes(name)&&!had) delete state.seenActivity[name];
     if(my!==acctSeq) return;
-    const rows=((d.transfers||[]).map(t=>Object.assign({kind:'tr'},t))).concat(more).filter(r=>r.ts).sort((a,b)=>new Date(b.ts)-new Date(a.ts)).slice(0,20);
-    body.innerHTML=acctHtml(name,d,rows); acctData=d;
+    acctMergeRows(((d.transfers||[]).map(t=>Object.assign({kind:'tr'},t))).concat(more));
+    body.innerHTML=acctHtml(name,d,acctRows); acctData=d;
     if(state.wallets.includes(name)&&dataCache[name]&&dataCache[name].account===undefined) {}
   }catch(e){ if(my!==acctSeq) return; body.innerHTML='<div class="empty" style="padding:18px 0">Could not load <b>'+esc(name)+'</b>: '+esc(friendlyError((e&&e.message)||'error'))+'</div>'; }
 }
@@ -3509,7 +3546,8 @@ function initAcct(){
     const t=e.target;
     if(t===bd||t.id==='acctClose'){ bd.classList.remove('open'); acctSeq++; return; }
     const g=t.closest('[data-acct-go]'); if(g){ loadAcct(g.getAttribute('data-acct-go')); return; }
-    if(t.id==='acctSave'){ addNames([acctName]); toast('Saved '+acctName); setTimeout(()=>{ if(acctData&&acctName) $('acctBody').innerHTML=acctHtml(acctName,acctData,[]); loadAcct(acctName); },50); return; }
+    if(t.id==='acctSave'){ addNames([acctName]); toast('Saved '+acctName); setTimeout(()=>{ if(acctData&&acctName) $('acctBody').innerHTML=acctHtml(acctName,acctData,acctRows); loadAcct(acctName); },50); return; }
+    if(t.id==='acctMore'){ acctLoadMore(); return; }
     if(t.id==='acctRefresh'){ loadAcct(acctName); return; }
     const c=t.closest('[data-acct-copy]'); if(c){ try{ await navigator.clipboard.writeText(c.getAttribute('data-acct-copy')); toast('Copied'); }catch(_){} return; }
     if(t.closest('[data-open-activity]')){ bd.classList.remove('open'); }
@@ -3517,6 +3555,18 @@ function initAcct(){
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&bd.classList.contains('open')){ bd.classList.remove('open'); acctSeq++; } });
   const b=$('acctBtn'); if(b) b.addEventListener('click',()=>openAcct(''));
   document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('[data-open-acct]'); if(!a) return; e.preventDefault(); e.stopPropagation(); openAcct(a.getAttribute('data-open-acct')); },true);
+}
+
+/* resource bars that show real use beyond 100% */
+function overNote(used,max,kind){
+  used=Number(used)||0; max=Number(max)||0; if(!(max>0)||used<=max) return '';
+  const over=used-max, p=Math.round(over/max*100);
+  const amt=kind==='us'?(over>=10000?Math.round(over/1000):(over/1000).toFixed(1))+' ms':formatNum(over/1024,1)+' KB';
+  return ' <b class="over-note">+'+p+'% over · '+amt+'</b>';
+}
+function resBarHtml(label,p,used,max,kind,extra){
+  const w=Math.max(0,Math.min(100,p));
+  return '<div><div class="res-row"><span>'+label+'</span><span>'+p+'%'+(extra||'')+overNote(used,max,kind)+'</span></div><div class="res-bar"><div class="res-fill '+barClass(p)+(p>100?' over':'')+'" style="width:'+w+'%"></div></div></div>';
 }
 
 
