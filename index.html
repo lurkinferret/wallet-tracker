@@ -738,7 +738,43 @@ details.help[open] summary{color:var(--text)}
 .toast{z-index:500!important}
 .res-fill.over{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 4px,transparent 4px 8px)!important;box-shadow:0 0 0 1px var(--danger)}
 .over-note{color:var(--danger);font-weight:700;white-space:nowrap}
-@media (max-width:640px){.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}
+/* declutter pass */
+.linkbtn{background:var(--surface2,transparent)!important;border:1px solid var(--border)!important;border-radius:999px!important;padding:2px 10px!important;font-size:12px!important;color:var(--muted)!important;text-decoration:none!important;cursor:pointer;min-height:0}
+.linkbtn:hover{color:var(--text);border-color:var(--accent)}
+#activityList .acct{font-size:11px;padding:0 8px;opacity:.9}
+label.toggle-row:has(select){display:grid;grid-template-columns:1fr minmax(150px,55%);gap:10px;align-items:center}
+label.toggle-row:has(select) select{width:100%}
+#filtersBtn{display:none}
+@media (max-width:640px){
+  .badge{display:none}
+  header>div:first-child{width:100%;min-width:0;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  header h1{flex:1 0 100%;margin:0;font-size:1.35rem}
+  .price-pill{margin:0;flex:none}
+  .node-status{box-sizing:border-box;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+  header .controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+  header .controls #walletInput{grid-column:span 3}
+  header .controls #addBtn{grid-column:span 1}
+  header .controls button{padding-left:6px;padding-right:6px}
+  body:not([data-tab="main"]):not([data-tab="portfolio"]) .totals{display:none}
+  body:not([data-tab="main"]) header .controls #walletInput,body:not([data-tab="main"]) header .controls #addBtn{display:none}
+  #panel-main>.toolbar{display:grid;grid-template-columns:1fr auto;gap:8px}
+  #panel-main>.toolbar #filterInput{grid-column:1;width:100%;min-width:0}
+  #panel-main>.toolbar #filtersBtn{display:inline-flex;grid-column:2;align-items:center;gap:6px}
+  #panel-main>.toolbar #filtersBtn.on::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  #panel-main>.toolbar>:not(#filterInput):not(#filtersBtn):not(.spacer):not(.last-refresh){display:none}
+  #panel-main>.toolbar.tb-open>:not(#filterInput):not(#filtersBtn):not(.spacer):not(.last-refresh){display:inline-flex}
+  #panel-main>.toolbar.tb-open>select{display:block;grid-column:1/-1;width:100%}
+  #panel-main>.toolbar.tb-open>button:not(#filtersBtn){grid-column:auto;justify-content:center;align-items:center;text-align:center;min-height:44px}
+  #panel-main>.toolbar.tb-open>#toolbarMoreBtn{grid-column:1/-1!important}
+  #panel-main>.toolbar .spacer{display:none}
+  #panel-main>.toolbar .last-refresh{grid-column:1/-1;font-size:11px}
+  #acctBackdrop .stat-grid{grid-template-columns:repeat(6,1fr)!important}
+  #acctBackdrop .stat-grid>*{grid-column:span 2}
+  #acctBackdrop .stat-grid>*:nth-child(-n+2){grid-column:span 3}
+  .toast{bottom:auto!important;top:calc(12px + env(safe-area-inset-top,0px))!important;transform:translateY(-20px)!important}
+  .toast.show{transform:none!important}
+}
+
 .spark{flex:0 0 auto;display:inline-block;white-space:nowrap}
 @media (max-width:480px){.spark{width:36px;height:14px;margin-left:2px}}
 .link-row a[data-open-activity],.link-row a[data-open-acct]{cursor:pointer}
@@ -861,7 +897,7 @@ body.dense .toolbar{gap:6px}
     <button class="secondary" id="refreshBtn">Refresh</button>
     <button class="secondary" id="acctBtn" title="Look up any account without saving it">Look up</button>
     <button class="secondary" id="guideBtn" title="How everything works">Guide</button>
-    <button class="secondary" id="moreHeaderBtn" title="More actions">More</button>
+    <button class="secondary" id="moreHeaderBtn" title="Bulk add, import, export and more">Tools</button>
   </div>
 </header>
 
@@ -903,7 +939,7 @@ body.dense .toolbar{gap:6px}
 
 <div class="tab-panel active" id="panel-main">
   <div class="toolbar">
-    <input type="text" id="filterInput" class="filter-input" placeholder="Filter name, tag, folder…  tag:farm" />
+    <input type="text" id="filterInput" class="filter-input" placeholder="Filter name, tag, folder…" /><button type="button" class="secondary icon" id="filtersBtn" aria-expanded="false">Filters</button>
     <select id="quickFilter">
       <option value="all">All</option>
       <option value="pinned">Pinned</option>
@@ -955,7 +991,7 @@ body.dense .toolbar{gap:6px}
     <button class="secondary icon" id="expandAllBtn">Expand</button>
     <button class="secondary icon" id="collapseAllBtn">Collapse</button>
     <button class="secondary icon" id="viewToggleBtn">Compact</button>
-    <button class="secondary icon" id="toolbarMoreBtn">More</button>
+    <button class="secondary icon" id="toolbarMoreBtn">Actions</button>
     <div class="spacer"></div>
     <span class="last-refresh" id="loadProgress"></span>
     <span class="last-refresh" id="lastRefresh"></span>
@@ -1297,7 +1333,7 @@ body.dense .toolbar{gap:6px}
 <button id="toTop" class="secondary" aria-label="Back to top" title="Back to top">↑</button>
 <div id="toast" class="toast"><span id="toastMsg"></span><button id="toastBtn" class="secondary icon" style="display:none"></button></div>
 
-<div class="hint">Click a wallet to expand · Pin what matters · <strong>More</strong> reveals bulk import, exports, and extra filters · Full options live in Settings</div>
+<div class="hint">Click a wallet to expand · Pin what matters · <strong>Tools</strong> and <strong>Actions</strong> reveal bulk import and exports, <strong>Filters</strong> has sorting · Full options live in Settings</div>
 
 <div class="cmd-backdrop" id="cmdBackdrop">
   <div class="cmd-palette" role="dialog" aria-label="Command palette">
@@ -1442,6 +1478,8 @@ body.dense .toolbar{gap:6px}
 
 <details><summary>Look and feel</summary>
 <ul>
+<li><b>Compact header:</b> on a phone the title, one status line, the Add row and four buttons (Refresh, Look up, Guide, Tools) are all that sit above the content. The stats strip shows on Wallets and Tokens only, and the Add row only on Wallets.</li>
+<li><b>Filters:</b> the Wallets toolbar is a search box and a <b>Filters</b> button. It opens sort, status filter, Reverse, Expand, Collapse, Compact and <b>Actions</b>. A dot on the button means a filter or sort is active.</li>
 <li><b>Bottom bar:</b> on a phone it holds Wallets, Tokens, Activity and Changes, and <b>More</b> opens a sheet with Health, Compare, NFTs, Keys and Settings.</li>
 <li><b>Sheets:</b> dialogs and pickers slide up from the bottom on phones. The Activity search and type box stay pinned while you scroll.</li>
 <li><b>How this works:</b> long explanations are tucked behind a small ⓘ toggle at the top of each tab.</li>
@@ -3490,7 +3528,7 @@ function acctHtml(name,d,rows){
   const toks=(d.tokens||[]).slice().sort((a,b)=>(tokenUsdValue(b.symbol,Number(b.amount))||0)-(tokenUsdValue(a.symbol,Number(a.amount))||0)).slice(0,30).map(t=>{ const pr=Number(t.precision)||4; return '<div class="token-row"><span class="sym">'+esc(t.symbol||'?')+'</span><span class="amt">'+formatNum(t.amount,pr>4?4:pr)+'</span></div>'; }).join('')||'<div class="empty">No tokens</div>';
   const cols=(Array.isArray(d.nfts&&d.nfts.collections)?d.nfts.collections:[]).map(c=>({n:(c.collection&&c.collection.collection_name)||c.collection_name||'—',a:Number(c.assets)||0})).filter(c=>c.a>0).sort((a,b)=>b.a-a.a);
   const nftHtml=cols.slice(0,8).map(c=>'<div class="token-row"><span class="sym">'+esc(c.n)+'</span><span class="amt">'+c.a.toLocaleString()+'</span></div>').join('')||'<div class="empty">No NFTs</div>';
-  return '<div class="toolbar" style="margin:0 0 10px"><button type="button" class="'+(saved?'secondary':'')+' icon" id="acctSave" '+(saved?'disabled':'')+'>'+(saved?'✓ Tracked':'Save to my wallets')+'</button><button type="button" class="secondary icon" id="acctRefresh">Refresh</button><button type="button" class="secondary icon" data-acct-copy="'+esc(name)+'">Copy name</button>'+(saved?'<button type="button" class="secondary icon" data-open-activity="'+esc(name)+'">In Activity</button>':'')+'<a style="color:var(--accent);text-decoration:none;align-self:center;padding:0 6px" href="https://wax.atomichub.io/profile/'+esc(name)+'" target="_blank" rel="noopener">AtomicHub</a></div>'+
+  return '<div class="toolbar" style="margin:0 0 10px"><button type="button" class="'+(saved?'secondary':'')+' icon" id="acctSave" '+(saved?'disabled':'')+'>'+(saved?'✓ Tracked':'Save to my wallets')+'</button><button type="button" class="secondary icon" id="acctRefresh">Refresh</button><button type="button" class="secondary icon" data-acct-copy="'+esc(name)+'">Copy name</button>'+(saved?'<button type="button" class="secondary icon" data-open-activity="'+esc(name)+'">In Activity</button>':'')+'<button type="button" class="secondary icon" data-acct-ext="https://wax.atomichub.io/profile/'+esc(name)+'">AtomicHub ↗</button></div>'+
     '<div class="stat-grid" style="margin-bottom:10px">'+stat('Total WAX',formatNum(s.total,4))+stat('Value',usd(s.total)||'—')+stat('Liquid',formatNum(s.liquid,4))+stat('Staked',formatNum(s.staked,4))+stat('Refunding',formatNum(s.refund,4))+'</div>'+
     '<div class="meta" style="margin-bottom:10px">'+(acc.created?'Created '+esc(String(acc.created).slice(0,10))+' · ':'')+(v.proxy?'Votes via proxy <b>'+esc(v.proxy)+'</b>':v.prods?'Votes for <b>'+v.prods+'</b> producer'+(v.prods===1?'':'s'):v.staked>0?'Not voting':'No stake')+(d.fromCache?' · saved data':'')+'</div>'+
     '<div class="section-title">Resources</div><div class="resources">'+bar('CPU',cpu)+bar('NET',net)+bar('RAM',ram,' · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB')+'</div>'+
@@ -3549,6 +3587,7 @@ function initAcct(){
     if(t.id==='acctSave'){ addNames([acctName]); toast('Saved '+acctName); setTimeout(()=>{ if(acctData&&acctName) $('acctBody').innerHTML=acctHtml(acctName,acctData,acctRows); loadAcct(acctName); },50); return; }
     if(t.id==='acctMore'){ acctLoadMore(); return; }
     if(t.id==='acctRefresh'){ loadAcct(acctName); return; }
+    const x=t.closest('[data-acct-ext]'); if(x){ window.open(x.getAttribute('data-acct-ext'),'_blank','noopener'); return; }
     const c=t.closest('[data-acct-copy]'); if(c){ try{ await navigator.clipboard.writeText(c.getAttribute('data-acct-copy')); toast('Copied'); }catch(_){} return; }
     if(t.closest('[data-open-activity]')){ bd.classList.remove('open'); }
   });
@@ -3567,6 +3606,16 @@ function overNote(used,max,kind){
 function resBarHtml(label,p,used,max,kind,extra){
   const w=Math.max(0,Math.min(100,p));
   return '<div><div class="res-row"><span>'+label+'</span><span>'+p+'%'+(extra||'')+overNote(used,max,kind)+'</span></div><div class="res-bar"><div class="res-fill '+barClass(p)+(p>100?' over':'')+'" style="width:'+w+'%"></div></div></div>';
+}
+
+/* filters disclosure on phones */
+function initFiltersBtn(){
+  if(!document.body.dataset.tab) document.body.dataset.tab='main';
+  const b=$('filtersBtn'), tb=b&&b.closest('.toolbar'); if(!b||!tb) return;
+  const upd=()=>{ const q=$('quickFilter'), s=$('sortSelect'); b.classList.toggle('on',(q&&q.value!=='all')||(s&&s.value!=='pinned')); };
+  b.addEventListener('click',()=>{ const o=tb.classList.toggle('tb-open'); b.setAttribute('aria-expanded',o); });
+  ['quickFilter','sortSelect'].forEach(i=>{ const e=$(i); if(e) e.addEventListener('change',upd); });
+  setInterval(upd,1500); upd();
 }
 
 
@@ -3964,7 +4013,7 @@ function activateTab(name){
   if(name==='compare') renderCompare();
   if(name==='snapshots'){ renderSnaps(); renderChanges(); }
   if(name==='settings'){ try{ renderStorage(); }catch(e){} }
-  try{ a11yTabs(name); syncMoreBtn(name); }catch(e){}
+  try{ a11yTabs(name); syncMoreBtn(name); document.body.dataset.tab=name; }catch(e){}
   if(name==='children') renderChildren();
   if(name==='activity'){ renderActivity(); ensureActs(false); }
   if(name==='nfts') renderNftAgg();
@@ -4562,7 +4611,7 @@ $('chgSort').addEventListener('change',e=>{ state.chgSort=e.target.value; saveSt
 if($('keysSort')){ $('keysSort').value=state.keysSort||'wallet'; $('keysSort').addEventListener('change',e=>{ state.keysSort=e.target.value; saveState(); renderKeys(); }); }
 if($('keysSearch')) $('keysSearch').addEventListener('input',renderKeys);
 if($('nodeStatus')){ const go=()=>{ activateTab('settings'); document.querySelectorAll('#panel-settings details').forEach(d=>{ if(d.querySelector('summary')&&/Endpoints/.test(d.querySelector('summary').textContent)){ d.open=true; d.scrollIntoView({block:'start'}); } }); }; $('nodeStatus').addEventListener('click',go); $('nodeStatus').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); }); setInterval(renderNodeStatus,3000); renderNodeStatus(); }
-initExtras(); initQol(); initPolish(); initAcct(); initA11yAll(); initOffline(); initActTypes(); initHidden(); initTx(); if($('activityCsvBtn')) $('activityCsvBtn').addEventListener('click',exportActivityCsv); if($('shareFolder')){ $('shareFolder').addEventListener('focus',fillShareFolders); $('shareFolder').addEventListener('mousedown',fillShareFolders); }
+initExtras(); initQol(); initPolish(); initAcct(); initFiltersBtn(); initA11yAll(); initOffline(); initActTypes(); initHidden(); initTx(); if($('activityCsvBtn')) $('activityCsvBtn').addEventListener('click',exportActivityCsv); if($('shareFolder')){ $('shareFolder').addEventListener('focus',fillShareFolders); $('shareFolder').addEventListener('mousedown',fillShareFolders); }
 $('sortSelect').value=sortMode;
 if($('sortDirBtn')){ $('sortDirBtn').classList.toggle('active',!!state.sortRev); $('sortDirBtn').addEventListener('click',()=>{ state.sortRev=!state.sortRev; $('sortDirBtn').classList.toggle('active',state.sortRev); saveState(); render(); }); }
 $('sortSelect').addEventListener('change',e=>{ sortMode=e.target.value; state.sortMode=sortMode; saveState(); render(); });
