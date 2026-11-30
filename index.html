@@ -707,6 +707,19 @@ input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
 .wallet-card.loading,.skeleton{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);background-size:400px 100%;background-repeat:no-repeat;animation:shimmer 1.2s linear infinite}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 body.theme-light .section-label{background:var(--bg)}
+.multi{position:relative;display:inline-block}
+.multi-panel{position:absolute;left:0;top:calc(100% + 4px);z-index:45;width:min(320px,calc(100vw - 32px));max-height:min(60vh,460px);overflow:auto;padding:8px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface2);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.multi-panel[hidden]{display:none}
+.multi[hidden]{display:none}
+.linkbtn{background:none;border:0;color:var(--accent);padding:0;font-size:inherit;cursor:pointer;text-decoration:underline;min-height:0}
+.multi-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.multi-group{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:8px 0 2px}
+.multi-opt{display:flex;align-items:center;gap:8px;padding:6px 2px;font-size:13px;cursor:pointer}
+.multi-opt span:nth-of-type(1){flex:1;min-width:0;word-break:break-word}
+.multi-opt input{width:18px;height:18px;flex:none}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:inherit;padding:4px 10px;font-size:12px;cursor:pointer}
+.seg button.on{background:var(--accent);color:#04120d;font-weight:700}
 .offline-pill{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:var(--surface2);border:1px solid var(--warning);color:var(--warning);font-size:12px;z-index:60}
 .offline-pill[hidden]{display:none}
 .attention{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
@@ -969,9 +982,11 @@ body.dense .toolbar{gap:6px}
   <div class="toolbar">
     <select id="activityFolder" title="Folder"></select>
     <select id="activitySort" title="Sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="largest">Largest amount</option><option value="wallet">By wallet</option><option value="token">By token</option></select>
-    <select id="activityDir"><option value="all">All transfers</option><option value="in">Incoming</option><option value="out">Outgoing</option><option value="internal">Between my wallets</option><option value="mint">NFT mints</option></select>
+    <div class="multi" id="activityTypes"><button type="button" class="secondary" id="activityTypesBtn" aria-haspopup="true" aria-expanded="false">All activity ▾</button><div class="multi-panel" id="activityTypesPanel" role="group" aria-label="Activity types" hidden></div></div>
+    <div class="multi" id="activityHidden" hidden><button type="button" class="secondary" id="activityHiddenBtn" aria-haspopup="true" aria-expanded="false">Hidden (0) ▾</button><div class="multi-panel" id="activityHiddenPanel" role="group" aria-label="Hidden actions" hidden></div></div>
     <input type="text" id="activityFilter" placeholder="Filter wallet, account, token, memo…" style="flex:1;min-width:140px" />
     <button class="secondary icon" id="activityRefreshBtn">Refresh</button>
+    <button class="secondary icon" id="activityCsvBtn" title="Export the rows matching the current filters">CSV</button>
   </div>
   <div class="last-refresh" id="activityStatus" style="margin-bottom:8px"></div>
   <div class="empty" style="padding:0 0 10px">The latest 25 transfers of every token, plus NFT mints, for each wallet in the folder you pick here, merged and sorted by time. Load more fetches older ones. A transfer between two of your wallets is shown once.</div>
@@ -1263,7 +1278,7 @@ body.dense .toolbar{gap:6px}
 <ul>
 <li>The filter box searches name, label, note, tags and folders. Type <code>tag:farm</code> to search tags only.</li>
 <li>Quick filter: Pinned, Alerts, Stale, New activity, Reviewed, Unreviewed, Has NFTs, No NFTs.</li>
-<li>Sort (Tracked tab), in groups: <b>Basics</b> (Pinned first, Added order, Name, Labels, Folder), <b>Balances</b> (Liquid, Total WAX, Most staked, Staked share %, Unstaking refund), <b>Resources</b> (Worst, CPU, NET or RAM use) and <b>Holdings and activity</b> (NFTs, Most token types, Latest transfer, Most child accounts, Account age, Stalest data first). <b>Reverse</b> flips any order. Sorting by Folder or Labels adds a heading per group. Your choice is remembered.</li>
+<li>Sort (Tracked tab), in groups: <b>Basics</b> (Pinned first, Added order, Name, Labels, Folder), <b>Balances</b> (Liquid, Total WAX, Most staked, Staked share %, Unstaking refund), <b>Resources</b> (Worst, CPU, NET or RAM use) and <b>Holdings and activity</b> (NFTs, Most token types, Latest transfer, Most child accounts, Account age, Stalest data first). <b>Reverse</b> flips any order. Sorting by Folder or Labels adds a heading per group. Your choice is remembered. <b>Hide this action</b> on any action row hides that contract action everywhere, for every wallet. A <b>Hidden (n)</b> button then appears next to the type box listing everything you hid, with when, and how many rows it removed. Show one again, tick several and Show selected, or Show all. Hiding and Show all both offer Undo, and your hidden list is included in JSON backups. The <b>CSV</b> button on the Activity tab exports every loaded row that matches your current folder, type and search filters (not only the rows on screen).</li>
 <li>Other tabs have their own sort box: Tokens (largest, smallest, name, most or fewest holders, watched first), Activity (newest, oldest, largest amount, by wallet, by token) and Children (newest, oldest, name, untracked first).</li>
 </ul></details>
 
@@ -1307,10 +1322,11 @@ body.dense .toolbar{gap:6px}
 
 <details><summary>Activity</summary>
 <ul>
+<li><b>Everything else</b> each wallet does is listed too: staking and unstaking, refunds, votes, RAM buys and sales, account creation, permission changes, reward claims, and NFT and marketplace actions (offers, purchases, listings, burns), plus any other contract action. Each shows the contract and action name, who authorised it and a link to the transaction. Open the type box to tick as many types as you like: Incoming, Outgoing, Between my wallets, All transfers, NFT mints, NFT actions, NFT marketplace, Staking and refunds, Voting, RAM, Accounts and permissions, Rewards and claims, Other contract actions, or any specific action found in your data (for example a game contract's claim). Ticked types combine; none ticked shows everything. Switch the panel to <b>Hide ticked</b> to do the opposite: tick the noise you do not want (a game's daily claim, say) and everything else stays visible. The button then reads "Hiding 2 types". Counts beside each option show how many rows match. Your choice is remembered. Routine internal log entries are hidden.</li>
 <li>NFT mints into your wallets are listed too, with the NFT name, collection, template and asset number.</li>
 <li>Every transfer from your wallets in one list, newest first, grouped by day. Use the folder box at the top to view one folder, Ungrouped or all wallets.</li>
-<li>Filter by Incoming, Outgoing, Between my wallets or NFT mints, or search a wallet, account, token or memo. A transfer between two of your own wallets is listed once.</li>
-<li>It starts with the latest 25 transfers of every token per wallet. <b>Load more</b> first shows rows already fetched, then fetches the next 25 older transfers for each wallet in the folder. Older rows are saved in this browser, so they survive a refresh or reload (up to 200 per wallet). Rows from a saved copy are marked Cached.</li>
+<li>Filter with the type box, or search a wallet, account, token or memo. A transfer between two of your own wallets is listed once.</li>
+<li>It starts with the latest 25 transfers of every token and the latest 25 other actions per wallet (other actions load when you open the tab). <b>Load more</b> first shows rows already fetched, then fetches the next 25 older transfers for each wallet in the folder. Older rows are saved in this browser, so they survive a refresh or reload (up to 200 transfers and 300 other actions per wallet). Rows from a saved copy are marked Cached.</li>
 </ul></details>
 
 <details><summary>Keys &amp; Permissions</summary>
@@ -1577,7 +1593,7 @@ function slimForCache(d){
   return {account:d.account,
     tokens:(Array.isArray(d.tokens)?d.tokens:[]).filter(t=>Number(t.amount)>0).slice(0,60),
     nfts:{assets:d.nfts&&d.nfts.assets,collections:(d.nfts&&Array.isArray(d.nfts.collections)?d.nfts.collections:[]).slice(0,40)},
-    transfers:(Array.isArray(d.transfers)?d.transfers:[]).slice(0,15),mints:(Array.isArray(d.mints)?d.mints:[]).slice(0,10), loadedAt:d.loadedAt, newestIn:d.newestIn};
+    transfers:(Array.isArray(d.transfers)?d.transfers:[]).slice(0,15),mints:(Array.isArray(d.mints)?d.mints:[]).slice(0,10), acts:(Array.isArray(d.acts)?d.acts:[]).slice(0,15), actSkip:d.actSkip, actTop:d.actTop, actDone:d.actDone, loadedAt:d.loadedAt, newestIn:d.newestIn};
 }
 function saveCacheSoon(){
   clearTimeout(cacheTimer);
@@ -2876,7 +2892,11 @@ function exportWalletsCsv(){
   csvDownload('wax-wallets.csv',['account','label','folders','tags','liquid_wax','staked_wax','refund_wax','total_wax','total_usd','cpu_pct','net_pct','ram_pct','nfts','loaded_at'],rows);
 }
 function exportActivityCsv(){
-  csvDownload('wax-activity.csv',['time','from','to','quantity','contract','memo','tracked_wallets','kind'],activityRows().map(r=>[r.ts,r.from,r.to,r.quantity,r.contract,r.memo,r.wallets.join('; '),r.kind||'transfer']));
+  try{ renderActivity(); }catch(e){}
+  const rows=lastActRows||activityRows(); if(!rows.length){ toast('Nothing matches the current Activity filters.'); return; }
+  const sel=actSel(), note=(sel.size?(actHide()?'hiding ':'only ')+Array.from(sel).join(' + '):'all activity');
+  csvDownload('wax-activity.csv',['time','type','action','summary_or_quantity','from','to','contract','memo','tracked_wallets','transaction'],rows.map(r=>[r.ts,r.kind==='mint'?'nft mint':r.kind==='act'?'action':(r.internal?'transfer between my wallets':state.wallets.includes(r.to)?'transfer in':'transfer out'),r.kind==='act'?r.contract+'::'+r.name:'',r.quantity,r.from,r.to,r.contract,r.memo,r.wallets.join('; '),r.trx||'']));
+  toast('Exported '+rows.length+' rows ('+note+').');
 }
 function exportTokensCsv(){
   csvDownload('wax-tokens.csv',['symbol','contract','total_amount','holders','wallets'],aggRows(aggWallets('all'),'').map(r=>[r.symbol,r.contract,r.amount,Object.keys(r.wallets).length,Object.entries(r.wallets).map(e=>e[0]+':'+e[1]).join('; ')]));
@@ -3598,7 +3618,7 @@ function exportCsv(){
 }
 function exportJson(){
   const st=JSON.parse(JSON.stringify(state)); delete st.sessionBase;
-  const blob=new Blob([JSON.stringify({version:9,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist}},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({version:9,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show'}},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-tracker-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); try{ markBackup(); }catch(e){}
 }
 function parseImport(text){
@@ -3628,7 +3648,7 @@ function activateTab(name){
   if(name==='settings'){ try{ renderStorage(); }catch(e){} }
   try{ a11yTabs(name); }catch(e){}
   if(name==='children') renderChildren();
-  if(name==='activity') renderActivity();
+  if(name==='activity'){ renderActivity(); ensureActs(false); }
   if(name==='nfts') renderNftAgg();
   if(name==='keys') renderKeys();
   if(name==='settings' && typeof renderNodeLists==='function') renderNodeLists();
@@ -3809,8 +3829,8 @@ function xk(x){ return [x.ts,x.from,x.to,x.quantity,x.contract||'',x.memo||'',x.
 function mergeRows(base,extra){ const have=new Set(base.map(xk)); for(const r of extra){ const k=xk(r); if(!have.has(k)){ have.add(k); base.push(r); } } return base; }
 function persistXfer(name){
   const d=dataCache[name]; if(!d||!d.account) return;
-  if((d.xferSkip||25)<=25&&(d.mintSkip||25)<=25){ delete xferStore[name]; return; }
-  xferStore[name]={rows:(d.transfers||[]).slice(0,200),mrows:(d.mints||[]).slice(0,200),skip:d.xferSkip||25,done:!!d.xferDone,mskip:d.mintSkip||25,mdone:!!d.mintDone};
+  if((d.xferSkip||25)<=25&&(d.mintSkip||25)<=25&&!(d.acts&&d.acts.length)){ delete xferStore[name]; return; }
+  xferStore[name]={rows:(d.transfers||[]).slice(0,200),mrows:(d.mints||[]).slice(0,200),skip:d.xferSkip||25,done:!!d.xferDone,mskip:d.mintSkip||25,mdone:!!d.mintDone,arows:(d.acts||[]).slice(0,300),askip:d.actSkip||0,adone:!!d.actDone,atop:d.actTop||0};
 }
 function attachXfer(name){
   const d=dataCache[name], st=xferStore[name]; if(!d||!st) return;
@@ -3819,6 +3839,7 @@ function attachXfer(name){
   const newT=freshT.filter(r=>!oldT.has(xk(r))).length, newM=freshM.filter(r=>!oldM.has(xk(r))).length;
   d.transfers=mergeRows(freshT,st.rows||[]); d.mints=mergeRows(freshM,st.mrows||[]);
   d.xferSkip=(st.skip||25)+newT; d.xferDone=!!st.done; d.mintSkip=(st.mskip||25)+newM; d.mintDone=!!st.mdone;
+  if(Array.isArray(st.arows)){ d.acts=st.arows.slice(); d.actSkip=st.askip||0; d.actDone=!!st.adone; d.actTop=st.atop||0; }
 }
 function normMint(a){
   const d=(a.act&&a.act.data)||{}; if(!d.new_asset_owner) return null;
@@ -3861,19 +3882,178 @@ async function fetchTransferPage(name,skip){
     return {rows,count:acts.length};
   });
 }
+
+/* every other on-chain action (staking, voting, RAM, permissions, NFT and market actions...) */
+function fld(d,k){ return d&&d[k]!=null?String(d[k]):''; }
+function actSummary(acc,nm,d){
+  const k=acc+':'+nm, q=(x)=>x&&!/^0(\.0+)? /.test(x)?x:'';
+  if(k==='eosio:delegatebw'){ const c=q(fld(d,'stake_cpu_quantity')), n=q(fld(d,'stake_net_quantity')); return 'Staked '+[c&&'CPU '+c,n&&'NET '+n].filter(Boolean).join(' · ')+(fld(d,'receiver')&&fld(d,'receiver')!==fld(d,'from')?' for '+fld(d,'receiver'):''); }
+  if(k==='eosio:undelegatebw'){ const c=q(fld(d,'unstake_cpu_quantity')), n=q(fld(d,'unstake_net_quantity')); return 'Unstaked '+[c&&'CPU '+c,n&&'NET '+n].filter(Boolean).join(' · '); }
+  if(k==='eosio:refund') return 'Claimed unstaking refund';
+  if(k==='eosio:voteproducer'){ const pr=Array.isArray(d.producers)?d.producers.length:0; return fld(d,'proxy')?'Voted through proxy '+fld(d,'proxy'):(pr?'Voted for '+pr+' producer'+(pr===1?'':'s'):'Cleared votes'); }
+  if(k==='eosio:buyram') return 'Bought RAM with '+fld(d,'quant');
+  if(k==='eosio:buyrambytes') return 'Bought '+fld(d,'bytes')+' bytes of RAM';
+  if(k==='eosio:sellram') return 'Sold '+fld(d,'bytes')+' bytes of RAM';
+  if(k==='eosio:newaccount') return 'Created account '+fld(d,'name');
+  if(/^eosio:(updateauth|deleteauth|linkauth|unlinkauth)$/.test(k)) return 'Permission change ('+nm+(fld(d,'permission')?' '+fld(d,'permission'):'')+')';
+  if(/^eosio:(claimgbmvote|claimgenesis|voterclaim)$/.test(k)) return 'Claimed voting rewards';
+  if(k==='atomicassets:burnasset') return 'Burned NFT #'+fld(d,'asset_id');
+  if(k==='atomicassets:createoffer') return 'Created NFT offer';
+  if(k==='atomicassets:acceptoffer') return 'Accepted NFT offer #'+fld(d,'offer_id');
+  if(k==='atomicassets:declineoffer') return 'Declined NFT offer #'+fld(d,'offer_id');
+  if(k==='atomicassets:canceloffer') return 'Cancelled NFT offer #'+fld(d,'offer_id');
+  if(k==='atomicmarket:purchasesale') return 'Bought NFT listing #'+fld(d,'sale_id');
+  if(k==='atomicmarket:announcesale') return 'Listed NFT for sale';
+  if(k==='atomicmarket:cancelsale') return 'Cancelled NFT listing #'+fld(d,'sale_id');
+  if(k==='atomicmarket:auctionbid') return 'Bid on auction #'+fld(d,'auction_id');
+  const kv=Object.keys(d||{}).filter(x=>['string','number','boolean'].includes(typeof d[x])&&String(d[x]).length<40).slice(0,3).map(x=>x+'='+d[x]);
+  return nm+(kv.length?' · '+kv.join(', '):'');
+}
+function normAct(a){
+  const act=a&&a.act; if(!act||!act.name) return null; const nm=String(act.name), acc=String(act.account||'');
+  if(nm==='transfer'||(acc==='atomicassets'&&nm==='logmint')) return null;
+  if((acc==='atomicassets'||acc==='atomicmarket')&&/^log/.test(nm)) return null;
+  if(acc==='eosio'&&(nm==='onblock'||nm==='setabi'||nm==='setcode')) return null;
+  const ts=a.timestamp||a['@timestamp']; if(!ts) return null; const d=act.data||{};
+  const au=Array.isArray(act.authorization)&&act.authorization[0]?String(act.authorization[0].actor||''):'';
+  const trx=/^[0-9a-f]{64}$/.test(String(a.trx_id||''))?String(a.trx_id):'';
+  return {kind:'act',ts,from:au,to:'',quantity:actSummary(acc,nm,d),memo:'',contract:acc,name:nm,assetId:'g'+(a.global_sequence||''),trx};
+}
+async function fetchActPage(name,skip){
+  return withFallback(getHyperionList(), async base=>{
+    const data=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(name)+'&limit=25&sort=desc&skip='+skip,null,20000);
+    const acts=Array.isArray(data.actions)?data.actions:[];
+    const seqs=acts.map(a=>Number(a.global_sequence)||0);
+    return {rows:acts.map(normAct).filter(Boolean),count:acts.length,seqs};
+  });
+}
+
+/* multi-select activity types */
+const ACT_CATS=[
+  ['cat:stake','Staking & refunds'],['cat:vote','Voting & proxies'],['cat:ram','RAM'],['cat:account','Accounts & permissions'],
+  ['cat:claim','Rewards & claims'],['cat:nftact','NFT actions (offers, burns…)'],['cat:market','NFT marketplace'],['cat:other','Other contract actions']];
+const ACT_GROUPS=[
+  ['Transfers',[['in','Incoming'],['out','Outgoing'],['internal','Between my wallets'],['tx','All transfers']]],
+  ['NFTs',[['mint','NFT mints'],['cat:nftact','NFT actions (offers, burns…)'],['cat:market','NFT marketplace']]],
+  ['Account activity',[['cat:stake','Staking & refunds'],['cat:vote','Voting & proxies'],['cat:ram','RAM'],['cat:account','Accounts & permissions'],['cat:claim','Rewards & claims'],['cat:other','Other contract actions'],['act','Every other action']]]
+];
+function actCat(r){
+  const c=r.contract||'', n=r.name||'';
+  if(c==='eosio'){ if(/^(delegatebw|undelegatebw|refund)$/.test(n)) return 'stake'; if(/^(voteproducer|regproxy|unregproxy)$/.test(n)) return 'vote'; if(/^(buyram|buyrambytes|sellram)$/.test(n)) return 'ram'; if(/^(newaccount|updateauth|deleteauth|linkauth|unlinkauth)$/.test(n)) return 'account'; if(/^(claimgbmvote|claimgenesis|voterclaim)$/.test(n)) return 'claim'; }
+  if(/^(claim|harvest|collect|reward|payout|withdraw)/i.test(n)) return 'claim';
+  if(c==='atomicassets') return 'nftact'; if(c==='atomicmarket') return 'market';
+  return 'other';
+}
+function actHide(){ return ui.actMode==='hide'; }
+function actSel(){ return new Set(Array.isArray(ui.actTypes)?ui.actTypes:[]); }
+function typeMatch(r,k){
+  const tr=r.kind!=='mint'&&r.kind!=='act';
+  if(k==='mint') return r.kind==='mint';
+  if(k==='act') return r.kind==='act';
+  if(k==='tx') return tr;
+  if(k==='internal') return tr&&r.internal;
+  if(k==='in') return tr&&!r.internal&&state.wallets.includes(r.to);
+  if(k==='out') return tr&&!r.internal&&!state.wallets.includes(r.to)&&state.wallets.includes(r.from);
+  if(k.indexOf('cat:')===0) return r.kind==='act'&&actCat(r)===k.slice(4);
+  if(k.indexOf('x:')===0) return r.kind==='act'&&(r.contract+'::'+r.name)===k.slice(2);
+  return false;
+}
+function typeMatchAny(r,sel){ for(const k of sel) if(typeMatch(r,k)) return true; return false; }
+let actPanelOpen=false, lastActRows=null;
+function actTypeLabel(sel){
+  if(!sel.size) return 'All activity';
+  if(actHide()) return 'Hiding '+sel.size+' type'+(sel.size===1?'':'s');
+  const lab={}; ACT_GROUPS.forEach(g=>g[1].forEach(o=>lab[o[0]]=o[1])); const ks=Array.from(sel);
+  if(ks.length===1) return ks[0].indexOf('x:')===0?ks[0].slice(2):(lab[ks[0]]||ks[0]);
+  return ks.length+' types';
+}
+function renderActTypes(rows){
+  const btn=$('activityTypesBtn'), panel=$('activityTypesPanel'); if(!btn||!panel) return;
+  const sel=actSel(); btn.textContent=actTypeLabel(sel)+' ▾'; btn.setAttribute('aria-expanded',actPanelOpen?'true':'false'); panel.hidden=!actPanelOpen;
+  if(!actPanelOpen) return;
+  const keep=panel.scrollTop, cnt=k=>rows.filter(r=>typeMatch(r,k)).length;
+  const row=(k,l)=>'<label class="multi-opt"><input type="checkbox" data-act-type="'+esc(k)+'"'+(sel.has(k)?' checked':'')+' /> <span>'+esc(l)+'</span> <span class="meta">'+cnt(k)+'</span></label>';
+  let h='<div class="multi-head"><div class="seg" role="group" aria-label="Mode"><button type="button" data-act-mode="show" aria-pressed="'+(!actHide())+'" class="'+(!actHide()?'on':'')+'">Show only ticked</button><button type="button" data-act-mode="hide" aria-pressed="'+actHide()+'" class="'+(actHide()?'on':'')+'">Hide ticked</button></div><button type="button" class="secondary icon" id="actTypesClear">Clear</button></div>'+(actHide()?'<div class="meta" style="margin-bottom:2px">Ticked types are hidden from the list.</div>':'');
+  for(const g of ACT_GROUPS){ h+='<div class="multi-group">'+esc(g[0])+'</div>'+g[1].map(o=>row(o[0],o[1])).join(''); }
+  const m=new Map(); rows.filter(r=>r.kind==='act').forEach(r=>{ const k=r.contract+'::'+r.name; m.set(k,(m.get(k)||0)+1); });
+  const top=Array.from(m.entries()).sort((a,b)=>b[1]-a[1]).slice(0,14);
+  const chosen=Array.from(sel).filter(k=>k.indexOf('x:')===0).map(k=>k.slice(2)); chosen.forEach(c=>{ if(!top.some(x=>x[0]===c)) top.push([c,m.get(c)||0]); });
+  if(top.length){ h+='<div class="multi-group">Specific actions in your data</div>'+top.map(x=>row('x:'+x[0],x[0])).join(''); }
+  panel.innerHTML=h; panel.scrollTop=keep;
+  const r=panel.getBoundingClientRect(); if(r.right>window.innerWidth-8) panel.style.left=Math.min(0,window.innerWidth-8-r.right+(parseFloat(panel.style.left)||0))+'px';
+}
+function initActTypes(){
+  const btn=$('activityTypesBtn'), panel=$('activityTypesPanel'); if(!btn||!panel) return;
+  btn.addEventListener('click',e=>{ e.stopPropagation(); actPanelOpen=!actPanelOpen; hidPanelOpen=false; renderActivity(); });
+  panel.addEventListener('click',e=>{ e.stopPropagation(); if(e.target.id==='actTypesClear'){ ui.actTypes=[]; saveUi(); renderActivity(); } const m=e.target.getAttribute&&e.target.getAttribute('data-act-mode'); if(m){ ui.actMode=m; saveUi(); renderActivity(); } });
+  panel.addEventListener('change',e=>{ const k=e.target.getAttribute&&e.target.getAttribute('data-act-type'); if(!k) return; const s=actSel(); if(e.target.checked) s.add(k); else s.delete(k); ui.actTypes=Array.from(s); saveUi(); actLimit=Math.max(actLimit,100); renderActivity(); });
+  document.addEventListener('click',()=>{ if(actPanelOpen){ actPanelOpen=false; renderActivity(); } });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&actPanelOpen){ actPanelOpen=false; renderActivity(); btn.focus(); } });
+}
+
+/* hidden actions: hide an action everywhere, track it, undo one/some/all */
+function hiddenList(){ return Array.isArray(ui.hiddenActs)?ui.hiddenActs.filter(h=>h&&h.k):[]; }
+function hiddenKeys(){ return new Set(hiddenList().map(h=>h.k)); }
+let hidPanelOpen=false, hidPick=new Set(), hidCounts=new Map();
+function hideAction(k){ if(!k||hiddenKeys().has(k)) return; ui.hiddenActs=hiddenList().concat([{k,t:Date.now()}]); saveUi(); renderActivity(); toast('Hid '+k+' everywhere.','Undo',()=>unhideActions([k])); }
+function unhideActions(keys){ const s=new Set(keys); ui.hiddenActs=hiddenList().filter(h=>!s.has(h.k)); keys.forEach(k=>hidPick.delete(k)); saveUi(); renderActivity(); }
+function renderHiddenPanel(counts){
+  if(counts) hidCounts=counts;
+  const wrap=$('activityHidden'), btn=$('activityHiddenBtn'), panel=$('activityHiddenPanel'); if(!wrap||!btn||!panel) return;
+  const list=hiddenList(); wrap.hidden=!list.length; if(!list.length){ hidPanelOpen=false; panel.hidden=true; return; }
+  const tot=list.reduce((a,h)=>a+(hidCounts.get(h.k)||0),0);
+  btn.textContent='Hidden ('+list.length+') ▾'; btn.setAttribute('aria-expanded',hidPanelOpen?'true':'false'); panel.hidden=!hidPanelOpen; if(!hidPanelOpen) return;
+  const keep=panel.scrollTop; list.forEach(h=>{ if(hidPick.has(h.k)&&false) hidPick.delete(h.k); });
+  panel.innerHTML='<div class="multi-head"><strong>Hidden actions</strong><span class="meta">'+tot+' rows hidden</span></div>'+
+    list.map(h=>'<div class="multi-opt"><input type="checkbox" data-hid-pick="'+esc(h.k)+'"'+(hidPick.has(h.k)?' checked':'')+' aria-label="Select '+esc(h.k)+'" /> <span>'+esc(h.k)+'<div class="meta">hidden '+esc(new Date(h.t).toLocaleDateString())+' · '+(hidCounts.get(h.k)||0)+' rows</div></span> <button type="button" class="secondary icon" data-hid-show="'+esc(h.k)+'">Show</button></div>').join('')+
+    '<div class="toolbar" style="margin:8px 0 0"><button type="button" class="secondary icon" id="hidShowSel"'+(hidPick.size?'':' disabled')+'>Show selected ('+hidPick.size+')</button><button type="button" class="secondary icon" id="hidShowAll">Show all</button></div>';
+  panel.scrollTop=keep; const r=panel.getBoundingClientRect(); if(r.right>window.innerWidth-8) panel.style.left=Math.min(0,window.innerWidth-8-r.right+(parseFloat(panel.style.left)||0))+'px';
+}
+function initHidden(){
+  const btn=$('activityHiddenBtn'), panel=$('activityHiddenPanel'), list=$('activityList'); if(!btn||!panel) return;
+  btn.addEventListener('click',e=>{ e.stopPropagation(); hidPanelOpen=!hidPanelOpen; actPanelOpen=false; renderActivity(); });
+  panel.addEventListener('click',e=>{ e.stopPropagation(); const s=e.target.getAttribute&&e.target.getAttribute('data-hid-show'); if(s){ unhideActions([s]); return; }
+    if(e.target.id==='hidShowSel'){ unhideActions(Array.from(hidPick)); return; }
+    if(e.target.id==='hidShowAll'){ const all=hiddenList().map(h=>h.k); if(!all.length) return; ui.hiddenActs=[]; hidPick.clear(); saveUi(); renderActivity(); toast('Showing all '+all.length+' hidden actions again.','Undo',()=>{ ui.hiddenActs=all.map(k=>({k,t:Date.now()})); saveUi(); renderActivity(); }); } });
+  panel.addEventListener('change',e=>{ const k=e.target.getAttribute&&e.target.getAttribute('data-hid-pick'); if(!k) return; if(e.target.checked) hidPick.add(k); else hidPick.delete(k); renderActivity(); });
+  if(list) list.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-hide-act]'); if(b) hideAction(b.getAttribute('data-hide-act')); });
+  document.addEventListener('click',()=>{ if(hidPanelOpen){ hidPanelOpen=false; renderActivity(); } });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&hidPanelOpen){ hidPanelOpen=false; renderActivity(); btn.focus(); } });
+}
+let actsBusy=false;
+async function ensureActs(force){
+  if(actsBusy||!state.showTransfers) return; actsBusy=true;
+  const targets=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&(force||!Array.isArray(dataCache[n].acts)));
+  if(targets.length){ const st=$('activityStatus'); let done=0; if(st) st.textContent='Loading other actions 0/'+targets.length+'…';
+    await runPool(targets,4,async n=>{
+      const d=dataCache[n];
+      try{
+        const pg=await fetchActPage(n,0);
+        if(!Array.isArray(d.acts)){ d.acts=pg.rows; d.actSkip=pg.count; d.actDone=pg.count<25; d.actTop=Math.max(0,...pg.seqs); }
+        else { const fresh=pg.seqs.filter(s=>s>(d.actTop||0)).length; d.acts=mergeRows(pg.rows.slice(),d.acts); d.actSkip=(d.actSkip||0)+fresh; d.actTop=Math.max(d.actTop||0,...pg.seqs); }
+        persistXfer(n);
+      }catch(e){}
+      done++; if(st) st.textContent='Loading other actions '+done+'/'+targets.length+'…';
+    });
+    saveXferStore();
+  }
+  actsBusy=false; renderActivity();
+}
 async function loadOlderTransfers(){
   if(actLoading) return; actLoading=true;
-  const st=$('activityStatus'); const targets=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!(dataCache[n].xferDone&&dataCache[n].mintDone));
+  const st=$('activityStatus'); const targets=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!(dataCache[n].xferDone&&dataCache[n].mintDone&&dataCache[n].actDone));
   let done=0, failed=0; st.textContent='Loading older transfers 0/'+targets.length+'…';
   await runPool(targets,4,async n=>{
     const d=dataCache[n];
     try{
-      const [tp,mp]=await Promise.all([
+      const [tp,mp,ap]=await Promise.all([
         d.xferDone?Promise.resolve(null):fetchTransferPage(n,d.xferSkip==null?25:d.xferSkip),
-        d.mintDone?Promise.resolve(null):fetchMintPage(n,d.mintSkip==null?25:d.mintSkip).catch(()=>null)
+        d.mintDone?Promise.resolve(null):fetchMintPage(n,d.mintSkip==null?25:d.mintSkip).catch(()=>null),
+        d.actDone?Promise.resolve(null):fetchActPage(n,d.actSkip||0).catch(()=>null)
       ]);
       if(tp){ mergeRows(d.transfers,tp.rows); d.xferSkip=(d.xferSkip==null?25:d.xferSkip)+tp.count; if(tp.count<25) d.xferDone=true; }
       if(mp){ d.mints=mergeRows(Array.isArray(d.mints)?d.mints:[],mp.rows); d.mintSkip=(d.mintSkip==null?25:d.mintSkip)+mp.count; if(mp.count<25) d.mintDone=true; }
+      if(ap){ d.acts=mergeRows(Array.isArray(d.acts)?d.acts:[],ap.rows); d.actSkip=(d.actSkip||0)+ap.count; if(ap.count<25) d.actDone=true; d.actTop=Math.max(d.actTop||0,...ap.seqs); }
       persistXfer(n);
     }catch(e){ failed++; }
     done++; st.textContent='Loading older transfers '+done+'/'+targets.length+'…';
@@ -3886,11 +4066,11 @@ function activityRows(){
   const rows=[], seen=new Map(), tracked=new Set(state.wallets);
   for(const name of activityWallets()){
     const d=dataCache[name]; if(!d||!Array.isArray(d.transfers)) continue;
-    for(const tx of d.transfers.concat(Array.isArray(d.mints)?d.mints:[])){
+    for(const tx of d.transfers.concat(Array.isArray(d.mints)?d.mints:[],Array.isArray(d.acts)?d.acts:[])){
       if(!tx||!tx.ts||!tx.quantity) continue;
       const key=xk(tx);
       if(seen.has(key)){ const r=seen.get(key); if(!r.wallets.includes(name)) r.wallets.push(name); continue; }
-      const r={ts:tx.ts,time:Date.parse(String(tx.ts).endsWith('Z')?tx.ts:tx.ts+'Z')||0,from:tx.from,to:tx.to,quantity:tx.quantity,memo:tx.memo||'',contract:tx.contract||'',wallets:[name],cached:!!d.fromCache,kind:tx.kind||'',name:tx.name||'',collection:tx.collection||'',template:tx.template||'',assetId:tx.assetId||''};
+      const r={ts:tx.ts,time:Date.parse(String(tx.ts).endsWith('Z')?tx.ts:tx.ts+'Z')||0,from:tx.from,to:tx.to,quantity:tx.quantity,memo:tx.memo||'',contract:tx.contract||'',wallets:[name],cached:!!d.fromCache,kind:tx.kind||'',name:tx.name||'',collection:tx.collection||'',template:tx.template||'',assetId:tx.assetId||'',trx:tx.trx||''};
       seen.set(key,r); rows.push(r);
     }
   }
@@ -3903,21 +4083,23 @@ function activityRows(){
     if(so==='token') return sym(a).localeCompare(sym(b))||b.time-a.time;
     return b.time-a.time;
   });
-  for(const r of rows) r.internal=r.kind!=='mint'&&(r.wallets.length>1||(tracked.has(r.from)&&tracked.has(r.to)));
+  for(const r of rows) r.internal=r.kind!=='mint'&&r.kind!=='act'&&(r.wallets.length>1||(tracked.has(r.from)&&tracked.has(r.to)));
   return rows;
 }
 function renderActivity(){
   const el=$('activityList'); if(!el) return;
   fillActivityFolders(); if($('activitySort')) $('activitySort').value=state.activitySort||'newest';
-  const dir=$('activityDir')?$('activityDir').value:'all';
   const q=($('activityFilter')?$('activityFilter').value:'').trim().toLowerCase();
   const loaded=activityWallets().filter(n=>dataCache[n]&&Array.isArray(dataCache[n].transfers)).length;
   if(!state.showTransfers){ el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">Recent transfers are turned off. Turn them on in Settings, Display.</div>'; $('activityStatus').textContent=''; return; }
-  let rows=activityRows();
-  if(dir==='mint') rows=rows.filter(r=>r.kind==='mint');
-  else if(dir!=='all') rows=rows.filter(r=>r.kind!=='mint'&&(dir==='internal'?r.internal:(!r.internal&&((dir==='in')===state.wallets.includes(r.to)&&(dir==='in'?true:state.wallets.includes(r.from))))));
+  let rows=activityRows(); const hid=hiddenKeys(), hcounts=new Map();
+  if(hid.size){ rows=rows.filter(r=>{ if(r.kind==='act'&&hid.has(r.contract+'::'+r.name)){ const k=r.contract+'::'+r.name; hcounts.set(k,(hcounts.get(k)||0)+1); return false; } return true; }); }
+  renderHiddenPanel(hcounts);
+  const sel=actSel(); const preType=rows;
+  if(sel.size) rows=rows.filter(r=>actHide()?!typeMatchAny(r,sel):typeMatchAny(r,sel));
   if(q) rows=rows.filter(r=>[r.from,r.to,r.quantity,r.memo,r.contract,r.name,r.collection].concat(r.wallets,r.wallets.map(w=>state.labels[w]||'')).join(' ').toLowerCase().includes(q));
-  if(!rows.length){ el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">'+(loaded?'No transfers match.':'No transfer data yet. Refresh to load.')+'</div>'; $('activityStatus').textContent=loaded+' wallet'+(loaded===1?'':'s')+' loaded'; return; }
+  lastActRows=rows;
+  if(!rows.length){ renderActTypes(preType); el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">'+(loaded?'Nothing matches.':'No activity data yet. Refresh to load.')+'</div>'; $('activityStatus').textContent=loaded+' wallet'+(loaded===1?'':'s')+' loaded'; return; }
   const so2=state.activitySort||'newest';
   let html='', lastDay='';
   for(const r of rows.slice(0,actLimit)){
@@ -3927,6 +4109,12 @@ function renderActivity(){
     const label=r.internal?'<span class="dir-in" style="color:var(--muted)">BETWEEN</span>':(tr?'<span class="dir-in">IN</span>':'<span class="dir-out">OUT</span>');
     const mine=r.wallets.map(w=>esc(w)).join(' · ');
     const other=r.internal?(esc(r.from)+' → '+esc(r.to)):(tr?esc(r.from):esc(r.to));
+    if(r.kind==='act'){
+      html+='<div class="tx-row"><div style="min-width:0;flex:1 1 auto"><div><span class="src-badge">'+esc(r.contract+'::'+r.name)+'</span> <b style="word-break:break-word">'+esc(r.quantity)+'</b>'+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
+        '<div class="meta" style="white-space:normal;word-break:break-word">'+mine+(r.from&&!r.wallets.includes(r.from)?' · by '+esc(r.from):'')+(r.trx?' · <a href="https://waxblock.io/transaction/'+r.trx+'" target="_blank" rel="noopener noreferrer">view</a>':'')+' · <button type="button" class="linkbtn" data-hide-act="'+esc(r.contract+'::'+r.name)+'" aria-label="Hide '+esc(r.contract+'::'+r.name)+' everywhere">Hide this action</button></div></div>'+
+        '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(actTime(r.time))+'</span></div>';
+      continue;
+    }
     if(r.kind==='mint'){
       html+='<div class="tx-row"><div style="min-width:0;flex:1 1 auto"><div><span class="dir-in">MINT</span> <b>'+esc(r.name||'NFT')+'</b>'+(r.collection?' <span class="src-badge">'+esc(r.collection)+'</span>':'')+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
         '<div class="meta" style="white-space:normal;word-break:break-word">'+mine+(r.from&&r.from!==r.wallets[0]?' ← '+esc(r.from):'')+(r.template?' · template #'+esc(r.template):'')+(r.assetId?' · asset #'+esc(r.assetId):'')+'</div></div>'+
@@ -3937,12 +4125,13 @@ function renderActivity(){
       '<div class="meta" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(r.internal?'':mine+' ↔ ')+other+(r.memo?' · '+esc(r.memo):'')+'</div></div>'+
       '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(actTime(r.time))+'</span></div>';
   }
-  const pending=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!(dataCache[n].xferDone&&dataCache[n].mintDone)).length;
+  const pending=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!(dataCache[n].xferDone&&dataCache[n].mintDone&&dataCache[n].actDone)).length;
   if(rows.length>actLimit) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px">Load more ('+(rows.length-actLimit)+' already loaded)</button>';
-  else if(pending) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px">Load more (older transfers)</button>';
-  else html+='<div class="empty" style="text-align:center;padding:12px 0">No older transfers or mints available for these wallets.</div>';
+  else if(pending) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px">Load more (older activity)</button>';
+  else html+='<div class="empty" style="text-align:center;padding:12px 0">No older activity available for these wallets.</div>';
   el.innerHTML=html;
-  $('activityStatus').textContent=rows.length+' transfer'+(rows.length===1?'':'s')+' from '+loaded+' wallet'+(loaded===1?'':'s');
+  renderActTypes(preType);
+  $('activityStatus').textContent=rows.length+' item'+(rows.length===1?'':'s')+' from '+loaded+' wallet'+(loaded===1?'':'s');
   const mb=$('actMoreBtn'); if(mb) mb.onclick=()=>{ if(rows.length>actLimit){ actLimit+=100; renderActivity(); } else loadOlderTransfers(); };
 }
 
@@ -3969,7 +4158,7 @@ if($('activitySort')) $('activitySort').addEventListener('change',e=>{ state.act
 if($('childSort')) $('childSort').addEventListener('change',e=>{ state.childSort=e.target.value; saveState(); renderChildren(); });
 if($('activityDir')) $('activityDir').addEventListener('change',()=>{ actLimit=100; renderActivity(); });
 if($('activityFilter')) $('activityFilter').addEventListener('input',()=>{ actLimit=100; renderActivity(); });
-if($('activityRefreshBtn')) $('activityRefreshBtn').addEventListener('click',async()=>{ await refreshAll(); renderActivity(); });
+if($('activityRefreshBtn')) $('activityRefreshBtn').addEventListener('click',async()=>{ await refreshAll(); renderActivity(); await ensureActs(true); });
 $('filterInput').addEventListener('input',e=>{ filterText=e.target.value||''; render(); });
 $('chgPeriod').addEventListener('change',e=>{ state.chgPeriod=e.target.value; saveState(); renderChanges(); render(); });
 $('chgFolder').addEventListener('change',e=>{ state.chgFolder=e.target.value; saveState(); renderChanges(); });
@@ -3977,7 +4166,7 @@ $('chgSort').addEventListener('change',e=>{ state.chgSort=e.target.value; saveSt
 if($('keysSort')){ $('keysSort').value=state.keysSort||'wallet'; $('keysSort').addEventListener('change',e=>{ state.keysSort=e.target.value; saveState(); renderKeys(); }); }
 if($('keysSearch')) $('keysSearch').addEventListener('input',renderKeys);
 if($('nodeStatus')){ const go=()=>{ activateTab('settings'); document.querySelectorAll('#panel-settings details').forEach(d=>{ if(d.querySelector('summary')&&/Endpoints/.test(d.querySelector('summary').textContent)){ d.open=true; d.scrollIntoView({block:'start'}); } }); }; $('nodeStatus').addEventListener('click',go); $('nodeStatus').addEventListener('keydown',e=>{ if(e.key==='Enter') go(); }); setInterval(renderNodeStatus,3000); renderNodeStatus(); }
-initExtras(); initQol(); initA11yAll(); initOffline(); if($('shareFolder')){ $('shareFolder').addEventListener('focus',fillShareFolders); $('shareFolder').addEventListener('mousedown',fillShareFolders); }
+initExtras(); initQol(); initA11yAll(); initOffline(); initActTypes(); initHidden(); if($('activityCsvBtn')) $('activityCsvBtn').addEventListener('click',exportActivityCsv); if($('shareFolder')){ $('shareFolder').addEventListener('focus',fillShareFolders); $('shareFolder').addEventListener('mousedown',fillShareFolders); }
 $('sortSelect').value=sortMode;
 if($('sortDirBtn')){ $('sortDirBtn').classList.toggle('active',!!state.sortRev); $('sortDirBtn').addEventListener('click',()=>{ state.sortRev=!state.sortRev; $('sortDirBtn').classList.toggle('active',state.sortRev); saveState(); render(); }); }
 $('sortSelect').addEventListener('change',e=>{ sortMode=e.target.value; state.sortMode=sortMode; saveState(); render(); });
@@ -4059,6 +4248,7 @@ $('jsonImportConfirm').addEventListener('click',()=>{
     const labelsMap=data.labels||{};
     const st=(data.state&&typeof data.state==='object')?data.state:{};
     const obj=(o)=>(o&&typeof o==='object'&&!Array.isArray(o))?o:{};
+    if(data.ui&&typeof data.ui==='object'){ const hs=Array.isArray(data.ui.hiddenActs)?data.ui.hiddenActs.filter(h=>h&&/^[\w.-]{1,13}::[\w.-]{1,13}$/.test(String(h.k))).map(h=>({k:String(h.k),t:Number(h.t)||Date.now()})):[]; const have=new Set(hiddenList().map(h=>h.k)); ui.hiddenActs=hiddenList().concat(hs.filter(h=>!have.has(h.k))); saveUi(); }
     if(data.hist&&data.hist.h&&typeof data.hist.h==='object'){ for(const k of Object.keys(data.hist.h)){ const a=data.hist.h[k]; if(!Array.isArray(a)||!/^[a-z1-5.]{1,12}$/.test(k)) continue; const m=new Map((hist[k]||[]).map(x=>[x[0],x])); for(const q of a){ if(Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])) m.set(q[0],[q[0],q[1]]); } hist[k]=Array.from(m.values()).sort((x,y)=>x[0]-y[0]).slice(-150); } if(Array.isArray(data.hist.px)&&!pxHist.length) pxHist=data.hist.px.filter(q=>Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])).slice(-600); saveHist(); }
     Object.assign(state.notes,obj(data.notes),obj(st.notes)); Object.assign(state.pins,obj(data.pins),obj(st.pins));
     Object.assign(state.tags,obj(st.tags)); Object.assign(state.reviewed,obj(st.reviewed));
