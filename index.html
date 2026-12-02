@@ -571,6 +571,18 @@ details.settings-group .panel-card{border:none;box-shadow:none;border-radius:0;m
 @media print{
   .mobile-nav{display:none!important}
 }
+#panel-settings.active{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#panel-settings>*{grid-column:1/-1}
+#panel-settings>details.settings-group{grid-column:auto;margin-bottom:0}
+#panel-settings>details.settings-group[open]{grid-column:1/-1}
+.settings-intro{padding:0 0 2px!important}
+details.settings-group:not([open])>summary{min-height:74px;align-items:flex-start;gap:8px;border-radius:var(--radius)}
+details.settings-group>summary .sg-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+details.settings-group>summary small{font-weight:400;font-size:.72rem;line-height:1.3;color:var(--muted)}
+details.settings-group[open]>summary small{display:none}
+details.settings-group:not([open]):hover>summary{background:var(--surface2)}
+details.settings-group:focus-within{border-color:var(--accent)}
+@media (min-width:900px){#panel-settings.active{grid-template-columns:repeat(3,minmax(0,1fr))}}
 details.settings-group.essentials-open{display:block}
 
 .tag-chip,.folder-chip{
@@ -964,6 +976,17 @@ header .brand h1{flex:1 1 auto;min-width:0}
 .cpu-chip.warn strong,.cpu-pct.warn{color:var(--warning)}.cpu-chip.warn .cpu-bar b{background:var(--warning)}
 .cpu-chip.crit strong,.cpu-pct.crit{color:var(--danger)}.cpu-chip.crit .cpu-bar b{background:var(--danger)}
 .cp{border:0;background:none;color:var(--muted);cursor:pointer;padding:0 4px;font-size:.9em;line-height:1;min-width:0;min-height:0;box-shadow:none}.cp:hover,.cp.done{color:var(--accent)}
+.daily{background:var(--bg-elevated,var(--bg));border:1px solid var(--border);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.daily-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.daily-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.daily-g>div{min-width:0}.daily-g span{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.06em}.daily-g b{font-size:.95rem}.daily-g small{display:block;color:var(--muted);font-size:.72rem}
+.daily-w{border:0;background:none;padding:0;min-height:0;color:var(--text);cursor:pointer;text-align:left;font-size:.85rem;box-shadow:none}.daily-w.up b{color:var(--accent)}.daily-w.down b{color:var(--danger)}
+.wallet-card.flash{animation:cardflash 1.2s}@keyframes cardflash{0%,60%{box-shadow:0 0 0 2px var(--accent)}100%{box-shadow:none}}
+.daily-per{display:inline-flex;gap:4px}.daily-per button{padding:3px 9px;min-height:0;font-size:.72rem;border-radius:99px;background:none;border:1px solid var(--border);color:var(--text-secondary);box-shadow:none}.daily-per button.on{background:var(--accent);border-color:var(--accent);color:#0b0e1f;font-weight:700}
+.daily-spark{display:block;width:100%;height:44px;margin-top:10px}.daily-sp-l{display:flex;justify-content:space-between;color:var(--muted);font-size:.68rem}
+.daily-sp{display:block;width:100%;border:0;background:none;padding:0;min-height:0;box-shadow:none;cursor:pointer;color:inherit;text-align:left}.daily-sp:hover .daily-spark{opacity:.85}
+.chg-spark{display:block;width:120px;height:22px;margin-top:4px}.chg-group{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 2px;padding:4px 2px;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--text-secondary)}.chg-group i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.chg-group small{color:var(--muted)}
+.ftot{margin-left:4px;padding-left:6px;border-left:1px solid var(--border);color:var(--muted);font-size:.85em;font-variant-numeric:tabular-nums}
 </style>
 
 
@@ -1094,6 +1117,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
     <button class="secondary icon" id="printReportBtn">Print report</button>
     <button class="secondary icon" id="exportBtn">Export TXT</button>
   </div>
+  <div class="daily" id="dailyCard" role="region" aria-label="Daily summary" hidden></div>
   <div class="attention" id="attentionStrip" role="region" aria-label="Needs attention" hidden></div>
   <div class="bulk-bar" id="bulkBar">
     <span id="selectedCount">0 selected</span>
@@ -1218,6 +1242,8 @@ header .brand h1{flex:1 1 auto;min-width:0}
       <div class="toolbar" style="margin:0 0 8px">
         <select id="chgPeriod"><option value="visit">Since my last visit</option><option value="24h">Last 24 hours</option><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option></select>
         <select id="chgFolder" title="Folder"></select>
+        <select id="chgShow" title="Show"><option value="all">Show all</option><option value="gain">Gains only</option><option value="loss">Losses only</option><option value="changed">Changed only</option><option value="flat">Unchanged only</option></select>
+        <select id="chgGroup" title="Group"><option value="none">No grouping</option><option value="folder">Group by folder</option><option value="dir">Group by gain / loss</option></select>
         <select id="chgSort" title="Sort"><option value="gain">Biggest gain</option><option value="loss">Biggest loss</option><option value="abs">Largest move</option><option value="pct">Largest % move</option><option value="total">Highest total</option><option value="name">Name A–Z</option></select>
       </div>
       <div class="empty" style="padding:0 0 8px" id="chgSummary"></div>
@@ -1255,9 +1281,39 @@ header .brand h1{flex:1 1 auto;min-width:0}
 </div>
 
 <div class="tab-panel" id="panel-settings">
-  <div class="empty" style="padding:0 0 12px">Essentials are expanded. Other sections stay collapsed until you open them.</div>
+  <div class="empty settings-intro">Tap a section to open it. Only one stays open at a time, and it takes the full width.</div>
 
-  <details class="settings-group" open><summary>Display</summary><div class="panel-card-body">
+  <details class="settings-group"><summary>Alerts</summary><div class="panel-card-body">
+      <label class="toggle-row"><input type="checkbox" id="alertCriticalChk" /> Browser notify on critical resources (90% or more)</label>
+      <label class="toggle-row"><input type="checkbox" id="alertHighChk" /> Also notify on high usage (70% or more)</label>
+      <label class="toggle-row"><input type="checkbox" id="alDropChk" /> Alert when a wallet drops by</label>
+      <div class="toolbar" style="margin:0 0 4px"><input type="number" id="alDropPct" min="1" max="100" step="1" style="max-width:80px" /> <span class="meta">% or more in 24 hours</span></div>
+      <label class="toggle-row"><input type="checkbox" id="alRefundChk" /> Alert when an unstaking refund is ready</label>
+      <label class="toggle-row"><input type="checkbox" id="alOverChk" /> Alert when a resource goes over its limit</label>
+      <label class="toggle-row"><input type="checkbox" id="alInboundChk" /> Alert on new incoming transfers</label>
+      <div class="empty" style="padding:4px 0 0">Alerts appear as a notice in the page and, if you allow it, as browser notifications. They only fire while this page is open and refreshing; for true background alerts the VPS version is needed. Each event alerts once.</div>
+      <div class="toolbar" style="margin:8px 0 4px"><strong style="font-size:12px">Recent alerts</strong><div class="spacer"></div><button class="secondary icon" id="alClearBtn">Clear</button></div>
+      <div id="alertLog"></div>
+  </div></details>
+
+  <details class="settings-group"><summary>Backup</summary><div class="panel-card-body">
+      <div class="toolbar" style="margin:0">
+        <button class="secondary icon" id="exportJsonBtn2">Export JSON backup</button>
+        <button class="secondary icon" id="importJsonBtn">Import JSON backup</button>
+        <label class="toggle-row" style="width:100%"><input type="checkbox" id="snapHideChk" /> Leave labels, folders, tags and notes out of snapshots</label>
+        <button class="secondary icon" id="snapshotBtn" title="A read-only page with everything shown in the app: balances, resources, tokens, labels and notes">Share read-only snapshot</button>
+      </div>
+      <div class="empty" style="padding:6px 0 0">Includes wallets, labels, notes, tags, folders, pins, snapshots, balance history, node lists, saved lookups, display settings, web view options, alert settings, your custom explorer link and trusted outside sites. A banner reminds you when a backup is due.</div>
+      <div class="toolbar" style="margin:8px 0 0">
+        <button class="secondary icon" id="csvWalletsBtn">Wallets CSV</button>
+        <button class="secondary icon" id="csvActivityBtn">Activity CSV</button>
+        <button class="secondary icon" id="csvTokensBtn">Tokens CSV</button>
+        <button class="secondary icon" id="csvNftsBtn">NFTs CSV</button>
+        <button class="secondary icon" id="csvChangesBtn">Changes CSV</button>
+      </div>
+  </div></details>
+
+  <details class="settings-group"><summary>Display</summary><div class="panel-card-body">
       <label class="toggle-row">Theme
         <select id="themeSelect"><option value="dark">Dark</option><option value="light">Light (soft grey)</option><option value="contrast">High contrast</option></select>
       </label>
@@ -1268,6 +1324,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
         <select id="densitySelect"><option value="comfortable">Comfortable</option><option value="compact">Compact (more on screen)</option></select>
       </label>
       <div class="toolbar" style="margin:4px 0"><button type="button" class="secondary icon" id="tourBtn">Replay quick tour</button></div>
+      <label class="toggle-row"><input type="checkbox" id="dailyChk" checked /> Show the summary card (daily, weekly or monthly) on the Tracked page</label>
       <label class="toggle-row"><input type="checkbox" id="swipeChk" checked /> Swipe wallet cards: right to pin, left to refresh (touch)</label>
       <label class="toggle-row"><input type="checkbox" id="hapticChk" checked /> Haptic feedback on supported phones</label>
       <label class="toggle-row"><input type="checkbox" id="defaultCollapsedChk" /> New wallets start collapsed</label>
@@ -1284,6 +1341,17 @@ header .brand h1{flex:1 1 auto;min-width:0}
       <label class="toggle-row">Custom accent colour
         <input type="color" id="accentColor" value="#8f7cff" style="width:42px;height:28px;border:none;background:transparent;padding:0;cursor:pointer" />
       </label>
+  </div></details>
+
+  <details class="settings-group"><summary>Auto-refresh</summary><div class="panel-card-body">
+      <select id="autoRefreshSelect">
+        <option value="0">Off</option>
+        <option value="60">Every 1 min</option>
+        <option value="180">Every 3 min</option>
+        <option value="300">Every 5 min</option>
+        <option value="600">Every 10 min</option>
+      </select>
+      <div class="empty" style="padding:6px 0 0">Stale after 10 min. Use <strong>Refresh stale</strong> to refresh only those. The tab must stay open.</div>
   </div></details>
 
   <details class="settings-group"><summary>Endpoints and failover</summary><div class="panel-card-body">
@@ -1321,19 +1389,6 @@ header .brand h1{flex:1 1 auto;min-width:0}
       <label class="toggle-row"><input type="checkbox" id="activityWatchChk" checked /> Badge wallets with new inbound transfers</label>
   </div></details>
 
-  <details class="settings-group"><summary>Alerts</summary><div class="panel-card-body">
-      <label class="toggle-row"><input type="checkbox" id="alertCriticalChk" /> Browser notify on critical resources (90% or more)</label>
-      <label class="toggle-row"><input type="checkbox" id="alertHighChk" /> Also notify on high usage (70% or more)</label>
-      <label class="toggle-row"><input type="checkbox" id="alDropChk" /> Alert when a wallet drops by</label>
-      <div class="toolbar" style="margin:0 0 4px"><input type="number" id="alDropPct" min="1" max="100" step="1" style="max-width:80px" /> <span class="meta">% or more in 24 hours</span></div>
-      <label class="toggle-row"><input type="checkbox" id="alRefundChk" /> Alert when an unstaking refund is ready</label>
-      <label class="toggle-row"><input type="checkbox" id="alOverChk" /> Alert when a resource goes over its limit</label>
-      <label class="toggle-row"><input type="checkbox" id="alInboundChk" /> Alert on new incoming transfers</label>
-      <div class="empty" style="padding:4px 0 0">Alerts appear as a notice in the page and, if you allow it, as browser notifications. They only fire while this page is open and refreshing; for true background alerts the VPS version is needed. Each event alerts once.</div>
-      <div class="toolbar" style="margin:8px 0 4px"><strong style="font-size:12px">Recent alerts</strong><div class="spacer"></div><button class="secondary icon" id="alClearBtn">Clear</button></div>
-      <div id="alertLog"></div>
-  </div></details>
-
   <details class="settings-group"><summary>Token watchlist</summary><div class="panel-card-body">
       <div class="toolbar" style="margin:0">
         <input type="text" id="watchTokenInput" placeholder="Symbol e.g. TLM" maxlength="12" style="max-width:140px" />
@@ -1352,17 +1407,6 @@ header .brand h1{flex:1 1 auto;min-width:0}
       <div class="empty" style="padding:6px 0 0">Watched collections stay on top in NFT lists.</div>
   </div></details>
 
-  <details class="settings-group" open><summary>Auto-refresh</summary><div class="panel-card-body">
-      <select id="autoRefreshSelect">
-        <option value="0">Off</option>
-        <option value="60">Every 1 min</option>
-        <option value="180">Every 3 min</option>
-        <option value="300">Every 5 min</option>
-        <option value="600">Every 10 min</option>
-      </select>
-      <div class="empty" style="padding:6px 0 0">Stale after 10 min. Use <strong>Refresh stale</strong> to refresh only those. The tab must stay open.</div>
-  </div></details>
-
   <details class="settings-group"><summary>Saved lookups</summary><div class="panel-card-body">
       <div class="empty" style="padding:0 0 6px" id="cacheInfo"></div>
       <div class="toolbar" style="margin:0">
@@ -1370,22 +1414,6 @@ header .brand h1{flex:1 1 auto;min-width:0}
         <button class="secondary icon" id="clearChildCacheBtn">Clear child lists</button>
       </div>
       <div class="empty" style="padding:6px 0 0">Balances, key lookups and child lists are kept in this browser so the page shows something instantly and offline. Anything from the cache is badged <strong>Cached</strong> with its date.</div>
-  </div></details>
-
-  <details class="settings-group"><summary>Backup</summary><div class="panel-card-body">
-      <div class="toolbar" style="margin:0">
-        <button class="secondary icon" id="exportJsonBtn2">Export JSON backup</button>
-        <button class="secondary icon" id="importJsonBtn">Import JSON backup</button>
-        <button class="secondary icon" id="snapshotBtn" title="A read-only page with everything shown in the app: balances, resources, tokens, labels and notes">Share read-only snapshot</button>
-      </div>
-      <div class="empty" style="padding:6px 0 0">Includes wallets, labels, notes, tags, folders, pins, snapshots, balance history, node lists, saved lookups, display settings, web view options, alert settings, your custom explorer link and trusted outside sites. A banner reminds you when a backup is due.</div>
-      <div class="toolbar" style="margin:8px 0 0">
-        <button class="secondary icon" id="csvWalletsBtn">Wallets CSV</button>
-        <button class="secondary icon" id="csvActivityBtn">Activity CSV</button>
-        <button class="secondary icon" id="csvTokensBtn">Tokens CSV</button>
-        <button class="secondary icon" id="csvNftsBtn">NFTs CSV</button>
-        <button class="secondary icon" id="csvChangesBtn">Changes CSV</button>
-      </div>
   </div></details>
 
   <details class="settings-group"><summary>Storage</summary><div class="panel-card-body">
@@ -1418,6 +1446,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
         <span class="kbd">Ctrl+K</span> command · <span class="kbd">/</span> command · <span class="kbd">r</span> refresh · <span class="kbd">a</span> add · <span class="kbd">s</span> snapshot · <span class="kbd">e</span> expand all · <span class="kbd">c</span> collapse all<br><span class="kbd">j</span>/<span class="kbd">k</span> next/previous wallet · <span class="kbd">o</span> or <span class="kbd">Enter</span> open/close · <span class="kbd">p</span> pin · <span class="kbd">x</span> select · <span class="kbd">f</span> refresh it · <span class="kbd">1</span>–<span class="kbd">9</span> switch tab · <span class="kbd">?</span> guide · <span class="kbd">Esc</span> clear
       </div>
   </div></details>
+
 </div>
 
 <div class="modal-backdrop" id="acctBackdrop"><div class="modal tx-modal" role="dialog" aria-modal="true" aria-label="Account lookup"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><h3 style="margin:0">Account</h3><button type="button" class="secondary icon" id="acctClose">Close</button></div><div class="toolbar" style="margin:0 0 10px"><input type="text" id="acctInput" placeholder="Look up any WAX account" autocapitalize="off" autocomplete="off" spellcheck="false" style="flex:1;min-width:140px" /><button type="button" id="acctGo">Look up</button></div><div id="acctBody"></div></div></div>
@@ -1450,7 +1479,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
   </div>
 </nav>
 
-<footer>Public WAX APIs · <a href="https://wax.atomichub.io" target="_blank" rel="noopener">AtomicHub</a></footer>
+<footer>Public WAX APIs</footer>
 </div>
 
 <div class="modal-backdrop" id="guideModal"><div class="modal guide-modal">
@@ -1486,7 +1515,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
 <details><summary>Folders (groups)</summary>
 <ul>
 <li>A wallet can be in <b>more than one folder</b>.</li>
-<li><b>+ Folder</b> creates one. Tap a folder chip to view only that folder. <b>Ungrouped</b> shows wallets in none. Rename and Delete appear when a folder is selected (Delete has Undo).</li>
+<li><b>+ Folder</b> creates one. Tap a folder chip to view only that folder; each chip shows the folder's total WAX. <b>Ungrouped</b> shows wallets in none. Rename and Delete appear when a folder is selected (Delete has Undo).</li>
 <li>On a card: More, then Folder. Type numbers like <code>1,3</code> to put it in folders 1 and 3. <code>0</code> clears. Type a new name to create a folder.</li>
 <li>For selected wallets: Folder in the selection bar. <code>1,3</code> adds, <code>-2</code> removes from folder 2, <code>0</code> removes from all.</li>
 <li><b>Bulk add shortcut:</b> start a line with <code># Farm</code>. Every name below it goes into the Farm folder until the next # line.</li>
@@ -1571,7 +1600,9 @@ header .brand h1{flex:1 1 auto;min-width:0}
 <li><b>CPU on each card:</b> every wallet card shows its CPU percent (green, amber or red) before you open it. NET and RAM appear there too, but only when they reach 70% or more. Open the card to see all three.</li>
 <li><b>Outside links:</b> any link that leaves the app asks &ldquo;are you sure?&rdquo; first and shows the website address. Tick &ldquo;Don&rsquo;t ask again for this site&rdquo; to trust it; Settings lists trusted sites so you can turn the prompt back on.</li>
 <li><b>Copy buttons:</b> the small ⧉ next to a wallet name, a transaction ID, an authorizing account or an action value copies it in one tap.</li>
-<li><b>Share read-only snapshot</b> (Settings &rarr; Backup, or the command palette) makes one web page with every wallet&rsquo;s balances, resources, tokens, labels, folders and notes. Check the notes before sharing. It holds public data only, no keys, and nothing in it updates.</li>
+<li><b>Share read-only snapshot</b> (Settings &rarr; Backup, or the command palette) makes one web page with every wallet&rsquo;s balances, resources and tokens, plus labels, folders, tags and notes. Tick <b>Leave labels, folders, tags and notes out</b> first to share without them. It holds public data only, no keys, and nothing in it updates.</li>
+<li><b>Summary card:</b> sits above Needs attention and shows your total now, the change, the biggest gain and drop (tap a name to jump to its card), how many wallets need attention, your <b>best and weakest folder</b> for the period (when you have two or more folders; tap one to see the Changes tab grouped by folder), and a small trend line of your total WAX. Tap the trend line to open the <b>Changes</b> tab for the same period. Switch the card between <b>24h</b>, <b>7 days</b> and <b>30 days</b>. Change figures and the trend line appear once there is that much saved history. Turn the card off in Settings.</li>
+<li><b>Changes tab:</b> every wallet row has a small trend line for the chosen period. Use <b>Show</b> (all, gains, losses, changed or unchanged), <b>Group</b> (none, by folder or by gain / loss, each group with its own subtotal and percent change), the folder filter and <b>Sort</b> to slice it. Tap a row for the full chart.</li>
 <li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
 <li>Each wallet card has an <b>Account</b> link that opens the same page, and names in its recent activity are tappable to look those accounts up too.</li>
 </ul></details>
@@ -1901,16 +1932,27 @@ function tintBrand(){
   else if(ff==='none'){ img.style.setProperty('--bt','var(--muted)'); img.style.filter='saturate(.25)'; img.classList.add('tinted'); img.title='Ungrouped wallets'; }
   else { img.style.removeProperty('--bt'); img.style.filter=''; img.classList.remove('tinted'); img.removeAttribute('title'); }
 }
+function namesTotal(names){ let t=0, any=false; for(const n of names){ const d=dataCache[n]; if(d&&d.account){ t+=accountStats(d.account).total; any=true; } } return any?t:null; }
+function totalTag(t){ return t==null?'':' <span class="ftot">'+formatNum(t,t>=1000?0:2)+'</span>'; }
+function sectionTot(names){ const t=namesTotal(names); return t==null?'':' · '+formatNum(t,2)+' WAX'; }
+(function(){
+  const hints={'Display':'Theme, accent, density, summary card','Endpoints and failover':'Which public servers are used','WAX price':'Price source for USD values','Activity':'What shows in the Activity feed','Alerts':'Resource, balance and incoming alerts','Token watchlist':'Tokens you want to follow','NFT collection watchlist':'Collections you want to follow','Auto-refresh':'How often wallets update','Saved lookups':'Accounts you looked up and saved','Backup':'Export, import and snapshots','Storage':'What this device keeps','Share a summary':'Copy a text summary','Self-test':'Check that servers respond','Shortcuts':'Keyboard and quick actions'};
+  const groups=Array.from(document.querySelectorAll('#panel-settings details.settings-group'));
+  for(const d of groups){ const sm=d.querySelector(':scope>summary'); if(!sm||sm.querySelector('.sg-t')) continue; const t=sm.textContent.trim(); sm.innerHTML='<span class="sg-t">'+esc(t)+(hints[t]?'<small>'+esc(hints[t])+'</small>':'')+'</span>'; }
+  let busy=false;
+  groups.forEach(d=>d.addEventListener('toggle',()=>{ if(!d.open||busy) return; busy=true; groups.forEach(o=>{ if(o!==d) o.open=false; }); busy=false; requestAnimationFrame(()=>{ try{ d.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){} }); }));
+  groups.forEach(g=>{ g.open=false; });
+})();
 function renderFolderBar(){
   const el=$('folderBar');
   if(!el) return;
   const counts={};
   for(const f of state.folders){ counts[f.id]=(f.wallets||[]).filter(n=>state.wallets.includes(n)).length; }
   const ungrouped=state.wallets.filter(n=>!walletFolders(n).length).length;
-  let html='<button type="button" data-folder-filter="all" class="'+(state.folderFilter==='all'?'active':'')+'">All ('+state.wallets.length+')</button>';
-  html+='<button type="button" data-folder-filter="none" class="'+(state.folderFilter==='none'?'active':'')+'">Ungrouped ('+ungrouped+')</button>';
+  let html='<button type="button" data-folder-filter="all" class="'+(state.folderFilter==='all'?'active':'')+'">All ('+state.wallets.length+')'+totalTag(namesTotal(state.wallets))+'</button>';
+  html+='<button type="button" data-folder-filter="none" class="'+(state.folderFilter==='none'?'active':'')+'">Ungrouped ('+ungrouped+')'+totalTag(namesTotal(state.wallets.filter(n=>!walletFolders(n).length)))+'</button>';
   for(const f of state.folders){
-    html+='<button type="button" data-folder-filter="'+esc(f.id)+'" class="'+(state.folderFilter===f.id?'active':'')+'" style="--fc:'+folderColor(f)+'"><i class="fdot"></i>'+esc(f.name||'Folder')+' ('+(counts[f.id]||0)+')</button>';
+    html+='<button type="button" data-folder-filter="'+esc(f.id)+'" class="'+(state.folderFilter===f.id?'active':'')+'" style="--fc:'+folderColor(f)+'"><i class="fdot"></i>'+esc(f.name||'Folder')+' ('+(counts[f.id]||0)+')'+totalTag(namesTotal((f.wallets||[]).filter(n=>state.wallets.includes(n))))+'</button>';
   }
   html+='<button type="button" id="addFolderBtn">+ Folder</button>';
   if(state.folderFilter!=='all'&&state.folderFilter!=='none'){
@@ -2817,11 +2859,11 @@ function render(){
   else if(!list.length) container.innerHTML=emptyHtml('⌕','No wallets match','Nothing fits the current filter.','<button type="button" class="secondary" data-es="clearfilter">Clear filters</button>');
   else if(sortMode==='label'){
     const groups={}; for(const n of list){ const g=state.labels[n]||'Unlabeled'; (groups[g]=groups[g]||[]).push(n); }
-    let html=''; Object.keys(groups).sort((a,b)=>a==='Unlabeled'?1:b==='Unlabeled'?-1:a.localeCompare(b)).forEach(g=>{ html+='<div class="section-label">'+esc(g)+' · '+groups[g].length+'</div>'+groups[g].map(renderWallet).join(''); });
+    let html=''; Object.keys(groups).sort((a,b)=>a==='Unlabeled'?1:b==='Unlabeled'?-1:a.localeCompare(b)).forEach(g=>{ html+='<div class="section-label">'+esc(g)+' · '+groups[g].length+sectionTot(groups[g])+'</div>'+groups[g].map(renderWallet).join(''); });
     container.innerHTML=html;
   } else if(sortMode==='folder'){
     const groups={}, order=[]; for(const n of list){ const f=walletFolders(n)[0]; const g=f?f.name:'Ungrouped'; if(!groups[g]){ groups[g]=[]; order.push(g); } groups[g].push(n); }
-    let html=''; order.forEach(g=>{ html+='<div class="section-label">'+esc(g)+' · '+groups[g].length+'</div>'+groups[g].map(renderWallet).join(''); });
+    let html=''; order.forEach(g=>{ html+='<div class="section-label">'+esc(g)+' · '+groups[g].length+sectionTot(groups[g])+'</div>'+groups[g].map(renderWallet).join(''); });
     container.innerHTML=html;
   } else if(sortMode==='pinned'){
     const pinned=list.filter(n=>state.pins[n]), rest=list.filter(n=>!state.pins[n]);
@@ -2834,7 +2876,7 @@ function render(){
   if(totals) totals.classList.toggle('sticky', !!state.stickyTotals);
   if($('focusModeBtn')) $('focusModeBtn').textContent=state.focusMode?'Focus: on':'Focus';
 
-  renderChangeTotal(); try{ renderBackupBanner(); updateStaleBtn(); renderAttention(); a11yPass(); updateTotalsFade(); }catch(e){} renderAgg(); renderNftAgg(); renderHealth(); renderSnaps(); if($('panel-snapshots')&&$('panel-snapshots').classList.contains('active')) renderChanges(); renderNodeStatus(); if($('panel-activity')&&$('panel-activity').classList.contains('active')) renderActivity();
+  renderChangeTotal(); try{ renderBackupBanner(); updateStaleBtn(); renderAttention(); renderDaily(); a11yPass(); updateTotalsFade(); }catch(e){} renderAgg(); renderNftAgg(); renderHealth(); renderSnaps(); if($('panel-snapshots')&&$('panel-snapshots').classList.contains('active')) renderChanges(); renderNodeStatus(); if($('panel-activity')&&$('panel-activity').classList.contains('active')) renderActivity();
   if(typeof renderWatchTokens==='function') renderWatchTokens();
   if(typeof renderWatchNfts==='function') renderWatchNfts();
   if(typeof fillCompareSelects==='function') fillCompareSelects();
@@ -3080,13 +3122,24 @@ function fillChangeFolders(){
   for(const f of state.folders) h+='<option value="'+esc(f.id)+'">📁 '+esc(f.name)+'</option>';
   sel.innerHTML=h; sel.value=m;
 }
+function chgSpark(name,per){
+  const b=histBaseline(name,per); let pts=(hist[name]||[]).slice(); if(b){ pts=[[b.ts,b.value]].concat(pts.filter(p=>p[0]>b.ts)); }
+  const d=dataCache[name]; if(d&&d.account) pts.push([Date.now()/1000,accountStats(d.account).total]);
+  if(pts.length<2) return '';
+  const W=120,H=22,t0=pts[0][0],t1=pts[pts.length-1][0]; let lo=Math.min.apply(null,pts.map(p=>p[1])), hi=Math.max.apply(null,pts.map(p=>p[1])); if(hi===lo){ hi+=1; lo-=1; }
+  const line=pts.map(p=>((p[0]-t0)/Math.max(1,t1-t0)*W).toFixed(1)+','+(H-2-((p[1]-lo)/(hi-lo))*(H-4)).toFixed(1)).join(' ');
+  const up=pts[pts.length-1][1]>=pts[0][1];
+  return '<svg class="chg-spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+line+'" fill="none" stroke="'+(up?'var(--accent)':'var(--danger)')+'" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+}
 function renderChanges(){
   const el=$('chgList'); if(!el) return;
-  fillChangeFolders(); renderPortfolio(); $('chgPeriod').value=state.chgPeriod||'24h'; $('chgSort').value=state.chgSort||'gain';
+  fillChangeFolders(); renderPortfolio(); $('chgPeriod').value=state.chgPeriod||'24h'; $('chgSort').value=state.chgSort||'gain'; $('chgShow').value=ui.chgShow||'all'; $('chgGroup').value=ui.chgGroup||'none';
   const per=state.chgPeriod||'24h', fm=state.chgFolder||'all';
   const names=fm==='all'?state.wallets:fm==='none'?state.wallets.filter(n=>!walletFolders(n).length):state.wallets.filter(n=>walletFolders(n).some(f=>f.id===fm));
   let rows=[], none=0;
   for(const n of names){ const c=walletChange(n,per); if(c) rows.push({n,c}); else if(dataCache[n]&&dataCache[n].account) none++; }
+  const show=ui.chgShow||'all', grp=ui.chgGroup||'none';
+  if(show!=='all'){ const total=rows.length; rows=rows.filter(r=>show==='gain'?r.c.delta>0:show==='loss'?r.c.delta<0:show==='changed'?r.c.delta!==0:r.c.delta===0); if(!rows.length&&total){ $('chgSummary').textContent='Nothing matches this filter. Try Show all.'; el.innerHTML=''; return; } }
   const so=state.chgSort||'gain';
   rows.sort((a,b)=>so==='loss'?a.c.delta-b.c.delta:so==='abs'?Math.abs(b.c.delta)-Math.abs(a.c.delta):so==='pct'?(Math.abs(b.c.pct||0)-Math.abs(a.c.pct||0)):so==='name'?a.n.localeCompare(b.n):so==='total'?b.c.cur-a.c.cur:b.c.delta-a.c.delta);
   const sum=rows.reduce((a,r)=>a+r.c.delta,0), changed=rows.filter(r=>r.c.delta!==0).length;
@@ -3094,10 +3147,19 @@ function renderChanges(){
   if(per==='visit'&&!visitPrev){ sm.textContent='No earlier visit recorded yet. Come back later and this will show what changed.'; el.innerHTML=''; return; }
   if(!rows.length){ sm.textContent='No history for this period yet. Changes appear after wallets have been refreshed at least twice, a few minutes apart.'; el.innerHTML=''; return; }
   sm.innerHTML='<strong style="color:'+(sum>0?'var(--accent)':sum<0?'var(--danger)':'inherit')+'">'+fmtDelta(sum)+' WAX</strong> over '+esc(periodName(per))+' · '+changed+' of '+rows.length+' wallets changed'+(none?' · '+none+' without history':'');
-  el.innerHTML=rows.map(r=>{
+  const rowHtml=r=>{
     const c=r.c, cls=c.delta>0?'chg-up':c.delta<0?'chg-down':'';
-    return '<div class="agg-row chg-row" data-chg="'+esc(r.n)+'" style="cursor:pointer" title="Tap for history chart"><div><span class="sym">'+esc(r.n)+'</span>'+(state.labels[r.n]?' <span class="meta">'+esc(state.labels[r.n])+'</span>':'')+'<div class="meta holders">'+formatNum(c.base,4)+' → '+formatNum(c.cur,4)+' WAX · since '+sinceText(c.ts)+(c.partial?' (first record)':'')+'</div></div><div class="amt '+cls+'">'+fmtDelta(c.delta)+(c.pct!=null&&c.delta!==0?'<div class="meta" style="text-align:right">'+(c.pct>0?'+':'')+c.pct.toFixed(1)+'%</div>':'')+'</div></div>'+(chgOpen===r.n?histChartHtml(r.n):'');
-  }).join('');
+    return '<div class="agg-row chg-row" data-chg="'+esc(r.n)+'" style="cursor:pointer" title="Tap for history chart"><div><span class="sym">'+esc(r.n)+'</span>'+(state.labels[r.n]?' <span class="meta">'+esc(state.labels[r.n])+'</span>':'')+'<div class="meta holders">'+formatNum(c.base,4)+' → '+formatNum(c.cur,4)+' WAX · since '+sinceText(c.ts)+(c.partial?' (first record)':'')+'</div></div><div class="amt '+cls+'">'+fmtDelta(c.delta)+(c.pct!=null&&c.delta!==0?'<div class="meta" style="text-align:right">'+(c.pct>0?'+':'')+c.pct.toFixed(1)+'%</div>':'')+'</div>'+chgSpark(r.n,per)+'</div>'+(chgOpen===r.n?histChartHtml(r.n):'');
+  };
+  const head=(label,color,list)=>{ const sm=list.reduce((a,r)=>a+r.c.delta,0), bs=list.reduce((a,r)=>a+r.c.base,0), pc=bs>0?sm/bs*100:null; return '<div class="chg-group"><span>'+(color?'<i style="background:'+color+'"></i>':'')+esc(label)+' <small>'+list.length+'</small></span><b style="color:'+(sm>0?'var(--accent)':sm<0?'var(--danger)':'inherit')+'">'+fmtDelta(sm)+(pc!=null&&sm!==0?' <small>('+(pc>0?'+':'')+pc.toFixed(1)+'%)</small>':'')+'</b></div>'; };
+  if(grp==='folder'){
+    const buckets=new Map(); for(const f of state.folders) buckets.set(f.id,{f,list:[]}); buckets.set('_none',{f:null,list:[]});
+    for(const r of rows){ const f=walletFolders(r.n)[0]; (buckets.get(f?f.id:'_none')||buckets.get('_none')).list.push(r); }
+    el.innerHTML=Array.from(buckets.values()).filter(b=>b.list.length).map(b=>head(b.f?b.f.name:'No folder',b.f?folderColor(b.f):'',b.list)+b.list.map(rowHtml).join('')).join('');
+  } else if(grp==='dir'){
+    const g=rows.filter(r=>r.c.delta>0), l=rows.filter(r=>r.c.delta<0), f=rows.filter(r=>r.c.delta===0);
+    el.innerHTML=[['Gains',g],['Losses',l],['Unchanged',f]].filter(x=>x[1].length).map(x=>head(x[0],'',x[1])+x[1].map(rowHtml).join('')).join('');
+  } else el.innerHTML=rows.map(rowHtml).join('');
   el.onclick=e=>{ const row=e.target.closest('.chg-row'); if(!row) return; const n=row.getAttribute('data-chg'); chgOpen=(chgOpen===n?null:n); renderChanges(); };
 }
 let chgOpen=null;
@@ -3385,6 +3447,50 @@ function attentionCounts(){
   }
   return c;
 }
+function dailySpark(per,total){
+  const span={'24h':86400,'7d':604800,'30d':2592000}[per]||86400, now=Date.now()/1000, t0=now-span;
+  const series=state.wallets.filter(n=>dataCache[n]&&dataCache[n].account&&hist[n]&&hist[n].length);
+  if(!series.length) return '';
+  const ts=new Set([t0]); for(const n of series) for(const p of hist[n]) if(p[0]>t0&&p[0]<now) ts.add(p[0]); ts.add(now);
+  const times=Array.from(ts).sort((a,b)=>a-b); if(times.length<3) return '';
+  const val=(n,t)=>{ const a=hist[n]; let v=a[0][1]; for(const p of a){ if(p[0]<=t) v=p[1]; else break; } return v; };
+  const pts=times.map(t=>[t,t>=now?total:series.reduce((s,n)=>s+val(n,t),0)]);
+  const ys=pts.map(p=>p[1]), lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys), W=300, H=44, pad=4, rg=hi-lo||1;
+  const xy=pts.map(p=>[((p[0]-t0)/span*W).toFixed(1),(H-pad-((p[1]-lo)/rg)*(H-pad*2)).toFixed(1)]);
+  const up=pts[pts.length-1][1]>=pts[0][1], col=up?'var(--accent)':'var(--danger)', line=xy.map(p=>p.join(',')).join(' ');
+  const last=xy[xy.length-1];
+  return '<button type="button" class="daily-sp" data-open-changes="'+per+'" title="Open the Changes tab for the per-wallet breakdown" aria-label="Open the Changes tab"><svg class="daily-spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Total WAX over the period: from '+formatNum(pts[0][1],2)+' to '+formatNum(pts[pts.length-1][1],2)+'"><polygon points="0,'+H+' '+line+' '+W+','+H+'" fill="'+col+'" opacity=".12"/><polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div class="daily-sp-l"><span>'+formatNum(lo,2)+' low</span><span>'+formatNum(hi,2)+' high</span></div></button>';
+}
+function renderDaily(){
+  const el=$('dailyCard'); if(!el) return;
+  if(ui.daily===false||!state.wallets.length){ el.hidden=true; return; }
+  const per=['24h','7d','30d'].includes(ui.dailyPer)?ui.dailyPer:'24h';
+  const fold=new Map(); let sum=0, base=0, n=0, best=null, worst=null, crit=0, high=0, refunds=0, loaded=0;
+  for(const name of state.wallets){
+    const d=dataCache[name]; if(!d||!d.account) continue; loaded++;
+    const c=walletChange(name,per); if(c){ const f0=walletFolders(name)[0]; if(f0){ const q=fold.get(f0.id)||{f:f0,d:0,b:0,n:0}; q.d+=c.delta; q.b+=c.base; q.n++; fold.set(f0.id,q); } n++; sum+=c.delta; base+=c.base; if(c.delta>0&&(!best||c.delta>best.delta)) best={name,delta:c.delta}; if(c.delta<0&&(!worst||c.delta<worst.delta)) worst={name,delta:c.delta}; }
+    const a=d.account, mx=Math.max(pct(a.cpu_limit&&a.cpu_limit.used,a.cpu_limit&&a.cpu_limit.max),pct(a.net_limit&&a.net_limit.used,a.net_limit&&a.net_limit.max),pct(a.ram_usage,a.ram_quota));
+    if(mx>=90) crit++; else if(mx>=70) high++;
+    const rf=refundInfo(a); if(rf&&rf.ms!=null&&rf.ms<=0&&rf.amount>0) refunds++;
+  }
+  if(!loaded){ el.hidden=true; return; }
+  const total=portfolioTotal(), p=base>0?sum/base*100:null, u=usd(total);
+  const fl=Array.from(fold.values()).filter(q=>q.b>0).map(q=>({f:q.f,d:q.d,p:q.d/q.b*100})).sort((a,b)=>b.p-a.p);
+  const fcell=(label,q)=>'<div><span>'+label+'</span><button type="button" class="daily-w '+(q.d>=0?'up':'down')+'" data-open-changes="'+per+'" data-folders="1"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+folderColor(q.f)+';margin-right:5px"></i>'+esc(q.f.name)+' <b>'+(q.p>0?'+':'')+q.p.toFixed(1)+'%</b></button></div>';
+  const folderCells=fl.length>=2?fcell('Best folder',fl[0])+fcell('Weakest folder',fl[fl.length-1]):'';
+  const mover=(w,cls)=>w?'<button type="button" class="daily-w '+cls+'" data-goto="'+esc(w.name)+'">'+esc(w.name)+' <b>'+fmtDelta(w.delta)+'</b></button>':'<span class="meta">none</span>';
+  el.innerHTML='<div class="daily-h"><b>'+({'24h':'Daily','7d':'Weekly','30d':'Monthly'})[per]+' summary</b><span class="daily-per" role="group" aria-label="Summary period">'+[['24h','24h'],['7d','7 days'],['30d','30 days']].map(x=>'<button type="button" data-dper="'+x[0]+'" aria-pressed="'+(x[0]===per)+'" class="'+(x[0]===per?'on':'')+'">'+x[1]+'</button>').join('')+'</span></div><div class="daily-g">'
+    +'<div><span>Total now</span><b>'+formatNum(total,2)+' WAX</b>'+(u?'<small>'+esc(u)+'</small>':'')+'</div>'
+    +'<div><span>Change</span><b style="color:'+(n?(sum>0?'var(--accent)':sum<0?'var(--danger)':''):'')+'">'+(n?fmtDelta(sum):'—')+'</b>'+(n&&p!=null?'<small>'+(p>0?'+':'')+p.toFixed(2)+'%</small>':'<small>'+(n?'':'needs '+({'24h':'a day','7d':'a week','30d':'a month'})[per]+' of history')+'</small>')+'</div>'
+    +'<div><span>Biggest gain</span>'+mover(best,'up')+'</div><div><span>Biggest drop</span>'+mover(worst,'down')+'</div>'
+    +folderCells+'<div><span>Needs attention</span><b>'+(crit+high+refunds?((crit?'<span style="color:var(--danger)">'+crit+' critical</span> ':'')+(high?'<span style="color:var(--warning)">'+high+' high</span> ':'')+(refunds?refunds+' refund'+(refunds===1?'':'s')+' ready':'')):'All clear')+'</b></div></div>'+dailySpark(per,total);
+  el.hidden=false;
+}
+document.addEventListener('click',e=>{ const oc=e.target.closest&&e.target.closest('[data-open-changes]'); if(oc){ state.chgPeriod=oc.getAttribute('data-open-changes'); if(oc.hasAttribute('data-folders')){ ui.chgGroup='folder'; ui.chgShow='all'; saveUi(); } saveState(); activateTab('snapshots'); window.scrollTo({top:0}); return; } const pb=e.target.closest&&e.target.closest('[data-dper]'); if(pb){ ui.dailyPer=pb.getAttribute('data-dper'); saveUi(); renderDaily(); return; } const g=e.target.closest&&e.target.closest('[data-goto]'); if(!g) return; const name=g.getAttribute('data-goto');
+  const find=()=>{ const t=document.querySelector('[data-toggle="'+name+'"]'); return t?{t,c:t.closest('.wallet-card')}:null; };
+  let f=find(); if(!f){ toast(name+' is hidden by a filter.'); return; }
+  if(state.collapsed[name]){ f.t.click(); f=find()||f; }
+  const c=f.c||f.t; c.scrollIntoView({behavior:'smooth',block:'center'}); c.classList.add('flash'); setTimeout(()=>c.classList.remove('flash'),1400); });
 function renderAttention(){
   const el=$('attentionStrip'); if(!el) return;
   if(!state.wallets.length){ el.innerHTML=''; el.hidden=true; return; }
@@ -3497,6 +3603,7 @@ function initA11y(){
   /* arrow keys move between tabs */
   if(tl) tl.addEventListener('keydown',e=>{ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft') return; const tabs=Array.from(tl.querySelectorAll('.tab')); let i=tabs.indexOf(document.activeElement); if(i<0) return; i=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length; e.preventDefault(); tabs[i].focus(); activateTab(tabs[i].getAttribute('data-tab')); });
   const sw=$('swipeChk'); if(sw){ sw.checked=ui.swipe!==false; sw.addEventListener('change',()=>{ ui.swipe=sw.checked; saveUi(); document.body.classList.toggle('swipe-on',ui.swipe!==false); }); }
+  const dc=$('dailyChk'); if(dc){ dc.checked=ui.daily!==false; dc.addEventListener('change',()=>{ ui.daily=dc.checked; saveUi(); renderDaily(); }); }
   const hp=$('hapticChk'); if(hp){ hp.checked=ui.haptics!==false; hp.addEventListener('change',()=>{ ui.haptics=hp.checked; saveUi(); if(hp.checked) buzz(15); }); }
   document.body.classList.toggle('swipe-on',ui.swipe!==false);
 }
@@ -4094,12 +4201,12 @@ function exportCsv(){
   const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-wallets.csv'; a.click(); URL.revokeObjectURL(a.href);
 }
 function buildSnapshotHtml(){
-  const now=new Date(), pt=portfolioTotal(), rows=[];
+  const now=new Date(), pt=portfolioTotal(), rows=[], hide=ui.snapHide===true;
   const px=(typeof waxPrice==='number'&&waxPrice>0)?waxPrice:null, fm=(n,d)=>formatNum(n,d==null?4:d), E=esc;
   const bar=(p,l)=>'<div class="res"><span>'+l+'</span><div class="t"><i class="'+(p>=90?'c':p>=70?'w':'')+'" style="width:'+Math.min(100,p)+'%"></i></div><b>'+p+'%</b></div>';
   let nftSum=0;
   for(const name of state.wallets){
-    const d=dataCache[name]; const label=state.labels[name]||'', note=state.notes[name]||'', tags=(typeof walletTags==='function'?walletTags(name):[])||[], fl=walletFolders(name);
+    const d=dataCache[name]; const label=hide?'':(state.labels[name]||''), note=hide?'':(state.notes[name]||''), tags=hide?[]:((typeof walletTags==='function'?walletTags(name):[])||[]), fl=hide?[]:walletFolders(name);
     const head='<h3>'+E(name)+(label?' <small>'+E(label)+'</small>':'')+'</h3>'+(fl.length?'<div class="chips">'+fl.map(f=>'<span class="ch" style="--c:'+folderColor(f)+'">'+E(f.name)+'</span>').join('')+tags.map(t=>'<span class="ch">'+E(t)+'</span>').join('')+'</div>':(tags.length?'<div class="chips">'+tags.map(t=>'<span class="ch">'+E(t)+'</span>').join('')+'</div>':''));
     if(!d||!d.account){ rows.push('<section class="w">'+head+'<p class="m">No data loaded for this wallet.</p>'+(note?'<p class="n">'+E(note)+'</p>':'')+'</section>'); continue; }
     const a=d.account, s=accountStats(a), nft=Number(d.nfts&&d.nfts.assets)||0; nftSum+=nft;
@@ -4115,7 +4222,7 @@ function buildSnapshotHtml(){
       (note?'<p class="n">'+E(note)+'</p>':'')+'</section>');
   }
   const css='*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0e1f;color:#eef0ff;padding:20px}main{max-width:760px;margin:0 auto}h1{margin:0 0 4px;font-size:1.4rem}.m{color:#9aa1c9;font-size:.85rem;margin:6px 0}.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:14px 0}.top div,.g div{background:#141936;border:1px solid #262c58;border-radius:12px;padding:8px 12px}span{display:block;color:#9aa1c9;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}b{font-size:1.05rem}.a{color:#a99bff}.w{background:#10142e;border:1px solid #262c58;border-radius:16px;padding:14px 16px;margin:12px 0}h3{margin:0;font-size:1.1rem;word-break:break-all}small{color:#9aa1c9;font-weight:400}.chips{margin:6px 0}.ch{display:inline-block;border:1px solid var(--c,#3b4277);color:var(--c,#b8bfe8);border-radius:99px;padding:1px 9px;font-size:.72rem;margin:0 6px 4px 0}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}.res{display:flex;align-items:center;gap:8px;margin:4px 0}.res span{width:34px;display:block;color:#9aa1c9;font-size:.7rem}.t{flex:1;height:7px;background:#262c58;border-radius:9px;overflow:hidden}.t i{display:block;height:100%;background:#3ddc97}.t i.w{background:#f5a623}.t i.c{background:#ff5c5c}.res b{font-size:.8rem;width:38px;text-align:right}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.85rem}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid #1d2248}td:last-child,th:last-child{text-align:right}.n{background:#141936;border-radius:10px;padding:8px 10px;color:#cfd3f3;white-space:pre-wrap;font-size:.85rem}';
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>WAX wallet snapshot</title><style>'+css+'</style></head><body><main><h1>WAX wallet snapshot</h1><p class="m">Read-only copy made '+E(now.toLocaleString())+'. Public blockchain data only, nothing live. '+state.wallets.length+' wallet'+(state.wallets.length===1?'':'s')+'.'+(px?' WAX price used: $'+px+'.':'')+'</p><div class="top"><div><span>Total WAX</span><b class="a">'+fm(pt)+'</b></div>'+(px?'<div><span>Value</span><b>≈ $'+(pt*px).toLocaleString(undefined,{maximumFractionDigits:2})+'</b></div>':'')+'<div><span>Wallets</span><b>'+state.wallets.length+'</b></div><div><span>NFTs</span><b>'+nftSum.toLocaleString()+'</b></div></div>'+rows.join('')+'</main></body></html>';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>WAX wallet snapshot</title><style>'+css+'</style></head><body><main><h1>WAX wallet snapshot</h1><p class="m">Read-only copy made '+E(now.toLocaleString())+'. Public blockchain data only, nothing live.'+(hide?' Labels, folders, tags and notes left out.':'')+' '+state.wallets.length+' wallet'+(state.wallets.length===1?'':'s')+'.'+(px?' WAX price used: $'+px+'.':'')+'</p><div class="top"><div><span>Total WAX</span><b class="a">'+fm(pt)+'</b></div>'+(px?'<div><span>Value</span><b>≈ $'+(pt*px).toLocaleString(undefined,{maximumFractionDigits:2})+'</b></div>':'')+'<div><span>Wallets</span><b>'+state.wallets.length+'</b></div><div><span>NFTs</span><b>'+nftSum.toLocaleString()+'</b></div></div>'+rows.join('')+'</main></body></html>';
 }
 async function shareSnapshot(){
   if(!state.wallets.length){ toast('Add a wallet first.'); return; }
@@ -4125,7 +4232,7 @@ async function shareSnapshot(){
 }
 function exportJson(){
   const st=JSON.parse(JSON.stringify(state)); delete st.sessionBase;
-  const blob=new Blob([JSON.stringify({version:10,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,web:ui.web||null},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound}},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({version:10,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound}},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-tracker-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); try{ markBackup(); }catch(e){}
 }
 function parseImport(text){
@@ -4144,6 +4251,7 @@ function activateTab(name){
   });
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   const panel=$('panel-'+name);
+  if(name==='settings'&&!panel.classList.contains('active')) panel.querySelectorAll('details.settings-group[open]').forEach(d=>{ d.open=false; });
   if(panel) panel.classList.add('active');
   document.querySelectorAll('#mobileNav button').forEach(b=>{
     b.classList.toggle('active', b.getAttribute('data-tab')===name);
@@ -5475,6 +5583,8 @@ if($('activityRefreshBtn')) $('activityRefreshBtn').addEventListener('click',asy
 $('filterInput').addEventListener('input',e=>{ filterText=e.target.value||''; render(); });
 $('chgPeriod').addEventListener('change',e=>{ state.chgPeriod=e.target.value; saveState(); renderChanges(); render(); });
 $('chgFolder').addEventListener('change',e=>{ state.chgFolder=e.target.value; saveState(); renderChanges(); });
+$('chgShow').addEventListener('change',e=>{ ui.chgShow=e.target.value; saveUi(); renderChanges(); });
+$('chgGroup').addEventListener('change',e=>{ ui.chgGroup=e.target.value; saveUi(); renderChanges(); });
 $('chgSort').addEventListener('change',e=>{ state.chgSort=e.target.value; saveState(); renderChanges(); });
 if($('keysSort')){ $('keysSort').value=state.keysSort||'wallet'; $('keysSort').addEventListener('change',e=>{ state.keysSort=e.target.value; saveState(); renderKeys(); }); }
 if($('keysSearch')) $('keysSearch').addEventListener('input',renderKeys);
@@ -5495,7 +5605,7 @@ $('viewToggleBtn').addEventListener('click',()=>{ state.compact=!state.compact; 
 $('copySummaryBtn').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(buildSummaryText()); $('copySummaryBtn').textContent='Copied'; setTimeout(()=>$('copySummaryBtn').textContent='Copy summary',1000);}catch(e){ prompt('Summary:',buildSummaryText()); }});
 $('exportCsvBtn').addEventListener('click',exportCsv);
 $('exportJsonBtn').addEventListener('click',exportJson);
-$('exportJsonBtn2').addEventListener('click',exportJson); $('snapshotBtn').addEventListener('click',shareSnapshot);
+$('exportJsonBtn2').addEventListener('click',exportJson); $('snapshotBtn').addEventListener('click',shareSnapshot); { const c=$('snapHideChk'); c.checked=ui.snapHide===true; c.addEventListener('change',()=>{ ui.snapHide=c.checked; saveUi(); }); }
 $('exportBtn').addEventListener('click',()=>{ const blob=new Blob([state.wallets.join('\n')],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-wallets.txt'; a.click(); URL.revokeObjectURL(a.href); });
 $('clearBtn').addEventListener('click',()=>{ if(!state.wallets.length) return; confirmBox('Remove all '+state.wallets.length+' tracked wallets?','Their labels, notes, tags and folder memberships are deleted. Balance history stays in this browser until you erase it. Export a backup first if unsure.','Remove all',()=>{ state.wallets=[]; state.labels={}; state.notes={}; state.collapsed={}; state.pins={}; state.tags={}; state.reviewed={}; state.folders.forEach(f=>f.wallets=[]); selected={}; dataCache={}; tokenFilters={}; nftFilters={}; saveState(); saveCacheSoon(); render(); }); });
 $('bulkExpandBtn').addEventListener('click',()=>{ Object.keys(selected).forEach(n=>{ if(selected[n]) state.collapsed[n]=false; }); saveState(); render(); });
@@ -5570,7 +5680,7 @@ $('jsonImportConfirm').addEventListener('click',()=>{
     if(data.hist&&data.hist.h&&typeof data.hist.h==='object'){ for(const k of Object.keys(data.hist.h)){ const a=data.hist.h[k]; if(!Array.isArray(a)||!/^[a-z1-5.]{1,12}$/.test(k)) continue; const m=new Map((hist[k]||[]).map(x=>[x[0],x])); for(const q of a){ if(Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])) m.set(q[0],[q[0],q[1]]); } hist[k]=Array.from(m.values()).sort((x,y)=>x[0]-y[0]).slice(-150); } if(Array.isArray(data.hist.px)&&!pxHist.length) pxHist=data.hist.px.filter(q=>Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])).slice(-600); saveHist(); }
     if(data.ui&&typeof data.ui==='object'){ const u=data.ui;
       if(u.density==='compact'||u.density==='comfortable') ui.density=u.density;
-      if(typeof u.haptics==='boolean') ui.haptics=u.haptics; if(typeof u.swipe==='boolean') ui.swipe=u.swipe;
+      if(['24h','7d','30d'].includes(u.dailyPer)) ui.dailyPer=u.dailyPer; if(['all','gain','loss','changed','flat'].includes(u.chgShow)) ui.chgShow=u.chgShow; if(['none','folder','dir'].includes(u.chgGroup)) ui.chgGroup=u.chgGroup; if(typeof u.daily==='boolean'){ ui.daily=u.daily; const c=$('dailyChk'); if(c) c.checked=u.daily; } if(typeof u.snapHide==='boolean'){ ui.snapHide=u.snapHide; const c=$('snapHideChk'); if(c) c.checked=u.snapHide; } if(typeof u.haptics==='boolean') ui.haptics=u.haptics; if(typeof u.swipe==='boolean') ui.swipe=u.swipe;
       if(typeof u.accent==='string'&&u.accent.length<20) ui.accent=u.accent;
       if(u.actView==='web'||u.actView==='list') ui.actView=u.actView; if(u.acctView==='web'||u.acctView==='list') ui.acctView=u.acctView;
       if(u.web&&typeof u.web==='object'&&!Array.isArray(u.web)) ui.web=u.web;
