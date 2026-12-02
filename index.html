@@ -957,6 +957,13 @@ header .brand h1{flex:1 1 auto;min-width:0}
 .web-legend{max-width:calc(100% - 160px)!important}
 .web-wrap.compact .web-legend{max-width:calc(100% - 134px)!important}
 @media (max-width:560px){.web-stage canvas.web-mini{display:none}.web-legend,.web-wrap.compact .web-legend{max-width:calc(100% - 20px)!important}}
+.tx-open{cursor:pointer}
+.cpu-chip{display:inline-flex;align-items:center;gap:6px}
+.cpu-chip .cpu-bar{display:inline-block;width:44px;height:6px;border-radius:99px;background:var(--border-soft);overflow:hidden}
+.cpu-chip .cpu-bar b{display:block;height:100%;background:var(--ok);border-radius:99px}
+.cpu-chip.warn strong,.cpu-pct.warn{color:var(--warning)}.cpu-chip.warn .cpu-bar b{background:var(--warning)}
+.cpu-chip.crit strong,.cpu-pct.crit{color:var(--danger)}.cpu-chip.crit .cpu-bar b{background:var(--danger)}
+.cp{border:0;background:none;color:var(--muted);cursor:pointer;padding:0 4px;font-size:.9em;line-height:1;min-width:0;min-height:0;box-shadow:none}.cp:hover,.cp.done{color:var(--accent)}
 </style>
 
 
@@ -1264,6 +1271,8 @@ header .brand h1{flex:1 1 auto;min-width:0}
       <label class="toggle-row"><input type="checkbox" id="swipeChk" checked /> Swipe wallet cards: right to pin, left to refresh (touch)</label>
       <label class="toggle-row"><input type="checkbox" id="hapticChk" checked /> Haptic feedback on supported phones</label>
       <label class="toggle-row"><input type="checkbox" id="defaultCollapsedChk" /> New wallets start collapsed</label>
+      <div style="margin:8px 0"><label for="explorerInput" style="display:block;font-size:.85rem;margin-bottom:4px">Custom block explorer link (optional)</label><input id="explorerInput" class="mini-input" style="width:100%" inputmode="url" autocomplete="off" placeholder="https://your-explorer.example/tx/{id}" /><div class="meta" id="explorerNote" style="margin-top:4px">Leave empty to use only the built-in transaction page. Use {id} where the transaction ID goes.</div></div>
+      <div style="margin:8px 0"><div style="font-size:.85rem;margin-bottom:4px">Outside links</div><div id="trustedBox"></div></div>
       <label class="toggle-row"><input type="checkbox" id="showTransfersChk" checked /> Show recent transfers</label>
       <label class="toggle-row"><input type="checkbox" id="hideDustChk" /> Hide dust tokens (&lt; 0.0001)</label>
       <label class="toggle-row"><input type="checkbox" id="showShareChk" checked /> Show portfolio % share</label>
@@ -1367,8 +1376,9 @@ header .brand h1{flex:1 1 auto;min-width:0}
       <div class="toolbar" style="margin:0">
         <button class="secondary icon" id="exportJsonBtn2">Export JSON backup</button>
         <button class="secondary icon" id="importJsonBtn">Import JSON backup</button>
+        <button class="secondary icon" id="snapshotBtn" title="A read-only page with everything shown in the app: balances, resources, tokens, labels and notes">Share read-only snapshot</button>
       </div>
-      <div class="empty" style="padding:6px 0 0">Includes wallets, labels, notes, tags, folders, pins, snapshots, balance history, node lists and saved lookups. A banner reminds you when a backup is due.</div>
+      <div class="empty" style="padding:6px 0 0">Includes wallets, labels, notes, tags, folders, pins, snapshots, balance history, node lists, saved lookups, display settings, web view options, alert settings, your custom explorer link and trusted outside sites. A banner reminds you when a backup is due.</div>
       <div class="toolbar" style="margin:8px 0 0">
         <button class="secondary icon" id="csvWalletsBtn">Wallets CSV</button>
         <button class="secondary icon" id="csvActivityBtn">Activity CSV</button>
@@ -1557,8 +1567,11 @@ header .brand h1{flex:1 1 auto;min-width:0}
 <li><b>Look up</b> (top of Wallets) opens any WAX account without saving it: balances, value, CPU/NET/RAM, voting, recent activity, tokens and NFTs in one view. Nothing is stored unless you tap <b>Save to my wallets</b>.</li>
 <li>Reach it from <b>Look up</b> on Wallets, the <b>More</b> sheet, or Ctrl+K (type any name and choose "Look up …").</li>
 <li>A wallet using more than 100% of CPU, NET or RAM gets an <b>Over limit</b> badge and a red chip in Needs attention. Turn on "Alert when a resource goes over its limit" in Settings, Alerts to be notified.</li>
-<li><b>List | Web:</b> the switch at the top of Activity turns the list into a spiderweb of who sent to whom. Dots are accounts and lines are transfers: <b>green is incoming</b>, <b>red is outgoing</b>, and thicker lines mean more transfers. Choose All connections, Shared counterparties (accounts that two or more of your wallets deal with), Between my wallets, or One account and its circle. Your wallets are coloured by folder. Tap a dot or line for details, drag to pan or move dots, scroll or pinch to zoom, and use PNG to save the picture. It draws the transfers already loaded, so press <b>Load older</b> to grow it.</li>
-<li><b>Web tools:</b> <b>Click a dot, then Expand</b> to pull in that account's own transfers. <b>Lines: by count / by WAX value</b> sets line thickness. The <b>time range</b> menu and the <b>▶ replay</b> bar play the web back over time. <b>Layout</b> can group wallets by folder or place them on a ring. <b>Group quiet accounts</b> folds one-off contacts into a &ldquo;+N others&rdquo; dot (click it to open). Use <b>Find account</b> to jump to a dot, the small map to move around, and <b>CSV</b> to save the links as a spreadsheet.</li>
+<li><b>Full transaction:</b> tap any transfer row (on a wallet card, in Activity, or in an account's recent activity) to open the full transaction. <b>Save picture</b> makes a PNG you can save or share. If you add your own explorer link in Settings, <b>Copy link</b> and <b>Open in explorer</b> appear too.</li>
+<li><b>CPU on each card:</b> every wallet card shows its CPU percent (green, amber or red) before you open it. NET and RAM appear there too, but only when they reach 70% or more. Open the card to see all three.</li>
+<li><b>Outside links:</b> any link that leaves the app asks &ldquo;are you sure?&rdquo; first and shows the website address. Tick &ldquo;Don&rsquo;t ask again for this site&rdquo; to trust it; Settings lists trusted sites so you can turn the prompt back on.</li>
+<li><b>Copy buttons:</b> the small ⧉ next to a wallet name, a transaction ID, an authorizing account or an action value copies it in one tap.</li>
+<li><b>Share read-only snapshot</b> (Settings &rarr; Backup, or the command palette) makes one web page with every wallet&rsquo;s balances, resources, tokens, labels, folders and notes. Check the notes before sharing. It holds public data only, no keys, and nothing in it updates.</li>
 <li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
 <li>Each wallet card has an <b>Account</b> link that opens the same page, and names in its recent activity are tappable to look those accounts up too.</li>
 </ul></details>
@@ -2058,6 +2071,7 @@ function cmdItems(q){
   // actions
   const actions=[
     {id:'act-refresh', label:'Refresh all wallets', run:()=>refreshAll()},
+    {id:'act-snapshot', label:'Share read-only snapshot', run:()=>shareSnapshot()},
     {id:'act-refresh-stale', label:'Refresh stale wallets', run:()=>$('refreshStaleBtn')&&$('refreshStaleBtn').click()},
     {id:'act-snapshot', label:'Take snapshot', run:()=>takeSnapshot()},
     {id:'act-print', label:'Print report', run:()=>typeof printReport==='function'&&printReport()},
@@ -2567,7 +2581,7 @@ function renderCompactRow(name){
   }
   const s=accountStats(d.account), nfts=Number(d.nfts&&d.nfts.assets)||0, pt=portfolioTotal();
   const share=pt>0&&state.showShare?((s.total/pt)*100).toFixed(1)+'%':'';
-  return '<div class="compact-row'+(sel?' selected':'')+'"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' /><div><div class="n">'+pin+name+'</div>'+(label?'<div class="meta">'+esc(label)+'</div>':'')+(share?'<div class="bar-track" style="max-width:120px"><div class="bar-fill" style="width:'+share+'"></div></div>':'')+'</div><div>Liq <strong>'+formatNum(s.liquid,2)+'</strong></div><div>Tot <strong style="color:var(--accent)">'+formatNum(s.total,2)+'</strong></div><div>NFT '+nfts.toLocaleString()+'</div><div class="wallet-actions"><button class="secondary icon" data-expand-one="'+name+'">Open</button><button class="secondary icon" data-refresh="'+name+'">↻</button><button class="danger" data-remove="'+name+'">×</button></div></div>';
+  return '<div class="compact-row'+(sel?' selected':'')+'"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' /><div><div class="n">'+pin+name+'</div>'+(label?'<div class="meta">'+esc(label)+'</div>':'')+(share?'<div class="bar-track" style="max-width:120px"><div class="bar-fill" style="width:'+share+'"></div></div>':'')+'</div><div>Liq <strong>'+formatNum(s.liquid,2)+'</strong></div><div>Tot <strong style="color:var(--accent)">'+formatNum(s.total,2)+'</strong></div><div>NFT '+nfts.toLocaleString()+'<div class="meta">CPU <strong class="cpu-pct '+barClass(pct(d.account.cpu_limit&&d.account.cpu_limit.used,d.account.cpu_limit&&d.account.cpu_limit.max))+'">'+pct(d.account.cpu_limit&&d.account.cpu_limit.used,d.account.cpu_limit&&d.account.cpu_limit.max)+'%</strong></div></div><div class="wallet-actions"><button class="secondary icon" data-expand-one="'+name+'">Open</button><button class="secondary icon" data-refresh="'+name+'">↻</button><button class="danger" data-remove="'+name+'">×</button></div></div>';
 }
 
 function renderWallet(name){
@@ -2661,7 +2675,7 @@ function renderWallet(name){
       const other=inbound?tx.from:tx.to; const when=tx.ts?new Date(tx.ts).toLocaleString():'';
       const memo=tx.memo?String(tx.memo).slice(0,80):'';
       const hit=memoQ && memo.toLowerCase().includes(memoQ);
-      return '<div class="tx-row'+(hit?' memo-hit':'')+'"><div><span class="'+cls+'">'+dir+'</span> '+(tx.quantity||'')+
+      return '<div class="tx-row'+(hit?' memo-hit':'')+(tx.trx?' tx-open':'')+'"'+(tx.trx?' data-tx-open="'+esc(tx.trx)+'" title="Tap for the full transaction"':'')+'><div><span class="'+cls+'">'+dir+'</span> '+(tx.quantity||'')+
         ' <span class="tx-meta">↔ '+esc(other||'')+'</span>'+(tx.contract&&tx.contract!=='eosio.token'?' <span class="src-badge" title="Token contract">'+esc(tx.contract)+'</span>':'')+
         (memo?'<div class="tx-meta">'+memo.replace(/</g,'&lt;')+'</div>':'')+
         (when?'<div class="tx-meta">'+when+'</div>':'')+'</div></div>';
@@ -2672,10 +2686,10 @@ function renderWallet(name){
     '<div class="wallet-header"><div style="display:flex;gap:8px;align-items:flex-start;flex:1;min-width:180px">'+
       '<input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' onclick="event.stopPropagation()" />'+
       '<div data-toggle="'+name+'" style="cursor:pointer;display:flex;gap:8px;flex:1"><span class="chev">▶</span><div>'+
-        '<div class="wallet-name">'+pinHtml+name+' '+walletFolders(name).map(function(f){return '<span class="folder-chip" style="--fc:'+folderColor(f)+'"><i class="fdot"></i>'+esc(f.name)+'</span>';}).join(' ')+' '+labelHtml+' '+walletTags(name).map(function(t){return '<span class="tag-chip">'+esc(t)+'</span>';}).join(' ')+' '+health+' '+stale+' '+srcBadge+statusPills(d)+changePill(name)+(state.reviewed[name]?' <span class="reviewed-badge">Reviewed</span>':'')+(d.hasNewActivity?' <span class="activity-pill">New activity</span>':'')+'</div>'+
+        '<div class="wallet-name">'+pinHtml+name+'<button type="button" class="cp" data-cp="'+name+'" aria-label="Copy '+name+'" title="Copy name">⧉</button> '+walletFolders(name).map(function(f){return '<span class="folder-chip" style="--fc:'+folderColor(f)+'"><i class="fdot"></i>'+esc(f.name)+'</span>';}).join(' ')+' '+labelHtml+' '+walletTags(name).map(function(t){return '<span class="tag-chip">'+esc(t)+'</span>';}).join(' ')+' '+health+' '+stale+' '+srcBadge+statusPills(d)+changePill(name)+(state.reviewed[name]?' <span class="reviewed-badge">Reviewed</span>':'')+(d.hasNewActivity?' <span class="activity-pill">New activity</span>':'')+'</div>'+
         (note?'<div class="note">'+esc(note)+'</div>':'')+
         '<div class="wallet-meta"><span>Liq <strong>'+formatNum(s.liquid,4)+'</strong></span><span>Tot <strong style="color:var(--accent)">'+formatNum(s.total,4)+'</strong></span>'+(waxPrice!=null?'<span>'+usd(s.total)+'</span>':'')+' '+shareHtml+(sparkHtml(name)?'<span class="spark-wrap">'+sparkHtml(name)+'</span>':'')+
-        '<span>NFT <strong>'+nftTotal.toLocaleString()+'</strong></span><span>'+created+(age?' · '+age:'')+'</span>'+(loaded?'<span class="meta">↻ '+loaded+'</span>':'')+
+        '<span class="cpu-chip '+barClass(cpuPct)+'" title="CPU used. Open the card for NET and RAM.">CPU <strong>'+cpuPct+'%</strong><i class="cpu-bar"><b style="width:'+Math.min(100,cpuPct)+'%"></b></i></span>'+(netPct>=70?'<span class="cpu-chip '+barClass(netPct)+'" title="NET is running high">NET <strong>'+netPct+'%</strong><i class="cpu-bar"><b style="width:'+Math.min(100,netPct)+'%"></b></i></span>':'')+(ramPct>=70?'<span class="cpu-chip '+barClass(ramPct)+'" title="RAM is running high">RAM <strong>'+ramPct+'%</strong><i class="cpu-bar"><b style="width:'+Math.min(100,ramPct)+'%"></b></i></span>':'')+'<span>NFT <strong>'+nftTotal.toLocaleString()+'</strong></span><span>'+created+(age?' · '+age:'')+'</span>'+(loaded?'<span class="meta">↻ '+loaded+'</span>':'')+
         (proxy?'<span>Proxy <strong>'+esc(proxy)+'</strong></span>':'')+(voterStaked?'<span>Vote stake '+formatNum(voterStaked,4)+' WAX</span>':'')+(!proxy&&vInfo.prods?'<span>Votes for <strong>'+vInfo.prods+'</strong> producer'+(vInfo.prods===1?'':'s')+'</span>':'')+
         '</div>'+(state.showShare&&pt>0?'<div class="bar-track" style="max-width:200px;margin-top:4px"><div class="bar-fill" style="width:'+sharePct+'%"></div></div>':'')+
       '</div></div></div>'+
@@ -3609,9 +3623,10 @@ function acctRowsHtml(name,rows){
   if(!rows.length) return '<div class="empty">No recent activity found.</div>';
   return rows.map(r=>{
     const when=r.ts?relTime(new Date(r.ts).getTime()):'';
-    if(r.kind==='act') return '<div class="tx-row"><div style="min-width:0;flex:1 1 auto"><div><span class="src-badge">'+esc(r.contract+'::'+r.name)+'</span> <b style="word-break:break-word">'+esc(r.quantity||'')+'</b></div>'+(r.from&&r.from!==name?'<div class="meta">by <button type="button" class="linkbtn" data-acct-go="'+esc(r.from)+'">'+esc(r.from)+'</button></div>':'')+'</div><span class="meta" style="flex:0 0 auto">'+esc(when)+'</span></div>';
+    const to=r.trx?' tx-open" data-tx-open="'+esc(r.trx)+'" title="Tap for the full transaction':'';
+    if(r.kind==='act') return '<div class="tx-row'+to+'"><div style="min-width:0;flex:1 1 auto"><div><span class="src-badge">'+esc(r.contract+'::'+r.name)+'</span> <b style="word-break:break-word">'+esc(r.quantity||'')+'</b></div>'+(r.from&&r.from!==name?'<div class="meta">by <button type="button" class="linkbtn" data-acct-go="'+esc(r.from)+'">'+esc(r.from)+'</button></div>':'')+'</div><span class="meta" style="flex:0 0 auto">'+esc(when)+'</span></div>';
     const inb=r.to===name, other=inb?r.from:r.to;
-    return '<div class="tx-row"><div style="min-width:0;flex:1 1 auto"><div><span class="'+(inb?'dir-in':'dir-out')+'">'+(inb?'IN':'OUT')+'</span> <b>'+esc(r.quantity)+'</b>'+(r.contract&&r.contract!=='eosio.token'?' <span class="src-badge">'+esc(r.contract)+'</span>':'')+'</div><div class="meta" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><button type="button" class="linkbtn" data-acct-go="'+esc(other)+'">'+esc(other)+'</button>'+(r.memo?' · '+esc(String(r.memo).slice(0,80)):'')+'</div></div><span class="meta" style="flex:0 0 auto">'+esc(when)+'</span></div>';
+    return '<div class="tx-row'+to+'"><div style="min-width:0;flex:1 1 auto"><div><span class="'+(inb?'dir-in':'dir-out')+'">'+(inb?'IN':'OUT')+'</span> <b>'+esc(r.quantity)+'</b>'+(r.contract&&r.contract!=='eosio.token'?' <span class="src-badge">'+esc(r.contract)+'</span>':'')+'</div><div class="meta" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><button type="button" class="linkbtn" data-acct-go="'+esc(other)+'">'+esc(other)+'</button>'+(r.memo?' · '+esc(String(r.memo).slice(0,80)):'')+'</div></div><span class="meta" style="flex:0 0 auto">'+esc(when)+'</span></div>';
   }).join('');
 }
 function acctHtml(name,d,rows){
@@ -3682,7 +3697,7 @@ function initAcct(){
     if(t.id==='acctMore'){ acctLoadMore(); return; }
     const av=t.closest('[data-acctview]'); if(av){ setAcctView(av.getAttribute('data-acctview')); return; }
     if(t.id==='acctRefresh'){ loadAcct(acctName); return; }
-    const x=t.closest('[data-acct-ext]'); if(x){ window.open(x.getAttribute('data-acct-ext'),'_blank','noopener'); return; }
+    const x=t.closest('[data-acct-ext]'); if(x){ openExternal(x.getAttribute('data-acct-ext')); return; }
     const c=t.closest('[data-acct-copy]'); if(c){ try{ await navigator.clipboard.writeText(c.getAttribute('data-acct-copy')); toast('Copied'); }catch(_){} return; }
     if(t.closest('[data-open-activity]')){ bd.classList.remove('open'); }
   });
@@ -4078,9 +4093,39 @@ function exportCsv(){
   const csv=rows.map(r=>r.map(c=>{ const s=String(c); return /["\n,]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }).join(',')).join('\n');
   const blob=new Blob([csv],{type:'text/csv'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-wallets.csv'; a.click(); URL.revokeObjectURL(a.href);
 }
+function buildSnapshotHtml(){
+  const now=new Date(), pt=portfolioTotal(), rows=[];
+  const px=(typeof waxPrice==='number'&&waxPrice>0)?waxPrice:null, fm=(n,d)=>formatNum(n,d==null?4:d), E=esc;
+  const bar=(p,l)=>'<div class="res"><span>'+l+'</span><div class="t"><i class="'+(p>=90?'c':p>=70?'w':'')+'" style="width:'+Math.min(100,p)+'%"></i></div><b>'+p+'%</b></div>';
+  let nftSum=0;
+  for(const name of state.wallets){
+    const d=dataCache[name]; const label=state.labels[name]||'', note=state.notes[name]||'', tags=(typeof walletTags==='function'?walletTags(name):[])||[], fl=walletFolders(name);
+    const head='<h3>'+E(name)+(label?' <small>'+E(label)+'</small>':'')+'</h3>'+(fl.length?'<div class="chips">'+fl.map(f=>'<span class="ch" style="--c:'+folderColor(f)+'">'+E(f.name)+'</span>').join('')+tags.map(t=>'<span class="ch">'+E(t)+'</span>').join('')+'</div>':(tags.length?'<div class="chips">'+tags.map(t=>'<span class="ch">'+E(t)+'</span>').join('')+'</div>':''));
+    if(!d||!d.account){ rows.push('<section class="w">'+head+'<p class="m">No data loaded for this wallet.</p>'+(note?'<p class="n">'+E(note)+'</p>':'')+'</section>'); continue; }
+    const a=d.account, s=accountStats(a), nft=Number(d.nfts&&d.nfts.assets)||0; nftSum+=nft;
+    const cpu=pct(a.cpu_limit&&a.cpu_limit.used,a.cpu_limit&&a.cpu_limit.max), net=pct(a.net_limit&&a.net_limit.used,a.net_limit&&a.net_limit.max), ram=pct(a.ram_usage,a.ram_quota);
+    const rf=refundInfo(a), toks=(Array.isArray(d.tokens)?d.tokens:[]).filter(t=>Number(t.amount)>0);
+    const proxy=(a.voter_info&&a.voter_info.proxy)||'', vi=voteInfo(a);
+    rows.push('<section class="w">'+head+
+      '<div class="g"><div><span>Liquid</span><b>'+fm(s.liquid)+'</b></div><div><span>Staked</span><b>'+fm(s.staked)+'</b></div><div><span>Total WAX</span><b class="a">'+fm(s.total)+'</b></div>'+(px?'<div><span>Value</span><b>≈ $'+(s.total*px).toLocaleString(undefined,{maximumFractionDigits:2})+'</b></div>':'')+'<div><span>NFTs</span><b>'+nft.toLocaleString()+'</b></div></div>'+
+      bar(cpu,'CPU')+bar(net,'NET')+bar(ram,'RAM')+
+      (rf?'<p class="m">Unstake refund: '+fm(rf.amount)+' WAX'+(rf.unlock?' · available '+E(new Date(rf.unlock).toLocaleString()):'')+'</p>':'')+
+      '<p class="m">'+(a.created?'Created '+E(new Date(a.created).toLocaleDateString())+' · ':'')+(proxy?'Proxy '+E(proxy)+' · ':(vi&&vi.prods?'Votes for '+vi.prods+' producer'+(vi.prods===1?'':'s')+' · ':''))+(d.loadedAt?'Updated '+E(new Date(d.loadedAt).toLocaleString()):'')+'</p>'+
+      (toks.length?'<table><thead><tr><th>Token</th><th>Contract</th><th>Amount</th></tr></thead><tbody>'+toks.map(t=>'<tr><td>'+E(t.symbol||'')+'</td><td class="m">'+E(t.contract||'')+'</td><td>'+fm(Number(t.amount))+'</td></tr>').join('')+'</tbody></table>':'')+
+      (note?'<p class="n">'+E(note)+'</p>':'')+'</section>');
+  }
+  const css='*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:#0b0e1f;color:#eef0ff;padding:20px}main{max-width:760px;margin:0 auto}h1{margin:0 0 4px;font-size:1.4rem}.m{color:#9aa1c9;font-size:.85rem;margin:6px 0}.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:14px 0}.top div,.g div{background:#141936;border:1px solid #262c58;border-radius:12px;padding:8px 12px}span{display:block;color:#9aa1c9;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}b{font-size:1.05rem}.a{color:#a99bff}.w{background:#10142e;border:1px solid #262c58;border-radius:16px;padding:14px 16px;margin:12px 0}h3{margin:0;font-size:1.1rem;word-break:break-all}small{color:#9aa1c9;font-weight:400}.chips{margin:6px 0}.ch{display:inline-block;border:1px solid var(--c,#3b4277);color:var(--c,#b8bfe8);border-radius:99px;padding:1px 9px;font-size:.72rem;margin:0 6px 4px 0}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:10px 0}.res{display:flex;align-items:center;gap:8px;margin:4px 0}.res span{width:34px;display:block;color:#9aa1c9;font-size:.7rem}.t{flex:1;height:7px;background:#262c58;border-radius:9px;overflow:hidden}.t i{display:block;height:100%;background:#3ddc97}.t i.w{background:#f5a623}.t i.c{background:#ff5c5c}.res b{font-size:.8rem;width:38px;text-align:right}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.85rem}th,td{text-align:left;padding:4px 6px;border-bottom:1px solid #1d2248}td:last-child,th:last-child{text-align:right}.n{background:#141936;border-radius:10px;padding:8px 10px;color:#cfd3f3;white-space:pre-wrap;font-size:.85rem}';
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>WAX wallet snapshot</title><style>'+css+'</style></head><body><main><h1>WAX wallet snapshot</h1><p class="m">Read-only copy made '+E(now.toLocaleString())+'. Public blockchain data only, nothing live. '+state.wallets.length+' wallet'+(state.wallets.length===1?'':'s')+'.'+(px?' WAX price used: $'+px+'.':'')+'</p><div class="top"><div><span>Total WAX</span><b class="a">'+fm(pt)+'</b></div>'+(px?'<div><span>Value</span><b>≈ $'+(pt*px).toLocaleString(undefined,{maximumFractionDigits:2})+'</b></div>':'')+'<div><span>Wallets</span><b>'+state.wallets.length+'</b></div><div><span>NFTs</span><b>'+nftSum.toLocaleString()+'</b></div></div>'+rows.join('')+'</main></body></html>';
+}
+async function shareSnapshot(){
+  if(!state.wallets.length){ toast('Add a wallet first.'); return; }
+  const html=buildSnapshotHtml(), name='wax-snapshot-'+new Date().toISOString().slice(0,10)+'.html';
+  try{ const f=new File([html],name,{type:'text/html'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:'WAX wallet snapshot'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  downloadText(name,html,'text/html'); toast('Snapshot saved. Open it or send the file.');
+}
 function exportJson(){
   const st=JSON.parse(JSON.stringify(state)); delete st.sessionBase;
-  const blob=new Blob([JSON.stringify({version:9,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show'}},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({version:10,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,web:ui.web||null},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound}},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-tracker-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); try{ markBackup(); }catch(e){}
 }
 function parseImport(text){
@@ -4496,7 +4541,7 @@ function txToggle(r){ const o=txOpen.has(r.key); return '<button type="button" c
 function shortTrx(id){ return id?id.slice(0,10)+'…'+id.slice(-6):''; }
 function kvVal(v){
   if(v!=null&&typeof v==='object'){ let s=''; try{ s=JSON.stringify(v,null,2); }catch(e){ s=String(v); } if(s.length>4000) s=s.slice(0,4000)+'\n…'; return '<pre class="json">'+esc(s)+'</pre>'; }
-  let s=String(v); if(s.length>600) s=s.slice(0,600)+'…'; return '<span style="word-break:break-word">'+esc(s)+'</span>';
+  let s=String(v); const full=s; if(s.length>600) s=s.slice(0,600)+'…'; return '<span style="word-break:break-word">'+esc(s)+(full.length<=160?' '+'<button type="button" class="cp" data-cp="'+esc(full)+'" aria-label="Copy" title="Copy">⧉</button>':'')+'</span>';
 }
 function kvRow(k,v){ if(v===''||v==null) return ''; return '<div class="kv"><span class="kk">'+esc(k)+'</span>'+(typeof v==='string'&&v.indexOf('<')===0?v:kvVal(v))+'</div>'; }
 function kvObj(o){ const ks=Object.keys(o||{}).slice(0,40); return ks.map(k=>'<div class="kv"><span class="kk" title="'+esc(k)+'">'+esc(friendlyKey(k))+'</span>'+kvVal(o[k])+'</div>').join(''); }
@@ -4518,7 +4563,7 @@ function txBodyLoaded(res,id){
   const when=a0['@timestamp']||a0.timestamp||'', ms=Date.parse(String(when).endsWith('Z')?when:when+'Z');
   const cpu=acts.reduce((s,a)=>Math.max(s,Number(a.cpu_usage_us)||0),0), net=acts.reduce((s,a)=>Math.max(s,Number(a.net_usage_words)||0),0)*8;
   let h='<div class="tx-head"><span class="'+(res.executed===false?'dir-out':'dir-in')+'">'+(res.executed===false?'FAILED':'EXECUTED')+'</span>'+(blk&&lib?(blk<=lib?' <span class="src-badge">Irreversible</span>':' <span class="src-badge cached">Pending finality</span>'):'')+'</div>'+
-    '<div class="kv"><span class="kk">Transaction</span><span class="mono" style="word-break:break-all">'+esc(id)+'</span></div>'+
+    '<div class="kv"><span class="kk">Transaction</span><span class="mono" style="word-break:break-all">'+esc(id)+' '+'<button type="button" class="cp" data-cp="'+esc(id)+'" aria-label="Copy" title="Copy">⧉</button>'+'</span></div>'+
     (ms?'<div class="kv"><span class="kk">Time</span><span>'+esc(fullTime(ms))+'</span></div>':'')+
     (blk?'<div class="kv"><span class="kk">Block</span><span>'+blk+'</span></div>':'')+
     (cpu?'<div class="kv"><span class="kk">Resources</span><span>CPU '+cpu+' µs'+(net?' · NET '+net+' bytes':'')+'</span></div>':'')+
@@ -4526,7 +4571,7 @@ function txBodyLoaded(res,id){
   h+=acts.map((a,i)=>{
     const act=a.act||{}, au=(Array.isArray(act.authorization)?act.authorization:[]), involved=au.some(x=>tracked.has(x.actor))||JSON.stringify(act.data||{}).split('"').some(s=>tracked.has(s));
     return '<div class="tx-card'+(involved?' mine':'')+'"><div><span class="src-badge">'+esc((act.account||'')+'::'+(act.name||''))+'</span> '+(a.creator_action_ordinal>0?'<span class="meta">inline</span> ':'')+(involved?'<span class="src-badge cached">your wallet</span>':'')+'<span class="meta" style="float:right">#'+(i+1)+'</span></div>'+
-      (au.length?'<div class="kv"><span class="kk">Authorized</span><span style="word-break:break-word">'+au.map(x=>acctChip(x.actor)+'<span class="meta">@'+esc(x.permission)+'</span>').join(' ')+'</span></div>':'')+
+      (au.length?'<div class="kv"><span class="kk">Authorized</span><span style="word-break:break-word">'+au.map(x=>acctChip(x.actor)+'<span class="meta">@'+esc(x.permission)+'</span> '+'<button type="button" class="cp" data-cp="'+esc(x.actor)+'" aria-label="Copy" title="Copy">⧉</button>').join(' ')+'</span></div>':'')+
       kvObj(act.data||{})+
       (Array.isArray(a.notified)&&a.notified.length?'<div class="kv"><span class="kk">Notified</span><span class="meta" style="word-break:break-word">'+esc(a.notified.join(', '))+'</span></div>':'')+'</div>';
   }).join('');
@@ -4538,11 +4583,87 @@ async function openTx(id){
   try{
     let res=txCache.get(id);
     if(!res){ res=await withFallback(getHyperionList(), base=>fetchJSON(base+'/v2/history/get_transaction?id='+encodeURIComponent(id),null,20000)); if(res&&Array.isArray(res.actions)&&res.actions.length) txCache.set(id,res); }
-    body.innerHTML=txBodyLoaded(res||{},id)+'<div class="toolbar" style="margin:10px 0 0"><button type="button" class="secondary icon" data-tx-copy="'+esc(id)+'">Copy ID</button></div>';
+    body.innerHTML=txBodyLoaded(res||{},id)+'<div class="toolbar" style="margin:10px 0 0"><button type="button" class="secondary icon" data-tx-copy="'+esc(id)+'">Copy ID</button>'+(explorerTpl()?'<button type="button" class="secondary icon" data-tx-link="'+esc(id)+'">Copy link</button><button type="button" class="secondary icon" data-tx-ext="'+esc(id)+'">Open in explorer ↗</button>':'')+((res&&Array.isArray(res.actions)&&res.actions.length)?'<button type="button" class="secondary icon" data-tx-pic="'+esc(id)+'">Save picture</button>':'')+'</div>';
   }catch(e){
     body.innerHTML='<div class="empty" style="text-align:center;padding:20px 0">'+esc(friendlyError(e&&e.message))+'</div><div class="toolbar" style="justify-content:center"><button type="button" class="secondary icon" data-tx-full="'+esc(id)+'">Try again</button></div>';
   }
 }
+
+function txPicture(id){
+  const res=txCache.get(id); if(!res||!Array.isArray(res.actions)||!res.actions.length){ toast('Open the transaction first.'); return; }
+  const cs=getComputedStyle(document.body), v=(n,f)=>(cs.getPropertyValue(n)||'').trim()||f;
+  const C={bg:v('--bg-elevated','#151a33'),card:v('--bg','#0a0c1c'),text:v('--text','#f2f4ff'),dim:v('--text-secondary','#a2a8cf'),mut:v('--muted','#7e86b3'),bd:v('--border','#2c3260'),acc:v('--accent','#8f7cff'),ok:v('--ok','#4ade9a'),warn:v('--warn','#f5b942')};
+  const W=585, PAD=28, S=2, font=(w,sz,m)=>(w?w+' ':'')+sz+'px '+(m?'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace':'system-ui,-apple-system,Segoe UI,sans-serif');
+  const mc=document.createElement('canvas').getContext('2d');
+  const wrap=(txt,f,maxW)=>{ mc.font=f; const out=[]; for(const para of String(txt).split('\n')){ let line=''; for(const word of para.split(/(\s+)/)){ if(!word) continue; if(mc.measureText(line+word).width<=maxW){ line+=word; continue; } if(line.trim()) out.push(line.trimEnd()); line=word.trimStart(); while(mc.measureText(line).width>maxW){ let k=line.length; while(k>1&&mc.measureText(line.slice(0,k)).width>maxW) k--; out.push(line.slice(0,k)); line=line.slice(k); } } out.push(line); } return out; };
+  const acts=res.actions.slice().sort((a,b)=>(a.action_ordinal||0)-(b.action_ordinal||0)), a0=acts[0], tracked=new Set(state.wallets);
+  const when=a0['@timestamp']||a0.timestamp||'', ms=Date.parse(String(when).endsWith('Z')?when:when+'Z'), blk=a0.block_num||0, lib=res.lib||res.cached_lib||0;
+  const cpu=acts.reduce((m,a)=>Math.max(m,Number(a.cpu_usage_us)||0),0), net=acts.reduce((m,a)=>Math.max(m,Number(a.net_usage_words)||0),0)*8;
+  const top=[['Transaction',id,1]]; if(ms) top.push(['Time',fullTime(ms)]); if(blk) top.push(['Block',String(blk)]); if(cpu) top.push(['Resources','CPU '+cpu+' µs'+(net?' · NET '+net+' bytes':'')]); top.push(['Actions',String(acts.length)]);
+  const val=x=>{ if(x==null||x==='') return ''; if(typeof x==='object'){ try{ x=JSON.stringify(x); }catch(e){ x=String(x); } } x=String(x); return x.length>240?x.slice(0,240)+'…':x; };
+  const cards=acts.map((a,i)=>{ const act=a.act||{}, au=Array.isArray(act.authorization)?act.authorization:[];
+    const involved=au.some(x=>tracked.has(x.actor))||JSON.stringify(act.data||{}).split('"').some(q=>tracked.has(q));
+    const rows=[]; if(au.length) rows.push(['Authorized',au.map(x=>x.actor+'@'+x.permission).join(', ')]);
+    for(const k of Object.keys(act.data||{}).slice(0,24)){ const t=val(act.data[k]); if(t!=='') rows.push([friendlyKey(k),t]); }
+    return {title:(act.account||'')+'::'+(act.name||''),inline:a.creator_action_ordinal>0,mine:involved,n:i+1,rows}; });
+  const LW=120, vx=PAD+LW, vw=W-PAD-vx, LH=21, cx=PAD, cw=W-PAD*2;
+  const layoutRows=(rows,x,w,lab)=>rows.map(r=>({k:r[0],lines:wrap(r[1],font('',15,r[2]),w-lab),mono:!!r[2]}));
+  const topL=layoutRows(top,0,cw,LW), cardL=cards.map(c=>({c,rows:layoutRows(c.rows,0,cw-32,LW-14)}));
+  let H=PAD+44+40; for(const r of topL) H+=r.lines.length*LH+9; H+=12;
+  for(const cl of cardL){ H+=46; for(const r of cl.rows) H+=r.lines.length*LH+8; H+=4+12; }
+  H+=PAD+18;
+  const cv=document.createElement('canvas'); cv.width=W*S; cv.height=Math.ceil(H)*S; const g=cv.getContext('2d'); g.scale(S,S);
+  g.fillStyle=C.bg; g.fillRect(0,0,W,H);
+  const rr=(x,y,w,h,r)=>{ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); };
+  g.textBaseline='alphabetic'; let y=PAD+26;
+  g.fillStyle=C.text; g.font=font('700',26); g.fillText('Transaction',PAD,y); y+=34;
+  const ok=res.executed!==false; g.font=font('800',24); g.fillStyle=ok?C.ok:'#ff4d5e'; g.fillText(ok?'EXECUTED':'FAILED',PAD,y+8); let bx=PAD+g.measureText(ok?'EXECUTED':'FAILED').width+12;
+  if(blk&&lib){ const t=blk<=lib?'IRREVERSIBLE':'PENDING FINALITY'; g.font=font('700',12); const tw=g.measureText(t).width+22; rr(bx,y-10,tw,26,13); g.strokeStyle=C.bd; g.lineWidth=1.2; g.stroke(); g.fillStyle=C.dim; g.fillText(t,bx+11,y+8); }
+  y+=34;
+  const drawRows=(L,x0)=>{ for(const r of L){ g.font=font('600',13); g.fillStyle=C.mut; g.fillText(r.k.toUpperCase(),x0,y+15); g.font=font('',15,r.mono); g.fillStyle=C.text; r.lines.forEach((ln,i)=>g.fillText(ln,x0+(x0===PAD?LW:LW-14),y+16+i*LH)); y+=r.lines.length*LH+9; } };
+  drawRows(topL,PAD); y+=6;
+  for(const cl of cardL){ const h=46+cl.rows.reduce((t,r)=>t+r.lines.length*LH+8,0)+4; rr(cx,y,cw,h,14); g.fillStyle=C.card; g.globalAlpha=.55; g.fill(); g.globalAlpha=1; g.strokeStyle=cl.c.mine?C.acc:C.bd; g.lineWidth=cl.c.mine?2:1.3; g.stroke();
+    let ty=y+30; g.font=font('700',12); const bw=g.measureText(cl.c.title.toUpperCase()).width+22; rr(cx+16,ty-18,bw,26,13); g.strokeStyle=C.bd; g.lineWidth=1.2; g.stroke(); g.fillStyle=C.dim; g.fillText(cl.c.title.toUpperCase(),cx+27,ty); let ex=cx+16+bw+10;
+    if(cl.c.inline){ g.font=font('',15); g.fillStyle=C.mut; g.fillText('inline',ex,ty); ex+=g.measureText('inline').width+10; }
+    if(cl.c.mine){ g.font=font('800',12); const t='YOUR WALLET', tw=g.measureText(t).width+22; rr(ex,ty-18,tw,26,13); g.strokeStyle=C.warn; g.lineWidth=1.2; g.stroke(); g.fillStyle=C.warn; g.fillText(t,ex+11,ty); }
+    g.font=font('',15); g.fillStyle=C.mut; g.textAlign='right'; g.fillText('#'+cl.c.n,cx+cw-16,ty-6); g.textAlign='left';
+    y=y+46; for(const r of cl.rows){ g.font=font('600',13); g.fillStyle=C.mut; g.fillText(r.k.toUpperCase(),cx+16,y+15); g.font=font('',15,r.mono); g.fillStyle=C.text; r.lines.forEach((ln,i)=>g.fillText(ln,cx+16+LW-14,y+16+i*LH)); y+=r.lines.length*LH+8; } y+=4+12; 
+  }
+  const name='wax-tx-'+id.slice(0,10)+'.png';
+  cv.toBlob(async blob=>{
+    if(!blob){ toast('Could not make the picture.'); return; }
+    const file=new File([blob],name,{type:'image/png'});
+    try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:'WAX transaction'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+    const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000); toast('Picture saved.');
+  },'image/png');
+}
+function extHost(u){ try{ const x=new URL(u,location.href); return (x.protocol==='http:'||x.protocol==='https:')&&x.host!==location.host?x.host:''; }catch(e){ return ''; } }
+const TRUSTKEY='wax-trusted-hosts';
+function trustedHosts(){ try{ const a=JSON.parse(localStorage.getItem(TRUSTKEY)||'[]'); return Array.isArray(a)?a.filter(x=>typeof x==='string'):[]; }catch(e){ return []; } }
+function setTrustedHosts(a){ try{ localStorage.setItem(TRUSTKEY,JSON.stringify(a)); }catch(e){} renderTrusted(); }
+function renderTrusted(){ const el=$('trustedBox'); if(!el) return; const a=trustedHosts();
+  el.innerHTML=a.length?'<div class="meta" style="margin-bottom:6px">Sites that open without asking:</div>'+a.map(h=>'<div class="toolbar" style="margin:3px 0;justify-content:space-between"><span class="mono">'+esc(h)+'</span><button type="button" class="secondary icon" data-untrust="'+esc(h)+'">Ask again</button></div>').join('')+'<div class="toolbar" style="margin:6px 0 0"><button type="button" class="secondary icon" data-untrust-all="1">Ask for every site again</button></div>':'<div class="meta">Every outside link asks first. Tick "Don\'t ask again for this site" in the prompt to skip it for a site you trust; it will be listed here.</div>'; }
+function openExternal(u){
+  const h=extHost(u); if(!h){ window.open(u,'_blank','noopener,noreferrer'); return; }
+  if(trustedHosts().includes(h)){ window.open(u,'_blank','noopener,noreferrer'); return; }
+  let bd=$('extBackdrop');
+  if(!bd){ bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='extBackdrop';
+    bd.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="extTitle" style="max-width:420px"><h3 id="extTitle" style="margin:0 0 8px">Leave this app?</h3><div id="extMsg" style="word-break:break-word"></div><div class="meta" style="margin:8px 0">This is an outside website. Only continue if you trust it.</div><label class="toggle-row"><input type="checkbox" id="extTrust" /> Don\'t ask again for this site</label><div class="toolbar" style="margin:12px 0 0;justify-content:flex-end"><button type="button" class="secondary" id="extCancel">Cancel</button><button type="button" id="extGo">Open site</button></div></div>';
+    document.body.appendChild(bd); }
+  $('extMsg').innerHTML='Open <b>'+esc(h)+'</b>?<div class="meta mono" style="margin-top:4px;word-break:break-all">'+esc(u)+'</div>'; $('extTrust').checked=false;
+  const close=()=>{ bd.classList.remove('open'); document.removeEventListener('keydown',onKey,true); };
+  const onKey=e=>{ if(e.key==='Escape'){ e.stopPropagation(); close(); } };
+  $('extCancel').onclick=close; bd.onclick=e=>{ if(e.target===bd) close(); };
+  $('extGo').onclick=()=>{ if($('extTrust').checked){ const a=trustedHosts(); if(!a.includes(h)) a.push(h); setTrustedHosts(a); } close(); window.open(u,'_blank','noopener,noreferrer'); };
+  document.addEventListener('keydown',onKey,true); bd.classList.add('open'); $('extCancel').focus();
+}
+document.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-untrust],[data-untrust-all]'); if(!t) return; if(t.hasAttribute('data-untrust-all')) setTrustedHosts([]); else setTrustedHosts(trustedHosts().filter(x=>x!==t.getAttribute('data-untrust'))); toast('Outside links will ask first again.'); });
+document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.hasAttribute('download')) return; const h=extHost(a.getAttribute('href')); if(!h) return;
+  e.preventDefault(); e.stopPropagation(); openExternal(a.href); },true);
+const EXPKEY='wax-explorer-url';
+function explorerTpl(){ try{ const v=(localStorage.getItem(EXPKEY)||'').trim(); return /^https:\/\/\S+$/i.test(v)&&v.indexOf('{id}')>=0?v:''; }catch(e){ return ''; } }
+function explorerLink(id){ const t=explorerTpl(); return t?t.replace('{id}',encodeURIComponent(id)):''; }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cp]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const v=b.getAttribute('data-cp'); copyText(v,'Copied: '+(v.length>28?v.slice(0,26)+'…':v)); b.classList.add('done'); b.textContent='✓'; setTimeout(()=>{ b.classList.remove('done'); b.textContent='⧉'; },900); },true);
 function copyText(s,msg){ const done=()=>toast(msg||'Copied.'); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done,()=>toast(s)); else toast(s); }
 function initTx(){
   const list=$('activityList'), bd=$('txBackdrop'); if(!list) return;
@@ -4551,9 +4672,14 @@ function initTx(){
     const row=e.target.closest&&e.target.closest('.tx-row[data-k]');
     if(tg){ const k=tg.getAttribute('data-tx-toggle'); if(txOpen.has(k)) txOpen.delete(k); else txOpen.add(k); renderActivity(); return; }
     if(!row||e.target.closest('a,button,input,pre,.tx-detail')) return;
+    const ot=row.getAttribute('data-tx-open'); if(ot){ openTx(ot); return; }
     const k=row.getAttribute('data-k'); if(txOpen.has(k)) txOpen.delete(k); else txOpen.add(k); renderActivity();
   });
   document.addEventListener('click',e=>{
+    const o=e.target.closest&&e.target.closest('[data-tx-open]'); if(o&&!e.target.closest('a,button,input,select,textarea,pre,.tx-detail')&&!o.closest('#txBackdrop')){ openTx(o.getAttribute('data-tx-open')); return; }
+    const lk=e.target.closest&&e.target.closest('[data-tx-link]'); if(lk){ copyText(explorerLink(lk.getAttribute('data-tx-link')),'Explorer link copied.'); return; }
+    const ex=e.target.closest&&e.target.closest('[data-tx-ext]'); if(ex){ { const u=explorerLink(ex.getAttribute('data-tx-ext')); if(u) openExternal(u); }; return; }
+    const pic=e.target.closest&&e.target.closest('[data-tx-pic]'); if(pic){ txPicture(pic.getAttribute('data-tx-pic')); return; }
     const f=e.target.closest&&e.target.closest('[data-tx-full]'); if(f){ openTx(f.getAttribute('data-tx-full')); return; }
     const c=e.target.closest&&e.target.closest('[data-tx-copy]'); if(c){ copyText(c.getAttribute('data-tx-copy'),'Transaction ID copied.'); }
   });
@@ -4650,18 +4776,18 @@ function renderActivity(){
     const mine=acctChips(r.wallets);
     const other=r.internal?(esc(r.from)+' → '+esc(r.to)):(tr?esc(r.from):esc(r.to));
     if(r.kind==='act'){
-      html+='<div class="tx-row'+(actSeenReady&&!actSeen.has(r.key)?' fresh':'')+'" data-k="'+esc(r.key)+'"><div style="min-width:0;flex:1 1 auto"><div><span class="src-badge">'+esc(r.contract+'::'+r.name)+'</span> <b style="word-break:break-word">'+esc(r.quantity)+'</b>'+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
+      html+='<div class="tx-row'+(actSeenReady&&!actSeen.has(r.key)?' fresh':'')+(r.trx?' tx-open':'')+'" data-k="'+esc(r.key)+'"'+(r.trx?' data-tx-open="'+esc(r.trx)+'" title="Tap for the full transaction"':'')+'><div style="min-width:0;flex:1 1 auto"><div><span class="src-badge">'+esc(r.contract+'::'+r.name)+'</span> <b style="word-break:break-word">'+esc(r.quantity)+'</b>'+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
         '<div class="meta" style="white-space:normal;word-break:break-word">'+mine+(r.from&&!r.wallets.includes(r.from)?' · by '+esc(r.from):'')+' · '+txToggle(r)+' · <button type="button" class="linkbtn" data-hide-act="'+esc(r.contract+'::'+r.name)+'" aria-label="Hide '+esc(r.contract+'::'+r.name)+' everywhere">Hide this action</button></div>'+'</div>'+
         '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(actTime(r.time))+'</span>'+(txOpen.has(r.key)?txDetail(r):'')+'</div>';
       continue;
     }
     if(r.kind==='mint'){
-      html+='<div class="tx-row'+(actSeenReady&&!actSeen.has(r.key)?' fresh':'')+'" data-k="'+esc(r.key)+'"><div style="min-width:0;flex:1 1 auto"><div><span class="dir-in">MINT</span> <b>'+esc(r.name||'NFT')+'</b>'+(r.collection?' <span class="src-badge">'+esc(r.collection)+'</span>':'')+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
+      html+='<div class="tx-row'+(actSeenReady&&!actSeen.has(r.key)?' fresh':'')+(r.trx?' tx-open':'')+'" data-k="'+esc(r.key)+'"'+(r.trx?' data-tx-open="'+esc(r.trx)+'" title="Tap for the full transaction"':'')+'><div style="min-width:0;flex:1 1 auto"><div><span class="dir-in">MINT</span> <b>'+esc(r.name||'NFT')+'</b>'+(r.collection?' <span class="src-badge">'+esc(r.collection)+'</span>':'')+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
         '<div class="meta" style="white-space:normal;word-break:break-word">'+mine+(r.from&&r.from!==r.wallets[0]?' ← '+esc(r.from):'')+(r.template?' · template #'+esc(r.template):'')+(r.assetId?' · asset #'+esc(r.assetId):'')+' · '+txToggle(r)+'</div>'+'</div>'+
         '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(actTime(r.time))+'</span>'+(txOpen.has(r.key)?txDetail(r):'')+'</div>';
       continue;
     }
-    html+='<div class="tx-row'+(actSeenReady&&!actSeen.has(r.key)?' fresh':'')+'" data-k="'+esc(r.key)+'"><div style="min-width:0;flex:1 1 auto"><div>'+label+' <b>'+esc(r.quantity)+'</b>'+(r.contract&&r.contract!=='eosio.token'?' <span class="src-badge">'+esc(r.contract)+'</span>':'')+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
+    html+='<div class="tx-row'+(actSeenReady&&!actSeen.has(r.key)?' fresh':'')+(r.trx?' tx-open':'')+'" data-k="'+esc(r.key)+'"'+(r.trx?' data-tx-open="'+esc(r.trx)+'" title="Tap for the full transaction"':'')+'><div style="min-width:0;flex:1 1 auto"><div>'+label+' <b>'+esc(r.quantity)+'</b>'+(r.contract&&r.contract!=='eosio.token'?' <span class="src-badge">'+esc(r.contract)+'</span>':'')+(r.cached?' <span class="src-badge cached">Cached</span>':'')+'</div>'+
       '<div class="meta" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+(r.internal?'':mine+' ↔ ')+other+(r.memo?' · '+esc(r.memo):'')+'</div><div class="meta">'+txToggle(r)+'</div>'+'</div>'+
       '<span class="meta" style="flex:0 0 auto;text-align:right">'+esc(actTime(r.time))+'</span>'+(txOpen.has(r.key)?txDetail(r):'')+'</div>';
   }
@@ -5113,7 +5239,7 @@ function webSideHtml(){
   if(WEB.sel&&WEB.byId.get(WEB.sel)){
     const n=WEB.byId.get(WEB.sel), nbs=n.nb.slice().sort((a,b)=>b.e.n-a.e.n);
     if(n.more) return webMoreHtml(n);
-    let h='<h4>'+esc(webLabel(n.id))+'</h4><div class="ws-sub">'+(n.tracked?'Your wallet'+(webFolders(n).length?' · '+webFolders(n).map(x=>'<span style="color:'+x.c+'">● '+esc(x.f.name)+'</span>').join(' '):''):n.center?'Account being viewed':n.shared?'Shared by '+n.tn.size+' of your wallets':n.sys?'Contract account':'Other account')+'</div>';
+    let h='<h4>'+esc(webLabel(n.id))+(n.more?'':' '+'<button type="button" class="cp" data-cp="'+esc(n.id)+'" aria-label="Copy" title="Copy">⧉</button>')+'</h4><div class="ws-sub">'+(n.tracked?'Your wallet'+(webFolders(n).length?' · '+webFolders(n).map(x=>'<span style="color:'+x.c+'">● '+esc(x.f.name)+'</span>').join(' '):''):n.center?'Account being viewed':n.shared?'Shared by '+n.tn.size+' of your wallets':n.sys?'Contract account':'Other account')+'</div>';
     h+='<div class="ws-kv"><span>Transfers</span><span>'+n.tx+'</span></div><div class="ws-kv"><span>Connections</span><span>'+n.deg+'</span></div><div class="ws-kv"><span>Sent / received</span><span><span class="ws-out">'+n.out+'</span> / <span class="ws-in">'+n.in+'</span></span></div>';
     const toks=Array.from(n.tok.entries()).sort((a,b)=>(b[1].in+b[1].out)-(a[1].in+a[1].out)).slice(0,5);
     if(toks.length){ h+='<div class="ws-h">Tokens</div>'; for(const [s,t] of toks) h+='<div class="ws-kv"><span>'+esc(s)+'</span><span>'+(t.in?'<span class="ws-in">+'+formatNum(t.in,4)+webUsd(s,t.in)+'</span> ':'')+(t.out?'<span class="ws-out">−'+formatNum(t.out,4)+webUsd(s,t.out)+'</span>':'')+'</span></div>'; }
@@ -5369,7 +5495,7 @@ $('viewToggleBtn').addEventListener('click',()=>{ state.compact=!state.compact; 
 $('copySummaryBtn').addEventListener('click',async()=>{ try{ await navigator.clipboard.writeText(buildSummaryText()); $('copySummaryBtn').textContent='Copied'; setTimeout(()=>$('copySummaryBtn').textContent='Copy summary',1000);}catch(e){ prompt('Summary:',buildSummaryText()); }});
 $('exportCsvBtn').addEventListener('click',exportCsv);
 $('exportJsonBtn').addEventListener('click',exportJson);
-$('exportJsonBtn2').addEventListener('click',exportJson);
+$('exportJsonBtn2').addEventListener('click',exportJson); $('snapshotBtn').addEventListener('click',shareSnapshot);
 $('exportBtn').addEventListener('click',()=>{ const blob=new Blob([state.wallets.join('\n')],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-wallets.txt'; a.click(); URL.revokeObjectURL(a.href); });
 $('clearBtn').addEventListener('click',()=>{ if(!state.wallets.length) return; confirmBox('Remove all '+state.wallets.length+' tracked wallets?','Their labels, notes, tags and folder memberships are deleted. Balance history stays in this browser until you erase it. Export a backup first if unsure.','Remove all',()=>{ state.wallets=[]; state.labels={}; state.notes={}; state.collapsed={}; state.pins={}; state.tags={}; state.reviewed={}; state.folders.forEach(f=>f.wallets=[]); selected={}; dataCache={}; tokenFilters={}; nftFilters={}; saveState(); saveCacheSoon(); render(); }); });
 $('bulkExpandBtn').addEventListener('click',()=>{ Object.keys(selected).forEach(n=>{ if(selected[n]) state.collapsed[n]=false; }); saveState(); render(); });
@@ -5386,6 +5512,11 @@ $('rebuildAggBtn').addEventListener('click',renderAgg);
 $('takeSnapshotBtn').addEventListener('click',takeSnapshot);
 $('clearSnapshotsBtn').addEventListener('click',()=>{ if(!state.snapshots.length) return; confirmBox('Clear snapshots?','All saved snapshots are deleted. Per-wallet balance history used by Changes is not affected.','Clear snapshots',()=>{ state.snapshots=[]; saveState(); renderSnaps(); }); });
 $('autoRefreshSelect').addEventListener('change',e=>{ state.autoRefresh=Number(e.target.value)||0; saveState(); setupAutoRefresh(); });
+renderTrusted();
+{ const ei=$('explorerInput'), en=$('explorerNote'); if(ei){ try{ ei.value=localStorage.getItem(EXPKEY)||''; }catch(e){}
+  ei.addEventListener('change',()=>{ const v=ei.value.trim(); if(!v){ try{ localStorage.removeItem(EXPKEY); }catch(e){} if(en) en.textContent='Cleared. Only the built-in transaction page is used.'; return; }
+    if(!/^https:\/\/\S+$/i.test(v)||v.indexOf('{id}')<0){ if(en) en.textContent='Needs to start with https:// and contain {id}, for example https://example.com/tx/{id}'; toast('Explorer link not saved.'); return; }
+    try{ localStorage.setItem(EXPKEY,v); }catch(e){} if(en) en.textContent='Saved. Transactions now offer Copy link and Open in explorer.'; toast('Explorer saved.'); }); } }
 $('defaultCollapsedChk').checked=!!state.defaultCollapsed; $('defaultCollapsedChk').addEventListener('change',e=>{ state.defaultCollapsed=!!e.target.checked; saveState(); });
 $('showTransfersChk').checked=!!state.showTransfers; $('showTransfersChk').addEventListener('change',e=>{ state.showTransfers=!!e.target.checked; saveState(); if(state.wallets.length) refreshAll(); else render(); });
 $('hideDustChk').checked=!!state.hideDust; $('hideDustChk').addEventListener('change',e=>{ state.hideDust=!!e.target.checked; saveState(); render(); });
@@ -5437,6 +5568,19 @@ $('jsonImportConfirm').addEventListener('click',()=>{
     const obj=(o)=>(o&&typeof o==='object'&&!Array.isArray(o))?o:{};
     if(data.ui&&typeof data.ui==='object'){ const hs=Array.isArray(data.ui.hiddenActs)?data.ui.hiddenActs.filter(h=>h&&/^[\w.-]{1,13}::[\w.-]{1,13}$/.test(String(h.k))).map(h=>({k:String(h.k),t:Number(h.t)||Date.now()})):[]; const have=new Set(hiddenList().map(h=>h.k)); ui.hiddenActs=hiddenList().concat(hs.filter(h=>!have.has(h.k))); saveUi(); }
     if(data.hist&&data.hist.h&&typeof data.hist.h==='object'){ for(const k of Object.keys(data.hist.h)){ const a=data.hist.h[k]; if(!Array.isArray(a)||!/^[a-z1-5.]{1,12}$/.test(k)) continue; const m=new Map((hist[k]||[]).map(x=>[x[0],x])); for(const q of a){ if(Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])) m.set(q[0],[q[0],q[1]]); } hist[k]=Array.from(m.values()).sort((x,y)=>x[0]-y[0]).slice(-150); } if(Array.isArray(data.hist.px)&&!pxHist.length) pxHist=data.hist.px.filter(q=>Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])).slice(-600); saveHist(); }
+    if(data.ui&&typeof data.ui==='object'){ const u=data.ui;
+      if(u.density==='compact'||u.density==='comfortable') ui.density=u.density;
+      if(typeof u.haptics==='boolean') ui.haptics=u.haptics; if(typeof u.swipe==='boolean') ui.swipe=u.swipe;
+      if(typeof u.accent==='string'&&u.accent.length<20) ui.accent=u.accent;
+      if(u.actView==='web'||u.actView==='list') ui.actView=u.actView; if(u.acctView==='web'||u.acctView==='list') ui.acctView=u.acctView;
+      if(u.web&&typeof u.web==='object'&&!Array.isArray(u.web)) ui.web=u.web;
+      if(Array.isArray(u.actTypes)) ui.actTypes=u.actTypes.filter(x=>typeof x==='string').slice(0,60);
+      if(u.actMode==='show'||u.actMode==='hide'||u.actMode==='only') ui.actMode=u.actMode;
+      saveUi(); try{ applyDensity(); applyAccent(); }catch(e){} }
+    if(data.prefs&&typeof data.prefs==='object'){ const p=data.prefs;
+      if(typeof p.explorerUrl==='string'&&/^https:\/\/\S+$/i.test(p.explorerUrl)&&p.explorerUrl.indexOf('{id}')>=0){ try{ localStorage.setItem(EXPKEY,p.explorerUrl); }catch(e){} const ei=$('explorerInput'); if(ei) ei.value=p.explorerUrl; }
+      if(Array.isArray(p.trustedHosts)){ const have=trustedHosts(); setTrustedHosts(Array.from(new Set(have.concat(p.trustedHosts.filter(h=>typeof h==='string'&&/^[a-z0-9.-]+(:\d+)?$/i.test(h)))))); } }
+    if(data.alerts&&typeof data.alerts==='object'){ const a=data.alerts; for(const k of ['over','drop','refund','inbound']) if(typeof a[k]==='boolean') al[k]=a[k]; if(Number.isFinite(a.dropPct)&&a.dropPct>0&&a.dropPct<=100) al.dropPct=a.dropPct; saveAl(); }
     Object.assign(state.notes,obj(data.notes),obj(st.notes)); Object.assign(state.pins,obj(data.pins),obj(st.pins));
     Object.assign(state.tags,obj(st.tags)); Object.assign(state.reviewed,obj(st.reviewed));
     if(Array.isArray(st.folders)){
