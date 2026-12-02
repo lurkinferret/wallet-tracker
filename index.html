@@ -947,6 +947,16 @@ header .brand h1{flex:1 1 auto;min-width:0}
 .web-wrap.compact .web-stat{min-width:70px;padding:5px 9px}
 .web-wrap.compact .web-legend{max-width:calc(100% - 64px)}
 #acctActList[hidden],#acctMoreWrap[hidden]{display:none}
+.web-bar input.web-search{background:var(--bg-input,var(--bg));color:var(--text);border:1px solid var(--border);border-radius:10px;padding:7px 10px;font-size:.8rem;min-width:120px;flex:1 1 120px;max-width:210px}
+.web-replay{display:flex;align-items:center;gap:10px}
+.web-replay button{width:38px;height:32px;padding:0;flex:none}
+.web-replay input[type=range]{flex:1;accent-color:var(--accent);min-width:0}
+.web-replay .lbl{min-width:86px;text-align:right;font-size:.75rem;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+.web-stage canvas.web-mini{position:absolute;inset:auto 10px 10px auto;width:128px;height:88px;border:1px solid var(--border);border-radius:10px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(6px);z-index:2;cursor:crosshair}
+.web-wrap.compact .web-stage canvas.web-mini{width:104px;height:72px}
+.web-legend{max-width:calc(100% - 160px)!important}
+.web-wrap.compact .web-legend{max-width:calc(100% - 134px)!important}
+@media (max-width:560px){.web-stage canvas.web-mini{display:none}.web-legend,.web-wrap.compact .web-legend{max-width:calc(100% - 20px)!important}}
 </style>
 
 
@@ -1180,37 +1190,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
   </div>
   <div class="last-refresh" id="activityStatus" style="margin-bottom:8px"></div>
   <details class="help"><summary>ⓘ How this works</summary><div style="padding-top:6px">The latest 25 transfers of every token, plus NFT mints, for each wallet in the folder you pick here, merged and sorted by time. Load more fetches older ones. A transfer between two of your wallets is shown once.</div></details>
-<div class="web-wrap" id="activityWeb" hidden>
-  <div class="web-bar">
-    <select id="webScope" title="Which connections to draw" aria-label="Connections to show">
-      <option value="all">All connections</option>
-      <option value="shared">Shared counterparties</option>
-      <option value="tracked">Between my wallets</option>
-      <option value="focus">One account and its circle</option>
-    </select>
-    <select id="webFocus" title="Account to focus on" aria-label="Focus account" hidden></select>
-    <select id="webToken" title="Token" aria-label="Token"><option value="all">All tokens</option></select>
-    <select id="webMax" title="Most accounts to draw" aria-label="Maximum accounts"><option value="60">Top 60</option><option value="120">Top 120</option><option value="200">Top 200</option><option value="300">Top 300</option></select>
-    <label class="chk" title="Hide links with fewer transfers than this">Min <input type="range" id="webMin" min="1" max="10" value="1" aria-label="Minimum transfers per link" /><span id="webMinVal">1</span>+</label>
-    <label class="chk" title="Tint each of your wallets by its folder"><input type="checkbox" id="webFolder" checked /> Colour by folder</label>
-    <label class="chk"><input type="checkbox" id="webSys" checked /> Hide contracts</label>
-    <label class="chk"><input type="checkbox" id="webAnim" checked /> Flow</label>
-    <button type="button" class="secondary icon" id="webOlderBtn" title="Fetch older transfers to grow the web">Load older</button>
-    <button type="button" class="secondary icon" id="webPngBtn" title="Save the picture">PNG</button>
-  </div>
-  <div class="web-stats" id="webStats"></div>
-  <div class="web-main">
-    <div class="web-stage" id="webStage">
-      <canvas id="webCanvas" tabindex="0" role="img" aria-label="Network of transfers between accounts. A text summary is in the panel beside it."></canvas>
-      <div class="web-zoom"><button type="button" class="secondary" id="webZin" aria-label="Zoom in">+</button><button type="button" class="secondary" id="webZout" aria-label="Zoom out">−</button><button type="button" class="secondary" id="webFit" aria-label="Fit to screen" title="Fit">⤢</button><button type="button" class="secondary" id="webShake" aria-label="Re-arrange" title="Re-arrange">↻</button></div>
-      <div class="web-legend" id="webLegend"><span><i style="background:var(--accent)"></i>My wallet</span><span><i style="background:var(--accent2)"></i>Shared by 2+ wallets</span><span><i style="background:#aab2e6"></i>Other account</span><span><i style="background:var(--warning)"></i>Contract</span><span><i class="ln" style="background:var(--ok)"></i>In</span><span><i class="ln" style="background:#ff4d5e"></i>Out</span><span><i class="ln" style="background:var(--accent)"></i>Between mine</span></div>
-      <div class="web-tip" id="webTip" hidden></div>
-      <div class="web-empty" id="webEmpty" hidden></div>
-    </div>
-    <aside class="web-side" id="webSide" aria-live="polite"></aside>
-  </div>
-  <div class="web-note" id="webNote"></div>
-</div>
+<div class="web-wrap" id="activityWeb" hidden></div>
   <div class="stack" id="activityList"></div>
 </div>
 
@@ -1577,6 +1557,8 @@ header .brand h1{flex:1 1 auto;min-width:0}
 <li><b>Look up</b> (top of Wallets) opens any WAX account without saving it: balances, value, CPU/NET/RAM, voting, recent activity, tokens and NFTs in one view. Nothing is stored unless you tap <b>Save to my wallets</b>.</li>
 <li>Reach it from <b>Look up</b> on Wallets, the <b>More</b> sheet, or Ctrl+K (type any name and choose "Look up …").</li>
 <li>A wallet using more than 100% of CPU, NET or RAM gets an <b>Over limit</b> badge and a red chip in Needs attention. Turn on "Alert when a resource goes over its limit" in Settings, Alerts to be notified.</li>
+<li><b>List | Web:</b> the switch at the top of Activity turns the list into a spiderweb of who sent to whom. Dots are accounts and lines are transfers: <b>green is incoming</b>, <b>red is outgoing</b>, and thicker lines mean more transfers. Choose All connections, Shared counterparties (accounts that two or more of your wallets deal with), Between my wallets, or One account and its circle. Your wallets are coloured by folder. Tap a dot or line for details, drag to pan or move dots, scroll or pinch to zoom, and use PNG to save the picture. It draws the transfers already loaded, so press <b>Load older</b> to grow it.</li>
+<li><b>Web tools:</b> <b>Click a dot, then Expand</b> to pull in that account's own transfers. <b>Lines: by count / by WAX value</b> sets line thickness. The <b>time range</b> menu and the <b>▶ replay</b> bar play the web back over time. <b>Layout</b> can group wallets by folder or place them on a ring. <b>Group quiet accounts</b> folds one-off contacts into a &ldquo;+N others&rdquo; dot (click it to open). Use <b>Find account</b> to jump to a dot, the small map to move around, and <b>CSV</b> to save the links as a spreadsheet.</li>
 <li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
 <li>Each wallet card has an <b>Account</b> link that opens the same page, and names in its recent activity are tappable to look those accounts up too.</li>
 </ul></details>
@@ -4697,35 +4679,40 @@ function renderActivity(){
 /* ===== Transfer web: a spiderweb of who sends to whom ===== */
 let actView='list';
 function webNew(p,kind,extra){ return Object.assign({p,kind,nodes:[],edges:[],byId:new Map(),k:1,tx:0,ty:0,w:0,h:0,dpr:1,alpha:0,raf:0,hover:null,hoverEdge:null,sel:null,selEdge:null,fit:true,frames:0,ptr:new Map(),drag:null,pan:null,pinch:null,moved:0,inited:false,stats:null,tokens:[],empty:'',
-  scope:'all',focusId:'',token:'all',min:1,max:120,hideSys:true,anim:true,byFolder:true,mouse:null,centerId:'',ro:null,redo:function(){},rows:function(){ return []; },visible:function(){ return false; }},extra||{}); }
+  scope:'all',focusId:'',token:'all',min:1,max:120,hideSys:true,anim:true,byFolder:true,mouse:null,centerId:'',ro:null,range:0,layout:'organic',size:'count',group:true,opened:new Set(),extra:[],expSkip:new Map(),expanded:new Set(),expDone:new Set(),loading:new Set(),cut:null,cutV:1,play:null,playMs:14000,tmin:0,tmax:0,groups:[],hidden:new Map(),vn:null,mm:null,redo:function(){},rows:function(){ return []; },visible:function(){ return false; }},extra||{}); }
 let WEB=webNew('web','main'), WEB_MAIN=WEB, WEB_ACCT=null;
 const WEB_RED='#ff4d5e';
 const WEB_SYS=/^(eosio|atomic|neftyblocks|nfthive|simpleassets|alcor)/;
 function webH32(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
 function webSym(r){ if(r.kind==='mint') return 'NFT mint'; const p=String(r.quantity||'').trim().split(/\s+/); const s=(p[1]||'').toUpperCase(); return /^NFTS?$/.test(s)?'NFT':(s||'?'); }
 function webAmt(r){ return parseFloat(String(r.quantity).replace(/,/g,''))||0; }
-function webSaveOpts(){ if(WEB.kind!=='main') return; ui.web={scope:WEB.scope,focusId:WEB.focusId,token:WEB.token,min:WEB.min,max:WEB.max,hideSys:WEB.hideSys,anim:WEB.anim,byFolder:WEB.byFolder}; saveUi(); }
+function webSaveOpts(){ if(WEB.kind!=='main') return; ui.web={scope:WEB.scope,focusId:WEB.focusId,token:WEB.token,min:WEB.min,max:WEB.max,hideSys:WEB.hideSys,anim:WEB.anim,byFolder:WEB.byFolder,range:WEB.range,layout:WEB.layout,size:WEB.size,group:WEB.group}; saveUi(); }
 function webLabel(id){ return (state.labels&&state.labels[id])?state.labels[id]+' ('+id+')':id; }
 
 function webBuild(rows){
   const tracked=new Set(state.wallets), isT=id=>tracked.has(id);
+  const keyOf=r=>r.time+'|'+r.from+'|'+r.to+'|'+r.quantity;
+  rows=rows.slice(); { const seen=new Set(rows.map(keyOf)); for(const x of WEB.extra){ const k=keyOf(x); if(!seen.has(k)){ seen.add(k); rows.push(x); } } }
+  const since=WEB.range>0?Date.now()-WEB.range*864e5:0;
   const toks=new Map(), E=new Map();
   for(const r of rows){
     if(r.kind==='act') continue;
     const a=String(r.from||''), b=String(r.to||''); if(!a||!b||a===b) continue;
     const sym=webSym(r); toks.set(sym,(toks.get(sym)||0)+1);
+    if(since&&!(r.time>=since)) continue;
     if(WEB.token!=='all'&&sym!==WEB.token) continue;
     if(WEB.hideSys&&((!isT(a)&&a!==WEB.centerId&&WEB_SYS.test(a))||(!isT(b)&&b!==WEB.centerId&&WEB_SYS.test(b)))) continue;
     const lo=a<b?a:b, hi=a<b?b:a, key=lo+'|'+hi;
-    let e=E.get(key); if(!e){ e={key,a:lo,b:hi,n:0,ab:0,ba:0,tok:new Map(),last:0,rows:[]}; E.set(key,e); }
+    let e=E.get(key); if(!e){ e={key,a:lo,b:hi,n:0,ab:0,ba:0,vab:0,vba:0,tok:new Map(),first:1e18,last:0,rows:[]}; E.set(key,e); }
     e.n++; const fwd=(a===lo); if(fwd) e.ab++; else e.ba++;
     let t=e.tok.get(sym); if(!t){ t={ab:0,ba:0,nab:0,nba:0}; e.tok.set(sym,t); }
-    const amt=webAmt(r); if(fwd){ t.ab+=amt; t.nab++; } else { t.ba+=amt; t.nba++; }
-    if(r.time>e.last) e.last=r.time;
+    const amt=webAmt(r), wv=sym==='WAX'?amt:0; if(fwd){ t.ab+=amt; t.nab++; e.vab+=wv; } else { t.ba+=amt; t.nba++; e.vba+=wv; }
+    if(r.time>e.last) e.last=r.time; if(r.time>0&&r.time<e.first) e.first=r.time;
     if(e.rows.length<80) e.rows.push({time:r.time,from:a,to:b,q:r.quantity,memo:r.memo||'',kind:r.kind});
   }
   WEB.tokens=Array.from(toks.entries()).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
   let edges=Array.from(E.values()).filter(e=>e.n>=WEB.min);
+  for(const e of edges) if(e.first>=1e18) e.first=e.last||0;
   if(WEB.scope==='tracked'){ edges=edges.filter(e=>isT(e.a)&&isT(e.b)); }
   else if(WEB.scope==='shared'){
     const tn=new Map(), add=(o,t)=>{ let s=tn.get(o); if(!s){ s=new Set(); tn.set(o,s); } s.add(t); };
@@ -4737,16 +4724,46 @@ function webBuild(rows){
     for(const e of edges){ if(e.a===f) circle.add(e.b); else if(e.b===f) circle.add(e.a); }
     edges=edges.filter(e=>circle.has(e.a)&&circle.has(e.b));
   }
-  // node totals, then cap to the busiest accounts
+  // cap to the busiest accounts
   const tx=new Map(); for(const e of edges){ tx.set(e.a,(tx.get(e.a)||0)+e.n); tx.set(e.b,(tx.get(e.b)||0)+e.n); }
   if(tx.size>WEB.max){
-    const keep=new Set(Array.from(tx.keys()).filter(isT)); const rest=Array.from(tx.entries()).filter(x=>!isT(x[0])).sort((x,y)=>y[1]-x[1]);
+    const keep=new Set(Array.from(tx.keys()).filter(id=>isT(id)||id===WEB.centerId)); const rest=Array.from(tx.entries()).filter(x=>!isT(x[0])&&x[0]!==WEB.centerId).sort((x,y)=>y[1]-x[1]);
     for(const x of rest){ if(keep.size>=WEB.max) break; keep.add(x[0]); }
     edges=edges.filter(e=>keep.has(e.a)&&keep.has(e.b));
   }
+  // fold quiet one-link accounts into a single "+N others" dot per wallet
+  WEB.hidden=new Map();
+  if(WEB.group){
+    const mine=id=>isT(id)||id===WEB.centerId, deg=new Map(), buckets=new Map();
+    for(const e of edges){ deg.set(e.a,(deg.get(e.a)||0)+1); deg.set(e.b,(deg.get(e.b)||0)+1); }
+    for(const e of edges){
+      const ma=mine(e.a), mb=mine(e.b); if(ma===mb) continue;
+      const M=ma?e.a:e.b, X=ma?e.b:e.a;
+      if(deg.get(X)!==1||e.n>2||WEB.opened.has(M)||WEB.sel===X||WEB.focusId===X) continue;
+      let bk=buckets.get(M); if(!bk){ bk=[]; buckets.set(M,bk); } bk.push(e);
+    }
+    const drop=new Set(), add=[];
+    buckets.forEach((list,M)=>{
+      if(list.length<4) return;
+      const S='__more:'+M, lo=M<S?M:S, hi=M<S?S:M, fwdM=(M===lo);
+      const se={key:lo+'|'+hi,a:lo,b:hi,n:0,ab:0,ba:0,vab:0,vba:0,tok:new Map(),first:1e18,last:0,rows:[],more:[]};
+      for(const e of list){
+        drop.add(e); se.more.push(e.a===M?e.b:e.a);
+        const mx=(e.a===M)?e.ab:e.ba, xm=(e.a===M)?e.ba:e.ab, vm=(e.a===M)?e.vab:e.vba, vx=(e.a===M)?e.vba:e.vab;
+        se.n+=e.n; if(fwdM){ se.ab+=mx; se.ba+=xm; se.vab+=vm; se.vba+=vx; } else { se.ab+=xm; se.ba+=mx; se.vab+=vx; se.vba+=vm; }
+        e.tok.forEach((t,sym)=>{ let u=se.tok.get(sym); if(!u){ u={ab:0,ba:0,nab:0,nba:0}; se.tok.set(sym,u); }
+          const o=(e.a===M)?t.ab:t.ba, i=(e.a===M)?t.ba:t.ab, no=(e.a===M)?t.nab:t.nba, ni=(e.a===M)?t.nba:t.nab;
+          if(fwdM){ u.ab+=o; u.ba+=i; u.nab+=no; u.nba+=ni; } else { u.ab+=i; u.ba+=o; u.nab+=ni; u.nba+=no; } });
+        if(e.last>se.last) se.last=e.last; if(e.first<se.first) se.first=e.first;
+        if(se.rows.length<80) se.rows.push(...e.rows.slice(0,80-se.rows.length));
+      }
+      add.push(se); WEB.hidden.set(M,se.more);
+    });
+    if(drop.size) edges=edges.filter(e=>!drop.has(e)).concat(add);
+  }
   const prev=WEB.byId, N=new Map(), fresh=[];
-  const get=id=>{ let n=N.get(id); if(n) return n; const o=prev.get(id);
-    n={id,center:id===WEB.centerId,tracked:isT(id),sys:!isT(id)&&WEB_SYS.test(id),tx:0,in:0,out:0,deg:0,nb:[],tn:new Set(),tok:new Map(),x:0,y:0,vx:0,vy:0,r:5,fixed:false};
+  const get=id=>{ let n=N.get(id); if(n) return n; const o=prev.get(id), more=id.indexOf('__more:')===0;
+    n={id,more,members:more?(WEB.hidden.get(id.slice(7))||[]):null,center:id===WEB.centerId,tracked:isT(id),sys:!more&&!isT(id)&&WEB_SYS.test(id),tx:0,in:0,out:0,deg:0,nb:[],tn:new Set(),tok:new Map(),x:0,y:0,vx:0,vy:0,r:5,fixed:false,ring:false};
     if(o){ n.x=o.x; n.y=o.y; } else if(n.center){ n.x=0; n.y=0; } else fresh.push(n);
     if(n.center) n.fixed=true;
     N.set(id,n); return n; };
@@ -4759,30 +4776,42 @@ function webBuild(rows){
       let a=p.tok.get(sym); if(!a){ a={in:0,out:0}; p.tok.set(sym,a); } a.out+=t.ab; a.in+=t.ba;
       let b=q.tok.get(sym); if(!b){ b={in:0,out:0}; q.tok.set(sym,b); } b.out+=t.ba; b.in+=t.ab;
     });
-    const dom=e.ab>=e.ba?1:-1; e.dom=dom; e.dirs=[]; if(e.ab) e.dirs.push({s:p,t:q,n:e.ab}); if(e.ba) e.dirs.push({s:q,t:p,n:e.ba});
+    const dom=e.ab>=e.ba?1:-1; e.dom=dom; e.dirs=[]; if(e.ab) e.dirs.push({s:p,t:q,n:e.ab,v:e.vab}); if(e.ba) e.dirs.push({s:q,t:p,n:e.ba,v:e.vba});
     const pm=p.tracked||p.center, qm=q.tracked||q.center, T=pm&&qm?null:(pm?p:(qm?q:null));
     if(pm&&qm) e.kind='mine';
     else if(T){ const into=(T===q)?e.ab:e.ba, outof=(T===q)?e.ba:e.ab; e.kind=into>=outof?'in':'out'; }
     else e.kind='other';
   }
   for(const n of N.values()){
-    n.shared=!n.tracked&&n.tn.size>=2;
-    n.r=n.center?18:n.tracked?Math.min(17,7+Math.sqrt(n.tx)*.95):Math.min(11,3.2+Math.sqrt(n.tx)*.9);
+    n.shared=!n.tracked&&!n.more&&n.tn.size>=2; n.expanded=WEB.expanded.has(n.id);
+    n.r=n.center?18:n.tracked?Math.min(17,7+Math.sqrt(n.tx)*.95):n.more?Math.min(12,5+Math.sqrt(n.tx)*.8):Math.min(11,3.2+Math.sqrt(n.tx)*.9);
+  }
+  // folder groups and ring layout
+  const gm=new Map();
+  for(const n of N.values()){ if(!n.tracked) continue; let fl=[]; try{ fl=walletFolders(n.id); }catch(e){} for(const f of fl){ let g=gm.get(f.id); if(!g){ g={f,c:folderColor(f),nodes:[]}; gm.set(f.id,g); } g.nodes.push(n); } }
+  WEB.groups=Array.from(gm.values());
+  if(WEB.layout==='ring'){
+    const tr=Array.from(N.values()).filter(n=>n.tracked&&!n.center);
+    const fk=n=>{ let fl=[]; try{ fl=walletFolders(n.id); }catch(e){} return (fl[0]?fl[0].name:'~')+'|'+n.id; };
+    tr.sort((a,b)=>fk(a)<fk(b)?-1:1);
+    const R=Math.max(120,tr.length*30);
+    tr.forEach((n,i)=>{ const ang=i/tr.length*6.2832-1.5708; n.x=Math.cos(ang)*R; n.y=Math.sin(ang)*R; n.fixed=true; n.ring=true; n.vx=n.vy=0; });
   }
   for(const n of fresh){
+    if(n.ring) continue;
     const nbPlaced=n.nb.map(x=>x.n).find(m=>!fresh.includes(m)&&(m.x||m.y));
     const h=webH32(n.id), ang=(h%3600)/3600*Math.PI*2, rad=nbPlaced?40+(h>>>8)%40:120+(h>>>8)%160;
     n.x=(nbPlaced?nbPlaced.x:0)+Math.cos(ang)*rad; n.y=(nbPlaced?nbPlaced.y:0)+Math.sin(ang)*rad;
   }
   WEB.nodes=Array.from(N.values()); WEB.byId=N; WEB.edges=edges;
-  let shared=0, t=0; for(const n of WEB.nodes) if(n.shared) shared++; for(const e of edges) t+=e.n;
-  const top=WEB.nodes.slice().sort((a,b)=>b.tx-a.tx)[0];
-  WEB.stats={accounts:WEB.nodes.length,links:edges.length,transfers:t,mine:WEB.nodes.filter(n=>n.tracked).length,shared,top:top?top.id:'—',fresh:fresh.length};
+  let shared=0, t=0, tmin=1e18, tmax=0; for(const n of WEB.nodes) if(n.shared) shared++; for(const e of edges){ t+=e.n; if(e.first<tmin) tmin=e.first; if(e.last>tmax) tmax=e.last; }
+  WEB.tmin=tmin<1e18?tmin:0; WEB.tmax=tmax;
+  const top=WEB.nodes.filter(n=>!n.more).sort((a,b)=>b.tx-a.tx)[0];
+  WEB.stats={accounts:WEB.nodes.filter(n=>!n.more).length+WEB.nodes.filter(n=>n.more).reduce((a,n)=>a+n.members.length,0),links:edges.length,transfers:t,mine:WEB.nodes.filter(n=>n.tracked).length,shared,top:top?top.id:'—',fresh:fresh.length};
   if(WEB.sel&&!N.has(WEB.sel)) WEB.sel=null;
-  if(WEB.selEdge&&!E.has(WEB.selEdge.key)){ WEB.selEdge=null; } else if(WEB.selEdge){ WEB.selEdge=E.get(WEB.selEdge.key); if(!edges.includes(WEB.selEdge)) WEB.selEdge=null; }
+  if(WEB.selEdge){ const k=WEB.selEdge.key, ne=edges.find(e=>e.key===k); WEB.selEdge=ne||null; }
   return fresh.length;
 }
-
 function webStep(){
   const N=WEB.nodes, n=N.length, a=WEB.alpha;
   for(let i=0;i<n;i++){
@@ -4800,6 +4829,14 @@ function webStep(){
     const p=e.na, q=e.nb; let dx=q.x-p.x, dy=q.y-p.y; const d=Math.sqrt(dx*dx+dy*dy)||.01;
     const L=95+(p.r+q.r)*1.7-Math.min(30,e.n*2.5), s=.05*Math.min(1,.4+Math.log2(1+e.n)*.18), f=(d-L)*s*(a*.8+.2);
     const ux=dx/d, uy=dy/d; p.vx+=ux*f; p.vy+=uy*f; q.vx-=ux*f; q.vy-=uy*f;
+  }
+  if(WEB.layout==='folder'&&WEB.groups.length){
+    const gs=WEB.groups, cs=gs.map(g=>{ let x=0,y=0; for(const p of g.nodes){ x+=p.x; y+=p.y; } return {x:x/g.nodes.length,y:y/g.nodes.length}; });
+    gs.forEach((g,i)=>{ if(g.nodes.length>1) for(const p of g.nodes){ if(p.fixed) continue; p.vx+=(cs[i].x-p.x)*.05*a; p.vy+=(cs[i].y-p.y)*.05*a; } });
+    for(let i=0;i<gs.length;i++) for(let j=i+1;j<gs.length;j++){
+      const dx=cs[j].x-cs[i].x, dy=cs[j].y-cs[i].y, d=Math.hypot(dx,dy)||1, want=170+(gs[i].nodes.length+gs[j].nodes.length)*24;
+      if(d<want){ const f=(want-d)*.03*a, ux=dx/d, uy=dy/d; gs[i].nodes.forEach(p=>{ p.vx-=ux*f; p.vy-=uy*f; }); gs[j].nodes.forEach(p=>{ p.vx+=ux*f; p.vy+=uy*f; }); }
+    }
   }
   for(const p of N){
     if(p.fixed){ p.vx=0; p.vy=0; continue; }
@@ -4832,74 +4869,146 @@ function webActiveSets(){
   nodes.add(id); for(const x of n.nb){ nodes.add(x.n.id); edges.add(x.e); }
   return {nodes,edges,on:true};
 }
+function webHull(pts){
+  pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]); if(pts.length<3) return pts;
+  const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); const lo=[], up=[];
+  for(const q of pts){ while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0) lo.pop(); lo.push(q); }
+  for(let i=pts.length-1;i>=0;i--){ const q=pts[i]; while(up.length>1&&cr(up[up.length-2],up[up.length-1],q)<=0) up.pop(); up.push(q); }
+  lo.pop(); up.pop(); return lo.concat(up);
+}
+function webEdgeVis(e){ return WEB.cut==null||e.first<=WEB.cut; }
+function webNodeVis(n){ return WEB.cut==null||n.tracked||n.center||(WEB.vn&&WEB.vn.has(n.id)); }
 function webDraw(ctx,W,H,dpr,t,solid){
-  const C=webColors(), k=WEB.k;
+  const C=webColors(), k=WEB.k, sk=Math.max(.7,Math.sqrt(k));
   ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,W*dpr,H*dpr);
   if(solid){ ctx.fillStyle=solid; ctx.fillRect(0,0,W*dpr,H*dpr); }
   ctx.setTransform(dpr*k,0,0,dpr*k,dpr*(W/2+WEB.tx),dpr*(H/2+WEB.ty));
-  const A=webActiveSets(), N=WEB.nodes, E=WEB.edges;
+  const A=webActiveSets(), N=WEB.nodes, E=WEB.edges, cut=WEB.cut, span=Math.max(1,WEB.tmax-WEB.tmin);
+  if(cut!=null){ const vn=new Set(); for(const e of E) if(e.first<=cut){ vn.add(e.a); vn.add(e.b); } WEB.vn=vn; } else WEB.vn=null;
   const col=e=>e.kind==='in'?C.ok:e.kind==='out'?C.out:e.kind==='mine'?C.acc:C.muted;
   const mix=(h1,h2,u)=>{ const a=parseInt(h1.slice(1),16), c=parseInt(h2.slice(1),16); const ch=s=>Math.round(((a>>s)&255)*(1-u)+((c>>s)&255)*u); return 'rgb('+ch(16)+','+ch(8)+','+ch(0)+')'; };
-  const ends=e=>{ const s=e.dom>0?e.na:e.nb, t=e.dom>0?e.nb:e.na; return [s,t]; };
+  const fade=e=>cut==null?1:Math.max(.08,Math.min(1,(cut-e.first)/(span*.05)));
   ctx.lineCap='round';
+  // folder bubbles
+  if(WEB.layout==='folder'&&WEB.groups.length){
+    ctx.lineJoin='round';
+    for(const g of WEB.groups){
+      const ns=g.nodes.filter(webNodeVis); if(!ns.length) continue;
+      let pts=[]; for(const n of ns){ const rr=n.r+24; for(let i=0;i<12;i++){ const a=i/12*6.2832; pts.push([n.x+Math.cos(a)*rr,n.y+Math.sin(a)*rr]); } }
+      const h=webHull(pts); if(h.length<3) continue;
+      ctx.beginPath(); const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2]; let st=m(h[h.length-1],h[0]); ctx.moveTo(st[0],st[1]);
+      for(let i=0;i<h.length;i++){ const nx=m(h[i],h[(i+1)%h.length]); ctx.quadraticCurveTo(h[i][0],h[i][1],nx[0],nx[1]); }
+      ctx.closePath(); ctx.globalAlpha=.09; ctx.fillStyle=g.c; ctx.fill(); ctx.globalAlpha=.4; ctx.strokeStyle=g.c; ctx.lineWidth=1.4/k; ctx.setLineDash([6/k,5/k]); ctx.stroke(); ctx.setLineDash([]);
+      let top=h[0]; for(const q of h) if(q[1]<top[1]) top=q;
+      ctx.globalAlpha=.9; ctx.fillStyle=g.c; ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.font='700 '+(11/k)+'px system-ui,-apple-system,Segoe UI,sans-serif'; ctx.fillText(g.f.name,top[0],top[1]-3/k);
+    }
+  }
   // links: every direction gets its own line (green into one of mine, red out of one of mine)
   const dcol=(e,d)=>{ const sm=d.s.tracked||d.s.center, tm=d.t.tracked||d.t.center; return e.kind==='mine'?null:(tm&&!sm?C.ok:(sm&&!tm?C.out:C.muted)); };
-  const lw=(n,hi)=>(.8+Math.log2(1+n)*.85)/Math.max(.7,Math.sqrt(k))*(hi?1.4:1);
+  const lw=(d,hi)=>(WEB.size==='value'?Math.max(.7,.7+Math.log10(1+d.v)*1.5):(.8+Math.log2(1+d.n)*.85))/sk*(hi?1.4:1);
+  const shOf=(e,d,i,hi)=>e.dirs.length>1?(i?1:-1)*(lw(d,hi)*.62+.5/sk):0;
   for(const e of E){
-    const hi=A.edges.has(e), dim=A.on&&!hi, two=e.dirs.length>1;
+    if(!webEdgeVis(e)) continue;
+    const hi=A.edges.has(e), dim=A.on&&!hi, fd=fade(e);
     e.dirs.forEach((d,i)=>{
-      const w=lw(d.n,hi), sh=two?(i?1:-1)*(w*.62+.5/Math.max(.7,Math.sqrt(k))):0, c=webCurve(e,sh), cl=dcol(e,d);
-      ctx.globalAlpha=dim?.06:(hi?.95:.5);
+      const w=lw(d,hi), c=webCurve(e,shOf(e,d,i,hi)), cl=dcol(e,d);
+      ctx.globalAlpha=(dim?.06:(hi?.95:.5))*fd;
       if(cl) ctx.strokeStyle=cl; else { const gr=ctx.createLinearGradient(d.s.x,d.s.y,d.t.x,d.t.y); gr.addColorStop(.15,C.out); gr.addColorStop(.85,C.ok); ctx.strokeStyle=gr; }
       ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(c.x0,c.y0); ctx.quadraticCurveTo(c.cx,c.cy,c.x1,c.y1); ctx.stroke();
+      // arrowhead just before the receiving node
+      const L=Math.hypot(e.nb.x-e.na.x,e.nb.y-e.na.y);
+      if((hi||k>.55)&&!dim&&L>(d.s.r+d.t.r)*2+28/k){
+        const toB=(d.t===e.nb), off=(d.t.r+5/k)/L, u=toB?1-off:off, m=1-u;
+        const x=m*m*c.x0+2*m*u*c.cx+u*u*c.x1, y=m*m*c.y0+2*m*u*c.cy+u*u*c.y1;
+        let tx=2*m*(c.cx-c.x0)+2*u*(c.x1-c.cx), ty=2*m*(c.cy-c.y0)+2*u*(c.y1-c.cy); if(!toB){ tx=-tx; ty=-ty; }
+        const tl=Math.hypot(tx,ty)||1; tx/=tl; ty/=tl; const sz=(3.6+w*sk*.9)/sk, px=-ty, py=tx;
+        ctx.globalAlpha=(hi?.95:.75)*fd; ctx.fillStyle=cl||C.ok; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-tx*sz*1.7+px*sz*.75,y-ty*sz*1.7+py*sz*.75); ctx.lineTo(x-tx*sz*1.7-px*sz*.75,y-ty*sz*1.7-py*sz*.75); ctx.closePath(); ctx.fill();
+      }
     });
   }
   // flowing dots follow the direction of each transfer
   if(WEB.anim&&E.length<=500){
     for(let i=0;i<E.length;i++){
-      const e=E[i], hi=A.edges.has(e); if(A.on&&!hi) continue; const two=e.dirs.length>1;
+      const e=E[i], hi=A.edges.has(e); if(A.on&&!hi) continue; if(!webEdgeVis(e)) continue; const fd=fade(e);
       e.dirs.forEach((d,di)=>{
-        const sh=two?(di?1:-1)*(lw(d.n,hi)*.62+.5/Math.max(.7,Math.sqrt(k))):0, c=webCurve(e,sh), cnt=d.n>=6?3:(d.n>=2?2:1), sp=.00006+(webH32(e.key)%7)*.000012, cl=dcol(e,d);
+        const c=webCurve(e,shOf(e,d,di,hi)), cnt=d.n>=6?3:(d.n>=2?2:1), sp=.00006+(webH32(e.key)%7)*.000012, cl=dcol(e,d);
         for(let j=0;j<cnt;j++){
           const fp=((t*sp)+j/cnt+(webH32(e.key+'p'+di)%100)/100)%1, u=d.s===e.na?fp:1-fp;
           const m=1-u, x=m*m*c.x0+2*m*u*c.cx+u*u*c.x1, y=m*m*c.y0+2*m*u*c.cy+u*u*c.y1;
-          ctx.globalAlpha=hi?1:.9; ctx.fillStyle=cl||mix(C.out,C.ok,fp); ctx.beginPath(); ctx.arc(x,y,(1.7+(hi?.9:0))/Math.max(.7,Math.sqrt(k)),0,6.2832); ctx.fill();
+          ctx.globalAlpha=(hi?1:.9)*fd; ctx.fillStyle=cl||mix(C.out,C.ok,fp); ctx.beginPath(); ctx.arc(x,y,(1.7+(hi?.9:0))/sk,0,6.2832); ctx.fill();
         }
       });
     }
   }
   // nodes
   for(const n of N){
-    const dim=A.on&&!A.nodes.has(n.id), c=n.center&&!n.tracked?C.acc2:n.tracked?C.acc:n.shared?C.acc2:n.sys?C.warn:C.other;
+    if(!webNodeVis(n)) continue;
+    const dim=A.on&&!A.nodes.has(n.id), c=n.more?C.muted:n.center&&!n.tracked?C.acc2:n.tracked?C.acc:n.shared?C.acc2:n.sys?C.warn:C.other;
     const fl=webFolders(n), gc=fl.length?fl[0].c:c;
     if(n.center){ ctx.globalAlpha=dim?.1:.9; ctx.strokeStyle=C.text; ctx.lineWidth=2/k; ctx.beginPath(); ctx.arc(n.x,n.y,n.r+5/k,0,6.2832); ctx.stroke(); }
     if(n.tracked||n.shared||n.center){ ctx.globalAlpha=dim?.03:.18; ctx.fillStyle=gc; ctx.beginPath(); ctx.arc(n.x,n.y,n.r*1.7,0,6.2832); ctx.fill(); }
     ctx.globalAlpha=dim?.18:1;
     if(fl.length>1){ const step=6.2832/fl.length; fl.forEach((x,i)=>{ ctx.fillStyle=x.c; ctx.beginPath(); ctx.moveTo(n.x,n.y); ctx.arc(n.x,n.y,n.r,-1.5708+i*step,-1.5708+(i+1)*step); ctx.closePath(); ctx.fill(); }); }
-    else { ctx.fillStyle=gc; ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,6.2832); ctx.fill(); }
+    else { ctx.fillStyle=gc; if(n.more) ctx.globalAlpha=dim?.1:.55; ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,6.2832); ctx.fill(); ctx.globalAlpha=dim?.18:1; }
     ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,6.2832);
-    ctx.lineWidth=(n.id===WEB.sel||n.id===WEB.hover?2.4:1.4)/k; ctx.strokeStyle=(n.id===WEB.sel||n.id===WEB.hover)?C.text:C.bg; ctx.stroke();
+    ctx.lineWidth=(n.id===WEB.sel||n.id===WEB.hover?2.4:1.4)/k; ctx.strokeStyle=(n.id===WEB.sel||n.id===WEB.hover)?C.text:C.bg; if(n.more){ ctx.setLineDash([3/k,3/k]); ctx.strokeStyle=C.other; } ctx.stroke(); ctx.setLineDash([]);
+    if(n.expanded||WEB.loading.has(n.id)){ ctx.globalAlpha=dim?.15:.9; ctx.strokeStyle=C.acc2; ctx.lineWidth=1.6/k; ctx.setLineDash([3/k,3/k]); ctx.lineDashOffset=WEB.loading.has(n.id)?-(t/60)/k:0; ctx.beginPath(); ctx.arc(n.x,n.y,n.r+4/k,0,6.2832); ctx.stroke(); ctx.setLineDash([]); ctx.lineDashOffset=0; }
   }
-  // labels
+  // labels, placed by priority so they do not pile on top of each other
   ctx.textAlign='center'; ctx.textBaseline='top'; ctx.lineJoin='round';
+  const cand=[];
   for(const n of N){
-    const hot=A.nodes.has(n.id)&&A.on, show=n.tracked||n.center||hot||n.r>=7.5||k>2.6||n.id===WEB.sel;
-    if(!show) continue; if(A.on&&!hot) continue;
-    const fs=(n.tracked?12:11)/k; ctx.font=(n.tracked?'600 ':'')+fs+'px system-ui,-apple-system,Segoe UI,sans-serif';
-    const txt=(n.tracked&&state.labels&&state.labels[n.id])?state.labels[n.id]:n.id;
-    ctx.globalAlpha=1; ctx.lineWidth=3/k; ctx.strokeStyle=C.bg; ctx.strokeText(txt,n.x,n.y+n.r+2/k); ctx.fillStyle=n.tracked?C.text:C.other; ctx.fillText(txt,n.x,n.y+n.r+2/k);
+    if(!webNodeVis(n)) continue;
+    const hot=A.nodes.has(n.id)&&A.on, show=n.tracked||n.center||hot||n.more||n.r>=7.5||k>2.2||n.id===WEB.sel;
+    if(!show||(A.on&&!hot)) continue;
+    cand.push({n,pri:(n.center||n.id===WEB.sel)?0:n.tracked?1:hot?2:3});
+  }
+  cand.sort((a,b)=>a.pri-b.pri||b.n.r-a.n.r);
+  const placed=[];
+  for(const cd of cand){
+    const n=cd.n, fs=(n.tracked?12:11)/k; ctx.font=(n.tracked?'600 ':'')+fs+'px system-ui,-apple-system,Segoe UI,sans-serif';
+    const txt=n.more?'+'+n.members.length+' others':((n.tracked&&state.labels&&state.labels[n.id])?state.labels[n.id]:n.id);
+    const w=ctx.measureText(txt).width, x0=n.x-w/2, y0=n.y+n.r+2/k, r={a:x0-2/k,b:y0-1/k,c:x0+w+2/k,d:y0+fs+1/k};
+    if(cd.pri>1&&placed.some(q=>r.a<q.c&&r.c>q.a&&r.b<q.d&&r.d>q.b)) continue;
+    placed.push(r);
+    ctx.globalAlpha=1; ctx.lineWidth=3/k; ctx.strokeStyle=C.bg; ctx.strokeText(txt,n.x,y0); ctx.fillStyle=n.tracked?C.text:C.other; ctx.fillText(txt,n.x,y0);
   }
   ctx.globalAlpha=1;
 }
-
+function webDrawMini(){
+  const cv=$(WEB.p+'Mini'); if(!cv||!WEB.nodes.length||!WEB.w) return;
+  const dpr=WEB.dpr, w=cv.clientWidth, h=cv.clientHeight; if(!w||!h) return;
+  if(cv.width!==Math.round(w*dpr)){ cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); }
+  const ctx=cv.getContext('2d'), C=webColors(); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; for(const n of WEB.nodes){ x0=Math.min(x0,n.x); y0=Math.min(y0,n.y); x1=Math.max(x1,n.x); y1=Math.max(y1,n.y); }
+  const vx0=(-WEB.w/2-WEB.tx)/WEB.k, vx1=(WEB.w/2-WEB.tx)/WEB.k, vy0=(-WEB.h/2-WEB.ty)/WEB.k, vy1=(WEB.h/2-WEB.ty)/WEB.k;
+  x0=Math.min(x0,vx0); x1=Math.max(x1,vx1); y0=Math.min(y0,vy0); y1=Math.max(y1,vy1);
+  const bw=Math.max(60,x1-x0), bh=Math.max(60,y1-y0), s=Math.min((w-8)/bw,(h-8)/bh), cx=(x0+x1)/2, cy=(y0+y1)/2;
+  WEB.mm={s,cx,cy,w,h}; const X=v=>w/2+(v-cx)*s, Y=v=>h/2+(v-cy)*s;
+  for(const n of WEB.nodes){ if(!webNodeVis(n)) continue; ctx.fillStyle=n.tracked?C.acc:n.center?C.acc2:C.muted; ctx.globalAlpha=n.tracked||n.center?1:.7; ctx.beginPath(); ctx.arc(X(n.x),Y(n.y),n.tracked||n.center?2.4:1.4,0,6.2832); ctx.fill(); }
+  ctx.globalAlpha=1; ctx.strokeStyle=C.acc2; ctx.lineWidth=1.2; ctx.strokeRect(X(vx0),Y(vy0),(vx1-vx0)*s,(vy1-vy0)*s);
+}
 function webVisible(){ return !!WEB.visible(); }
 function webKick(){ if(WEB.raf) return; const inst=WEB; inst.raf=requestAnimationFrame(t=>{ WEB=inst; webFrame(t); }); }
+function webSetCut(v,fromPlay){
+  v=Math.max(0,Math.min(1,v)); WEB.cutV=v; WEB.cut=(v>=.999||WEB.tmax<=WEB.tmin)?null:WEB.tmin+(WEB.tmax-WEB.tmin)*v;
+  const sl=$(WEB.p+'Time'), lb=$(WEB.p+'TimeLbl'), pb=$(WEB.p+'PlayBtn');
+  if(sl&&fromPlay) sl.value=Math.round(v*1000);
+  if(lb) lb.textContent=WEB.cut==null?'All time':new Date(WEB.cut).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'2-digit'});
+  if(pb) pb.textContent=WEB.play?'⏸':'▶';
+}
+function webTogglePlay(){
+  if(WEB.play){ WEB.play=null; webSetCut(WEB.cutV); webKick(); return; }
+  if(WEB.tmax<=WEB.tmin){ toast('Not enough history to replay yet.'); return; }
+  const from=WEB.cutV>=.999?0:WEB.cutV; WEB.play={from,t0:performance.now()}; WEB.fit=false; webSetCut(from,true); webKick();
+}
 function webFrame(t){
   WEB.raf=0; const cv=$(WEB.p+'Canvas'); if(!cv||!webVisible()||!WEB.w) return;
+  if(WEB.play){ const v=WEB.play.from+(t-WEB.play.t0)/WEB.playMs; if(v>=1){ WEB.play=null; webSetCut(1,true); } else webSetCut(v,true); }
   if(WEB.alpha>.012){ webStep(); webStep(); WEB.frames++; if(WEB.fit&&WEB.frames%6===0) webFit(); if(WEB.alpha<=.05&&WEB.fit) { webFit(); WEB.fit=false; } }
   else if(WEB.fit){ webFit(); WEB.fit=false; }
-  webDraw(cv.getContext('2d'),WEB.w,WEB.h,WEB.dpr,t||0);
-  if(WEB.alpha>.012||(WEB.anim&&WEB.edges.length&&!WEB.reduced)||WEB.drag||WEB.pan||WEB.pinch) webKick();
+  webDraw(cv.getContext('2d'),WEB.w,WEB.h,WEB.dpr,t||0); webDrawMini();
+  if(WEB.alpha>.012||(WEB.anim&&WEB.edges.length&&!WEB.reduced)||WEB.drag||WEB.pan||WEB.pinch||WEB.play||WEB.loading.size) webKick();
 }
 function webResize(){
   const st=$(WEB.p+'Stage'), cv=$(WEB.p+'Canvas'); if(!st||!cv) return;
@@ -4912,10 +5021,11 @@ function webToWorld(p){ return {x:(p.x-WEB.w/2-WEB.tx)/WEB.k, y:(p.y-WEB.h/2-WEB
 function webPoint(e){ const r=$(WEB.p+'Canvas').getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; }
 function webHit(p){
   const w=webToWorld(p), k=WEB.k; let best=null, bd=1e9;
-  for(const n of WEB.nodes){ const d=Math.hypot(n.x-w.x,n.y-w.y); if(d<=n.r+5/k&&d<bd){ best=n; bd=d; } }
+  for(const n of WEB.nodes){ if(!webNodeVis(n)) continue; const d=Math.hypot(n.x-w.x,n.y-w.y); if(d<=n.r+5/k&&d<bd){ best=n; bd=d; } }
   if(best) return {node:best};
   let be=null; bd=7/k;
   for(const e of WEB.edges){
+    if(!webEdgeVis(e)) continue;
     const c=webCurve(e); let px=w.x-c.x0, py=w.y-c.y0; const dx=c.x1-c.x0, dy=c.y1-c.y0, L2=dx*dx+dy*dy||1; const u=Math.max(0,Math.min(1,(px*dx+py*dy)/L2));
     const mx=c.x0+dx*u, my=c.y0+dy*u, d=Math.hypot(w.x-mx,w.y-my); if(d<bd){ bd=d; be=e; }
   }
@@ -4929,32 +5039,89 @@ function webTip(hit,p){
   const tip=$(WEB.p+'Tip'); if(!tip) return;
   if(!hit||(!hit.node&&!hit.edge)){ tip.hidden=true; return; }
   let h='';
-  if(hit.node){ const n=hit.node; h='<b>'+esc(webLabel(n.id))+'</b><br>'+n.tx+' transfer'+(n.tx===1?'':'s')+' · '+n.deg+' link'+(n.deg===1?'':'s')+(n.shared?'<br>Shared by '+n.tn.size+' of your wallets':'')+(n.sys?'<br>Contract account':''); }
-  else { const e=hit.edge; h='<b>'+esc(e.a)+' ↔ '+esc(e.b)+'</b><br>'+e.n+' transfer'+(e.n===1?'':'s')+' ('+e.ab+' → / '+e.ba+' ←)<br>'+esc(webTokSummary(e)); }
+  if(hit.node&&hit.node.more){ const n=hit.node; h='<b>'+n.members.length+' quiet accounts</b><br>'+n.tx+' transfers in total<br>Tap to see them'; }
+  else if(hit.node){ const n=hit.node; h='<b>'+esc(webLabel(n.id))+'</b><br>'+n.tx+' transfer'+(n.tx===1?'':'s')+' · '+n.deg+' link'+(n.deg===1?'':'s')+(n.shared?'<br>Shared by '+n.tn.size+' of your wallets':'')+(n.sys?'<br>Contract account':''); }
+  else { const e=hit.edge; h='<b>'+esc(webName(e.a))+' ↔ '+esc(webName(e.b))+'</b><br>'+e.n+' transfer'+(e.n===1?'':'s')+' ('+e.ab+' → / '+e.ba+' ←)<br>'+esc(webTokSummary(e)); }
   tip.innerHTML=h; tip.hidden=false;
   const st=$(WEB.p+'Stage'), tw=tip.offsetWidth, th=tip.offsetHeight; let x=p.x+14, y=p.y+14;
   if(x+tw>st.clientWidth-6) x=p.x-tw-14; if(y+th>st.clientHeight-6) y=p.y-th-14; tip.style.left=Math.max(6,x)+'px'; tip.style.top=Math.max(6,y)+'px';
 }
 
+function webName(id){ return id.indexOf('__more:')===0?'+'+((WEB.hidden.get(id.slice(7))||[]).length)+' quiet accounts':id; }
+function webUsd(sym,amt){ return (sym==='WAX'&&typeof waxPrice==='number'&&waxPrice>0&&amt)?' <small style="color:var(--muted)">≈'+esc(fmtUsd(waxPrice*amt))+'</small>':''; }
+async function webExpand(id){
+  const inst=WEB; if(!id||inst.loading.has(id)||id.indexOf('__more:')===0) return;
+  inst.loading.add(id); webRenderSide(); webKick();
+  try{
+    const skip=inst.expSkip.get(id)||0, res=await fetchTransferPage(id,skip);
+    const have=new Set(inst.extra.map(r=>r.time+'|'+r.from+'|'+r.to+'|'+r.quantity)); let added=0;
+    for(const t of res.rows){ const row={kind:'tr',from:t.from,to:t.to,quantity:t.quantity,memo:t.memo||'',time:Date.parse(t.ts)||0}; const k=row.time+'|'+row.from+'|'+row.to+'|'+row.quantity; if(have.has(k)) continue; have.add(k); inst.extra.push(row); added++; }
+    inst.expSkip.set(id,skip+25); inst.expanded.add(id); if(res.count<25) inst.expDone.add(id);
+    toast(added?'Added '+added+' transfers for '+id:'Nothing new for '+id);
+  }catch(e){ toast('Could not load '+id+'. Try again in a moment.'); }
+  finally{ inst.loading.delete(id); WEB=inst; inst.fit=false; inst.redo(); }
+}
+function webSearch(q,depth){
+  q=String(q||'').trim().toLowerCase(); if(!q) return;
+  const lab=n=>((state.labels&&state.labels[n.id])||'').toLowerCase();
+  const n=WEB.nodes.find(x=>!x.more&&x.id===q)||WEB.nodes.find(x=>!x.more&&x.id.indexOf(q)===0)||WEB.nodes.find(x=>!x.more&&(x.id.indexOf(q)>=0||lab(x).indexOf(q)>=0));
+  if(!n){
+    if(!depth){ for(const [M,list] of WEB.hidden){ if(list.some(id=>id.indexOf(q)>=0)){ WEB.opened.add(M); WEB.fit=false; WEB.redo(); return webSearch(q,1); } } }
+    toast('"'+q+'" is not in this web.'); return;
+  }
+  WEB.sel=n.id; WEB.selEdge=null; WEB.k=Math.max(WEB.k,1.8); WEB.tx=-n.x*WEB.k; WEB.ty=-n.y*WEB.k; WEB.fit=false; webRenderSide(); webKick();
+}
+function webCsv(){
+  if(!WEB.edges.length){ toast('Nothing to export yet.'); return; }
+  const q=v=>{ v=String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+  const rows=[['account_a','account_b','transfers','a_to_b','b_to_a','tokens','first','last']];
+  for(const e of WEB.edges){ const tk=[]; e.tok.forEach((t,sym)=>tk.push(sym+': '+e.a+'>'+e.b+' '+t.ab.toFixed(4)+' / '+e.b+'>'+e.a+' '+t.ba.toFixed(4)));
+    rows.push([e.a,e.b,e.n,e.ab,e.ba,tk.join('; '),e.first?new Date(e.first).toISOString():'',e.last?new Date(e.last).toISOString():'']); }
+  downloadText('wax-web-links.csv',rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv');
+}
+function webMarkup(p,o){
+  o=o||{}; const main=o.kind==='main';
+  const sel=(id,t,opts,hid)=>'<select id="'+p+id+'" title="'+t+'" aria-label="'+t+'"'+(hid?' hidden':'')+'>'+opts+'</select>';
+  const chk=(id,t,on,title)=>'<label class="chk"'+(title?' title="'+title+'"':'')+'><input type="checkbox" id="'+p+id+'"'+(on?' checked':'')+' /> '+t+'</label>';
+  const zb=(i,l,txt,ti)=>'<button type="button" class="secondary" id="'+p+i+'" aria-label="'+l+'"'+(ti?' title="'+ti+'"':'')+'>'+txt+'</button>';
+  return '<div class="web-bar">'
+    +(main?sel('Scope','Connections to show','<option value="all">All connections</option><option value="shared">Shared counterparties</option><option value="tracked">Between my wallets</option><option value="focus">One account and its circle</option>')+sel('Focus','Account to focus on','',true):'')
+    +sel('Token','Token','<option value="all">All tokens</option>')
+    +sel('Range','Time range','<option value="0">All time</option><option value="90">Last 90 days</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="1">Last 24 hours</option>')
+    +sel('Size','What line thickness shows','<option value="count">Lines: by count</option><option value="value">Lines: by WAX value</option>')
+    +(main?sel('Layout','Layout','<option value="organic">Layout: organic</option><option value="folder">Layout: by folder</option><option value="ring">Layout: ring</option>')+sel('Max','Most accounts to draw','<option value="60">Top 60</option><option value="120">Top 120</option><option value="200">Top 200</option><option value="300">Top 300</option>'):'')
+    +'<input type="search" class="web-search" id="'+p+'Search" placeholder="Find account…" aria-label="Find an account in the web" autocomplete="off" /></div>'
+    +'<div class="web-bar"><label class="chk" title="Hide links with fewer transfers than this">Min <input type="range" id="'+p+'Min" min="1" max="10" value="1" aria-label="Minimum transfers per link" /><span id="'+p+'MinVal">1</span>+</label>'
+    +chk('Sys','Hide contracts',true)+chk('Group','Group quiet accounts',true,'Fold accounts with one small link into a single +N others dot')+(main?chk('Folder','Colour by folder',true):'')+chk('Anim','Flow',true)
+    +'<button type="button" class="secondary icon" id="'+p+'OlderBtn" title="Fetch older transfers to grow the web">Load older</button><button type="button" class="secondary icon" id="'+p+'PngBtn" title="Save the picture">PNG</button><button type="button" class="secondary icon" id="'+p+'CsvBtn" title="Save the links as a spreadsheet">CSV</button></div>'
+    +'<div class="web-replay"><button type="button" class="secondary" id="'+p+'PlayBtn" aria-label="Replay over time" title="Replay the web over time">▶</button><input type="range" id="'+p+'Time" min="0" max="1000" value="1000" aria-label="Show activity up to this date" /><span class="lbl" id="'+p+'TimeLbl">All time</span></div>'
+    +'<div class="web-stats" id="'+p+'Stats"></div>'
+    +'<div class="web-main"><div class="web-stage" id="'+p+'Stage"><canvas id="'+p+'Canvas" tabindex="0" role="img" aria-label="Network of transfers between accounts. A text summary is in the panel beside it."></canvas>'
+    +'<div class="web-zoom">'+zb('Zin','Zoom in','+')+zb('Zout','Zoom out','−')+zb('Fit','Fit to screen','⤢','Fit')+zb('Shake','Re-arrange','↻','Re-arrange')+'</div>'
+    +'<canvas class="web-mini" id="'+p+'Mini" aria-hidden="true"></canvas><div class="web-legend" id="'+p+'Legend"></div><div class="web-tip" id="'+p+'Tip" hidden></div><div class="web-empty" id="'+p+'Empty" hidden></div></div>'
+    +'<aside class="web-side" id="'+p+'Side" aria-live="polite"></aside></div><div class="web-note" id="'+p+'Note"></div>';
+}
 function webSideHtml(){
   const N=WEB.nodes; if(!N.length) return '<div class="web-note">Nothing to draw yet.</div>';
   if(WEB.selEdge){
     const e=WEB.selEdge, rows=e.rows.slice().sort((a,b)=>b.time-a.time).slice(0,10);
-    let h='<h4>'+esc(e.a)+' ↔ '+esc(e.b)+'</h4><div class="ws-sub">'+e.n+' transfer'+(e.n===1?'':'s')+' · last '+esc(actTime(e.last))+'</div><div class="ws-h">Totals</div>';
-    e.tok.forEach((t,s)=>{ h+='<div class="ws-kv"><span>'+esc(s)+'</span><span>'+(t.nab?'<span class="ws-out">'+esc(e.a)+' → '+formatNum(t.ab,4)+'</span> ':'')+(t.nba?'<span class="ws-in">'+esc(e.b)+' → '+formatNum(t.ba,4)+'</span>':'')+'</span></div>'; });
+    let h='<h4>'+esc(webName(e.a))+' ↔ '+esc(webName(e.b))+'</h4><div class="ws-sub">'+e.n+' transfer'+(e.n===1?'':'s')+' · last '+esc(actTime(e.last))+'</div><div class="ws-h">Totals</div>';
+    e.tok.forEach((t,s)=>{ h+='<div class="ws-kv"><span>'+esc(s)+'</span><span>'+(t.nab?'<span class="ws-out">'+esc(webName(e.a))+' → '+formatNum(t.ab,4)+webUsd(s,t.ab)+'</span> ':'')+(t.nba?'<span class="ws-in">'+esc(webName(e.b))+' → '+formatNum(t.ba,4)+webUsd(s,t.ba)+'</span>':'')+'</span></div>'; });
     h+='<div class="ws-h">Latest</div>'; for(const r of rows) h+='<div class="ws-tx"><b>'+esc(r.q)+'</b><span class="meta">'+esc(r.from)+' → '+esc(r.to)+' · '+esc(actTime(r.time))+(r.memo?' · '+esc(r.memo):'')+'</span></div>';
     h+='<div class="ws-actions"><button type="button" class="secondary" data-ws="clear">← Back</button></div>'; return h;
   }
   if(WEB.sel&&WEB.byId.get(WEB.sel)){
     const n=WEB.byId.get(WEB.sel), nbs=n.nb.slice().sort((a,b)=>b.e.n-a.e.n);
+    if(n.more) return webMoreHtml(n);
     let h='<h4>'+esc(webLabel(n.id))+'</h4><div class="ws-sub">'+(n.tracked?'Your wallet'+(webFolders(n).length?' · '+webFolders(n).map(x=>'<span style="color:'+x.c+'">● '+esc(x.f.name)+'</span>').join(' '):''):n.center?'Account being viewed':n.shared?'Shared by '+n.tn.size+' of your wallets':n.sys?'Contract account':'Other account')+'</div>';
     h+='<div class="ws-kv"><span>Transfers</span><span>'+n.tx+'</span></div><div class="ws-kv"><span>Connections</span><span>'+n.deg+'</span></div><div class="ws-kv"><span>Sent / received</span><span><span class="ws-out">'+n.out+'</span> / <span class="ws-in">'+n.in+'</span></span></div>';
     const toks=Array.from(n.tok.entries()).sort((a,b)=>(b[1].in+b[1].out)-(a[1].in+a[1].out)).slice(0,5);
-    if(toks.length){ h+='<div class="ws-h">Tokens</div>'; for(const [s,t] of toks) h+='<div class="ws-kv"><span>'+esc(s)+'</span><span>'+(t.in?'<span class="ws-in">+'+formatNum(t.in,4)+'</span> ':'')+(t.out?'<span class="ws-out">−'+formatNum(t.out,4)+'</span>':'')+'</span></div>'; }
+    if(toks.length){ h+='<div class="ws-h">Tokens</div>'; for(const [s,t] of toks) h+='<div class="ws-kv"><span>'+esc(s)+'</span><span>'+(t.in?'<span class="ws-in">+'+formatNum(t.in,4)+webUsd(s,t.in)+'</span> ':'')+(t.out?'<span class="ws-out">−'+formatNum(t.out,4)+webUsd(s,t.out)+'</span>':'')+'</span></div>'; }
     h+='<div class="ws-h">Connected to</div>'; const mx=nbs[0]?nbs[0].e.n:1;
     for(const x of nbs.slice(0,14)) h+='<button type="button" class="ws-item" data-node="'+esc(x.n.id)+'"><span class="nm">'+esc(x.n.id)+'</span><span class="ct">'+x.e.n+'×</span></button><div class="ws-bar" style="width:calc('+Math.max(6,Math.round(x.e.n/mx*100))+'% - 12px)"></div>';
     if(nbs.length>14) h+='<div class="web-note">+ '+(nbs.length-14)+' more</div>';
-    h+='<div class="ws-actions">'+(WEB.kind==='main'?'<button type="button" class="secondary" data-ws="focus">Focus on circle</button>':'')+'<button type="button" class="secondary" data-ws="lookup">'+(WEB.kind==='main'?'Look up':'Open account')+'</button>'+(WEB.kind==='main'?'<button type="button" class="secondary" data-ws="filter">Show in list</button>':'')+'<button type="button" class="secondary" data-ws="clear">Clear</button></div>';
+    const ld=WEB.loading.has(n.id), dn=WEB.expDone.has(n.id);
+    h+='<div class="ws-actions"><button type="button" class="secondary" data-ws="expand"'+((ld||dn)?' disabled':'')+' title="Fetch this account\'s own transfers and add them to the web">'+(ld?'Loading…':dn?'All loaded':(WEB.expanded.has(n.id)?'Load more':'Expand'))+'</button>'+(WEB.hidden.has(n.id)?'<button type="button" class="secondary" data-ws="openM">Show '+WEB.hidden.get(n.id).length+' quiet</button>':'')+(WEB.kind==='main'?'<button type="button" class="secondary" data-ws="focus">Focus on circle</button>':'')+'<button type="button" class="secondary" data-ws="lookup">'+(WEB.kind==='main'?'Look up':'Open account')+'</button>'+(WEB.kind==='main'?'<button type="button" class="secondary" data-ws="filter">Show in list</button>':'')+'<button type="button" class="secondary" data-ws="clear">Clear</button></div>';
     return h;
   }
   const top=N.slice().sort((a,b)=>b.tx-a.tx).slice(0,12), mx=top[0].tx;
@@ -4963,11 +5130,16 @@ function webSideHtml(){
   h+='<div class="ws-h">How to read it</div><div class="web-note">Each dot is an account, each line is one or more transfers between two accounts, and thicker lines mean more transfers. Moving dots show the direction money or NFTs flowed. Drag to pan, scroll or pinch to zoom, and drag a dot to pull it around.</div>';
   return h;
 }
+function webMoreHtml(n){
+  const ms=n.members||[]; let h='<h4>'+ms.length+' quiet accounts</h4><div class="ws-sub">Each has one small link to '+esc(n.id.slice(7))+', so they are folded into one dot.</div><div class="ws-kv"><span>Transfers</span><span>'+n.tx+'</span></div><div class="ws-kv"><span>Sent / received</span><span><span class="ws-out">'+n.out+'</span> / <span class="ws-in">'+n.in+'</span></span></div><div class="ws-h">Accounts</div>';
+  for(const id of ms.slice(0,40)) h+='<div class="ws-kv"><span>'+esc(id)+'</span></div>'; if(ms.length>40) h+='<div class="web-note">+ '+(ms.length-40)+' more</div>';
+  return h+'<div class="ws-actions"><button type="button" class="secondary" data-ws="open">Show these accounts</button><button type="button" class="secondary" data-ws="clear">Clear</button></div>';
+}
 function webRenderSide(){ const s=$(WEB.p+'Side'); if(s) s.innerHTML=webSideHtml(); }
 function webRenderStats(){
   const el=$(WEB.p+'Stats'), s=WEB.stats; if(!el||!s) return;
   const c=(l,v)=>'<div class="web-stat">'+l+'<b>'+esc(String(v))+'</b></div>';
-  el.innerHTML=c('Accounts',s.accounts)+c('Links',s.links)+c('Transfers',s.transfers)+c('My wallets',s.mine)+c('Shared',s.shared)+c('Busiest',s.top);
+  el.innerHTML=c('Accounts',s.accounts)+c('Links',s.links)+c('Transfers',s.transfers)+c('My wallets',s.mine)+c('Shared',s.shared)+c('History',(WEB.tmax>WEB.tmin?Math.max(1,Math.round((WEB.tmax-WEB.tmin)/864e5))+' d':'—'))+c('Busiest',s.top);
 }
 function webFolders(n){ if(!WEB.byFolder||!n.tracked) return []; try{ return walletFolders(n.id).map(f=>({f,c:folderColor(f)})); }catch(e){ return []; } }
 function webLegend(){
@@ -4986,14 +5158,14 @@ function webFillControls(){
   const set=(id,v)=>{ const el=$(id); if(el&&el.value!==String(v)) el.value=v; };
   const tk=$(WEB.p+'Token'); if(tk){ let h='<option value="all">All tokens</option>'; for(const t of WEB.tokens.slice(0,40)) h+='<option value="'+esc(t)+'">'+esc(t)+'</option>'; if(WEB.token!=='all'&&!WEB.tokens.includes(WEB.token)) h+='<option value="'+esc(WEB.token)+'">'+esc(WEB.token)+'</option>'; tk.innerHTML=h; tk.value=WEB.token; }
   const fs=$(WEB.p+'Focus'); if(fs){ fs.hidden=WEB.scope!=='focus'; let ids=state.wallets.slice(); if(WEB.focusId&&!ids.includes(WEB.focusId)) ids.unshift(WEB.focusId); fs.innerHTML=ids.map(i=>'<option value="'+esc(i)+'">'+esc(i)+'</option>').join(''); fs.value=WEB.focusId||ids[0]||''; if(WEB.scope==='focus'&&!WEB.focusId&&ids[0]){ WEB.focusId=ids[0]; } }
-  set(WEB.p+'Scope',WEB.scope); set(WEB.p+'Max',WEB.max); set(WEB.p+'Min',WEB.min); const mv=$(WEB.p+'MinVal'); if(mv) mv.textContent=WEB.min;
+  set(WEB.p+'Scope',WEB.scope); set(WEB.p+'Max',WEB.max); set(WEB.p+'Min',WEB.min); set(WEB.p+'Range',WEB.range); set(WEB.p+'Size',WEB.size); set(WEB.p+'Layout',WEB.layout); const gp=$(WEB.p+'Group'); if(gp) gp.checked=WEB.group; const sl=$(WEB.p+'Time'); if(sl) sl.disabled=WEB.tmax<=WEB.tmin; const mv=$(WEB.p+'MinVal'); if(mv) mv.textContent=WEB.min;
   const sy=$(WEB.p+'Sys'); if(sy) sy.checked=WEB.hideSys; const an=$(WEB.p+'Anim'); if(an) an.checked=WEB.anim; const bf=$(WEB.p+'Folder'); if(bf) bf.checked=WEB.byFolder; webLegend();
 }
 function webRender(rows){
   if(!WEB.inited) return;
   const before=WEB.nodes.length;
   WEB.rows=rows; const fresh=webBuild(rows);
-  webFillControls(); webRenderStats(); webRenderSide();
+  webSetCut(WEB.cutV); webFillControls(); webRenderStats(); webRenderSide();
   const em=$(WEB.p+'Empty'), loadedAny=WEB.kind==='acct'||state.wallets.some(n=>dataCache[n]&&Array.isArray(dataCache[n].transfers));
   if(em){
     if(!WEB.nodes.length){ em.hidden=false; em.innerHTML=WEB.kind==='acct'?'<b>No transfers to draw</b>This account has no token or NFT transfers in what is loaded yet. Try Load older.':!state.wallets.length?'<b>No wallets yet</b>Add a wallet and its transfers will be drawn here.':!loadedAny?'<b>Waiting for transfers</b>Refresh to load activity for your wallets.':'<b>No connections match</b>Try a different scope, token, or lower the minimum.'; } else em.hidden=true;
@@ -5024,7 +5196,7 @@ function webInit(){
   if(WEB.inited) return; const inst=WEB, cv=$(inst.p+'Canvas'), st=$(inst.p+'Stage'); if(!cv||!st) return; inst.inited=true;
   const id=s=>$(inst.p+s), bind=(el,ev,fn,opt)=>{ if(el) el.addEventListener(ev,function(e){ WEB=inst; return fn.call(this,e); },opt); };
   const o=ui.web||{};
-  if(inst.kind==='main'){ if(['all','shared','tracked','focus'].includes(o.scope)) inst.scope=o.scope; if(typeof o.focusId==='string') inst.focusId=o.focusId; if(typeof o.token==='string') inst.token=o.token; if([60,120,200,300].includes(o.max)) inst.max=o.max; if(typeof o.byFolder==='boolean') inst.byFolder=o.byFolder; }
+  if(inst.kind==='main'){ if(['all','shared','tracked','focus'].includes(o.scope)) inst.scope=o.scope; if(typeof o.focusId==='string') inst.focusId=o.focusId; if(typeof o.token==='string') inst.token=o.token; if([60,120,200,300].includes(o.max)) inst.max=o.max; if(typeof o.byFolder==='boolean') inst.byFolder=o.byFolder; if([0,1,7,30,90].includes(o.range)) inst.range=o.range; if(['organic','folder','ring'].includes(o.layout)) inst.layout=o.layout; if(o.size==='value') inst.size='value'; if(typeof o.group==='boolean') inst.group=o.group; }
   if(o.min>=1&&o.min<=10&&inst.kind==='main') inst.min=o.min|0; if(typeof o.hideSys==='boolean') inst.hideSys=o.hideSys; if(typeof o.anim==='boolean') inst.anim=o.anim;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof o.anim!=='boolean') inst.anim=false;
   const redo=(reset)=>{ webSaveOpts(); if(reset) WEB.fit=true; WEB.redo(); };
@@ -5035,6 +5207,16 @@ function webInit(){
   bind(id('Min'),'input',e=>{ WEB.min=parseInt(e.target.value,10)||1; const mv=id('MinVal'); if(mv) mv.textContent=WEB.min; redo(true); });
   bind(id('Sys'),'change',e=>{ WEB.hideSys=e.target.checked; redo(true); });
   bind(id('Folder'),'change',e=>{ WEB.byFolder=e.target.checked; webSaveOpts(); webLegend(); webKick(); });
+  bind(id('Range'),'change',e=>{ WEB.range=parseInt(e.target.value,10)||0; redo(true); });
+  bind(id('Size'),'change',e=>{ WEB.size=e.target.value==='value'?'value':'count'; webSaveOpts(); webKick(); });
+  bind(id('Layout'),'change',e=>{ WEB.layout=e.target.value; WEB.alpha=1; redo(true); });
+  bind(id('Group'),'change',e=>{ WEB.group=e.target.checked; WEB.opened=new Set(); redo(true); });
+  bind(id('Search'),'keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); webSearch(e.target.value); } });
+  bind(id('CsvBtn'),'click',webCsv);
+  bind(id('PlayBtn'),'click',webTogglePlay);
+  bind(id('Time'),'input',e=>{ WEB.play=null; webSetCut(parseInt(e.target.value,10)/1000); webKick(); });
+  { const mini=id('Mini'); let down=false; const go=e=>{ const m=WEB.mm; if(!m) return; const r=mini.getBoundingClientRect(), wx=((e.clientX-r.left)-m.w/2)/m.s+m.cx, wy=((e.clientY-r.top)-m.h/2)/m.s+m.cy; WEB.tx=-wx*WEB.k; WEB.ty=-wy*WEB.k; WEB.fit=false; webKick(); };
+    bind(mini,'pointerdown',e=>{ down=true; try{ mini.setPointerCapture(e.pointerId); }catch(x){} go(e); e.stopPropagation(); }); bind(mini,'pointermove',e=>{ if(down) go(e); }); bind(mini,'pointerup',()=>{ down=false; }); }
   bind(id('Anim'),'change',e=>{ WEB.anim=e.target.checked; webSaveOpts(); webKick(); });
   bind(id('OlderBtn'),'click',()=>WEB.older&&WEB.older());
   bind(id('PngBtn'),'click',webExportPng);
@@ -5047,6 +5229,9 @@ function webInit(){
     const b=e.target.closest('[data-ws]'); if(!b) return; const a=b.getAttribute('data-ws');
     if(a==='clear'){ webSelectNode(null); }
     else if(a==='focus'&&WEB.sel){ WEB.scope='focus'; WEB.focusId=WEB.sel; redo(true); }
+    else if(a==='expand'&&WEB.sel){ webExpand(WEB.sel); }
+    else if(a==='open'&&WEB.sel){ WEB.opened.add(WEB.sel.slice(7)); WEB.sel=null; redo(false); }
+    else if(a==='openM'&&WEB.sel){ WEB.opened.add(WEB.sel); redo(false); }
     else if(a==='lookup'&&WEB.sel){ if(WEB.kind==='acct') loadAcct(WEB.sel); else if(typeof openAcct==='function') openAcct(WEB.sel); }
     else if(a==='filter'&&WEB.sel){ const f=$('activityFilter'); if(f) f.value=WEB.sel; setActView('list'); }
   });
@@ -5074,7 +5259,7 @@ function webInit(){
   const up=e=>{
     const p=webPoint(e); WEB.ptr.delete(e.pointerId);
     if(WEB.pinch){ if(WEB.ptr.size<2) WEB.pinch=null; return; }
-    const wasDrag=WEB.drag, wasPan=WEB.pan; WEB.drag=null; WEB.pan=null; if(wasDrag) wasDrag.n.fixed=false;
+    const wasDrag=WEB.drag, wasPan=WEB.pan; WEB.drag=null; WEB.pan=null; if(wasDrag) wasDrag.n.fixed=!!(wasDrag.n.center||wasDrag.n.ring);
     if(e.type==='pointercancel') return;
     if(WEB.moved<5){
       const h=webHit(p);
@@ -5098,6 +5283,7 @@ function webInit(){
   document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ const keep=WEB; WEB=inst; webKick(); WEB=keep; } });
 }
 function initActWeb(){
+  { const w=$('activityWeb'); if(w&&!w.firstChild) w.innerHTML=webMarkup('web',{kind:'main'}); }
   const sw=$('actViewSwitch'); if(!sw) return;
   sw.addEventListener('click',e=>{ const b=e.target.closest('button[data-view]'); if(b) setActView(b.getAttribute('data-view')); });
   acctView=ui.acctView==='web'?'web':'list';
@@ -5112,17 +5298,7 @@ WEB_MAIN.visible=function(){ const p=$('panel-activity'); return actView==='web'
 function acctWebRows(){
   return acctRows.filter(r=>r.kind!=='act'&&r.from&&r.to).map(r=>({kind:'tr',from:r.from,to:r.to,quantity:r.quantity,memo:r.memo||'',time:new Date(r.ts).getTime()}));
 }
-function acctWebMarkup(){
-  const p='aweb';
-  const zb=(i,l,t)=>'<button type="button" class="secondary" id="'+p+i+'" aria-label="'+l+'"'+(t?' title="'+t+'"':'')+'>'+(i==='Zin'?'+':i==='Zout'?'−':i==='Fit'?'⤢':'↻')+'</button>';
-  return '<div class="web-wrap compact" id="acctWeb" hidden><div class="web-bar"><select id="'+p+'Token" aria-label="Token"><option value="all">All tokens</option></select>'+
-    '<label class="chk" title="Hide links with fewer transfers than this">Min <input type="range" id="'+p+'Min" min="1" max="10" value="1" aria-label="Minimum transfers per link" /><span id="'+p+'MinVal">1</span>+</label>'+
-    '<label class="chk"><input type="checkbox" id="'+p+'Sys" checked /> Hide contracts</label><label class="chk"><input type="checkbox" id="'+p+'Anim" checked /> Flow</label>'+
-    '<button type="button" class="secondary icon" id="'+p+'OlderBtn">Load older</button><button type="button" class="secondary icon" id="'+p+'PngBtn">PNG</button></div>'+
-    '<div class="web-stats" id="'+p+'Stats"></div><div class="web-main"><div class="web-stage" id="'+p+'Stage"><canvas id="'+p+'Canvas" tabindex="0" role="img" aria-label="Network of transfers for this account. A text summary is in the panel below."></canvas>'+
-    '<div class="web-zoom">'+zb('Zin','Zoom in')+zb('Zout','Zoom out')+zb('Fit','Fit to screen','Fit')+zb('Shake','Re-arrange','Re-arrange')+'</div>'+
-    '<div class="web-legend" id="'+p+'Legend"></div><div class="web-tip" id="'+p+'Tip" hidden></div><div class="web-empty" id="'+p+'Empty" hidden></div></div><aside class="web-side" id="'+p+'Side" aria-live="polite"></aside></div><div class="web-note" id="'+p+'Note"></div></div>';
-}
+function acctWebMarkup(){ return '<div class="web-wrap compact" id="acctWeb" hidden>'+webMarkup('aweb',{kind:'acct',compact:true})+'</div>'; }
 function acctSwitchMarkup(){
   return '<div class="view-switch" id="acctViewSwitch" role="group" aria-label="Activity view"><button type="button" data-acctview="list" class="'+(acctView==='list'?'active':'')+'" aria-pressed="'+(acctView==='list')+'">☰ List</button><button type="button" data-acctview="web" class="'+(acctView==='web'?'active':'')+'" aria-pressed="'+(acctView==='web')+'">🕸 Web</button></div>';
 }
