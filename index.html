@@ -583,6 +583,15 @@ details.settings-group[open]>summary small{display:none}
 details.settings-group:not([open]):hover>summary{background:var(--surface2)}
 details.settings-group:focus-within{border-color:var(--accent)}
 @media (min-width:900px){#panel-settings.active{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#panel-compare .toolbar select{flex:1 1 130px;min-width:0;max-width:100%}
+@media (max-width:600px){
+  .daily .daily-per button{min-height:30px;min-width:44px;padding:5px 12px}
+  .daily .daily-w{min-height:32px;display:inline-flex;align-items:center}
+  .att-chip{min-height:34px}
+  button.cp{min-width:30px;min-height:30px}
+  .move-btn{min-height:34px;min-width:36px}
+  button.linkbtn{min-height:30px;min-width:30px;padding:4px 6px}
+}
 details.settings-group.essentials-open{display:block}
 
 .tag-chip,.folder-chip{
@@ -765,7 +774,8 @@ label.toggle-row:has(select) select{width:100%}
   header>div:first-child{width:100%;min-width:0;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
   header h1{flex:1 0 100%;margin:0;font-size:1.35rem}
   .price-pill{margin:0;flex:none}
-  .node-status{box-sizing:border-box;flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+  header .node-status{box-sizing:border-box;display:flex;flex:1 1 100%;min-width:0;max-width:100%;overflow:visible;text-overflow:clip;white-space:normal;line-height:1.35;border-radius:14px;font-size:11px;align-items:flex-start}
+  header .node-status .ndot{margin-top:4px}
   header .controls{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
   header .controls #walletInput{grid-column:span 3}
   header .controls #addBtn{grid-column:span 1}
@@ -987,6 +997,120 @@ header .brand h1{flex:1 1 auto;min-width:0}
 .daily-sp{display:block;width:100%;border:0;background:none;padding:0;min-height:0;box-shadow:none;cursor:pointer;color:inherit;text-align:left}.daily-sp:hover .daily-spark{opacity:.85}
 .chg-spark{display:block;width:120px;height:22px;margin-top:4px}.chg-group{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 2px;padding:4px 2px;border-bottom:1px solid var(--border);font-size:.8rem;color:var(--text-secondary)}.chg-group i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.chg-group small{color:var(--muted)}
 .ftot{margin-left:4px;padding-left:6px;border-left:1px solid var(--border);color:var(--muted);font-size:.85em;font-variant-numeric:tabular-nums}
+#accentColor{width:52px;height:40px;min-height:40px;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--surface2);cursor:pointer}
+#accentColor::-webkit-color-swatch-wrapper{padding:0}#accentColor::-webkit-color-swatch{border:none;border-radius:7px}#accentColor::-moz-color-swatch{border:none;border-radius:7px}
+.tx-note-chip{display:inline-block;margin-top:4px;padding:1px 9px;border:1px solid var(--border);border-radius:99px;color:var(--accent);font-size:.75rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx-note-box{margin:12px 0 4px;padding:10px;border:1px solid var(--border);border-radius:12px}.tx-note-box label{font-size:.8rem;color:var(--text-secondary)}
+.csec-h{display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+.csec-h:hover{color:var(--text)}
+.csec-chev{font-style:normal;color:var(--muted);transition:transform .15s}
+.csec.closed>.csec-h .csec-chev{transform:rotate(-90deg)}
+.csec.closed>.csec-b{display:none}
+.csec.closed>.csec-h{margin-bottom:6px}
+.stake-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}
+.stake-sum>div{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.stake-sum span{display:block;color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.05em}.stake-sum small{display:block;color:var(--muted);font-size:.72rem}
+.stake-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--border-soft,var(--border));font-size:.82rem}.stake-row span{color:var(--text-secondary);text-align:right;font-variant-numeric:tabular-nums}
+header{position:relative}
+header .hdr-settings{position:absolute;top:3px;right:0;width:40px;height:40px;padding:0;border-radius:12px;font-size:1.35rem;line-height:1;display:flex;align-items:center;justify-content:center;background:var(--card,rgba(255,255,255,.06));border:1px solid var(--border);color:var(--text-secondary);cursor:pointer;z-index:2}
+header .hdr-settings:hover{color:var(--text)}
+header .brand h1{padding-right:50px}
+header .hdr-settings.dot::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#ff9f43;box-shadow:0 0 0 2px var(--bg,#080a18)}
+@media print{header .hdr-settings{display:none}}
+#panel-dive .dd-dd-h1{font-size:clamp(24px,4vw,34px);margin:.1em 0 .2em}
+#panel-dive .dd-dd-h2{margin:0 0 8px;font-size:22px}
+#panel-dive .dd-dd-h3{margin:18px 0 8px;font-size:16px}
+#panel-dive .dd-eyebrow{letter-spacing:.14em;font-size:11px;color:var(--dd-accent);font-weight:700}
+#panel-dive .dd-stab{color:var(--dd-muted);margin:0 0 16px}
+#panel-dive .dd-card{background:var(--dd-panel);border:1px solid var(--dd-line);border-radius:14px;padding:16px;margin-bottom:14px}
+#panel-dive .dd-form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+#panel-dive .dd-form .dd-wide{grid-column:1/-1}
+#panel-dive label.dd-f{display:grid;gap:4px;font-size:12px;color:var(--dd-muted);font-weight:600}
+#panel-dive input,#panel-dive select,#panel-dive button{font:inherit}
+#panel-dive input[type=text],#panel-dive input[type=number],#panel-dive input[type=date],#panel-dive select{background:#0d1030;color:var(--dd-text);border:1px solid var(--dd-line);border-radius:10px;padding:9px 11px;width:100%}
+#panel-dive input:focus,#panel-dive select:focus{outline:2px solid var(--dd-accent);outline-offset:0}
+#panel-dive .dd-chk{display:flex;gap:8px;align-items:center;color:var(--dd-text);font-size:14px;font-weight:400}
+#panel-dive .dd-btn{border:1px solid var(--dd-line);background:var(--dd-panel2);color:var(--dd-text);padding:9px 16px;border-radius:11px;font-weight:600;cursor:pointer}
+#panel-dive .dd-btn:hover{border-color:var(--dd-accent)}
+#panel-dive .dd-btn:disabled{opacity:.5;cursor:default}
+#panel-dive .dd-btn.dd-primary{background:var(--dd-accent);border-color:var(--dd-accent);color:#0a0b1a}
+#panel-dive .dd-btn.dd-danger{color:var(--dd-red);border-color:#6b3040;background:transparent}
+#panel-dive .dd-btn.dd-sm{padding:5px 10px;font-size:13px}
+#panel-dive .dd-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#panel-dive .dd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#panel-dive .dd-chip{border:1px solid var(--dd-line);background:#0d1030;color:var(--dd-muted);border-radius:99px;padding:3px 10px;font-size:13px;cursor:pointer}
+#panel-dive .dd-chip:hover{color:var(--dd-text);border-color:var(--dd-accent)}
+#panel-dive #dd-status{min-height:22px;color:var(--dd-muted);margin:6px 0 10px}
+#panel-dive #dd-status.dd-err{color:var(--dd-red)}
+#panel-dive #dd-status.dd-ok{color:var(--dd-green)}
+#panel-dive .dd-stage{position:relative;border:1px solid var(--dd-line);border-radius:16px;overflow:hidden;background:#0d1030}
+#panel-dive canvas{display:block;width:100%;height:560px;touch-action:none;cursor:grab}
+#panel-dive .dd-legend{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--dd-muted);pointer-events:none;display:flex;gap:12px;flex-wrap:wrap}
+#panel-dive .dd-legend i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:middle;border-radius:2px}
+#panel-dive .dd-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dd-muted);text-align:center;padding:20px;pointer-events:none}
+#panel-dive table{width:100%;border-collapse:collapse;font-size:13px}
+#panel-dive th,#panel-dive td{padding:6px 8px;border-bottom:1px solid var(--dd-line);text-align:left;vertical-align:top}
+#panel-dive th{color:var(--dd-text);position:sticky;top:0;background:var(--dd-panel)}
+#panel-dive td.dd-n,#panel-dive th.dd-n{text-align:right;font-variant-numeric:tabular-nums}
+#panel-dive .dd-scroll{max-height:320px;overflow:auto}
+#panel-dive .dd-link{color:var(--dd-accent);cursor:pointer;text-decoration:underline dotted}
+#panel-dive .dd-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+#panel-dive .dd-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--dd-accent);color:#0a0b1a;font-weight:700;font-size:13px;margin-right:6px}
+#panel-dive .dd-muted{color:var(--dd-muted)}
+#panel-dive code{background:#0d1030;padding:1px 6px;border-radius:6px}
+#panel-dive .dd-panel{border:1.5px solid var(--dd-accent);border-radius:20px;background:linear-gradient(180deg,#1b1f4d,#121537 40%);overflow:hidden;margin-bottom:16px}
+#panel-dive .dd-panel>header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--dd-line);cursor:pointer;font-size:22px;font-weight:700}
+#panel-dive .dd-panel .dd-body{padding:18px 22px}
+#panel-dive .dd-panel.dd-closed .dd-body{display:none}
+#panel-dive .dd-panel.dd-closed .dd-tri{transform:rotate(-90deg)}
+#panel-dive .dd-tri{font-size:12px;color:var(--dd-muted);transition:.2s}
+#panel-dive .dd-bar{height:10px;border-radius:99px;background:#2a2f66;overflow:hidden;margin:10px 0 14px;display:flex}
+#panel-dive .dd-bar i{display:block;height:100%}
+#panel-dive .dd-srow{display:flex;justify-content:space-between;color:var(--dd-muted);padding:4px 0}
+#panel-dive .dd-srow span:first-child::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c,#555);margin-right:10px}
+#panel-dive .dd-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 12px}
+#panel-dive .dd-stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-bottom:14px}
+#panel-dive .dd-stat{background:#0d1030;border:1px solid var(--dd-line);border-radius:12px;padding:10px 12px}
+#panel-dive .dd-stat b{display:block;font-size:20px}
+#panel-dive .dd-stat span{font-size:12px;color:var(--dd-muted)}
+#panel-dive .dd-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#666;margin-right:7px}
+#panel-dive .dd-dot.dd-ok{background:var(--dd-green)}
+#panel-dive .dd-dot.dd-bad{background:var(--dd-red)}
+#panel-dive .dd-dot.dd-cd{background:var(--dd-amber)}
+#panel-dive .dd-ep td,#panel-dive .dd-ep th{white-space:nowrap}
+
+
+#panel-dive{--dd-bg:var(--bg);--dd-panel:var(--surface);--dd-panel2:var(--surface2);--dd-line:var(--border);--dd-accent:var(--accent);--dd-text:var(--text);--dd-muted:var(--muted);--dd-red:var(--danger);--dd-green:var(--ok);--dd-amber:var(--warning);color:var(--text)}
+#panel-dive [hidden]{display:none!important}
+#panel-dive *{box-sizing:border-box}
+#panel-dive a{color:var(--dd-accent)}
+#panel-dive .dd-subtabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+#panel-dive .dd-stab{padding:8px 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--dd-muted);font-weight:600;cursor:pointer;width:auto;min-height:0;box-shadow:none}
+#panel-dive .dd-stab:hover{background:var(--dd-panel);color:var(--dd-text);transform:none;filter:none}
+#panel-dive .dd-stab.active{background:var(--dd-panel2);color:var(--dd-text);box-shadow:inset 0 0 0 1px var(--dd-accent)}
+#panel-dive #dd-pill{margin-left:auto;font-size:12px;color:var(--dd-muted);border:1px solid var(--dd-line);border-radius:99px;padding:3px 10px;cursor:pointer}
+#panel-dive .dd-h1{font-size:clamp(22px,4vw,30px);font-weight:750;margin:.1em 0 .2em;background:none;color:var(--dd-text);-webkit-text-fill-color:currentColor}
+#panel-dive .dd-h2{margin:0 0 8px;font-size:20px;font-weight:700;color:var(--dd-text)}
+#panel-dive .dd-h3{margin:18px 0 8px;font-size:16px;font-weight:700;color:var(--dd-text)}
+#panel-dive .dd-btn{width:auto;min-height:0;box-shadow:none;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.3}
+#panel-dive .dd-btn:hover{transform:none;filter:none}
+#panel-dive .dd-btn.dd-primary{background:var(--dd-accent);border-color:var(--dd-accent);color:#0a0b1a}
+#panel-dive .dd-btn.dd-sm{padding:5px 10px;font-size:13px}
+#panel-dive .dd-chip{width:auto;min-height:0}
+#panel-dive input[type=text],#panel-dive input[type=number],#panel-dive input[type=date],#panel-dive select{background:var(--bg-elevated);color:var(--dd-text);border:1px solid var(--dd-line);border-radius:10px;padding:9px 11px;width:100%;min-height:0;font-size:15px}
+#panel-dive input[type=checkbox]{width:auto;min-height:0}
+#panel-dive input[type=range]{width:110px;min-height:0;padding:0}
+#panel-dive table{width:100%;border-collapse:collapse;font-size:13px}
+#panel-dive th,#panel-dive td{padding:6px 8px;border-bottom:1px solid var(--dd-line);text-align:left;vertical-align:top;background:transparent}
+#panel-dive th{position:sticky;top:0;background:var(--dd-panel)}
+#panel-dive td.dd-n,#panel-dive th.dd-n{text-align:right}
+#panel-dive .dd-stage{background:#0d1030}
+#panel-dive canvas{border-radius:0}
+#panel-dive code{background:var(--bg-elevated);padding:1px 6px;border-radius:6px}
+#panel-dive .dd-card .dd-h2{margin-top:0}
+@media(max-width:640px){#panel-dive canvas{height:440px}}
+@media(max-width:520px){#panel-dive .dd-stab{padding:7px 10px;font-size:14px}#panel-dive #dd-pill{display:none}}
+header .badge,header .node-status,header .price-pill{max-width:calc(100% - 54px)!important}
+header .hdr-settings{top:0}
 </style>
 
 
@@ -998,6 +1122,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
 <div class="container" id="mainContent" tabindex="-1">
 <div class="backup-banner" id="backupBanner" hidden><span id="backupText"></span> <button class="secondary icon" id="backupNowBtn">Back up now</button> <button class="secondary icon" id="backupSnoozeBtn">Remind me in a week</button></div>
 <header>
+  <button type="button" class="hdr-settings" id="hdrSettings" aria-label="Settings" title="Settings">⚙&#xFE0E;</button>
   <div>
     <div class="brand"><img class="brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAAAQAElEQVR4AaycB5xfZZX+n/ObNEggnYQElCq9FwFFKWtHQPwLi2VRQHAXUcAKrl1hrbi7bld31V0VC2JZLKgIChYURUB66L0mpGdm3v/3Oe+9d36TTAq6b+69zynPc8553zu/yWTwY0//x2v2FodsN2fzw86YPe/Qf9ps80O/MXvz516x2eaHLACXggXkPoT7uXnPmvucxNkNVv85Zdbcg4k3iJ2+cc6zMzcr8dll5pxn4RNrMH3smXMOIv6sMnMzEDt942YHFtszEw8sMzY7AP/AMrPB9LFnbPbMjM2YbXxmGcH90dg37l+mz96PHHaD1d+P+L7E9yvTZ+0L7tuH+9hfOn3WPrfNmL3vFdNm7v2N6bP3/fS0WXufsensvbf7P34d+vNf8D77jJ8z/7DDNtv80E/OnnfYzTEUtwxr+PyQ/qaoHCPFQUXaGtwIVF0jVgTMgg8IrFAU/Cn45hc/uBPDBpYRM+BZZzAGMfriBm7l8SQqJSYBK1HJg6hc9KvhknHXwahpEqRlPwP4Lhg1oLqscx8j/Ssh6aalHiL72gjYBjwoIo5RGT4tpPMHim6ZNmuvm7g/MW3WPodK+4yH92ddf8YLPmTcZvMPP3X2/ZveweA/LtKZbGl7HwpDi+EVTO3pKsCw0wAEewABiNSQIHZ6DgdXXolJwINuHkKcephq9URSLyZp9fDXqidhvqxH68t+CD39ogZEmkZNIUBOkDeaLwyHxbIf9skHPmNolN6xNoFtvuR+qqvoGaE4S2X4J9NnDd8xddaer5cOGVeTT/3Ze+oSxez5hx672bze9QzxryHNkzeDATCqh63bte/6dRPVgmBD8q4hGFKv9gz79MR8pZ765imRqIXWYzrehSEkn3hOQSJ90DzSNCJpY116+J0enulr1fMWofMUNOa3RcAyAsiyEn1bFAsCPD9JKLfjKIY/HCKBfl6U+PdpM5+4fuqMvV7uNPdTup7SC54x40Wb8m342zS9gKmfIaZgCANuEbMxMqi6mJHZC05aoF37mBYiMIi0XwLu2vWWmWcBSEMJgcNidXryThNSIr5smUigPTwmIeyXoVypx3IeWk3jt30YTFkm64lFwdX7O0q+09vAFzxSEr77KBd6Ak7bbfsmwnO/KkveMyLK16fP2vPbM2Y8c1PzN/Te4Bc8a96hO4ybtOLX9D6ibpoWTIePWxTBYeET9WyGiiZUK2MRBMwDEKoCeixvzqTiB3diJYi0vMLG6nrqO576yHdjKlEA330scyBsWE/K8QB96EHcCDisRLGC2/xEEW4MsYhXr2R8DX2B4wueoetvownU4yiK4Pwcp2DSW2x4BuJHDMXyX28ya/cd7G/IvUEveM78w4/gU/trCu5QD5FhCp6HYKgI+4UhiXER5lm4uRqop8bhM6WJBkH0oUSgdx3ovgibaBMEHEiBXQqaD3R6jKwDlTJ4GA3ffgbsU8c8WQ/Fl/0Q/clHDYg0jdyAgMEJ8gLNF4bDYtkP++QD3/06fQYIJlaF+Uq+cvk8I9bSP3VJ41H1GDsMlN6vp0/f4wjs9V7re8Gx2bzD3lfK8LeZgW8NRWBu3liKFPwpNpRhnqB32Vik01IjMPhlB1HLQnVzuH2qLEyoQUAWIgiia+gbpWmCkIcImme/pgmsrqdWQGj5nR4eYTaSERCiA8TDJgWNzgbxTl8DtLUBET7PEX2jcyC3QzKi2X8Q7WSdAaO9IIzoNy09fXvajD3eQ9YJYOxrnS+Yl3seL++9Uk4hKRheAsAiorQEVVftVHCqhZE8I4YsyD2T9qGMqR8hyIv+EvxOr7o6PXynHU3ElwXNGJ2eSUVDhyXhFZnvvJFA+m0f+w64j3IVnuyfpy/HrRulrwGJPvLCN8+mmoI5HoFWlwjP6SqjTzUk4uvQB/n3T52523lax1rrC549/7BXoHtHRDCbm+IxHR5nUBTBZvGJejZDhwjS9yMChXkAQlVAj+XNmVP84E6sBJGWV9hYXU8nx1MfI93W0BOIVu9i1AnQhxbEjYDHUj9mIJSFwwn64XGVxjOyf8cDWiHVImbqEwWfhHnyKsrjwI9o9IQZS4KWKFZrFBEmAV+5ipBR3ojevBLvmDpjj+MyPcZjzBc8e/7z9oxSPm9+PUQXw6OXDyXCvpsQ4yLMs3BzNcAUON48geTjQuz0DI1LUEr0sGJBz0Djm69Wn+mi4I/jgU8ZPIyGbz8D9iGYJ+uh+LIfauavAZH2oFII5E4ssm++DTx52Q8SPpeoAY3SO9YmsM2X3E+5qs5+IZohraHPcKlP70Pmp8uxFkXYN9YY7n9Om7bHXtUb/VzjBc+de/BslcFvS8FvW5oiNKEIxYmqFheLME+fSUm0RbrajcBgofdsfkDwJk0aUWEFkUrIMrIQ3+FODyVE/3yLlYaLN4Y+E8VPiBVLvz4I45uQ8+C7j30KkiHQ9ieAx1Okm/4ESDuAzJVFwRaxYRLIZ6L5hCPQW2i/pdsnRyE/mxsCHaHjFxlNi2j0jhYeXKUMb1R6w9+aMmWv2bijrjVe8FBv3D+GYsvazMXgByNSndq0LMIlqIrEG0teJX0sIwKDif5Kxl27vqChcOrB7I/AYTJVR9x5wCGX9WDYREw0uCFIQlpdL6LkuzR+24cGEgnXVy4Krk8Pv9Nbg+992qQT0JwfluuShl5E2Uwnto3hCMI69c57fjDpiQUzjS0HJgz9I86oa9QL5oeqg0JxHFPIzYwhZsmiHtbF8In5Ss+EHNIRKYIAfAGj9AS8SbFS12LDI01EAIHV9dQPMqmPMfp3/D69WMShoy6omR8Lw2MpUawkFNmv6Qwo1/r0yFpeRVGmT0/BehxFEWP0L2pWYwChIIbB0ztFxrxFEeiZx+EGiNvzXfzgLsdNn77bbhjdNeoFU+PceoguBode/oqKsF9oQoyLMM/CzdVA222tem8Wuq/Ud1MScaDx3c+N0iVuP0T/Vk+/QNL2IyzSnEVNmC/Pq7rsh9BTMBwyzQa+3TH15meSshDCPvxwrF+fAYKJJDDdT8lXLp9HxFr6py5pPDZA3/Ap1/Ex6sV8NoaifMzY3t0Lnr354S9kmOemGLIRYNQ6nAX2E9m00duHUM1GYPDhexbzAwJ1k1O3YBVWONQgIAsR1HCRERekf9OvWEIiDxF0HwguSIYAAp74pQsHVssvsHCRYQUOfJ7w/SSAzxOnmJZdA6vTF1IBHR6WjYQkwiOQz0TzyEYwv/n2rSfWngeD4LUXBAr52enhRzR6aC4DICNhA36CH/BSJ71g0xk7v9Ah390LDg3z5gMxYbp4CGu8OVyC6oZvLbHMA6hNUwQ5BILUtZgEVf0IQV6ph5eNrXeQu9PDd5rQmnoSnd6bXV2PyHlozKcRPTzTHXAf5WJ+An7addy6UfoakKwXC988LC4rm/Oz18ydenjuV2XwqiERX6feedcBxaoy9Bbi+3J9Y54fceg8ex/NGI98wTPnHbIj0V1VCsBZwIrwsAUKfj5HsN+KoDv8RthAAdeih57DGKkbMDufOkHMmw7iOXyMdCvkCBPAIp6H5gA6p1ynhgtR+leCwyLQYRqVSLgx5GUd5dEFGc8BJL3DpBU/TSQc2I1vHa51EU1/Z5123IhfC2LgBxWyEK4RGemiCPTNvhogniQehbteEYEMH8BAx7OU3TaZuduOZuQL7ql3dBaB1A1HwFqTCAMU4cke/HSVxPoSPAwuxE4PEZeglEg9ebmMA41vvmjUuKiKgj+OR8OvWOzRF3DAAtA8WU/Yl/2Q5yk8iRSJNDobArmDu18v+IR8rVdvkvVMatN8WU95sXwekX7hSYBrVH/8epUE8wXT44hlP4J5CABEpIqVr3aRt2m+CY3LF0HBDfWGh44WK19wlHK0i5jUDkcOsp8+k1INbyoasxEYTHR4DX1DzUMYIbigmAIscrjTS/hszn1EmpsAXpHRvIpioaQhT4ilCwdW26/AwkWGFTjw7VMQhwA+T+zShQOr0xdS4fI2sOHzJOAnCQr56YDPwawI5jePhMHMfAnV8LO5IVhvaND8iEYPyz5Q57cBL8EPeG1fCLJrfkTVl4j6gmfNOnhzhfb3EOQoUXBdQRWtqpa8zDO6qBC0aR8K7tr1BVUwkgVgpyfsq9OTd9qxRHwJa3U9nURDh8VKvRE+bBpJFWHAM92Bbn4HiJOV15h6F6Ce4JkjfPPStp6A0/ZdlzTbKkp6UcWGJy8I69Q7T8HUw69IIZHA9+U+RhoBfpkJuEXmO5/sUvbfeNYO83q98QNHEQxWkqDnSB1Wtt28zYMoOe5hxFkmulnBw89ngw0v+cTDBnyD6wQxbzoIMIeANft3fKeDwrXPGnor27RRLNA8163pDJDgom71Cmnmr4SkE6gIrTOKCFeFchUFrueOWIfedc0vUvCHDaiuImSUN6JnHscbIG7Pd/Ej74hAjg9gjK1vmOOHBo70t+g9I2pxoKbySRFjA203b8ZVcwia5MtBmGg+N2F6N0KDAykg7M2a38Srjv7ETQNU0QSKGRywHjRf1pPyZT+EnnzUgEjTyEICBifICzRfGA6LZT/skw/87G8Dn7AjqlgV5jvgtFg+j4i19HcdOPXaAH3DpxySyseoV9PQ/QShcXktBbfp3+pTUfzcs0d2bopwO5F3ic8pSY1IFKVaQqLIUiNUi+P2qTJBqEFArZ7oGvpGaZqCuvZB8+zblQ0GdNhxo/lBPA89rJNwSZPBx1AuXNWEnzIz01hBpNObF2TpQ8pGQtcfgzSxotwOVkSzfxIjskKGqw1gShBW10OLaPTqa9fpIBDPCx4MVSiJpkWMoaePNUWa2xseLnPd2oGKhFUtx9qXn4eVxYiS9qHgUqp0bMLMUFoCaBffiToN/AyDRakn7rSjifgSVpES7ONSCZ/NqK7sj+n5ujR+OycNlPo0xKoF/cQhWpyGXpGAPA8BVUMShd1HuQpP+huw2r6J8Dr9iKH16tF1eknZ33qRUF3Op+VzIN4AYxaZ73zLtp/npCYSvOAej5IVaqqabUSKgOyqAFVVoYDebJFXfTb6ShAEeYWN1fVswnEPl2kTubNO2MBKFGkM68UC8VCXjOfhEyAsAh4vMQ3iEAk3hrys85xG5q8ElUIOWtbBTH2i1tSbhy6i0Yt6hYfjRsz16mkUgR4cRW/11Hfcd0RTGKCTqlvAPr2J3E05W9xcpUzrFT7GqW2LEiBFrWrUl+BiRCH6UCPw4eMSlBLb6pY50Pjmy3zHRdnU9emJm95/KHLAerDTo/VlPyB4rqgBUZ7CTSFATvTrCThc6QWP/uRNYxyN0pvUJrDdTzJfuWpf+66TIa2hz3CpT/pI5itX6hFUzJBwMSofo16p87aIQ2hcjqnAdz1jpea43kh16zMFMbeHN7FuAsukyhZVXD2BqnLYmsDycGIVbl+pD6xKQIfNUK2uRfPDeveBYh8XDyscaBE7E8VP6lUshINI288+LuWxgmR//5rw04lEROsucQAAEABJREFUWCCHQ0cMdKTQtfupAWImmgCPdAZyO1gR6Js+BkLIUpBz2q+3lUXQcSuaH9HoHS08uLr+9MOtFzwKVj1CuwD+GPpO1xR0hSqY2mM6XA8DcHXNarUu7UNNDcVadqJ5wnJtg30whQgcpiyqIlzCoAPcphGoVmmg1aOwwGEyeEXmez4jgfRTn4VhkXAei6tIxHnKK+fHcB6az85pEAY8UhIJ85SLOAGPY7fVJcLL/kYb8MwxrFMPv9MjqG1rH9y8nG8MwC8zgW0Wme88ZQgqfTYgqY3gjQxMONSruaJ2RUA2CaBqpmtRN6u8+qSYRQ0vifhhY3U9h+C462Qanq+sE1gdX6QJ2BcLxENdMp6HR4CwCBCXjJ6zol0INcOA1gH4AWENfVFdWRAT3zwr8LiK6nEY2T91FGQLqRYxieSzpknYyEjRKH3Tp4EcO2kdX/DRmwC47ph61WVaY1XgGYHQCcAN+AQT9eUgWF8Cmyk4kHwoEfgMgUtQSmz4hGug8c2X+f169emJr1VPotOrLvthPfXDIett4Nsd1Z+4+TJfddkP+/DDoX59BggmksA0X8lXLp9HBPOvS1+ZzdN1zE+XMy6KsG+sMVyMwt13Ud+e+yFAZ49XTDxiNX2mNkDPvppPMAqKuKohkRC1FfzJpva5feUhRLVIMwW2hQhquNRwEchw+RYqjQBeJgi0KBbK1fUZbfRO46centFzOkRBwISSYQonloz26WsAmQ2SrgN0egyqECnK7WBFoDePhIHQmnoHBWF1fZEiGr2YCh8Y0cO3nzc8GPDxaGQXwB9D3+magkggIi8JNFBOU6Re+/IcFFVdVAGXIrg8i12XqDhCyFjq4Xf6jPbp4TvtcCK+XKlICfZrAp/NqC5/ETns+kYGMZ3CCOtgcsA85SJOwE+7jls3Sl8DkvVi4ZuHxWUl/Q32mIs02yqVXlQxB3FGErBOvfOuA4pV21LIQnxfns9II6DpD99x8xPJ+LLPAWBC4OnLeWPqIdBOLu+5cNWLgOwoYFKFAsfNirzqs5YmgUHERJLhwOp6DsHxbB7Q4flCJdPdp6JdEzIDsTRhI/2p44DL9+MaevPkZR1l8AOBNwkkvcOkFT9NJBzYjW8drnURTX9nnXbciF8LYuAHFbIQrhEZ6aII9Dk40ZJJ4hWJtEbyMhEOFXyy6CL69E5xE+bpq/iRdwRCJwDXqVAU/PH5108wJHOIsUWS9rEiS8hhd1WuwjO4U0AYnsx33GH8EMMlZgDP2BGUAeujT6+68nAheDjSJojyIHoHACVigOaLAJ687Id96kcNaJTesTaBbb7EvE2B2td+Iapca+gzWuqTPoKZII9ZFNHos4/wxSrcfVcjcD8TGpd3VHBX06es5LN7NIJRevp5PxHom/PnE4wEMjmKS8GfFIlhuX1ZRJgATYIIIIpYYLfFDKsWh0ULnhDG1MNrdS2O0qeu0TOf6eZVJG6DODScYi/7BVbbj7RwkRXlygBWupGGn2xMuR0iEcxvHgkDoTX1DgoCHaHjFRnNj2j0jhYeXO15ug9uveDZr1DWradPFZUKflpIQwMDKqchHVhtP1z/HQw73KrIZB8OLkEpkSJpFcmBFDvhOAKHxUodcecBIjKdwmYQaSF1YhFYXe8oedjoNKKHl3sk4frKNVo/dfpc7bjLwdpr/5fq4L94nY487t068czP6W3n/UTv+PgVeu2bv6gTzvii/uqML3B/UWed/3O96ROX6pVv+5xe8Jp3a/8Xvla7Pesobb37wZo6a/Pan35p1Elk8D6Vi/4EGLd6GDlmgw7aH6Un2M0PT62ePo6bn6i67K9TD6Epw/EU4VasclGWv4NxatG+rzxivoofZrmKET8sa30wiHnTQdx1AJoQ5FpDT8A8f8WRZvZiOvyiSZM20dO321v7HXKcdt7/xZq95faKgXGqhNKgIYSQW9p6m731ope+WW982wU645yLdNzrPqYjjj1Hh7zoVO3+zJdo86ftrPGTNpYGelq2dJGWLVmk5UuexF4ojetlbu7Wu2inA4/QQUf/tQ5/zTl66Wkf11+de5Fe/aGv6VnHnqH5O+6rth+DMk6M+ATGjRunufN20J4HHKl9D32lnrbDfpowaQocVIydBryKUgR6zk0ADFW3gGOcf1GzOiN5eX7WU6dCUfAnzx9F4fZl5HfRRREUZ4hwlDsRMaZnkBxofL9MmV8kEbcfGBWV/AByiEQeDlgPmifrCfuaOGmyjjjm7XrLB7+nvzztH/ScY07X8044R8e+63P6q499U1vvc4iELuuBszfbSi89+u06+70/1GtP/ScdcPBfauZmT9cw8xfyw9yF+sNilJ40HEXBC/ZNqPq8FPV6KnDNk3lisvSL1AtNnfs07fH843Xk2/5ZJ376x3r2a96mTedsaRZlIsfZaddDddb7fqCT3/ElvfDV79Uhx56lY97yL3r9p3+qg1/zdk3YeBO4zeX9Y+ZLiKrHpU5RhH2jI1LIq/gxco+lh8jUikDPZLjJT2z4bIVk47QlLVJlKdEJijBNui1aFkSSL9GCRxgRgOaRdqBJlHQdd3rb7ffXaW/9svY86CgNjQsNDhRQGuTLbmhAGjd1qp57+gf1nNM/oF32fJ5e+7pP6U1nfVn7HXiMJk3eNPsV5iq8RL+UnIPC6YP58sgPw+yNn5Av1wOEX7Dz3OpJ5rmOeYXYCEr2x0/eRDsf/god95Gv6wVnfELb7n2oXvW6T+jYEz+uCZtO06qBokG+2axq5h5k9h2f/wod/dELNH/Pg9g7F3NQTRU4h8Arwg+OA0PVB5T7sIGV4IeFHLgBgZAbwD69edypNwE9IxVIRLlqrFTLgFW/4tKQqN6EkRa7NAFV1xp6Ap0ehQWlUtUbGKfnHfFGTZo2Qz4QH04/+mUPDoQGeXl77HS4XvGK92jbHQ5Q/YRKw9Qr+XLYDnOlnyj5pZinUPLkL+MBTp28+/d4wf1586ki89IOyTxR3/GMESnU2XKvg/mC+5DmHPAcDQ2E2i/GiiHvY4hWq9BOnD1bu73qNPXGjRcHxc79MhJwixinIiFf9iFiMgBPX3l+1ZAFvGPQrEbPXC07cYQgL8Yw2WaDZplkJBwKEkUGpqmQRT1sjfOUVyJ08xoiQMD1klDwKYf+sOe/XjPnb8MhSfkJ4FPw8H136e4//l733fJHLebvyyFe7uZPjNNmT/Q0wCH5sF3Anzhx2PlS2YEx4/BL+jSjrV+iX47zPV6q9YVU2s5jO+9PfNXBIG5O9ZmVPkSVPGFRX9R6fErRw5sOaRWf3EVLFuq+W2/QXdf/To/ef7dWxnDdFx+fTbbdXjsdf4o8H9Xkl+iXFtGcnxzlwdUe00hE8D0QEwE+1wpFwR/XEatw+0qMxkqUPC5Ugm11s2LEL2xKOQwxLvshhiMe+AAexlh6CObLeii+7IdCe/AT6+AAL5dDWKkhXfPj/9V1P7pYd1z1S93+88t1y0Xf0fx7BrXpkpCn9Ev1IftlVZ9B27q8BOcpyziOq35yQ7JG8GL8+MaW0haTsHvnC3lUKuZLKsTdx35iLzTyxULNJr+M/9D64Pgl+v33L9ItV16mO6/6lW7+/sW69fvf14qyqnnJ0pZHvNzvhspoOaeIwC8eK2O0BQt33wXPXr7E5ONBZGp06FWES1AVGz5h5Wp8RqWpo2Y7mAiFokzRibswETeBYZVwwZJovn0Ckg3qWee4ERbR0ORNZmjc5Cnyt+GhcdI9N1+rx++7R/lJgrjRRlP0vINepsm9Seo+ScTzkH3YYgL7/chO/JILc/sHq9LPi6IBf4sWe0XXGxiQeVQBiQmLePFNHc8p6ngeOUbeOIzemPmmfkyepC2PfrHGbTJF5ju38O679Mgf/6j227U2mayJM2b6GBTBy+FcXKoB0d0ut9WAL3gWGBKJmR/q0xPzlfqoFmkbkoUIehbjeZcVCMrkRIqpLhepmpJpR01bq56xhaCYyJ16I3Vnznlabr79BC985CHl4cAfN2GSDjngSE3mh6iqR0kj52WU/WYuDjlfShvn5eQnjjqwVF8yWyOvcX6p2MwQ4wf4RMKA55fmGvnFA6/qpYqhkThC1w/ral70t37i7Bna8qgXqbfRpOR7zqWPPip/8bYveaMtny7acVxFtKGYZF/sB0vtyk+sHc7JBIMQ0FXmJzrPTRh5qZYBa3V9T2a5ihFCOND6YBCrRSOHyzQxX1kzCViJIo2BTl4gHlsoGXcdDN135w356a0/mEAcP04+ZL/EZ+3zAm2yyfT020N2vLC76rMnH3JP6nxK+GVmfeLGQmOj0pc2nbu5ttxzX+59NGXOXHmOzMPzS7TvlyX3ob51bf2MU8dYnBfKFpv4hJnTNe/5h2Zd1xsaHlLuj+9Qq2JIT950fT0/CTUPLo6Hp6/iR94RDOQEgEAVCticP6zC7SvRBFdMlCIw+vR8giURczGxGF2CZI6I2w+MisrpAmj5rk2aOO1ImCfrzeG2H6rDBb75g6uW65FH7lJ+gvnhasKs6fKhPGObPTRn9hYqEK0rHN7ol0sdajhfD1vKlwAvkb4Z9yfLNbhrvOHZ51bHI+6XScy8fKnpB3VpRJxdKePCCvEEqV/nss9Nf887eastNXW3neT5xm0+q+6PnzEWP3C3hpYvd1uKSpQRKu6+Kw+cqJH5DCa6bkQosaGnPgkEGIenhQ0QMB+wvucHaomgX1orNrpGqBYXyxpc6FjhQIvYmSh+ZrNMEw4iHg5AlwHaFF3784s4gCL/k2Lazjtq41kztcsO+8uHU+/atzBXp+fw86VTxvX8RSEftorSXwMlofffyeYNt3nXCeVLdH3HR9BxOjrP7X75RdPUqX7N01XFHEmlmWOzg/bX+DkztdFeO+ZfQ97fPd/+Bgw4FmCh5umrCdikPgfjcZNIWbsK/rTfdlt26sMiIonYa9E3/zUJQr5NHyo2l4tUTaEFAa6sZZ4jpQayeU1ICBwWK/VG+F0av04duvbHX9eDd9+Uh6CNJ2i/F75c4/3LCKFE4JdSqJeHz+H5ZRbH+/Lq/MiXlS+RWBtXT8SZqKkj1/EMcFzLPLrVlxOVx1PO+XY++5svmFlHci55ro/OfvKoHxMnaMvjj9bwRuPz7+AnbrtRD37jq+4q5KCVFMTyledXDZnAcYH0ULHLE1RdqRohZHB9eo9EtSJZjTiBskEgxUFadcESYQJYxKHhYqCTF4hHuGScIxFGvtN+dKCUYV3xXx/jFxnDGuLb2Iyl4+SDqi+haPGiJ3T1zy/WDy/4F33lU+/Slz72dn3po2/Xt/75w/ref56vyy/4rP5w+Q90/4KbtGz5EsmHrSLXyE8cO6uHrnzJNU4+eaq8qEi0+sJqYiuXLdXDN96oOy65RNd+9nO6+lP/oF9/4Fxd+bZzdOVbz9Gvznmf/vjPn9E937tEyxfyu23r0HuOgdKTP7krh1bq1o9+WMPDnoheRc3qDEVYiA/4XE/wFY0AABAASURBVCoUBX8K52lB8YM7MTDcJ1GKwDAPGEvfY0tmOScv+6GgROFJpKhBDLEMYcQAzRdN8AiyCZQh9DQNR0iQJmGDAEA6/cfuuEnfOPUlWvrbazRukBACv5Rbr/+tLvzMubruV5fqoXtu1+CqlQjrtWzxIi186H7df/vNuuGKH+vnF3xO3/3k+/WND71D3/zwO3QR+C3ub3/gHfrOB96p777/nfpf7ovf905d/N536nvveae+z/2Dd79TP/zbd+qSvz1bP3rX2frxOWfrJ+Cl4E/PPltXfOCDuu6/Pq+7fnypHr/5Fi25/wGtfPLJOgTP4ZUrtejWBbrvkp/q2nPP16PXXq/6RSTxtaVFv/yFfnP0C7X05ptyu+wOVd/F+djLl8gBpRtmFUVwfgJN4CZMomBxNdC+sPXpPUuKXcTaUC1OKVrwDNK2Qsqi+HYFz77dFkfpSdivNCx88+z36weXLFbcxr+BmcQv997bb9SVP7hA61pUWzPt+mtGu8iYmi775xl+2Qs++yUtWnCnvD9/Xgdvv0uDTy6WV34IbNSNpyVeos/DkEjULznE+duwz+0r9VEt0jYkC+EZ1qXnE6xcLmKyvyKyFtFEikhYPiGDfdCvXQgcFiv1RvJdGt/Nzcu9kXB9h/v12+14IOmiFSuW6eff/799uZ7Pd+25lidzyTdpc31jbtDVz73zv7+u+rODNHO3fcTxUMOMprg9zgdg+8QhpEs6z6/FJEi4lWcLuljd+Vm4AXo+N9TgeIMiKQ77VOLKmvj1JdVAwEsf1xhgDkfcCDisRLGSQKVEEW4MsRhy4sSNNGXabBWGvfWG32rFMv4+JTXWRZUuvGLlIt334FW67c4f6pbbL9Y9912pJUsf7vIbbHichuz6rnHvvVfqtgUXa8EdP9T991+llSvrJ7GhdWB+51Bn5aOP6dFfXi2fw5StttXARpOb9AgzAiL75iA46NKAcaxPLnLoEJVESREEnoKeT3BTnLGQjtRyEbEKtxP2QQ9PF9jEueyH6nCB74RnqG+ZwFh680n5mj5zC0X+6rDIv6h3bKzbZfrj9z90tRYvvV9Dw8v1xS+cr9///psaLAs0yA825pnv2/Za7xy4Zs0dGlqlB/iiWbb8Ef57QuiqX12kiy46Xw89fE0l9T3N79y+Ok/efJsKH5sy0NPGc+d3lPY8Sp6jz4sUujy/wOfgcAmK0xHvoenQwJ+qZ5RanJK04EkXN80uOQyxbOJEybCb4SU/iLT8AhWXNFbgWA8ksSb8JFISC9aMWfxiA0KBv5Jv0YTWuMzrDw4OLdfKVYu60F577qp58+Zq9uzp/ET9KNW61NoN+rXJtv6SpQ+qDPPTHolpUzfRM7bfRnvsvrOGhhZpcHA50Xq1/PT66tgfXr6C/jCIT5o9x6F68xLFeRgSieJyDpy/Dfvcvtrz5C0LgnJZCM+wwXr4+e9gZqk1/CQoV2XGBPtJIEB1nvLyEA77K9LIrkxnJhjw7DtgnvkkADbD05fj1o2fsJH8cv2DybiJk5wadVNtlG9nxQr+WWKjuZ918FHafc/Ddd11N2rlWr6dNtQKblwt9ddftWrkr4eHH3lMO+3yXO2626FatWoVPx/Unv18768p00GP30e3+xmw7fNz1si5GKzL/TNHovPcuByTO2AZiPl8gRp/qnrK9GqzLFE3S9BfIY47EDZyKjhgGEgEcQ8HJL0fMxBJJNwYuEyJ72cB/bKLBiZM1LBzPWnqLH5HbLu5S4MduBT3xInTaYHRJJ54YpEWLLgrvUmTpieu9TEiYxejWRttNHNU4J577ufb86PZa9Ik/mtQf7avTn944hZzu/2Mm7yJIiBybgIo1EAB2b/jiAu3r0TzPFmiFIFhHrDB+o4v5e+iQywHAdeWA/bB+hIZxjlu+wHBX1mBb75ncHPCfnuqyLgQzHcAT172A0KrX76Uf1vycocpNH+HXUzJu+WnE/nsHuPGTdCMadt2fmtstNFsbbzRrNZdE/vqjKrfMK31i2zcDqZP3zb/FyhdoK9OF0ujaMqeO4tT5SUXrVryJMdCJw7Ix6nw8RRF+DzB1EiESRTlagBhdS0033GIeX72OS/c5CSaZ6/hpZ5Ez9UtMrZBtFDJIuKZzY1VW4cz334iPONa9RQcU0+B5Sue5DBowdCbzN5Ms7faDjbtV79coC82e+bOmjNrT02ZPE8bbzxXM2fspPlz9+9jrGb26Wm7WnLEnT/vgKzlmlOmzNdms/fUTHp1jL46XawxJu++E7+HntHtZ9XiJ8W22FyRZfWYOD8baAq3r+78vXMTHbQQnsHn6jAuddahrwT6UcBCfD7BboO8BYJUgUEAEk9sa0qG209eN0vyV9M3Cq1Pj2zJQr4FgiWKzN/7RcdoPN+25UVcvm2PcU/d9GnafM6+8oudMW17RQxo9TVj++213UuP0G6vP0m7nXKydj0FPPVkbf3Sl2jaM7Zbna6gxvTp22ve5vtr7px9tAk9OtI6ZulN2VhzX30Ux8LrgsdTKx9nb2xLjc9xZB43Syb6/CohYz7fxpAQjKSL3XXrKZh60F8UFuQnuDryW1TwJ31cY4AeNogbAYeVKFZwe4pEEW4MsYhXj+HIrKEv0uInOQRebmEz/jY9ecZMHXjc6zRp06kUWPeFfA3CAP/BYrNdd9Muxx+vg9/3Pu1+0oma9+yDNH277TR12200dbtttel222jec5+lnU45Uft+6N3a5pXHavouO42q5dq+u6A30jmjjfH8B/8tTj9BA/zkXeD5i7X0pBWPPcKuOdY8h7E+edSBD0NJlBRBAL4AH3SFgrsOfcdHD9M6eRHv8SUhxzJIteIATYrqsh8Q/JURDpEgzUwYjU+6+hDMF4EmS7WCV4cjDY+sDZqT0JJFj2rh4w/IL7dQ2D9wzdxqax126hnaet8DtbZVVktsMm++djv+lXru+9+vXV/1Ss3efTd+0TBRw3zxKOui4B+Fxb253UfgAD/pzt5vT2138qu190fep61e/f80afO+f964DzzDWPfMFz1HW737jZq41Tz5pdb/6hVafPed9RPMCUSwf2NTIMt5//YZy5Dnj+FzlvmOQ/R5RqxHDy/1oPmpp5avngjSGxuDpjx5CaULB1YVEYaFS60iI4Zy4cqBVk/BUOUH8U5vXhCHR9pGwl23XC1o8le+f0AxbfxGG2vXFx+lQ097q3Y4/IWavf0Omv70rbt71nbba4t999cORxypA998lvZ/4xs1e7fd5BfYHvLIFw0T0Lf6kl9ux+Olt/GYOF4z9t9LO539Ju34zjdq3stepBkH7aMpO26nyds9XRs39yb8IDXnFS/WNh9+m2Yd/XzFpPHMX19C7kNFj111ZR5PEMiXJhHlwcU0IqyMBOCLl2iBIZGYjykgrlVfCVlG8Fpdiz7H/Hewc8miuoNieYgwUsTo6SrCgGffOvOgcREn4CcO6YJH1X69C+DLepPwrb/9hl+ovhSpPez2k7fxrFna7uBDtO+rXqcDTjpV+590ivY/+VTtfcKJ2vllx2jLAw7U5Dmz6UfBnkAqum4UTd8o9IyZoWfOH9ALtx2nV+48Xq/caZxevM04HTivpx1n9DRtIhrmKchLvmz70qT5czX7L56t+a98mbY+/XXa6szXa+u3nKKnn/V6bfGGV2ra4Qdp/Kypzbwhz1uok188zPHYNb/JbTKNGIfqquj923JD0Sv9NCT06SJIXYuqC9cCHCzrDRaAJJR61ZV6TLZE1iSckTdfFPwxCXBY/ZiBUK3pBMeKx2Wdw8YgWuR0loefKBbGrvyGaNq0qaRDt/7hci1fukh5OGzShyWjK6DLOIeW2MaZPL8YuriqnvjUSUWHbz1OR+4wTgdtMaCdZvW0+eTQpAFe3LhIe5cZAzp48wG9YrvxeuGWA5o2qW9ej0id3H/Wb/bBPP4O4znkubgLt+eoPgr8lYsW6vHf/Ipj4otsxjTtuseuVJTVMi8teGJFYHAeGQfxUhcE1vzkWsANj3RTJkDmI4ywCRew7id/Fy2aFBO4GVHBHxcPfE9FuhZxwMREDNB8ma+67Id9hgiHTLOBT9gRGZ/9nGfq/eeeo0/9y9/ptDedqE0Gb9Bm00Pjx0uiYT00Dyn5UF3Xh2lUc/gFHuVVeAn+9r7xBOlZW/Z4seO1xdRA2OixkucQtq9+/+mb9HTsNuN12ObjNHk8Hajn/q6fL5N+/d9h1OQVHAu3mMO8jQZCW/FdY+d7btCb33SK/vHfztcHznuvDnr2ARDdkc4N+GXgAQTQ+3hELborwnMX4ZpSMQm4hdsJ+6D5Sj5xLvuhET2jO1oIMQNmm3Sg4Cc2xZhG9v3S0yAe8ipdOLDcBEh6xWISDVqU/vXT/6k3//Xb9f5zztPPfnqFHlhwjbaZG/qL3Qf0vD0GtP92PW23eWgWL6o3gNSbCCozcT18YgxSwihN3zj04u3HaduZA4Ka/WAnjuP3w9Pue0Bzbro972n3PqDxxDLJw1NRRjtM6+nlT5+gmXzbFoH8TtK8TPfxSywUd//xvMwt+NTvO3VAL5k1TifPn6jXbj5Be08Z0KLf/Vo//cnles/Z79fpp56pf/un/5Dr5aTUlRd1fECGRGIcJzRejg373L5yH9Y5nkjUQny7nd5hKiQf2/viE4zF5aDJoz65xC1WFsOB4DwWV5HjLiLWmHr4nR6O8M2zmZsl8NhjT+jq31yjz//bZ/Tlb16p7/5uUJffPKS7Hy+awKd5R17yEbvxd+guPT2XF7gPn9Ad5/Q0f1poGt92BwaK/DPO87cbp40m0ICXLlbOhbv1FVdrj29eou0u+422/O31edve88JLtPWVv2/YCODy1GS+hb9sywmaNE6awEucSc3tpvS0z9SeDp89TsfMHae/4mWevMUE7T9tnCbyBXfjsiFd8PBKffq+Ffq371+uCz7zefb0Oz3B3nL/7LNt1J0fL0ecq0H09rngQit2PUrFEYIcSD38rIugqK7UYzrvNIVMF+P5qAsOXzlNtL8mCQhFFQ2W44sFsXqF9Bj6AscXPEMtXxXpE2BGZi2KCP3gM3+rxQsf1pIVRfc8UfSHe4Z12S3DuvAPg7rs1mH98cFhPbZsWOM5/KdP7+mZW/T0Mn5weu1e4zVnck+bTpQmj4+6KTE295LZ03mOfS2e1eQYaYD+U3i509DP55N55vaTdMLTxuuwzcZpu8k9TSB3/4ph/WrRkL7xEC/znhX6Knj5okHdxExPDBWtePRh3fjBd7Gr2q8Ywg+sROU+2TCGGLDI4fpSOL/mnAopX4mVoEo0EGh4roNHv0IaPRaGnyYm8glukohMdpS9ZnN5FR5OkK/iGvCTDPRCmOLkTSOgTp8BWIkFg7ImyPx0mbEowj4HtGSRLvufj6nAHxZfkz1p2N+WyT+5quiBxcO65dGi3z8wrMvvHNTFtw7puzev0rJBafHKopVD1KFsD51rYOrhbbbU4MQJNkfdg5NDe+ciAAAQAElEQVQm6JFt5kv0EqvnPiDvUAuHqDdc9JX7VunL967U/z4yqJ8/PqhrlwzrruXDWsT36v6/k/0zgOe99VN/p8FFi2pJzoNyYhsJbDTRL1PsJ9P0LhAiPDfnkAyJMLqiXAYHLADNV/Izi7oo+OO64VARnjo9n+Ba3FFySmyKtUNRRaoJP4U60fzAqk2J1gAyG6a1iA0PRj4Tw08pgv5NP8Ptv7tM1192oRPyoUFoUPKhipfH+aqg88ufx9+BwwhX8kKWDQ5rCV8IK01QXcPjx+mO/fkpln41whP7jv12lXOe0Lc1iweLllLHtSipLfl7vXBC3l9B4x/kCv3tyz6lxBz27//OhXrkZz91RPZFXlgVCcPjYGRIJOQeoWb/9rl9dfpKyDKC1+pa9Nypb/rYT1rjm5f/Dg6xyFa0gQV0ZNK1C8Okba84TY2KWRMZASl3IQk/h5VX4YHegNV+xSXC6/QYP/+fT+ihu26UqJMvmUP1i+X3EJrMt2H/QLXZFGlLXu42/F08iW+f/tY8mQ/qFP7OHM9LkRd13e7xp83TLc/dT1++/WZ99c5bdPMh++mxp/ObJ3OaewI9NuXb8yYDkr9Vbwxuz7fmrTfm7/uNBjSLulPH9/Lv3IDrufyy/UX2xB9+p9v+/qMK1/JLseXG+N4fwIERYD8j6SJcdgsmQVpDTyD1IAUgcH6qy+fqsPNGCo2p7znaNS2IzXYgUaQbQ14F362MblbkgOkdipUBowivpsf1cMe+8hi99vWv0qlvPFGnn/kGveXs03X2e96i9334HH3ovHP03LmP6CU7Duvlu4/Tsdwv22W8XsK/aw/llxQH8Hfv7nMGtA3/rNqUvy8H+PbqwxrmYzZI72HGorH37AHk9cT8Ofr6kw/rq4selm1THPdtm+/yWoW2IGRE8TXDS+1pF/4J9Ux+wHr+rPE6ZrPxOnHeBL1h3iS9ZYtJetO8ifob/o194sSlOu8j79P7+SfRuz5wtt52zll689tO11+ffqpOOvV1esVfvlyU5eBc3WDk/OgnVuH2lejmjicKGYZ9sUA89lUy7nPEwCdHogD264cMh0DPWR9Of7CflEUIwEXBcAjCftMMV6P0ZoUfVdHpq0ubouDPIw8/qjsW3Klrr7lev7jiV7rkez/RhV//jr7wuS/pn//hMzr3PefqTSecrK/+5jFdcN2gvnb9Sn3thkFddNMqffe2If3g9kH95O4hXf3gkBbzdvx39FK+xS7Hzm+lHqHvLuuyg32xH34Y1pNDw1rED0wLua9YSL+HV+lr3F94YKU+c/8K/eO9y/Xp+5frE9x/f+P9OvO4E3Teuz+kT3/qX/Rfn/2CLvzKN/XD712iKy+/Un+45lrdvuAOPfrIo+ybAdyHA4vg5RoJ+SLsAWyCgAPMwzHBYvLkE+fyeQaJihnAM8IDECgDjb75BJMMUbxFbLMgOUzCXqOtwzlAWhXRiZUBI7cTKDo9hlkR6OH95EeX6dIf/UxX/uxXuupXV+sPv79ON15/kxbcdofuuftePfTgI7rrxmv1nXPfqKWLF6pYJ7bVoacquo8ffMb1+LbKt9cZE/l3M79o8E/EnqC93dfjbL7lFtpiq63aMNUwmYunBvi2Phf9bL5Xb8q35/H0uXnpkAp5/5WeiF3g+dvzCn6YuuqNr9cD112rBx98iJnv0YJbF+iGG27UNb/7g6769W91xWVXsMdL9ZNLLnX7fMmB5W+r7plzYbArEWZDREIgN/0tsNsiWWicn2xVGgHS+CZyrvZrmgA+n2An7bgoIoJYXDXOE5s4KlhZzIgrz0BA1ZBEIoeVl5UMY8D1pkhDL6o6VXQhOSMZVtc/suBGXfJ3p2v5kvqSg5/7520a2mtuTy/h2/VL+R3zKt6Ax36ST+9Dy4v8Q9IPLrxIZ736BH3v6xdq0UK0kl5z+mk6/q9PwZIWPrFQ3//aN/TW41+jS7757dTcx0/i/uQOM8gqvs/7lxfHzxmvg/n3rn9D5S+CoqJVixfpurP+RsvvvIODKRL83Ibs2k9DYqOeS2zP+8KFVuzKi7AFmFilAQtwOSgJgcNipd5I3mkKqSIMePYd8DkbKSwR78ksRBWJtYZYxDONOoi7CZC9O4RWAxju5QR8PK4iepA28rIdD1oXUi1iEslnTZOwkZGS+jmTpfjZf+jZUx7Q8TuNz/9I4J96f/HAkL5w06A+e+NK3c+/Rf1i1ax9+W/AO++1p/7jYx/X0Xvvr5fve6D++qiX65SXHJ32McQ+94lPaad99tbezzpA2Yi+K3ixC5YP6ZN3r9D5/Fv30ieGtJxz2GeT8XoTv6n6fysf0tO+8u96Op/0IpbHRadEKQIDvgA23kAB2b/j6nZrlUgQKA0aEDa8Tg8zIHbnL1YgAwhjrF3fQ6t+UhYhgERe9sM+TaMG5D24uTJAMLEqzBcJ6PLyV1RE3VxLwx0ZyqS8R/Rz5s7RX7zgMJ31jtP1n//zr3rp0S/Wosef0MfOfLPe/Pbz+Pt3ua55ZEgP8wsR/xQ7yPfPry5Ypbv5dp2leMzYbDOd9NYzdcEvfqZPfuWLesO7ztahL3mxDj/qpXrDu8/W+V/9b335F5fpxLeeoRlzNkPhyUN38IXyP/ev1Ao2QFndu2pIv1w8pK88sFinnfNh/eNpp2sJ3xGOPOYIff7Ln2XGM/S8Fx6uOXNmU8PbYh9sELk4Bo63KIL9Y+X+JSUmQQi4HbAPegolnziX/RB68oFPGTwMfJ7r1fc6kmWIsghVjIVkEHcTIN9pRWdIwudZmzjR6BxgRjwpog6nINrJOkNeAwMD2mufPXXCicfr43//Yb2V/x67+bw5+vEPL9PJf3Wa/u6Dn9DF3/mBbr1lgW7+3lf1w3edpCcfulfDdCjUN/LdVd+9e1A/un9QC/m3cPajuGvvsf/+et7LjtQrTjlJx556kv7i6CO16377qcffp0LPZFo4WHTxIyv1tYdWaQU6kfO+XX/xHbfpdye/Svd+7cu69ebb9L/fvljnfeAjOvE1r9dPf3yZ5s2fp7f/7dv1iX/4qF570mu01957aBx78vGEmv1Ts9m1pxZh2hIJgdwOILDrgzaSJYoeBYafqkgmCS2KRWAMPX+jQSJdu7hYOhQrrkWvigRUz6KoGpJc0wl5ESdADzudrn6CCZFOvfkY87fYXC856gV6x7vP0n984dM65PBn65577tdHP/wpve3N78qfpv3DyuDgoKBTQA0WPc7fyz98y6t05+XfpxqvgS/Twiz+RciN/Crxv29fpcseHtQyvt2qWbSX4MBGIxYRCi/hp+UfPzaof797pa5bOqwhslkrMXTft76ua17/ai29fYHlHBM6W8DQ4JB+e9XV+vxnv6i3vPGt+ui5n9B9992vw55/qD73pc/onPe+Qy8+8kWazxcADa0apXfA52MkITEPZeVV6M+43Tniyj4B0lgmGnzg4Nr0fJ06azY6qlSvUMwvuwhjpCauvFw0UaSrQrmKmJEqxkZPPOnQEvFd8ISTXqUpU6boO9+8WCe+6g06/6Of5hN7qR5+6GHSjb4RNEDcYt9Fg8uX6td//x798M3H6ZEb/yC/lEKqMMAQ/y6+5olhfea2lfrCnSv13QdX6Rf8qvHmJUO6mW/jVz6+St95aFCf4+/Yf+Hv2t/wRTHMF8kwen9yh1W06Po/6DcnvEK3fvI8Da1c6QxRgH3Uw8TmiiDgAYEH73+Af+79SB8/75M64bjX6VsXfkdTp26q177+BJipkuDlRhLtYlgvFohHnwKtOT8ChRQB4hj4T0XffIJdDDFX/crBb5q5qvfQFYXjZs24pN3efCeIps5+qTTCa+iJnfv+j+mC//mGrr/2BjzzAS5/RUfYR+/NEMPlWbj7LvrYW3TXAl3+zpP123/4oBY/eI/8d7Jfsl/SMF++j/Kt9xZeql/wdx8c1Hf8shcO60b+CfTooPjEUqWn1HngpffdrZs/9kH9/rQTteyOBSTlsHL/YrVjNP09rxgwXebN87PPyfzx2uv1pS9+Ree+77zRenhZDzQ/9ZT2ZT8UqAtPIkUNYohlCCMGaL5g4MnLfthnoCDAEfCknB2Twkl8IGeo6Aw8RDwZ1s/gUZyuiFuwIhjOPPsOEMtDAGtBG74h0Ac6TpExZRgt3z5JZMXA3SImPA9SoejuH39bPzrlGP3m3Lfr0RuukSjvl1xREkS//PYTWpznk54o6YlrrtYfzj5DV73qGD3wv98i4uoJTElf+BlJJE49BnNZwkUOe97A6uaH5suHTjh5FYm2esysAxbu1NMRsz7DMjKgeZ3eBg0dhmEv+YHV9iMtPsEuZUohBRINh4rkGWrRjBAgn2XEgiC/TEwub8qsxDSk1CffAUlANpfXGHrn3R80Yw09QdcHGKRPD99xptH9V16qX7z1JP301Ffoli/+qxYuuFnumy+Xgu1Lt3rxglu04D//VVe99v/p92ecosd/+XO2O2y6vCjb9cltEHQfoMapx7iywPvChVbsymsNPYHUgzSSEBTVlXpM552mkCrCgGffAeeNDCARJyuvMfUUyE9wTfp4oBPshsa1OIexgR8KLAyebkIP0kUR69DndAiKUK9Dn42pCk+sxrXFXa8I9E4AMFXdAtLfcWiFe8ndd+jWL31WV/7NK/WDF+yrn7/mKP3q9BN01emv1RWvOlKX/sW+uurk43XXFz+jJXferuBPHh5a64E6dTRWohSB4T4AG1eFAo7uL1bhJsGYWEkULob1YoF49CkZ93vAwCdHogD23aeiACcyk3Xx4JeMd/oiEUgZn+CCXYczGba8h8xmQFJikVcWIcBsdqEVRaxHX5nNs4DmA1w+1Aj7hToEuHB5Fu6+q2lovomNO7p/zilVGK1f9sC9WnTj9Vp4w3Va/uD96CQTvZ8I+rPxqstwHp682jJNw1H9EWyQHl42BM1X9nNx2mRf+lOftAOq2DQ2OEDeiQ3S9/H5BFOcJiluiuUm3N9FE/1IlWk4RcxoFYjePNIGkuylGBi2wfQgoPCTBDqepCMaPZw19PAJ1wseitTRINH8iDH0nY4GVa1WAJ0yRZ4j9Vjtfovqqodom4iJNi1EYMj+xHBR9/Un5qvTVwL9HKUQPk/8gg4gHFgtv+DjMj1W4MC3TwCHAD5PhKULB1anLy3NBjb80f89OGpQuQts/BRjUpWnNwNw+VBIs9dS6UUVPc2G6imQdUCxqoxCagLEnAdoX+PMLKcdNz9RddmHiLMWPYROz5y4PIvLoVHFEYK8XN/IRiUEI2l0tPH5APJKHCFIBFIP5lzWq65W53yXdurP0buQ9fRxKffv+eFYh85kAKOIcKpUV5G1ORyG0fGkQ0vsAhhFCv7k5uRVhIyzMvqLpTiIn9DhCF/wAxcegIHPk0YRfXrVRbgavLbGgI/QCcANKhQFf3y45hU/uBMDw/pEKQLjqeo7Pno1erGI41G9EGV+LAw/1Y+e074TYQOdvMAAum/tAwAAEABJREFUfe5B3AgkvUPyGQiMIuXvor2HLkjcZI7RFj1gEaB29TEi/cIzQ1pDn+FSn/AlNlNd2hRF2DcqFy5YuPuu1DGFEYLBWb+UiNX0TjBpQvtoBObTkL4kgnrwItAbCfkiTKLp30AVOEzAfEAQfagR69HDSz1ovpLvTtTLvn166kIjgWGKwQHPD6Ze5jsJrdWTJ+2AKA8izAA8I3ksXjBOHoK9JkgNPBIYfqLOIpQAaWYeCQNE9uIMVhvAlCBYb2jQ6YhGL6p2ssaAR7he8GCoQklcq77Tlar100IEBgaUx8AF+/qbx52HaILrJBK0EIFhg/XwaeCxJQvxs1yDni5Ef/dRpeFSnkw40CJ2TfiJUxILVmC181JWuFUvVgaM3E7Qh08wMg/TxFJsm6QgdRqMEEMZ05CqDL0ckAzr1EPzF1PVQcenomSh6nI+LfqIeAO5CeucT5kk++vUQ+j07AeXZ1GnF2uEgEO19DGNCAwWeF+469ZT2POZz8ASgqK6Uo/pPDQaSRVhwKNwBpxvEvj+YlCuMfUu4AGtNwvfPJvZgEI9nIU5DIabBMGarAFr3TTCzTwMWcA01zaLSAfr1DeCBrq2nZ4qEYFLAwBD1S0g/RthgeercTHbiJKXha2HUKEo+ON9iFW4fSVGYyVKERjoBLhOhYI7Rn+xgrvjK3nWyYt46jnYIJOHH94VyT5MPj40WBjoYEB0X4BEkOn0hWwQN2KmPlGwSMBXrrLQL/gBoriVnUUIjPQoiqibs9Ra3Fo9A0jzKs3TaH669C4j+oafeheqlPpsGuZLgNC4Y+tTUfLZPRrBKD39vJ8I5qEfbtITGz7hjNEo8U/Su6Drge7HhkfKYoXoTz7cgbErYjQ+6e48N0jvAtRLnWvYp4/N1JNwuige4AXHAzVnFiGzCHAmPKWIOpxIWyRWHgLYHopNmYACmphWyDId0egdLTy4Oj183HrBa3UW2nW/iDH0na4p6ArwWl0isdSrT0/MVx5CDoo+keifoq8NPLYLgIVumMRdtmAGkbaffVymxwqS8OwTwCGAz7OrA4s085tAgrQIsD1nlDyeoJ8Q4PnpgLcjDfsFDz/gtEgKdRYRHobJfhlJpmaiedUQdDwS8jIyjAG31bVISFVmgis7UvukRT+p0ZNudYmqa716CE2ZnAu3YpVTHWOEgLNafwQj6SLcdeubOQVSSUJQVJdfqsPd/CTs83YgYOHL4IbgBunNS76NtowLYTOpKOi0WO7f8yc4Cp/gTBIFmZFnUQSHjZXRwpOarbgOSYx4KKrB00MiI10Ugb4RNEA8STwKd70i0JsArFVfqevXU8dl6qH29W/1RhO8r0TlnFnY/obq4Sn56G3YFwus4UKU/k2fQoqAPRlH+tlFgU5eIB68Aq1PX0iSII3BZQMfYvJ8bkS5ivI4SYRC/IeVB3olhn8pHGvE6j+cwPdlUTeUA3mX+kxhZNqB1COo6IiEq5EhMH2ljqgRgqGGC3zXMzoi1TmKRq1G4D5q9RD9lRuBPjdZFYTdqDptmT9H74LWg+6X/Wt1uhYFfxwPx4rwNLq/E/16GNAgQaNC2CcfjpBgOyRsOMDtBHks2MSTb8+0gsf+Mx+/7Gmo9z2HXaTAiWiSFEkOsTxEsHuLtimDTtDxSqL5EY3e0cKDq9MzDm694HV6hHYB6oyh73RNQVdoBAbPxbgGBX/afi3bh00YFZEAfFlIQ4OFDuNC6+tvHnenrwSPLVmIb12nlxT8Sb4qDZd00xe+/bqdgFDSxUgsaAIr9UG0BqqeHIafJAwQKOSnAzkO4QjmJ+4yG02YeHHv8cd/6/8Txl/7UExOTEOCK4slByRDNpdX7e6Z08Mwv9MTtD9KT8x5gHCfnvKOm5+YBMk+REkQVJfzadFPEAwi7blw2VqxmxTCyAs2lgHrz9K7jBuCedg0bMp2fV3faQJ1juQTMdGQPoMkwS/DNmPik6ZsaXQS5UmUxpAEwftULuIEXM5u27dFyv36scduXdRzkqoXRbgZIhcB0BLOLA8HKoQTqPG4ipDBM6JvujVAHEpeJZ9+REQztL0ytt4p7rYOArx6RfTpIeDRhzrq61+pdUoTbCVKERjoBCBsYD36jo/eCvtigVmG+kE8Dz+aafvQfUhnImygQ43vvsDq+kI2iBsxU58o1CTgK1dRbgc/gv2DIu3yRbpIrHzBPfUu6nvzglurQ4bTXEiwchOiWHXpXRRh3wiBC1dyM+zuclcc90GADofLfsRqeuIMkM/uMZae+TxPBHr64SY9seETzljb0P26/hA3SA8v9aD5qa9VKc++RX/6kc6xK5bKMDhAHlrylfO26aLgj+cKh4pEmjo2VFebwMv+cj8crqqzX4g6IFk/3BseecGPPvrbGyXd6RlA9lIMtUm1eLpLkZ8k5CLmR9TiEND5SdaJNEs+8wGPTOpMtGtaxBh6jiE1HeLBa3WJhFKvPj0xX3kIOSj9E4n+KfrawGO7AFjohkncZQtmEGn72cdlaqwgCc8+ARwC+Dy7OrBIM78JJEiLANtzRsnjCfoJAZ6fDuR2CEeMoVe5aeWT9/md8h8bIPnix+k3wMWkeDWUzSiqXMQJ5BD4+ZVDtxYJqcoqz75v541MDTBMk3bc/EQyvux7eInCqsv5tNwYgsFpHyou0xW7SUnVCCFjf5aegqkHcy4alqxqr2Rf57u0c/39STifRCbV+vTw85zguZTwvc+0rSeQ5Qk4Thp6ncPplEHgXZ4BJa/8Fm3rsceu/j65y2yjSkgRRb2dNuAiHjrCL6tkGN0oHOFLEYxhAuB4dUvGXUeswu3LNKN5FZW8nMd6CBWKgj9r6MUK7jq4DUUQQCfAdSqsR9/xhQyFfbFAPKo3eiwIfqof3ce+E2EDnbzAAOvL4fwqIen9tAxUIuHGQOdzye2gCzKuAyR9BOOyJUvu+X7SeXQvGFvRG/5bY71LQj1EhqkuxYoi7BuTgm8sfozcbMZO6pNvjxGJR6ymz9QG6AO9N2e9MXUSYRKNvgEGldeo/hB9KBH0X5ceXupB85V8V6NN6vr09INGAsMUgwPsU2DqMRyu6YKHnjxpdBLlwYKhupwgb6fTk06feGgd+qHhc8xr71Ev+PGHr/k5ifo/CqYIXZXNvanAo0lELQ4vz6AiCRvwEvyAh6LqPdS69J2urUMB6xudGyE3KPiTLw1Ky85DCAKuk4j9p+jpR3mPLbV6sYi7rPuF2L/7OMyNy1xkAgee/ZomgM/TiS4cWO28pIVb9WJlwMjtBIXCphGDLopo+tvPAON2unLBsmX3XZmS5jHqBTvWK4OnI7mbG5diLoLlQ6V2DmMkRDM/TaCbTW7zAOQ1nr1JO25dYhK0fj2CTt9tsohy8kocITiU8zWG9FT1FPR8AilU9arLL6WGm/5FSWt5jJeBTu+A+6uuMfW1oARPXvjm2eQAgdXOn4jrQ8t0yrz/NHS3hsvboIy61njBjz123d386HWUFMtcxdosimEUyzWB3JvRvIpiVtqbADiODF7JeKdXXaY1VgWeEQidABCqAnqsNfTwCfMsqgj8KfquH3oXsi8WmP15WUE8Dz+8K3J96DlJZyJsoIOBX+yhNvKysBzIdGQ6aam3VUSahHnyKsrt4EesU7+MF3kkn14+mNaN3MRHnNZ64uFrfsdhvs4+SBOKMxU9HMI3FD9GbvJ2zDehcZm94K6mN5GhE9pHIxilZ68+1Aj08HGTndjwCWeMRol/kt4FXQ90PwYeKYsVoj/5cIciPI28HfwMkDcW+Mp54XC5Xmg1fTiB0IhJmid+Po3m43B5PwGhogMS5Wv/UF2hE5Ysuff31Rn9HPMFm7LwsWsuoNVHItwMi6D3AHCW1aeL3XrDs1+h5BDmR4yh9yGkquQzH/AonLpEgqlXn56YLx8aYUz03SYxELjMBuvhZx3KyAY+VdhGsZdTBlbbr4gVpJ0B3Ye0A02ipOt4pjPK/A2f8jLBL0teGcAo3E7As84FvQ+HI9anLx9Ztvjer7nCWPdaX7DJCx+95uxhDb87exAAeWZbsF6jh2WYJu24+YmVKvseXqrbEMt5gDBCCLln0j5UXLZcOjbhynOkpIqz7AwJwVPSUzD7gxSuetWV/TGd79L4NORJxG0NbghukN685Ntoy7gQNjuVmvOTqxU8EH6yi8T2HGgMlYh477Il952tdax1vmB0ZdGj136Iqi+L0FJ6EfJFNwN3BO2dAODlEHkoxI1Q1LJNs29eRcFH6ATgw6tQFPxZQy9WcLtiohSB8VT1HR+9Gr1YxPGo3vTHyjSpfvSc9msaBTpTHMcjvJq+kCXR0swbpUcBg6sot4Mf4mWDQNI7hEVgWRQduXTxPR/ALdxrvdb3glP4xKPXfktD8eyQ7lC7mmnzJTBV49K7KILhCADJRgcW7r6LvL1Reoj5yUGYaAI3Yb4mGn0DNCLjMAHzAUFMnX0OBzc5iU0/wjIv9STMV/KVy36I+SGGI9StiNH4pN1YRvNtNFlUhTB6+lUdWRv4JJSr9XE6fcHh8nkExIoOSIzX9ZN0Jy/twKVL7/0u9novuOvlJOGJJ6753bjeit2Z43wCg03XBkpi7iHq5uDkGSaybSNTVvATngmGRGKpV5+emK88hKgWaRuShQgMG6yHL9cpkizEt9vpJQV/sp+aaQOER9iGKoqViXRJJGZZrNTXtHAp74ygtYjtBOcCDacox8GKYP/ERcJtKxYyGqTQp5ZttGI3fqC6xoENuTf4BbvYI4/c9OSix649azi0G834tSbDuHcOU8RshEGTue2zK1vc9fJXZlqeHoJB1rMpXJ59ehNHCPayfmNICEbS6No6qguX9gUHqwULcCmk1Ksuv5QaLjIySINFoo99kcj5QQpnnKy8xtSbl/1swALMw+Kysjk/e/BIM1Zxm7Y8WKSIy4Z6ZbdlS+49U4888qSewnpKL7it++Sj19648PHrDsE/lr3f7U1HeFiGIVifdTZcrjYiZmUbbEYAu2mggGPoxTLPp5soRWA8VX3HR69GLxZxPKo3/bEyTaofPaf9mkaBzhTH8Qivpi9kSbQ084hwIKIMCRTKVZTbwY9g/6BIpy6x3I1/3LLF9xzS/tehlD2Fx5/0gtv6Cx+79msLH5u4bW9Ah5Xh8klmvNk5ZgMKd9+VU7NHI0QDw7Olooi6uaqTEpMgBNy+Gt9fTDK/EIToT0TEevTw8pBB81OP3Jf9EHrqRw3gYeDzrP2dsA+ar+yX2Tq/VtPDa/slyz5M26lPvj3KUzfSLzwzdot6cT68w5ctmbvtssX3fjWjf+Ljz3rBtedvVz3xyPWXLnri+rcsfOz6HTRUtmfmM6X4J/BC8Er2tqCElnnTnI13lZshD9bDEatw+2JzIiGIqijJQgSGrCOyCNrDwaWNn8RtBTZ8JWLbwLfb6QkH8bYf5YSLGitEoRaxM1H8zHimCQeRTl8yQHkb2PTjCd/P4FFg45bCbwl1O6U8vzwAAAAqSURBVLor2c+FRcP/TPTMoZ62X7b4nmcse/Lus5Yvvvcn0m9XIfqzrv8PAAD//z9012wAAAAGSURBVAMAcusQiHtCJXsAAAAASUVORK5CYII=" width="46" height="46" alt="" /><h1>WAX <span>Multi-Wallet</span> Tracker</h1></div>
     <div class="badge">No login · Public data · Saved in this browser</div>
@@ -1047,7 +1172,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
   <button type="button" class="tab" data-tab="activity">Activity</button>
   <button type="button" class="tab" data-tab="children">Children</button>
   <button type="button" class="tab" data-tab="snapshots">Changes</button>
-  <button type="button" class="tab" data-tab="settings">Settings</button>
+  <button type="button" class="tab" data-tab="dive">Deep dive</button>
 </div>
 
 <div class="tab-panel active" id="panel-main">
@@ -1280,6 +1405,139 @@ header .brand h1{flex:1 1 auto;min-width:0}
   <div class="child-list" id="keysList"><div class="empty" style="text-align:center;padding:28px 0">Load wallets first.</div></div>
 </div>
 
+<div class="tab-panel" id="panel-dive">
+<div class="dd-subtabs"><button type="button" class="dd-stab active" data-dd-tab="explorer">Map</button><button type="button" class="dd-stab" data-dd-tab="endpoints">Nodes</button><button type="button" class="dd-stab" data-dd-tab="storage">Cache</button><button type="button" class="dd-stab" data-dd-tab="help">How it works</button><span id="dd-pill" title="Active WAX history endpoint">no endpoint yet</span></div>
+<div id="dd-v-explorer">
+  <div class="dd-eyebrow">FORENSIC DATA ANALYSIS · WAX BLOCKCHAIN</div>
+  <div class="dd-h1">Follow WAX tokens between wallets</div>
+  <p class="dd-sub">Live lookups against public WAX history (Hyperion) APIs, straight from your browser. Enter one or more accounts, then grow the network by double-clicking nodes.</p>
+
+  <form class="dd-card" id="dd-form" autocomplete="off">
+    <div class="dd-form">
+      <label class="dd-f dd-wide">Account(s), comma or space separated
+        <input type="text" id="dd-accts" placeholder="e.g. alpha.wam, bridge.wam" spellcheck="false">
+      </label>
+      <label class="dd-f">Direction
+        <select id="dd-dir"><option value="both">Both</option><option value="in">Incoming only</option><option value="out">Outgoing only</option></select>
+      </label>
+      <label class="dd-f">From date <input type="date" id="dd-from"></label>
+      <label class="dd-f">To date <input type="date" id="dd-to"></label>
+      <label class="dd-f">Min WAX per transfer <input type="number" id="dd-qmin" min="0" step="any" placeholder="0"></label>
+      <label class="dd-f">Max WAX per transfer <input type="number" id="dd-qmax" min="0" step="any" placeholder="no limit"></label>
+      <label class="dd-f">Max transfers fetched / direction
+        <select id="dd-cap"><option>200</option><option selected>500</option><option>1000</option><option>2500</option><option>5000</option></select>
+      </label>
+      <label class="dd-f">Hyperion endpoint
+        <select id="dd-endpoint"></select>
+      </label>
+      <label class="dd-f dd-wide"><span>Exclude accounts (wildcards ok, e.g. <code>*.gm, atomic*</code>)</span>
+        <input type="text" id="dd-excl" placeholder="optional" spellcheck="false">
+      </label>
+      <label class="dd-chk"><input type="checkbox" id="dd-sys" checked> Exclude system accounts (eosio*)</label>
+      <div class="dd-row dd-wide">
+        <button class="dd-btn dd-primary" type="submit" id="dd-go">Visualize</button>
+        <button class="dd-btn" type="button" id="dd-cancel" hidden>Cancel</button>
+        <span class="dd-muted">Quick range:</span>
+        <span class="dd-chip" data-dd-days="1">24h</span><span class="dd-chip" data-dd-days="7">7d</span><span class="dd-chip" data-dd-days="30">30d</span><span class="dd-chip" data-dd-days="90">90d</span><span class="dd-chip" data-dd-days="0">All time</span>
+      </div>
+    </div>
+    <div class="dd-chips" id="dd-recents"></div>
+  </form>
+
+  <div id="dd-status"></div>
+
+  <div class="dd-card">
+    <div class="dd-row">
+      <label class="dd-chk"><input type="checkbox" id="dd-agg" checked> Aggregated view</label>
+      <label class="dd-chk">Top counterparties per account <input type="number" id="dd-topn" value="25" min="1" max="200" style="width:70px"></label>
+      <label class="dd-chk">Accumulated min <input type="number" id="dd-accmin" min="0" step="any" placeholder="0" style="width:100px"></label>
+      <label class="dd-chk">max <input type="number" id="dd-accmax" min="0" step="any" placeholder="∞" style="width:100px"></label>
+      <label class="dd-chk">Spread <input type="range" id="dd-spread" min="0.4" max="3" step="0.1" value="1"></label>
+      <label class="dd-chk"><input type="checkbox" id="dd-freeze"> Freeze layout</label>
+      <button class="dd-btn dd-sm" id="dd-fit" type="button">Fit</button>
+      <button class="dd-btn dd-sm" id="dd-csv" type="button">Export CSV</button>
+    </div>
+  </div>
+
+  <div class="dd-stage">
+    <canvas id="dd-cv"></canvas>
+    <div class="dd-empty" id="dd-empty">Enter an account above and press Visualize.<br>Drag nodes · scroll to zoom · double-click a node to expand it.</div>
+    <div class="dd-legend"><span><i style="background:#4fd1a1"></i>incoming to a looked-up account</span><span><i style="background:#f2655f"></i>outgoing</span><span><i style="background:#6a70c0"></i>other</span><span>thicker = more WAX</span></div>
+  </div>
+
+  <div id="dd-details" class="dd-card" style="margin-top:14px"><span class="dd-muted">Click a node or an arrow to see its transfers.</span></div>
+
+  <div class="dd-grid">
+    <div class="dd-card"><div class="dd-h2">Top counterparties</div><div class="dd-scroll" id="dd-ins-top"><span class="dd-muted">Nothing loaded yet.</span></div></div>
+    <div class="dd-card"><div class="dd-h2">Shared &amp; direct links</div><div class="dd-scroll" id="dd-ins-shared"><span class="dd-muted">Look up two or more accounts to see shared counterparties and direct transfers between them.</span></div></div>
+  </div>
+</div>
+
+<!-- ================= STORAGE ================= -->
+<div id="dd-v-storage" hidden>
+  <div class="dd-h1">Deep dive cache</div>
+  <p class="dd-sub">Everything this app remembers lives in your browser's localStorage. Nothing is uploaded anywhere.</p>
+  <div class="dd-stats" id="dd-sess"></div>
+  <div class="dd-panel" id="dd-panel">
+    <header data-dd-fold="1"><span>Deep dive storage</span><span class="dd-tri">▼</span></header>
+    <div class="dd-body">
+      <div id="dd-summary" class="dd-muted"></div>
+      <div class="dd-bar" id="dd-bar"></div>
+      <div id="dd-rows"></div>
+      <div class="dd-actions">
+        <button class="dd-btn" id="dd-recalc">Recalculate</button>
+        <button class="dd-btn" id="dd-trim">Trim caches</button>
+        <button class="dd-btn dd-danger" id="dd-erase">Erase lookup history</button>
+      </div>
+      <div id="dd-toast" class="dd-muted" style="min-height:22px"></div>
+      <p class="dd-muted" style="margin:0">Everything is stored in this browser, which allows roughly 5 MB. Trimming caches is safe; they refill on the next lookup. Erasing history cannot be undone.</p>
+    </div>
+  </div>
+  <div class="dd-card">
+    <div class="dd-row" style="justify-content:space-between"><div class="dd-h2" style="margin:0">Cached lookups</div>
+      <label class="dd-chk">Cache lifetime
+        <select id="dd-ttl" style="width:auto"><option value="0">Off</option><option value="300000">5 min</option><option value="900000">15 min</option><option value="3600000">1 hour</option><option value="86400000">24 hours</option></select>
+      </label></div>
+    <div class="dd-scroll" id="dd-cachelist" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- ================= ENDPOINTS ================= -->
+<div id="dd-v-endpoints" hidden>
+  <div class="dd-h1">Deep dive nodes</div>
+  <p class="dd-sub">Each kind of request has its own node pool. Nodes are tried fastest first, using live measurements once available and the waxitems.com telemetry figures until then. A failing node is skipped for a cooldown that grows with repeated failures. Fallback nodes are off by default and only used as a last resort.</p>
+  <div class="dd-card dd-row">
+    <button class="dd-btn dd-primary" id="dd-chkall">Check all endpoints</button>
+    <button class="dd-btn" id="dd-resethealth">Reset health data</button>
+    <label class="dd-chk"><input type="checkbox" id="dd-lastresort" checked> Use fallback nodes as a last resort when every active node fails</label>
+  </div>
+  <div id="dd-eppools"></div>
+</div>
+
+<!-- ================= HELP ================= -->
+<div id="dd-v-help" hidden>
+  <div class="dd-h1">Deep dive help</div>
+  <p class="dd-sub">Simple interactions, powerful insight into WAX token flows.</p>
+  <div class="dd-grid">
+    <div class="dd-card"><div class="dd-h3" style="margin-top:0"><span class="dd-num">1</span>Lookup accounts</div><p class="dd-muted">Enter one or more WAX accounts. Incoming and outgoing WAX transfers are fetched from a public Hyperion history API.</p></div>
+    <div class="dd-card"><div class="dd-h3" style="margin-top:0"><span class="dd-num">2</span>Double-click to expand</div><p class="dd-muted">Grow the network outward from any node to discover connected parties.</p></div>
+    <div class="dd-card"><div class="dd-h3" style="margin-top:0"><span class="dd-num">3</span>Click for details</div><p class="dd-muted">Click a node for its balance and all transfers, or an arrow for individual amounts, memos and transaction links.</p></div>
+    <div class="dd-card"><div class="dd-h3" style="margin-top:0"><span class="dd-num">4</span>Toggle views</div><p class="dd-muted">Switch between every transfer and aggregated totals; filter by direction, date, size and accumulated value.</p></div>
+  </div>
+  <div class="dd-h3">Example questions you can answer</div>
+  <div class="dd-card"><ul class="dd-muted" style="margin:0;padding-left:20px;line-height:1.8">
+    <li>Which accounts sent account X more than 1,000 WAX in the last 24 hours? (Direction: incoming, range 24h, min 1000)</li>
+    <li>Over the last 3 months, which counterparties accumulated 10,000+ WAX? (range 90d, accumulated min 10000)</li>
+    <li>Do accounts A and B share token transfers? (enter both; see "Shared &amp; direct links")</li>
+  </ul></div>
+  <div class="dd-h3">Notes</div>
+  <div class="dd-card dd-muted">
+    <p style="margin-top:0">Data comes from public Hyperion endpoints (<code>/v2/history/get_transfers</code>). Requests go from your browser directly to those servers. Nodes are tried fastest first; if one is down or rate-limited, the router skips it for a while and tries the next (see the Nodes page).</p>
+    <p>Only the WAX token (<code>eosio.token</code>) is covered. Large, busy accounts hit the "max transfers" cap, so results are the most recent transfers in range, not necessarily everything. Narrow the date range or raise the cap for completeness.</p>
+    <p style="margin-bottom:0">If lookups fail when opening this file directly, try another endpoint, or serve the file over http (for example <code>python3 -m http.server</code>). Independent project; not affiliated with EOS Nation. For other explorers see <a href="https://waxblock.io" target="_blank" rel="noopener">waxblock.io</a>.</p>
+  </div>
+</div>
+</div>
 <div class="tab-panel" id="panel-settings">
   <div class="empty settings-intro">Tap a section to open it. Only one stays open at a time, and it takes the full width.</div>
 
@@ -1339,7 +1597,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
       <label class="toggle-row"><input type="checkbox" id="focusModeChk" /> Focus mode (one expanded card)</label>
       <label class="toggle-row"><input type="checkbox" id="keepPinnedOpenChk" /> Keep pinned expanded when collapsing all</label>
       <label class="toggle-row">Custom accent colour
-        <input type="color" id="accentColor" value="#8f7cff" style="width:42px;height:28px;border:none;background:transparent;padding:0;cursor:pointer" />
+        <input type="color" id="accentColor" value="#8f7cff" aria-label="Custom accent colour" />
       </label>
   </div></details>
 
@@ -1475,7 +1733,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
     <button type="button" data-tab="activity"><span class="ico">⇅</span>Activity</button>
     <button type="button" data-tab="keys"><span class="ico">⚿</span>Keys</button>
     <button type="button" data-tab="snapshots"><span class="ico">±</span>Changes</button>
-    <button type="button" data-tab="settings"><span class="ico">⚙</span>Settings</button>
+    <button type="button" data-tab="dive"><span class="ico">🔎</span>Deep dive</button>
   </div>
 </nav>
 
@@ -1596,14 +1854,7 @@ header .brand h1{flex:1 1 auto;min-width:0}
 <li><b>Look up</b> (top of Wallets) opens any WAX account without saving it: balances, value, CPU/NET/RAM, voting, recent activity, tokens and NFTs in one view. Nothing is stored unless you tap <b>Save to my wallets</b>.</li>
 <li>Reach it from <b>Look up</b> on Wallets, the <b>More</b> sheet, or Ctrl+K (type any name and choose "Look up …").</li>
 <li>A wallet using more than 100% of CPU, NET or RAM gets an <b>Over limit</b> badge and a red chip in Needs attention. Turn on "Alert when a resource goes over its limit" in Settings, Alerts to be notified.</li>
-<li><b>Full transaction:</b> tap any transfer row (on a wallet card, in Activity, or in an account's recent activity) to open the full transaction. <b>Save picture</b> makes a PNG you can save or share. If you add your own explorer link in Settings, <b>Copy link</b> and <b>Open in explorer</b> appear too.</li>
-<li><b>CPU on each card:</b> every wallet card shows its CPU percent (green, amber or red) before you open it. NET and RAM appear there too, but only when they reach 70% or more. Open the card to see all three.</li>
-<li><b>Outside links:</b> any link that leaves the app asks &ldquo;are you sure?&rdquo; first and shows the website address. Tick &ldquo;Don&rsquo;t ask again for this site&rdquo; to trust it; Settings lists trusted sites so you can turn the prompt back on.</li>
-<li><b>Copy buttons:</b> the small ⧉ next to a wallet name, a transaction ID, an authorizing account or an action value copies it in one tap.</li>
-<li><b>Share read-only snapshot</b> (Settings &rarr; Backup, or the command palette) makes one web page with every wallet&rsquo;s balances, resources and tokens, plus labels, folders, tags and notes. Tick <b>Leave labels, folders, tags and notes out</b> first to share without them. It holds public data only, no keys, and nothing in it updates.</li>
-<li><b>Summary card:</b> sits above Needs attention and shows your total now, the change, the biggest gain and drop (tap a name to jump to its card), how many wallets need attention, your <b>best and weakest folder</b> for the period (when you have two or more folders; tap one to see the Changes tab grouped by folder), and a small trend line of your total WAX. Tap the trend line to open the <b>Changes</b> tab for the same period. Switch the card between <b>24h</b>, <b>7 days</b> and <b>30 days</b>. Change figures and the trend line appear once there is that much saved history. Turn the card off in Settings.</li>
-<li><b>Changes tab:</b> every wallet row has a small trend line for the chosen period. Use <b>Show</b> (all, gains, losses, changed or unchanged), <b>Group</b> (none, by folder or by gain / loss, each group with its own subtotal and percent change), the folder filter and <b>Sort</b> to slice it. Tap a row for the full chart.</li>
-<li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
+<li><b>Deep dive</b> tab: follow WAX between wallets on a live map. Look up accounts, double-tap a node to grow the network, filter by date or size, see shared counterparties, and export CSV. Its Endpoints, Storage and Help pages are inside it. Settings now lives in the ⚙ button at the top right.</li><li><b>Staking</b> section in an expanded card: who staked WAX to this account and who it staked to. Tap “Show who” to load. Names of people who staked to you come from recent history, so very old stakes may only appear in the total.</li><li><b>Collapsible sections</b>: tap any section title inside a card (Balances, Resources, Staking, Transfers, NFTs, Tokens) to fold it. Your choice is remembered and included in backups.</li><li>Transaction notes: tap a transfer, then add a private note.</li><li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
 <li>Each wallet card has an <b>Account</b> link that opens the same page, and names in its recent activity are tappable to look those accounts up too.</li>
 </ul></details>
 
@@ -2019,14 +2270,14 @@ function ensureNodeLists(){
 const STORAGE_KEY='wax-tracker-v8';
 const STALE_MS=10*60*1000;
 
-let state={wallets:[],labels:{},notes:{},pins:{},collapsed:{},snapshots:[],autoRefresh:0,defaultCollapsed:true,showTransfers:true,hideDust:false,showShare:true,hideZeroLiq:false,compact:false,alertCritical:false,alertHigh:false,watchTokens:[],watchNfts:[],alertSent:{},autoSnap:false,accent:"#8f7cff",quickFilter:"all",stickyTotals:false,focusMode:false,keepPinnedOpen:false,reviewed:{},sessionBase:null,tokenUsd:true,activityWatch:true,seenActivity:{},rpcNodes:null,hyperionNodes:null,lightNodes:null,activityFolder:'all',tokenFolder:'all',nftFolder:'all',nftSort:'most',chgPeriod:'24h',chgFolder:'all',chgSort:'gain',keysSort:'wallet',sortMode:'pinned',sortRev:false,tokenSort:'amount',activitySort:'newest',childSort:'newest',tags:{},folders:[],folderFilter:"all",theme:"dark",defaultInterval:0,intervals:{}};
+let state={wallets:[],labels:{},notes:{},txNotes:{},pins:{},collapsed:{},snapshots:[],autoRefresh:0,defaultCollapsed:true,showTransfers:true,hideDust:false,showShare:true,hideZeroLiq:false,compact:false,alertCritical:false,alertHigh:false,watchTokens:[],watchNfts:[],alertSent:{},autoSnap:false,accent:"#8f7cff",quickFilter:"all",stickyTotals:false,focusMode:false,keepPinnedOpen:false,reviewed:{},sessionBase:null,tokenUsd:true,activityWatch:true,seenActivity:{},rpcNodes:null,hyperionNodes:null,lightNodes:null,activityFolder:'all',tokenFolder:'all',nftFolder:'all',nftSort:'most',chgPeriod:'24h',chgFolder:'all',chgSort:'gain',keysSort:'wallet',sortMode:'pinned',sortRev:false,tokenSort:'amount',activitySort:'newest',childSort:'newest',tags:{},folders:[],folderFilter:"all",theme:"dark",defaultInterval:0,intervals:{}};
 const _defState=JSON.parse(JSON.stringify(state));
 try{
   const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
   if(Array.isArray(raw)) state.wallets=raw;
   else if(raw&&typeof raw==='object') Object.assign(state,{
     wallets:Array.isArray(raw.wallets)?raw.wallets:[],
-    labels:raw.labels||{},notes:raw.notes||{},pins:raw.pins||{},collapsed:raw.collapsed||{},
+    labels:raw.labels||{},notes:raw.notes||{},txNotes:(raw.txNotes&&typeof raw.txNotes==='object'&&!Array.isArray(raw.txNotes))?raw.txNotes:{},pins:raw.pins||{},collapsed:raw.collapsed||{},
     snapshots:Array.isArray(raw.snapshots)?raw.snapshots:[],
     autoRefresh:Number(raw.autoRefresh)||0,
     defaultCollapsed:raw.defaultCollapsed!==false,showTransfers:raw.showTransfers!==false,
@@ -2126,6 +2377,7 @@ function cmdItems(q){
     {id:'tab-children', label:'Go to Children', run:()=>activateTab('children')},
     {id:'tab-snapshots', label:'Go to Snapshots', run:()=>activateTab('snapshots')},
     {id:'tab-settings', label:'Go to Settings', run:()=>activateTab('settings')},
+    {id:'tab-dive', label:'Go to Deep dive (follow WAX between wallets)', run:()=>activateTab('dive')},
     {id:'tab-nfts', label:'Go to NFTs', run:()=>activateTab('nfts')},
     {id:'tab-activity', label:'Go to Activity', run:()=>activateTab('activity')},
     {id:'tab-keys', label:'Go to Keys & Permissions', run:()=>activateTab('keys')},
@@ -2242,7 +2494,7 @@ function moveWallet(name, dir){
 }
 function saveState(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,collapsed:state.collapsed,
+    wallets:state.wallets,labels:state.labels,notes:state.notes,txNotes:state.txNotes,pins:state.pins,collapsed:state.collapsed,
     snapshots:state.snapshots.slice(-40),autoRefresh:state.autoRefresh,defaultCollapsed:state.defaultCollapsed,
     showTransfers:state.showTransfers,hideDust:state.hideDust,showShare:state.showShare,hideZeroLiq:state.hideZeroLiq,compact:state.compact,
     alertCritical:state.alertCritical,alertHigh:state.alertHigh,watchTokens:state.watchTokens,watchNfts:state.watchNfts,alertSent:state.alertSent,autoSnap:state.autoSnap,accent:state.accent,quickFilter:state.quickFilter,stickyTotals:state.stickyTotals,focusMode:state.focusMode,keepPinnedOpen:state.keepPinnedOpen,reviewed:state.reviewed,tokenUsd:state.tokenUsd,activityWatch:state.activityWatch,seenActivity:state.seenActivity,tags:state.tags,folders:state.folders,folderFilter:state.folderFilter,theme:state.theme,defaultInterval:state.defaultInterval,intervals:state.intervals,
@@ -2711,7 +2963,7 @@ function renderWallet(name){
   const memoQ=(tokenFilters[name+'_memo']||'').toLowerCase();
   if(state.showTransfers){
     let transfers=Array.isArray(d.transfers)?d.transfers:[];
-    if(memoQ) transfers=transfers.filter(tx=>String(tx.memo||'').toLowerCase().includes(memoQ)||String(tx.quantity||'').toLowerCase().includes(memoQ)||String(tx.contract||'').includes(memoQ)||String(tx.from||'').includes(memoQ)||String(tx.to||'').includes(memoQ));
+    if(memoQ) transfers=transfers.filter(tx=>txNote(tx.trx).toLowerCase().includes(memoQ)||String(tx.memo||'').toLowerCase().includes(memoQ)||String(tx.quantity||'').toLowerCase().includes(memoQ)||String(tx.contract||'').includes(memoQ)||String(tx.from||'').includes(memoQ)||String(tx.to||'').includes(memoQ));
     txHtml=transfers.map(tx=>{
       const inbound=tx.to===name; const dir=inbound?'IN':'OUT'; const cls=inbound?'dir-in':'dir-out';
       const other=inbound?tx.from:tx.to; const when=tx.ts?new Date(tx.ts).toLocaleString():'';
@@ -2755,28 +3007,80 @@ function renderWallet(name){
         '</div>'+
       '</div></div>'+
     '<div class="wallet-body"><div>'+
-      '<div class="section-title">Balances</div><div class="stat-grid">'+
+      '<div class="csec'+secCls('balances')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="balances" aria-expanded="'+secOpen('balances')+'"><span>Balances</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b"><div class="stat-grid">'+
         '<div class="stat"><div class="k">Liquid</div><div class="v accent">'+formatNum(s.liquid,4)+'</div></div>'+
         '<div class="stat"><div class="k">CPU Staked</div><div class="v">'+formatNum(s.cpuStaked,4)+'</div></div>'+
         '<div class="stat"><div class="k">NET Staked</div><div class="v">'+formatNum(s.netStaked,4)+'</div></div>'+
-        '<div class="stat"><div class="k">Refunding</div><div class="v">'+formatNum(s.refund,4)+'</div></div></div>'+
-      '<div class="section-title">Resources</div><div class="resources">'+
+        '<div class="stat"><div class="k">Refunding</div><div class="v">'+formatNum(s.refund,4)+'</div></div></div></div></div>'+
+      '<div class="csec'+secCls('resources')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="resources" aria-expanded="'+secOpen('resources')+'"><span>Resources</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b"><div class="resources">'+
         resBarHtml('CPU',cpuPct,acc.cpu_limit&&acc.cpu_limit.used,acc.cpu_limit&&acc.cpu_limit.max,'us')+
         resBarHtml('NET',netPct,acc.net_limit&&acc.net_limit.used,acc.net_limit&&acc.net_limit.max,'b')+
-        resBarHtml('RAM',ramPct,acc.ram_usage,acc.ram_quota,'b',' · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB')+'</div>'+
-      refundHtml+
-      (state.showTransfers?('<div class="section-title" style="margin-top:10px">Recent transfers</div><input class="mini-input" data-memo-filter="'+name+'" placeholder="Filter memo / account…" value="'+(tokenFilters[name+'_memo']||'').replace(/"/g,'&quot;')+'" /><div class="list-scroll">'+txHtml+'</div>'):'')+
+        resBarHtml('RAM',ramPct,acc.ram_usage,acc.ram_quota,'b',' · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB')+'</div></div></div>'+
+      refundHtml+stakeSecHtml(name,acc)+
+      (state.showTransfers?('<div class="csec'+secCls('transfers')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="transfers" aria-expanded="'+secOpen('transfers')+'"><span>Recent transfers</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b"><input class="mini-input" data-memo-filter="'+name+'" placeholder="Filter memo / account…" value="'+(tokenFilters[name+'_memo']||'').replace(/"/g,'&quot;')+'" /><div class="list-scroll">'+txHtml+'</div></div></div>'):'')+
       '<div class="link-row"><a href="https://www.yscdex.com/#/account" target="_blank" rel="noopener" title="Opens the YSCDEX account page. It does not take a wallet name, so connect your wallet there.">YSCDEX</a><a href="https://wax.atomichub.io/profile/'+name+'" target="_blank" rel="noopener">AtomicHub</a><a href="#" data-open-acct="'+name+'" title="Open the account page">Account</a><a href="#" data-open-activity="'+name+'" title="Show this wallet in the Activity tab">Activity</a></div>'+
     '</div><div>'+
-      '<div class="section-title"><span>NFTs · '+nftTotal.toLocaleString()+'</span></div>'+
+      '<div class="csec'+secCls('nfts')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="nfts" aria-expanded="'+secOpen('nfts')+'"><span>NFTs · '+nftTotal.toLocaleString()+'</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b">'+
       '<input class="mini-input" data-nft-filter="'+name+'" placeholder="Filter collections…" value="'+(nftFilters[name]||'').replace(/"/g,'&quot;')+'" />'+
-      '<div class="list-scroll">'+nftsHtml+'</div>'+
-      '<div class="section-title" style="margin-top:10px"><span>Tokens</span></div>'+
+      '<div class="list-scroll">'+nftsHtml+'</div></div></div>'+
+      '<div class="csec'+secCls('tokens')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="tokens" aria-expanded="'+secOpen('tokens')+'"><span>Tokens</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b">'+
       '<input class="mini-input" data-token-filter="'+name+'" placeholder="Filter tokens…" value="'+(tokenFilters[name]||'').replace(/"/g,'&quot;')+'" />'+
-      '<div class="list-scroll">'+tokensHtml+'</div>'+
+      '<div class="list-scroll">'+tokensHtml+'</div></div></div>'+
     '</div></div></div>';
 }
 
+function secOpen(k){ const d=ui.cardSecs&&ui.cardSecs[k]; return k==='staking'?(d===false?'true':'false'):(d===true?'false':'true'); }
+function secCls(k){ return secOpen(k)==='true'?'':' closed'; }
+const stakeCache={}, stakeBusy=new Set();
+const wxNum=q=>{ const n=parseFloat(String(q||'0')); return Number.isFinite(n)?n:0; };
+function stakeSecHtml(name,acc){
+  const tot=acc&&acc.total_resources||{}, me=acc&&acc.self_delegated_bandwidth||{};
+  const inCpu=Math.max(0,wxNum(tot.cpu_weight)-wxNum(me.cpu_weight)), inNet=Math.max(0,wxNum(tot.net_weight)-wxNum(me.net_weight));
+  const c=stakeCache[name], busy=stakeBusy.has(name);
+  const head='<div class="csec'+secCls('staking')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="staking" aria-expanded="'+secOpen('staking')+'"><span>Staking</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b" data-stake-body="'+esc(name)+'">';
+  let b='<div class="stake-sum"><div><span>Staked to you by others</span><b>'+formatNum(inCpu+inNet,4)+' WAX</b><small>CPU '+formatNum(inCpu,4)+' · NET '+formatNum(inNet,4)+'</small></div>';
+  if(c&&c.out){ const oc=c.out.reduce((a,r)=>a+r.cpu,0), on=c.out.reduce((a,r)=>a+r.net,0); b+='<div><span>You staked to others</span><b>'+formatNum(oc+on,4)+' WAX</b><small>CPU '+formatNum(oc,4)+' · NET '+formatNum(on,4)+'</small></div>'; }
+  b+='</div>';
+  if(busy) b+='<div class="meta">Loading…</div>';
+  else if(!c) b+='<button type="button" class="secondary icon" data-stake-load="'+esc(name)+'">Show who</button><div class="meta" style="margin-top:4px">Looks up the accounts involved. Only loads when you ask.</div>';
+  else{
+    const rowsOut=c.out.length?c.out.map(r=>'<div class="stake-row"><button type="button" class="linkbtn" data-acct-go="'+esc(r.to)+'">'+esc(r.to)+'</button><span>CPU '+formatNum(r.cpu,4)+' · NET '+formatNum(r.net,4)+'</span></div>').join(''):'<div class="meta">Nothing staked to other accounts.</div>';
+    const rowsIn=c.inc.length?c.inc.map(r=>'<div class="stake-row"><button type="button" class="linkbtn" data-acct-go="'+esc(r.from)+'">'+esc(r.from)+'</button><span>CPU '+formatNum(r.cpu,4)+' · NET '+formatNum(r.net,4)+'</span></div>').join(''):'<div class="meta">'+((inCpu+inNet)>0?'Could not find who from the recent history.':'No one has staked to this account.')+'</div>';
+    const listed=c.inc.reduce((a,r)=>a+r.cpu+r.net,0), miss=(inCpu+inNet)-listed;
+    b+='<div class="ws-h">Staked to you by</div>'+rowsIn+((inCpu+inNet)>0?'<div class="meta" style="margin-top:4px">Named: '+formatNum(listed,4)+' of '+formatNum(inCpu+inNet,4)+' WAX'+(miss>0.0001?'. The rest was staked earlier than the history searched ('+c.scanned+' staking actions).':'.')+'</div>':'')+
+       '<div class="ws-h" style="margin-top:10px">You staked to</div>'+rowsOut+'<div class="meta" style="margin-top:6px"><button type="button" class="linkbtn" data-stake-load="'+esc(name)+'">Refresh</button> · '+esc(new Date(c.t).toLocaleTimeString())+'</div>';
+  }
+  return head+b+'</div></div>';
+}
+async function stakeLoad(name){
+  if(stakeBusy.has(name)) return; stakeBusy.add(name); rerenderStake(name);
+  try{
+    const out=await withFallback(getRpcList(),async base=>{ const r=await fetchJSON(base+'/v1/chain/get_table_rows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({json:true,code:'eosio',scope:name,table:'delband',limit:500})},15000); return (r.rows||[]).filter(x=>x.to&&x.to!==name).map(x=>({to:x.to,cpu:wxNum(x.cpu_weight),net:wxNum(x.net_weight)})).filter(x=>x.cpu+x.net>0).sort((a,b)=>(b.cpu+b.net)-(a.cpu+a.net)); });
+    const map=new Map(); let scanned=0;
+    try{ await withFallback(getHyperionList(),async base=>{ map.clear(); scanned=0;
+      for(let page=0;page<4;page++){
+        const data=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter=eosio:delegatebw,eosio:undelegatebw&limit=100&sort=desc&skip='+(page*100),null,20000);
+        const acts=Array.isArray(data.actions)?data.actions:[]; scanned+=acts.length;
+        for(const a of acts){ const d=(a.act&&a.act.data)||{}, nm=a.act&&a.act.name; if(d.receiver!==name||!d.from||d.from===name) continue;
+          const sg=nm==='delegatebw'?1:-1, cpu=wxNum(nm==='delegatebw'?d.stake_cpu_quantity:d.unstake_cpu_quantity)*sg, net=wxNum(nm==='delegatebw'?d.stake_net_quantity:d.unstake_net_quantity)*sg;
+          const m=map.get(d.from)||{from:d.from,cpu:0,net:0}; m.cpu+=cpu; m.net+=net; map.set(d.from,m); }
+        if(acts.length<100) break;
+      } return true; }); }catch(e){ /* history unavailable: still show who you staked to */ }
+    const inc=Array.from(map.values()).map(r=>({from:r.from,cpu:Math.max(0,r.cpu),net:Math.max(0,r.net)})).filter(r=>r.cpu+r.net>0.00005).sort((a,b)=>(b.cpu+b.net)-(a.cpu+a.net));
+    stakeCache[name]={t:Date.now(),out,inc,scanned};
+  }catch(e){ toast('Could not load staking for '+name+'. Try again in a moment.'); }
+  finally{ stakeBusy.delete(name); rerenderStake(name); }
+}
+function rerenderStake(name){ const el=document.querySelector('[data-stake-body="'+name+'"]'); const d=dataCache[name]; if(!el||!d||!d.account) return; const tmp=document.createElement('div'); tmp.innerHTML=stakeSecHtml(name,d.account); const nb=tmp.querySelector('[data-stake-body]'); if(nb) el.innerHTML=nb.innerHTML; }
+document.addEventListener('click',e=>{
+  const h=e.target.closest&&e.target.closest('[data-csec]');
+  if(h){ e.stopPropagation(); const k=h.getAttribute('data-csec'); if(!ui.cardSecs) ui.cardSecs={}; const nowOpen=secOpen(k)!=='true'; ui.cardSecs[k]=k==='staking'?!nowOpen:!nowOpen; saveUi();
+    document.querySelectorAll('[data-csec="'+k+'"]').forEach(x=>{ x.setAttribute('aria-expanded',String(nowOpen)); const w=x.closest('.csec'); if(w) w.classList.toggle('closed',!nowOpen); });
+    if(k==='staking'&&nowOpen){ document.querySelectorAll('[data-stake-body]').forEach(el=>{ const n=el.getAttribute('data-stake-body'); if(!stakeCache[n]&&h.closest('.wallet-card')===el.closest('.wallet-card')) stakeLoad(n); }); }
+    return; }
+  const l=e.target.closest&&e.target.closest('[data-stake-load]'); if(l){ e.stopPropagation(); stakeLoad(l.getAttribute('data-stake-load')); }
+},true);
+document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('[data-csec]')){ e.preventDefault(); e.target.click(); } });
 function bindCardButtons(){
   document.querySelectorAll('[data-remove]').forEach(btn=>btn.onclick=e=>{ e.stopPropagation(); removeWallet(btn.getAttribute('data-remove')); });
   document.querySelectorAll('[data-refresh]').forEach(btn=>btn.onclick=e=>{ e.stopPropagation(); refreshOne(btn.getAttribute('data-refresh')); });
@@ -3238,7 +3542,7 @@ function markBackup(){ bk.last=Date.now(); bk.snooze=0; saveBk(); renderBackupBa
 function renderBackupBanner(){
   const el=$('backupBanner'); if(!el) return; const now=Date.now(), day=86400000;
   const due=state.wallets.length>0&&now>bk.snooze&&(bk.last?now-bk.last>14*day:now-bk.first>2*day);
-  el.hidden=!due; if(due) $('backupText').textContent=bk.last?'Your last backup was '+Math.floor((now-bk.last)/day)+' days ago. Clearing browser data would erase wallets, folders and history.':'You have not backed up yet. Clearing browser data would erase wallets, folders and history.';
+  el.hidden=!due; const hsb=$('hdrSettings'); if(hsb){ hsb.classList.toggle('dot',due); hsb.title=due?'Settings · a backup is due':'Settings'; hsb.setAttribute('aria-label',due?'Settings, a backup is due':'Settings'); } if(due) $('backupText').textContent=bk.last?'Your last backup was '+Math.floor((now-bk.last)/day)+' days ago. Clearing browser data would erase wallets, folders and history.':'You have not backed up yet. Clearing browser data would erase wallets, folders and history.';
 }
 
 /* alerts */
@@ -3477,7 +3781,7 @@ function renderDaily(){
   const total=portfolioTotal(), p=base>0?sum/base*100:null, u=usd(total);
   const fl=Array.from(fold.values()).filter(q=>q.b>0).map(q=>({f:q.f,d:q.d,p:q.d/q.b*100})).sort((a,b)=>b.p-a.p);
   const fcell=(label,q)=>'<div><span>'+label+'</span><button type="button" class="daily-w '+(q.d>=0?'up':'down')+'" data-open-changes="'+per+'" data-folders="1"><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+folderColor(q.f)+';margin-right:5px"></i>'+esc(q.f.name)+' <b>'+(q.p>0?'+':'')+q.p.toFixed(1)+'%</b></button></div>';
-  const folderCells=fl.length>=2?fcell('Best folder',fl[0])+fcell('Weakest folder',fl[fl.length-1]):'';
+  const folderCells=(fl.length>=2&&Math.abs(fl[0].p-fl[fl.length-1].p)>=0.05)?fcell('Best folder',fl[0])+fcell('Weakest folder',fl[fl.length-1]):'';
   const mover=(w,cls)=>w?'<button type="button" class="daily-w '+cls+'" data-goto="'+esc(w.name)+'">'+esc(w.name)+' <b>'+fmtDelta(w.delta)+'</b></button>':'<span class="meta">none</span>';
   el.innerHTML='<div class="daily-h"><b>'+({'24h':'Daily','7d':'Weekly','30d':'Monthly'})[per]+' summary</b><span class="daily-per" role="group" aria-label="Summary period">'+[['24h','24h'],['7d','7 days'],['30d','30 days']].map(x=>'<button type="button" data-dper="'+x[0]+'" aria-pressed="'+(x[0]===per)+'" class="'+(x[0]===per?'on':'')+'">'+x[1]+'</button>').join('')+'</span></div><div class="daily-g">'
     +'<div><span>Total now</span><b>'+formatNum(total,2)+' WAX</b>'+(u?'<small>'+esc(u)+'</small>':'')+'</div>'
@@ -3613,6 +3917,7 @@ function initA11yAll(){ initAttention(); initSwipe(); initKeys(); initA11y(); re
 function updateOnline(){ const p=$('offlinePill'); if(p) p.hidden=navigator.onLine!==false; }
 function initOffline(){
   updateOnline(); window.addEventListener('online',()=>{ updateOnline(); toast('Back online.'); }); window.addEventListener('offline',updateOnline);
+  try{ const hs=document.getElementById('hdrSettings'); if(hs) hs.addEventListener('click',()=>{ activateTab('settings'); window.scrollTo({top:0,behavior:'smooth'}); }); }catch(e){}
   try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 
@@ -3657,7 +3962,7 @@ function initTotalsFade(){
   }
 }
 /* bottom navigation: four main tabs plus a More sheet */
-const MORE_TABS=[['health','▤','Health'],['compare','⇄','Compare'],['nfts','▣','NFTs'],['keys','⚿','Keys'],['settings','⚙','Settings']];
+const MORE_TABS=[['health','▤','Health'],['compare','⇄','Compare'],['nfts','▣','NFTs'],['keys','⚿','Keys'],['dive','🔎','Deep dive']];
 function syncMoreBtn(name){ const b=$('moreNavBtn'); if(!b) return; const on=MORE_TABS.some(t=>t[0]===name); b.classList.toggle('active',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }
 function initMoreSheet(){
   const inner=document.querySelector('#mobileNav .mobile-nav-inner'); if(!inner) return;
@@ -4232,7 +4537,7 @@ async function shareSnapshot(){
 }
 function exportJson(){
   const st=JSON.parse(JSON.stringify(state)); delete st.sessionBase;
-  const blob=new Blob([JSON.stringify({version:10,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound}},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({version:10,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,cardSecs:ui.cardSecs||{},dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound}},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-tracker-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); try{ markBackup(); }catch(e){}
 }
 function parseImport(text){
@@ -4256,6 +4561,7 @@ function activateTab(name){
   document.querySelectorAll('#mobileNav button').forEach(b=>{
     b.classList.toggle('active', b.getAttribute('data-tab')===name);
   });
+  if(name==='dive'&&window.__ddShow) window.__ddShow();
   if(name==='portfolio') renderAgg();
   if(name==='health') renderHealth();
   if(name==='compare') renderCompare();
@@ -4691,7 +4997,7 @@ async function openTx(id){
   try{
     let res=txCache.get(id);
     if(!res){ res=await withFallback(getHyperionList(), base=>fetchJSON(base+'/v2/history/get_transaction?id='+encodeURIComponent(id),null,20000)); if(res&&Array.isArray(res.actions)&&res.actions.length) txCache.set(id,res); }
-    body.innerHTML=txBodyLoaded(res||{},id)+'<div class="toolbar" style="margin:10px 0 0"><button type="button" class="secondary icon" data-tx-copy="'+esc(id)+'">Copy ID</button>'+(explorerTpl()?'<button type="button" class="secondary icon" data-tx-link="'+esc(id)+'">Copy link</button><button type="button" class="secondary icon" data-tx-ext="'+esc(id)+'">Open in explorer ↗</button>':'')+((res&&Array.isArray(res.actions)&&res.actions.length)?'<button type="button" class="secondary icon" data-tx-pic="'+esc(id)+'">Save picture</button>':'')+'</div>';
+    body.innerHTML=txBodyLoaded(res||{},id)+(/^[0-9a-f]{64}$/.test(id)?'<div class="tx-note-box"><label for="txNoteInput">Your note or tag</label><div class="toolbar" style="margin:4px 0 0;flex-wrap:nowrap"><input type="text" id="txNoteInput" class="mini-input" maxlength="160" placeholder="e.g. rent, swap #tax" value="'+esc(txNote(id))+'" data-trx="'+esc(id)+'" style="flex:1;min-width:0" /><button type="button" class="secondary" data-tx-note-save="'+esc(id)+'">Save</button></div><div class="meta" style="margin-top:4px">Only on this device. It shows on the transfer rows and is searchable.</div></div>':'')+'<div class="toolbar" style="margin:10px 0 0"><button type="button" class="secondary icon" data-tx-copy="'+esc(id)+'">Copy ID</button>'+(explorerTpl()?'<button type="button" class="secondary icon" data-tx-link="'+esc(id)+'">Copy link</button><button type="button" class="secondary icon" data-tx-ext="'+esc(id)+'">Open in explorer ↗</button>':'')+((res&&Array.isArray(res.actions)&&res.actions.length)?'<button type="button" class="secondary icon" data-tx-pic="'+esc(id)+'">Save picture</button>':'')+'</div>';
   }catch(e){
     body.innerHTML='<div class="empty" style="text-align:center;padding:20px 0">'+esc(friendlyError(e&&e.message))+'</div><div class="toolbar" style="justify-content:center"><button type="button" class="secondary icon" data-tx-full="'+esc(id)+'">Try again</button></div>';
   }
@@ -4771,7 +5077,20 @@ document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closes
 const EXPKEY='wax-explorer-url';
 function explorerTpl(){ try{ const v=(localStorage.getItem(EXPKEY)||'').trim(); return /^https:\/\/\S+$/i.test(v)&&v.indexOf('{id}')>=0?v:''; }catch(e){ return ''; } }
 function explorerLink(id){ const t=explorerTpl(); return t?t.replace('{id}',encodeURIComponent(id)):''; }
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target&&e.target.id==='txNoteInput'){ e.preventDefault(); setTxNote(e.target.getAttribute('data-trx'),e.target.value); toast(e.target.value.trim()?'Note saved.':'Note removed.'); } });
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cp]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const v=b.getAttribute('data-cp'); copyText(v,'Copied: '+(v.length>28?v.slice(0,26)+'…':v)); b.classList.add('done'); b.textContent='✓'; setTimeout(()=>{ b.classList.remove('done'); b.textContent='⧉'; },900); },true);
+function txNote(trx){ return (trx&&state.txNotes&&typeof state.txNotes[trx]==='string')?state.txNotes[trx]:''; }
+function setTxNote(trx,val){ if(!/^[0-9a-f]{64}$/.test(trx||'')) return; if(!state.txNotes) state.txNotes={}; val=String(val||'').trim().slice(0,160); if(val) state.txNotes[trx]=val; else delete state.txNotes[trx]; saveState(); decorateTxNotes(document); }
+function decorateTxNotes(root){
+  (root||document).querySelectorAll('[data-tx-open]').forEach(row=>{
+    if(row.closest('#txBackdrop')) return;
+    const trx=row.getAttribute('data-tx-open'), n=txNote(trx), cur=row.querySelector(':scope .tx-note-chip');
+    if(!n){ if(cur) cur.remove(); return; }
+    if(cur){ if(cur.getAttribute('data-n')===n) return; cur.remove(); }
+    const host=row.firstElementChild||row, c=document.createElement('div'); c.className='tx-note-chip'; c.setAttribute('data-n',n); c.textContent='📝 '+n; host.appendChild(c);
+  });
+}
+{ let q=false; new MutationObserver(()=>{ if(q) return; q=true; requestAnimationFrame(()=>{ q=false; decorateTxNotes(document); }); }).observe(document.body,{childList:true,subtree:true}); }
 function copyText(s,msg){ const done=()=>toast(msg||'Copied.'); if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done,()=>toast(s)); else toast(s); }
 function initTx(){
   const list=$('activityList'), bd=$('txBackdrop'); if(!list) return;
@@ -4785,6 +5104,7 @@ function initTx(){
   });
   document.addEventListener('click',e=>{
     const o=e.target.closest&&e.target.closest('[data-tx-open]'); if(o&&!e.target.closest('a,button,input,select,textarea,pre,.tx-detail')&&!o.closest('#txBackdrop')){ openTx(o.getAttribute('data-tx-open')); return; }
+    const ns=e.target.closest&&e.target.closest('[data-tx-note-save]'); if(ns){ const id=ns.getAttribute('data-tx-note-save'), inp=$('txNoteInput'); setTxNote(id,inp?inp.value:''); toast(inp&&inp.value.trim()?'Note saved.':'Note removed.'); return; }
     const lk=e.target.closest&&e.target.closest('[data-tx-link]'); if(lk){ copyText(explorerLink(lk.getAttribute('data-tx-link')),'Explorer link copied.'); return; }
     const ex=e.target.closest&&e.target.closest('[data-tx-ext]'); if(ex){ { const u=explorerLink(ex.getAttribute('data-tx-ext')); if(u) openExternal(u); }; return; }
     const pic=e.target.closest&&e.target.closest('[data-tx-pic]'); if(pic){ txPicture(pic.getAttribute('data-tx-pic')); return; }
@@ -4870,7 +5190,7 @@ function renderActivity(){
   renderHiddenPanel(hcounts);
   const sel=actSel(); const preType=rows;
   if(sel.size) rows=rows.filter(r=>actHide()?!typeMatchAny(r,sel):typeMatchAny(r,sel));
-  if(q) rows=rows.filter(r=>[r.from,r.to,r.quantity,r.memo,r.contract,r.name,r.collection].concat(r.wallets,r.wallets.map(w=>state.labels[w]||'')).join(' ').toLowerCase().includes(q));
+  if(q) rows=rows.filter(r=>[txNote(r.trx),r.from,r.to,r.quantity,r.memo,r.contract,r.name,r.collection].concat(r.wallets,r.wallets.map(w=>state.labels[w]||'')).join(' ').toLowerCase().includes(q));
   lastActRows=rows;
   if(actView==='web'){ renderActTypes(preType); const st0=$('activityStatus'); if(st0&&!actLoading) st0.textContent=rows.length+' item'+(rows.length===1?'':'s')+' from '+loaded+' wallet'+(loaded===1?'':'s'); WEB=WEB_MAIN; webRender(rows); return; }
   if(!rows.length){ renderActTypes(preType); el.innerHTML=(loaded?emptyHtml('⌕','Nothing matches','Try another type, folder or search, or check the Hidden list.'):(actsBusy||state.wallets.length&&!Object.keys(dataCache).length?skelRows(5):emptyHtml('⇅','No activity yet',state.wallets.length?'Refresh to load transfers and actions for your wallets.':'Add a wallet first, then its transfers and actions appear here.',state.wallets.length?'<button type="button" data-es="refresh">Refresh</button>':'<button type="button" data-es="add">Add wallets</button>'))); $('activityStatus').textContent=loaded+' wallet'+(loaded===1?'':'s')+' loaded'; return; }
@@ -5680,7 +6000,7 @@ $('jsonImportConfirm').addEventListener('click',()=>{
     if(data.hist&&data.hist.h&&typeof data.hist.h==='object'){ for(const k of Object.keys(data.hist.h)){ const a=data.hist.h[k]; if(!Array.isArray(a)||!/^[a-z1-5.]{1,12}$/.test(k)) continue; const m=new Map((hist[k]||[]).map(x=>[x[0],x])); for(const q of a){ if(Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])) m.set(q[0],[q[0],q[1]]); } hist[k]=Array.from(m.values()).sort((x,y)=>x[0]-y[0]).slice(-150); } if(Array.isArray(data.hist.px)&&!pxHist.length) pxHist=data.hist.px.filter(q=>Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])).slice(-600); saveHist(); }
     if(data.ui&&typeof data.ui==='object'){ const u=data.ui;
       if(u.density==='compact'||u.density==='comfortable') ui.density=u.density;
-      if(['24h','7d','30d'].includes(u.dailyPer)) ui.dailyPer=u.dailyPer; if(['all','gain','loss','changed','flat'].includes(u.chgShow)) ui.chgShow=u.chgShow; if(['none','folder','dir'].includes(u.chgGroup)) ui.chgGroup=u.chgGroup; if(typeof u.daily==='boolean'){ ui.daily=u.daily; const c=$('dailyChk'); if(c) c.checked=u.daily; } if(typeof u.snapHide==='boolean'){ ui.snapHide=u.snapHide; const c=$('snapHideChk'); if(c) c.checked=u.snapHide; } if(typeof u.haptics==='boolean') ui.haptics=u.haptics; if(typeof u.swipe==='boolean') ui.swipe=u.swipe;
+      if(u.cardSecs&&typeof u.cardSecs==='object'&&!Array.isArray(u.cardSecs)){ ui.cardSecs={}; for(const k of ['balances','resources','transfers','nfts','tokens','staking']) if(typeof u.cardSecs[k]==='boolean') ui.cardSecs[k]=u.cardSecs[k]; } if(['24h','7d','30d'].includes(u.dailyPer)) ui.dailyPer=u.dailyPer; if(['all','gain','loss','changed','flat'].includes(u.chgShow)) ui.chgShow=u.chgShow; if(['none','folder','dir'].includes(u.chgGroup)) ui.chgGroup=u.chgGroup; if(typeof u.daily==='boolean'){ ui.daily=u.daily; const c=$('dailyChk'); if(c) c.checked=u.daily; } if(typeof u.snapHide==='boolean'){ ui.snapHide=u.snapHide; const c=$('snapHideChk'); if(c) c.checked=u.snapHide; } if(typeof u.haptics==='boolean') ui.haptics=u.haptics; if(typeof u.swipe==='boolean') ui.swipe=u.swipe;
       if(typeof u.accent==='string'&&u.accent.length<20) ui.accent=u.accent;
       if(u.actView==='web'||u.actView==='list') ui.actView=u.actView; if(u.acctView==='web'||u.acctView==='list') ui.acctView=u.acctView;
       if(u.web&&typeof u.web==='object'&&!Array.isArray(u.web)) ui.web=u.web;
@@ -5693,6 +6013,7 @@ $('jsonImportConfirm').addEventListener('click',()=>{
     if(data.alerts&&typeof data.alerts==='object'){ const a=data.alerts; for(const k of ['over','drop','refund','inbound']) if(typeof a[k]==='boolean') al[k]=a[k]; if(Number.isFinite(a.dropPct)&&a.dropPct>0&&a.dropPct<=100) al.dropPct=a.dropPct; saveAl(); }
     Object.assign(state.notes,obj(data.notes),obj(st.notes)); Object.assign(state.pins,obj(data.pins),obj(st.pins));
     Object.assign(state.tags,obj(st.tags)); Object.assign(state.reviewed,obj(st.reviewed));
+    { const tn=obj(st.txNotes); if(!state.txNotes) state.txNotes={}; for(const k of Object.keys(tn).slice(0,5000)) if(/^[0-9a-f]{64}$/.test(k)&&typeof tn[k]==='string'&&tn[k].trim()) state.txNotes[k]=tn[k].trim().slice(0,160); }
     if(Array.isArray(st.folders)){
       for(const f of st.folders){
         if(!f||typeof f.name!=='string') continue;
@@ -5899,6 +6220,521 @@ if($('toolbarMoreBtn')) $('toolbarMoreBtn').addEventListener('click',()=>{ const
 ensureNodeLists(); loadHist(); loadXferStore(); loadCaches(); state.wallets.forEach(attachXfer); applyTheme(); applyAccent();
 if($('autoRefreshSelect')) $('autoRefreshSelect').value=String(state.autoRefresh||0);
 setupAutoRefresh(); wireListClicks(); updateCacheInfo(); render(); fetchWaxPrice(); if(state.wallets.length) refreshAll();
+/* ===== Deep dive (self-contained) ===== */
+(function(){
+/* ================= constants & helpers ================= */
+const QUOTA=5*1024*1024, CACHE_BUDGET=3.5*1024*1024;
+const ROOT=document.getElementById('panel-dive');const $=id=>document.getElementById('dd-'+id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const fmtAmt=a=>(+a).toLocaleString(undefined,{maximumFractionDigits:2});
+const fmtDate=ts=>new Date(ts).toISOString().replace('T',' ').slice(0,16);
+const fmtKB=b=>b>=1048576?(b/1048576).toFixed(2)+' MB':Math.max(b>0?1:0,Math.round(b/1024))+' KB';
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
+const ago=t=>{const s=Math.round((Date.now()-t)/1000);return s<90?s+'s':s<5400?Math.round(s/60)+'m':s<129600?Math.round(s/3600)+'h':Math.round(s/86400)+'d'};
+
+/* ================= storage layer ================= */
+const mem={};let LS=null;
+try{localStorage.setItem('wd.t','1');localStorage.removeItem('wd.t');LS=localStorage}catch(e){}
+const allKeys=()=>LS?Object.keys(LS).filter(k=>k.startsWith('wd.')):Object.keys(mem);
+const sget=k=>LS?LS.getItem(k):(mem[k]??null);
+const sdel=k=>{LS?LS.removeItem(k):delete mem[k]};
+function cacheKeys(){return allKeys().filter(k=>k.startsWith('wd.cache.'))}
+function entryT(k){const m=/^\{"t":(\d+)/.exec(sget(k)||'');return m?+m[1]:0}
+function evictOldest(){const ks=cacheKeys().filter(k=>k!=='wd.cache.bal'&&k.startsWith('wd.cache.tx.'));if(!ks.length)return false;ks.sort((a,b)=>entryT(a)-entryT(b));sdel(ks[0]);return true}
+function sset(k,v){
+  for(let i=0;i<60;i++){
+    try{LS?LS.setItem(k,v):(mem[k]=v);break}catch(e){if(!evictOldest())return false}
+  }
+  let tot=cacheKeys().reduce((s,x)=>s+(x.length+(sget(x)||'').length)*2,0);
+  while(tot>CACHE_BUDGET&&k.startsWith('wd.cache.')&&evictOldest())tot=cacheKeys().reduce((s,x)=>s+(x.length+(sget(x)||'').length)*2,0);
+  return true;
+}
+const jget=(k,d)=>{try{return JSON.parse(sget(k))??d}catch(e){return d}};
+const jarr=k=>{const v=jget(k,[]);return Array.isArray(v)?v:[]};
+/* one-time cleanup of data written by earlier versions of this page (different shapes under the same keys) */
+['wd.history','wd.cache.transfers','wd.cache.balances'].forEach(sdel);
+if(!Array.isArray(jget('wd.wallets',[])))sdel('wd.wallets');
+if(!['object'].includes(typeof jget('wd.settings',{}))||Array.isArray(jget('wd.settings',{})))sdel('wd.settings');
+const sess={hits:0,reqs:0,rows:0,fails:0};
+
+/* ================= API ================= */
+/* ---- endpoint pools (telemetry from waxitems.com; ms = static latency estimate) ---- */
+const GENESIS=Date.parse('2019-06-25');
+const mk=(arr,tier,extra)=>arr.map(([u,ms,more])=>({u:'https://'+u,ms,tier,...(extra||{}),...(more||{})}));
+const fb=(hosts,extra)=>mk(hosts.map(h=>[h,900]),'fallback',extra);
+const POOLS={
+  chain:{label:'Chain RPC',use:'Balances and account data (/v1/chain/*)',probe:'/v1/chain/get_info',nodes:[
+    ...mk([['wax.eosusa.io',161],['wax.eosphere.io',184],['wax.api.eosnation.io',219],['api.hivebp.io',300],['wax.greymass.com',354],['wax.a-dex.xyz',375],['api.wax.alohaeos.com',378],['wax.eosdac.io',455],['wax.eu.eosamsterdam.net',457],['wax-api.alcor.exchange',461],['wax.cryptolions.io',479],['api.waxsweden.org',523],['api.wax.bountyblok.io',671],['api.wax.detroitledger.tech',722]],'primary'),
+    ...fb(['hyperion7.sentnl.io','waxapi.ledgerwise.io','api-wax.eosauthority.com','wax-api.eosiomadrid.io','api-wax-mainnet.wecan.dev','wax.blacklusion.io'])]},
+  hyperion:{label:'Hyperion v2 history',use:'Transfer history (/v2/history/get_transfers). Date ranges older than a node\'s history start skip that node.',probe:'/v2/health',nodes:[
+    ...mk([['wax-history.eosdac.io',430],['wax-hyperion.alcor.exchange',495],['history.waxsweden.org',528],['wax-hyperion.eosphere.io',883]],'primary',{full:true,since:GENESIS}),
+    ...mk([['wax.eosusa.io',273,{since:Date.parse('2023-03-01')}],['hyperion.wax.detroitledger.tech',274,{since:Date.parse('2025-12-01')}],['history.wax.eosusa.io',331,{since:Date.parse('2023-03-01')}],['api.waxsweden.org',367,{since:Date.parse('2025-01-01')}]],'primary'),
+    ...fb(['wax.cryptolions.io','wax.hivebp.io','hyperion7.sentnl.io'])]},
+  light:{label:'Light API',use:'Reverse key lookups: wallets sharing a public key (/api/key/wax/*)',probe:'/api/account/wax/eosio',nodes:[
+    ...mk([['wax.eosusa.io',563],['wax.eosphere.io',564],['api.waxsweden.org',576],['lightapi-wax.tacocrypto.io',579],['wax.light-api.net',582]],'primary'),
+    ...fb(['lightapi.wax.detroitledger.tech','lightapi.wax.cryptolions.io','light-api.hivebp.io','light-api.sentnl.io','wax-lightapi.eosdac.io'])]},
+  atomic:{label:'AtomicAssets API',use:'NFT holdings (/atomicassets/v1/accounts/*)',probe:'/atomicassets/v1/config',nodes:[
+    ...mk([['wax.eosusa.io',290],['atomic.wax.detroitledger.tech',291],['wax.api.atomicassets.io',293],['api.waxsweden.org',410],['wax-atomic.alcor.exchange',430],['atomic.wax.eosrio.io',575],['wax-atomic-api.eosphere.io',772],['wax-aa.eu.eosamsterdam.net',810]],'primary'),
+    ...fb(['atomic.hivebp.io','wax-aa.eosdac.io','atomic-api.wax.cryptolions.io','aa.wax.blacklusion.io','atomic.sentnl.io'])]}
+};
+let EPCFG=Object.assign({pin:{},on:{},lastResort:true},jget('wd.endpoints',{}));
+let HEALTH=jget('wd.health',{});
+const active={};
+const hk=(c,u)=>c+'|'+u;
+const saveEP=()=>sset('wd.endpoints',JSON.stringify(EPCFG));
+let hT;const saveHealth=()=>{clearTimeout(hT);hT=setTimeout(()=>sset('wd.health',JSON.stringify(HEALTH)),500)};
+const isEnabled=(c,n)=>{const v=EPCFG.on[hk(c,n.u)];return v!=null?v:n.tier==='primary'};
+const sinceOf=n=>n.since??(Date.now()-90*864e5);
+const liveMs=(c,n)=>(HEALTH[hk(c,n.u)]||{}).ms??n.ms;
+const cooling=(c,n)=>((HEALTH[hk(c,n.u)]||{}).cd||0)>Date.now();
+function record(c,u,ok,ms,err){
+  const h=HEALTH[hk(c,u)]||(HEALTH[hk(c,u)]={ok:0,fail:0,cons:0});h.t=Date.now();
+  if(ok){h.ok++;h.cons=0;h.cd=0;h.err='';h.ms=h.ms?Math.round(h.ms*.6+ms*.4):Math.round(ms)}
+  else{h.fail++;h.cons++;h.err=String(err||'failed').slice(0,60);h.cd=Date.now()+Math.min(600000,30000*Math.pow(2,h.cons-1))}
+  saveHealth();
+}
+function rank(c,list,needFrom){
+  return list.sort((x,y)=>(c==='hyperion'&&!needFrom&&!!x.full!==!!y.full)?(x.full?-1:1):liveMs(c,x)-liveMs(c,y));
+}
+function eligible(c,n,needFrom){return c!=='hyperion'||!needFrom||sinceOf(n)<=needFrom}
+function candidates(c,needFrom){
+  const all=POOLS[c].nodes.filter(n=>isEnabled(c,n)&&eligible(c,n,needFrom));
+  let ok=[...rank(c,all.filter(n=>!cooling(c,n)),needFrom),...rank(c,all.filter(n=>cooling(c,n)),needFrom)];   // healthy first, then nodes in cooldown (they may have recovered)
+  const pn=EPCFG.pin[c]&&all.find(n=>n.u===EPCFG.pin[c]);
+  if(pn){ok=ok.filter(n=>n!==pn);ok.unshift(pn)}
+  return ok;
+}
+function lastResort(c,needFrom){
+  if(EPCFG.lastResort===false)return [];
+  return rank(c,POOLS[c].nodes.filter(n=>n.tier==='fallback'&&!isEnabled(c,n)&&eligible(c,n,needFrom)),needFrom);
+}
+function setPill(){const u=active.hyperion;$('pill').textContent=u?u.replace('https://',''):'auto endpoint'}
+async function http(url,opts,signal){
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),15000);
+  const onAbort=()=>ctl.abort();signal&&signal.addEventListener('abort',onAbort);
+  try{const r=await fetch(url,{...opts,signal:ctl.signal});if(!r.ok){const er=new Error('HTTP '+r.status);er.status=r.status;throw er}return await r.json()}
+  finally{clearTimeout(to);signal&&signal.removeEventListener('abort',onAbort)}
+}
+async function call(c,path,o){
+  const {qs,method,body,signal,needFrom=0}=o||{};const tried=new Set();const errs=[];
+  const run=async list=>{
+    for(const n of list.slice(0,10)){
+      if(tried.has(n.u))continue;tried.add(n.u);const t0=performance.now();
+      try{sess.reqs++;const j=await http(n.u+path+(qs?'?'+new URLSearchParams(qs):''),{method,body},signal);record(c,n.u,true,performance.now()-t0);active[c]=n.u;setPill();return {j}}
+      catch(e){
+        if(signal&&signal.aborted)throw e;
+        // any failure (including 404/400, which many nodes return for routes or params they don't support) moves on to the next node
+        sess.fails++;record(c,n.u,false,0,e.name==='AbortError'?'timeout':e.message);errs.push(n.u.replace('https://','')+' → '+(e.name==='AbortError'?'timeout':e.message));
+      }
+    }
+    return null;
+  };
+  let r=await run(candidates(c,needFrom));if(r)return r.j;
+  r=await run(lastResort(c,needFrom));if(r)return r.j;
+  if(!errs.length)throw new Error('No usable '+POOLS[c].label+' endpoint'+(c==='hyperion'&&needFrom?' for this date range (it may need a full-history node)':'')+'. See the Nodes page.');
+  throw new Error('All '+errs.length+' '+POOLS[c].label+' nodes tried failed: '+errs.join('; '));
+}
+const apiGet=(path,qs,signal,needFrom)=>call('hyperion',path,{qs,signal,needFrom});
+async function probe(c,n){
+  const t0=performance.now(),ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
+  try{const r=await fetch(n.u+POOLS[c].probe,{signal:ctl.signal});if(!r.ok)throw new Error('HTTP '+r.status);await r.text();record(c,n.u,true,performance.now()-t0)}
+  catch(e){record(c,n.u,false,0,e.name==='AbortError'?'timeout':e.message)}
+  finally{clearTimeout(to)}
+}
+async function checkPools(cs){
+  const jobs=[];cs.forEach(c=>POOLS[c].nodes.forEach(n=>jobs.push([c,n])));let i=0;
+  await Promise.all(Array.from({length:8},async()=>{while(i<jobs.length){const [c,n]=jobs[i++];await probe(c,n);renderEndpoints()}}));
+  setPill();
+}
+function fillEndpointSelect(){
+  const s=$('endpoint');
+  s.innerHTML='<option value="">Auto (fastest healthy)</option>'+POOLS.hyperion.nodes.map(n=>`<option value="${esc(n.u)}">${esc(n.u.replace('https://',''))} (${n.full?'full history':'since '+new Date(sinceOf(n)).toISOString().slice(0,7)}${n.tier==='fallback'?', fallback':''})</option>`).join('');
+  s.value=EPCFG.pin.hyperion||'';
+}
+function renderEndpoints(){
+  const now=Date.now();
+  $('eppools').innerHTML=Object.entries(POOLS).map(([c,P])=>{
+    const hy=c==='hyperion';
+    const rows=P.nodes.map(n=>{
+      const h=HEALTH[hk(c,n.u)]||{},cd=(h.cd||0)>now,st=(h.ok||h.fail)?(cd?'cd':h.cons?'bad':'ok'):'';
+      const pinned=EPCFG.pin[c]===n.u;
+      return `<tr><td><span class="dd-dot dd-${st}"></span>${esc(n.u.replace('https://',''))}${pinned?' 📌':''}</td><td class="dd-hm">${n.tier}</td>${hy?`<td>${n.full?'full':n.since?'since '+new Date(n.since).toISOString().slice(0,7):'unknown'}</td>`:''}<td class="dd-n dd-hm">${n.ms}</td><td class="dd-n dd-hm">${h.ms??'–'}</td><td class="dd-n dd-hm">${h.ok||0} / ${h.fail||0}</td><td class="dd-hm">${cd?'cooldown '+Math.ceil((h.cd-now)/1000)+'s':esc(h.err||'')}</td><td><input type="checkbox" data-dd-epon="${esc(hk(c,n.u))}" ${isEnabled(c,n)?'checked':''} aria-label="enabled"></td><td><button class="dd-btn dd-sm" data-dd-pin="${esc(hk(c,n.u))}">${pinned?'Unpin':'Pin'}</button></td></tr>`;
+    }).join('');
+    return `<div class="dd-card"><div class="dd-row" style="justify-content:space-between"><div><div class="dd-h2" style="margin:0">${P.label}</div><span class="dd-muted">${esc(P.use)}</span></div><button class="dd-btn dd-sm" data-dd-chk="${c}">Check pool</button></div><div class="dd-scroll dd-ep" style="max-height:none;margin-top:8px"><table><tr><th>Node</th><th class="dd-hm">Tier</th>${hy?'<th>History</th>':''}<th class="dd-n dd-hm">Telemetry ms</th><th class="dd-n dd-hm">Live ms</th><th class="dd-n dd-hm">OK / fail</th><th class="dd-hm">Status</th><th>On</th><th></th></tr>${rows}</table></div></div>`;
+  }).join('');
+}
+$('eppools').addEventListener('click',async e=>{
+  const pn=e.target.closest('[data-dd-pin]');
+  if(pn){const [c,...u]=pn.dataset.ddPin.split('|');const url=u.join('|');if(EPCFG.pin[c]===url)delete EPCFG.pin[c];else{EPCFG.pin[c]=url;EPCFG.on[hk(c,url)]=true}saveEP();fillEndpointSelect();renderEndpoints();return}
+  const ck=e.target.closest('[data-dd-chk]');
+  if(ck){ck.disabled=true;await checkPools([ck.dataset.ddChk])}
+});
+$('eppools').addEventListener('change',e=>{const t=e.target.closest('[data-dd-epon]');if(t){EPCFG.on[t.dataset.ddEpon]=t.checked;saveEP();renderEndpoints()}});
+$('chkall').onclick=async ev=>{ev.target.disabled=true;ev.target.textContent='Checking…';await checkPools(Object.keys(POOLS));ev.target.disabled=false;ev.target.textContent='Check all endpoints'};
+$('resethealth').onclick=()=>{HEALTH={};sdel('wd.health');renderEndpoints()};
+$('lastresort').onchange=e=>{EPCFG.lastResort=e.target.checked;saveEP()};
+$('pill').onclick=()=>route('endpoints');
+function tsParse(s){if(!s)return 0;if(typeof s==='number')return s;return Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z')}
+function norm(a){
+  const d=(a.act&&a.act.data)||a;
+  let amount=d.amount!=null?parseFloat(d.amount):parseFloat(d.quantity);
+  const sym=d.symbol||String(d.quantity||'').split(' ')[1]||'WAX';
+  if(!d.from||!d.to||!isFinite(amount)||amount<=0||sym!=='WAX'||d.from===d.to)return null;
+  return {from:d.from,to:d.to,amount,ts:tsParse(a['@timestamp']||a.timestamp),memo:String(d.memo||'').slice(0,140),tx:a.trx_id||a.transaction_id||''};
+}
+function cacheGet(key){
+  const ttl=+(settings.ttl??900000);if(!ttl)return null;
+  const v=jget('wd.cache.tx.'+key,null);if(!v||Date.now()-v.t>ttl)return null;
+  sess.hits++;return v.rows.map(r=>({from:r[0],to:r[1],amount:r[2],ts:r[3],memo:r[4],tx:r[5]}));
+}
+function cacheSet(key,label,rows){
+  sset('wd.cache.tx.'+key,JSON.stringify({t:Date.now(),q:label,rows:rows.map(t=>[t.from,t.to,t.amount,t.ts,t.memo,t.tx])}));
+}
+let TRANSFER_MODE='transfers';   // flips to 'actions' for the session if no node serves get_transfers
+async function fetchPage(acct,dir,f,limit,skip,signal){
+  const nf=f.after?Date.parse(f.after):(f.before?Date.parse(f.before):0);
+  const viaActions=async()=>{
+    const q={account:acct,filter:'eosio.token:transfer','transfer.symbol':'WAX',['transfer.'+dir]:acct,limit,skip,sort:'desc'};
+    if(f.after)q.after=f.after;if(f.before)q.before=f.before;
+    return (await apiGet('/v2/history/get_actions',q,signal,nf)).actions||[];
+  };
+  if(TRANSFER_MODE==='actions')return viaActions();
+  const qs={[dir]:acct,symbol:'WAX',contract:'eosio.token',limit,skip};
+  if(f.after)qs.after=f.after;if(f.before)qs.before=f.before;if(f.min)qs.min=f.min;if(f.max)qs.max=f.max;
+  try{return (await apiGet('/v2/history/get_transfers',qs,signal,nf)).actions||[]}
+  catch(e){
+    if(signal&&signal.aborted)throw e;
+    try{const r=await viaActions();TRANSFER_MODE='actions';return r}
+    catch(e2){if(signal&&signal.aborted)throw e2;throw new Error(e.message+' || get_actions fallback: '+e2.message)}
+  }
+}
+async function fetchDir(acct,dir,f,signal,prog){
+  const key=hash([acct,dir,f.after,f.before,f.min,f.max,f.cap].join('|')),label=`${acct} · ${dir==='from'?'outgoing':'incoming'}${f.after?' · from '+f.after.slice(0,10):''}${f.before?' · to '+f.before.slice(0,10):''}`;
+  const c=cacheGet(key);if(c){prog(c.length,true);return c}
+  const rows=[];let skip=0;
+  while(rows.length<f.cap){
+    const limit=Math.min(1000,f.cap-rows.length);
+    const acts=await fetchPage(acct,dir,f,limit,skip,signal);
+    acts.forEach(a=>{const t=norm(a);if(t&&(!f.min||t.amount>=f.min)&&(!f.max||t.amount<=f.max))rows.push(t)});
+    sess.rows+=acts.length;prog(rows.length,false);
+    if(acts.length<limit)break;skip+=acts.length;await sleep(200);
+  }
+  cacheSet(key,label,rows);return rows;
+}
+async function getBalance(acct){
+  const bc=jget('wd.cache.bal',{});const c=bc[acct];if(c&&Date.now()-c.t<600000){sess.hits++;return c.v}
+  try{
+    const j=await call('chain','/v1/chain/get_currency_balance',{method:'POST',body:JSON.stringify({code:'eosio.token',account:acct,symbol:'WAX'})});
+    const v=j&&j[0]?parseFloat(j[0]):0;const b2=jget('wd.cache.bal',{});b2[acct]={v,t:Date.now()};
+    const keys=Object.keys(b2);if(keys.length>400){keys.sort((x,y)=>b2[y].t-b2[x].t).slice(300).forEach(k=>delete b2[k])}
+    sset('wd.cache.bal',JSON.stringify(b2));return v;
+  }catch(e){return null}
+}
+const atomCache={};
+async function nftCount(id){
+  if(id in atomCache)return atomCache[id];
+  try{const j=await call('atomic','/atomicassets/v1/accounts/'+encodeURIComponent(id));const n=j&&j.data&&j.data.assets!=null?j.data.assets:null;atomCache[id]=n;return n}catch(e){return null}
+}
+function collectAccounts(j,acc){
+  acc=acc||new Set();
+  if(Array.isArray(j))j.forEach(x=>collectAccounts(x,acc));
+  else if(j&&typeof j==='object'){
+    if(Array.isArray(j.accounts))j.accounts.forEach(x=>{const n=typeof x==='string'?x:x&&x.account;if(typeof n==='string'&&VALID.test(n))acc.add(n)});
+    Object.entries(j).forEach(([k,v])=>{if(k!=='accounts'&&v&&typeof v==='object')collectAccounts(v,acc)});
+  }
+  return acc;
+}
+async function sharedKeys(id){
+  const out=$('xtra');if(!out)return;out.textContent='Looking up keys…';
+  try{
+    const acc=await call('chain','/v1/chain/get_account',{method:'POST',body:JSON.stringify({account_name:id})});
+    const keys=[...new Set((acc.permissions||[]).flatMap(p=>((p.required_auth||{}).keys||[]).map(k=>k.key)))];
+    if(!keys.length){out.textContent='This account has no public keys on its permissions (it may be controlled by other accounts).';return}
+    const found=new Map();
+    for(const k of keys){try{const j=await call('light','/api/key/wax/'+encodeURIComponent(k));collectAccounts(j).forEach(a=>{if(a!==id)found.set(a,(found.get(a)||0)+1)})}catch(e){}}
+    const names=[...found.keys()].slice(0,60);
+    out.innerHTML=names.length?`<p class="dd-muted" style="margin-bottom:6px">${found.size} other account(s) share ${keys.length>1?'one of '+keys.length+' keys':'a key'} with ${esc(id)} (click to add to the lookup box):</p><div class="dd-chips">${names.map(n=>`<span class="dd-chip" data-dd-addacct="${esc(n)}">${esc(n)}</span>`).join('')}</div>`:`<span class="dd-muted">No other accounts found using ${keys.length} key(s) of ${esc(id)}.</span>`;
+  }catch(e){out.textContent='Key lookup failed: '+e.message}
+}
+
+/* ================= settings ================= */
+let settings=jget('wd.settings',{});
+const FIELDS=['accts','dir','from','to','qmin','qmax','cap','excl','topn','accmin','accmax','spread'];
+const CHECKS=['sys','agg','freeze'];
+function loadSettings(){
+  FIELDS.forEach(f=>{if(settings[f]!=null)$(f).value=settings[f]});CHECKS.forEach(c=>{if(settings[c]!=null)$(c).checked=settings[c]});
+}
+function saveSettings(){
+  const s={ttl:settings.ttl??900000};FIELDS.forEach(f=>s[f]=$(f).value);CHECKS.forEach(c=>s[c]=$(c).checked);settings=s;sset('wd.settings',JSON.stringify(s));
+  sset('wd.ui',JSON.stringify({agg:$('agg').checked,topn:$('topn').value,spread:$('spread').value,freeze:$('freeze').checked}));
+}
+function addRecent(names){
+  let r=jarr('wd.wallets');const key=names.join(',');r=[key,...r.filter(x=>x!==key)].slice(0,15);sset('wd.wallets',JSON.stringify(r));renderRecents();
+}
+function renderRecents(){
+  const r=jarr('wd.wallets');$('recents').innerHTML=r.length?'<span class="dd-muted" style="font-size:12px">Recent:</span>'+r.map(x=>`<span class="dd-chip" data-dd-acct="${esc(x)}">${esc(x)}</span>`).join(''):'';
+}
+
+/* ================= data model ================= */
+const data=new Map(),roots=new Set(),expanded=new Set();
+let derived={list:[],edges:[]},nodes=new Map(),ctl=null,sel=null,alpha=1;
+const pairKey=t=>t.from<t.to?t.from+'|'+t.to:t.to+'|'+t.from;
+const VALID=/^[a-z1-5.]{1,12}$/;
+function setStatus(t,cls){const s=$('status');s.textContent=t;s.className=cls?'dd-'+cls:''}
+function fetchFilters(){
+  const d=(v,end)=>v?v+(end?'T23:59:59Z':'T00:00:00Z'):'';
+  return {after:d($('from').value,false),before:d($('to').value,true),min:+$('qmin').value||0,max:+$('qmax').value||0,cap:+$('cap').value};
+}
+function addRows(rows){rows.forEach(t=>{data.set(t.tx+'|'+t.from+'|'+t.to+'|'+t.amount+'|'+t.ts+'|'+t.memo,t)})}
+async function loadAccount(a,signal){
+  const f=fetchFilters();
+  for(const dir of ['from','to']){
+    const rows=await fetchDir(a,dir,f,signal,(n,cached)=>setStatus(`Loading ${a} ${dir==='from'?'outgoing':'incoming'}… ${n} transfers${cached?' (cached)':''}${TRANSFER_MODE==='actions'?' (via get_actions)':''}`));
+    addRows(rows);
+  }
+  expanded.add(a);
+}
+function setBusy(b){$('go').disabled=b;$('cancel').hidden=!b}
+async function lookup(names){
+  if(ctl)ctl.abort();ctl=new AbortController();const signal=ctl.signal;
+  data.clear();roots.clear();expanded.clear();nodes.clear();sel=null;names.forEach(n=>roots.add(n));
+  setBusy(true);setStatus('Starting…');
+  try{
+    for(const n of names)await loadAccount(n,signal);
+    derive(true);try{addRecent(names);saveSettings()}catch(e){}
+    setStatus(`Loaded ${data.size} transfers for ${names.join(', ')}.`,'ok');
+    sel=null;
+  }catch(e){
+    if(ctl.signal!==signal)return;   // superseded by a newer lookup
+    if(signal.aborted)setStatus('Cancelled.');else setStatus('Lookup failed: '+e.message+' · Check the Nodes page, or try a narrower range.','err');
+    derive(true);
+  }finally{if(ctl.signal===signal)setBusy(false)}
+}
+async function expand(id){
+  if(expanded.has(id)||ctl&&!$('cancel').hidden)return;
+  const my=new AbortController();ctl=my;setBusy(true);
+  try{await loadAccount(id,my.signal);derive(true);setStatus(`Expanded ${id}. ${data.size} transfers loaded.`,'ok')}
+  catch(e){if(ctl===my)setStatus(my.signal.aborted?'Cancelled.':'Expand failed: '+e.message,'err')}
+  finally{if(ctl===my)setBusy(false)}
+}
+
+/* ================= derive (filters → edges/nodes) ================= */
+function exclusions(){return $('excl').value.split(/[,\s]+/).filter(Boolean).map(p=>new RegExp('^'+p.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*')+'$'))}
+function derive(reheat){
+  const dir=$('dir').value,sys=$('sys').checked,exRe=exclusions(),topN=Math.max(1,+$('topn').value||25),accMin=+$('accmin').value||0,accMax=+$('accmax').value||0,ff=fetchFilters();
+  const after=ff.after?Date.parse(ff.after):0,before=ff.before?Date.parse(ff.before):Infinity;
+  const keepName=n=>roots.has(n)||!((sys&&n.startsWith('eosio'))||exRe.some(r=>r.test(n)));
+  let list=[];
+  for(const t of data.values()){
+    if(!keepName(t.from)||!keepName(t.to))continue;
+    const fo=expanded.has(t.from),fi=expanded.has(t.to);
+    if(!(fo||fi))continue;if(dir==='in'&&!fi)continue;if(dir==='out'&&!fo)continue;
+    if(t.ts<after||t.ts>before)continue;if(ff.min&&t.amount<ff.min)continue;if(ff.max&&t.amount>ff.max)continue;
+    list.push(t);
+  }
+  const ps=new Map();list.forEach(t=>{const k=pairKey(t);ps.set(k,(ps.get(k)||0)+t.amount)});
+  const perF=new Map();
+  ps.forEach((s,k)=>{if(s<accMin||(accMax&&s>accMax))return;k.split('|').forEach(x=>{if(expanded.has(x)){if(!perF.has(x))perF.set(x,[]);perF.get(x).push([k,s])}})});
+  const keep=new Set();perF.forEach(a=>a.sort((x,y)=>y[1]-x[1]).slice(0,topN).forEach(([k])=>keep.add(k)));
+  list=list.filter(t=>keep.has(pairKey(t)));
+  let agg=$('agg').checked;
+  if(!agg&&list.length>1500){agg=true;setStatus('Too many transfers for individual view; showing aggregated.')}
+  let edges;
+  if(agg){const m=new Map();list.forEach(t=>{const k=t.from+'>'+t.to;if(!m.has(k))m.set(k,{a:t.from,b:t.to,sum:0,items:[]});const e=m.get(k);e.sum+=t.amount;e.items.push(t)});edges=[...m.values()]}
+  else edges=list.map(t=>({a:t.from,b:t.to,sum:t.amount,items:[t]}));
+  derived={list,edges,agg};
+  // node sync
+  const vol=new Map();list.forEach(t=>{vol.set(t.from,(vol.get(t.from)||0)+t.amount);vol.set(t.to,(vol.get(t.to)||0)+t.amount)});
+  [...nodes.keys()].forEach(k=>{if(!vol.has(k))nodes.delete(k)});
+  vol.forEach((v,id)=>{
+    let n=nodes.get(id);
+    if(!n){const nb=edges.find(e=>(e.a===id&&nodes.has(e.b))||(e.b===id&&nodes.has(e.a)));const o=nb?nodes.get(nb.a===id?nb.b:nb.a):null;n={id,x:(o?o.x:0)+(Math.random()-.5)*80,y:(o?o.y:0)+(Math.random()-.5)*80,vx:0,vy:0};nodes.set(id,n)}
+    n.vol=v;
+  });
+  $('empty').hidden=nodes.size>0;
+  if(nodes.size===0&&data.size>0)$('empty').textContent='No transfers match the current filters.';
+  else if(nodes.size===0)$('empty').innerHTML='Enter an account above and press Visualize.<br>Drag nodes · scroll to zoom · double-click a node to expand it.';
+  if(sel&&sel.type==='edge')sel=null;
+  if(reheat)alpha=1;
+  insights();
+}
+
+/* ================= insights ================= */
+function insights(){
+  const R=[...roots];
+  if(!derived.list.length){$('ins-top').innerHTML='<span class="dd-muted">Nothing to show.</span>';$('ins-shared').innerHTML='<span class="dd-muted">Nothing to show.</span>';return}
+  const cp=new Map();
+  derived.list.forEach(t=>{
+    const ri=roots.has(t.to),ro=roots.has(t.from);if(!ri&&!ro)return;
+    const other=ri?t.from:t.to;if(roots.has(other))return;
+    if(!cp.has(other))cp.set(other,{id:other,in:0,out:0,n:0,roots:new Set()});
+    const c=cp.get(other);if(ri)c.in+=t.amount;else c.out+=t.amount;c.n++;c.roots.add(ri?t.to:t.from);
+  });
+  const top=[...cp.values()].sort((a,b)=>(b.in+b.out)-(a.in+a.out));
+  $('ins-top').innerHTML=top.length?`<table><tr><th>Account</th><th class="dd-n">In</th><th class="dd-n">Out</th><th class="dd-n">#</th></tr>${top.slice(0,50).map(c=>`<tr><td><span class="dd-link" data-dd-node="${esc(c.id)}">${esc(c.id)}</span></td><td class="dd-n">${fmtAmt(c.in)}</td><td class="dd-n">${fmtAmt(c.out)}</td><td class="dd-n">${c.n}</td></tr>`).join('')}</table>`:'<span class="dd-muted">No counterparties of the looked-up accounts in range.</span>';
+  let html='';
+  if(R.length>=2){
+    const shared=top.filter(c=>R.every(r=>c.roots.has(r)));
+    html+=`<div class="dd-h3" style="margin-top:0">Counterparties shared by all of ${esc(R.join(', '))}</div>`;
+    html+=shared.length?`<table><tr><th>Account</th><th class="dd-n">In</th><th class="dd-n">Out</th></tr>${shared.map(c=>`<tr><td><span class="dd-link" data-dd-node="${esc(c.id)}">${esc(c.id)}</span></td><td class="dd-n">${fmtAmt(c.in)}</td><td class="dd-n">${fmtAmt(c.out)}</td></tr>`).join('')}</table>`:'<p class="dd-muted">None found in the loaded range.</p>';
+    const direct=derived.list.filter(t=>roots.has(t.from)&&roots.has(t.to));
+    html+='<div class="dd-h3">Direct transfers between them</div>';
+    html+=direct.length?txTable(direct):'<p class="dd-muted">No direct transfers in the loaded range.</p>';
+  }else html='<span class="dd-muted">Look up two or more accounts to see shared counterparties and direct transfers between them.</span>';
+  $('ins-shared').innerHTML=html;
+}
+function txTable(items){
+  const rows=items.slice().sort((a,b)=>b.ts-a.ts).slice(0,100);
+  return `<div class="dd-scroll"><table><tr><th>Date (UTC)</th><th>From → To</th><th class="dd-n">WAX</th><th>Memo</th></tr>${rows.map(t=>`<tr><td>${fmtDate(t.ts)}</td><td>${esc(t.from)} → ${esc(t.to)}</td><td class="dd-n">${fmtAmt(t.amount)}</td><td>${t.tx?`<a href="https://waxblock.io/transaction/${encodeURIComponent(t.tx)}" target="_blank" rel="noopener">${esc(t.memo)||'tx ↗'}</a>`:esc(t.memo)}</td></tr>`).join('')}</table></div>${items.length>100?`<p class="dd-muted">Showing newest 100 of ${items.length}. Export CSV for all.</p>`:''}`;
+}
+async function showNode(id){
+  const items=derived.list.filter(t=>t.from===id||t.to===id);
+  const inn=items.filter(t=>t.to===id).reduce((s,t)=>s+t.amount,0),out=items.filter(t=>t.from===id).reduce((s,t)=>s+t.amount,0);
+  const el=$('details');
+  el.innerHTML=`<div class="dd-row" style="justify-content:space-between"><div class="dd-h2" style="margin:0">${esc(id)}</div><span class="dd-row"><button class="dd-btn dd-sm" data-dd-act="expand" data-dd-id="${esc(id)}" ${expanded.has(id)?'disabled':''}>${expanded.has(id)?'Expanded':'Expand'}</button><button class="dd-btn dd-sm" data-dd-act="keys" data-dd-id="${esc(id)}">Shared keys</button><a class="dd-btn dd-sm" style="text-decoration:none" href="https://waxblock.io/account/${encodeURIComponent(id)}" target="_blank" rel="noopener">Explorer ↗</a></span></div>
+  <p class="dd-muted">${items.length} transfers shown · in ${fmtAmt(inn)} WAX · out ${fmtAmt(out)} WAX · balance <span id="dd-bal">…</span> · NFTs <span id="dd-nft">…</span></p><div id="dd-xtra" style="margin-bottom:8px"></div>${txTable(items)}`;
+  getBalance(id).then(b=>{const bs=$('bal');if(bs&&sel&&sel.id===id)bs.textContent=b==null?'unavailable':fmtAmt(b)+' WAX'});
+  nftCount(id).then(n=>{const el=$('nft');if(el&&sel&&sel.id===id)el.textContent=n==null?'unavailable':Number(n).toLocaleString()});
+}
+function showEdge(e){
+  $('details').innerHTML=`<div class="dd-h2" style="margin:0 0 4px">${esc(e.a)} → ${esc(e.b)}</div><p class="dd-muted">${e.items.length} transfer(s) · total ${fmtAmt(e.sum)} WAX</p>${txTable(e.items)}`;
+}
+
+/* ================= canvas graph ================= */
+const cv=$('cv'),ctx=cv.getContext('2d');let W=0,H=0,view={x:0,y:0,k:1},drag=null,pan=null,hitEdges=[];
+function resize(){const d=devicePixelRatio||1,r=cv.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(!view.set){view.x=W/2;view.y=H/2;view.set=true}}
+addEventListener('resize',resize);
+const sc=(x,y)=>[x*view.k+view.x,y*view.k+view.y],wc=(x,y)=>[(x-view.x)/view.k,(y-view.y)/view.k];
+const nodeR=n=>7+Math.min(14,Math.log10(1+(n.vol||0))*2.2);
+function tick(){
+  if($('freeze').checked||nodes.size===0)return;
+  const arr=[...nodes.values()],sp=+$('spread').value;
+  for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++){
+    const a=arr[i],b=arr[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=5200*sp/d2*alpha;dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;
+  }
+  const seen=new Set();
+  derived.edges.forEach(e=>{const k=e.a+'>'+e.b;if(seen.has(k))return;seen.add(k);const a=nodes.get(e.a),b=nodes.get(e.b);if(!a||!b)return;let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-140*sp)*0.02*alpha;dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f});
+  arr.forEach(n=>{n.vx-=n.x*0.003*alpha;n.vy-=n.y*0.003*alpha;if(n!==drag){n.x+=n.vx;n.y+=n.vy}n.vx*=.8;n.vy*=.8});
+  alpha=Math.max(alpha*0.994,0.02);
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);hitEdges=[];
+  const maxS=Math.max(1,...derived.edges.map(e=>e.sum)),seen={};
+  derived.edges.forEach(e=>{
+    const a=nodes.get(e.a),b=nodes.get(e.b);if(!a||!b)return;
+    const k=[e.a,e.b].sort().join('|');seen[k]=(seen[k]||0)+1;const off=derived.agg?(e.a<e.b?0:0):(seen[k]-1)*12*(e.a<e.b?1:-1);
+    const [x1,y1]=sc(a.x,a.y),[x2,y2]=sc(b.x,b.y);const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d;
+    const cx=(x1+x2)/2+nx*(off||(derived.agg&&derived.edges.some(o=>o.a===e.b&&o.b===e.a)?10:0)),cy=(y1+y2)/2+ny*(off||(derived.agg&&derived.edges.some(o=>o.a===e.b&&o.b===e.a)?10:0));
+    const w=(0.7+Math.log10(1+e.sum)/Math.log10(1+maxS)*5)*Math.min(1.4,view.k);
+    const isSel=sel&&sel.type==='edge'&&sel.e===e,inn=roots.has(e.b)||expanded.has(e.b)&&!expanded.has(e.a),outg=expanded.has(e.a)&&!expanded.has(e.b);
+    ctx.strokeStyle=isSel?'#fff':inn?'#4fd1a1aa':outg?'#f2655faa':'#6a70c0aa';ctx.lineWidth=w;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.quadraticCurveTo(cx,cy,x2,y2);ctx.stroke();
+    const rb=nodeR(b)*view.k+3,ang=Math.atan2(y2-cy,x2-cx),ax=x2-Math.cos(ang)*rb,ay=y2-Math.sin(ang)*rb,s=6+w;
+    ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ax-Math.cos(ang-.4)*s,ay-Math.sin(ang-.4)*s);ctx.lineTo(ax-Math.cos(ang+.4)*s,ay-Math.sin(ang+.4)*s);ctx.fill();
+    hitEdges.push({e,x1,y1,cx,cy,x2,y2});
+  });
+  nodes.forEach(n=>{
+    const [x,y]=sc(n.x,n.y),r=nodeR(n)*view.k,isRoot=roots.has(n.id),isSel=sel&&sel.type==='node'&&sel.id===n.id;
+    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=isRoot?'#8b7cf6':expanded.has(n.id)?'#4a3fae':'#232866';ctx.fill();
+    ctx.lineWidth=isSel?3:1.5;ctx.strokeStyle=isSel?'#fff':isRoot?'#c5bcff':'#5b62b8';ctx.stroke();
+    if(view.k>.55||isRoot||isSel){ctx.fillStyle='#d8dafc';ctx.font=(11*Math.min(1.2,Math.max(.8,view.k)))+'px system-ui';ctx.textAlign='center';ctx.fillText(n.id,x,y+r+13)}
+  });
+}
+function loop(){if(ROOT.classList.contains('active')&&!$('v-explorer').hidden){tick();draw()}requestAnimationFrame(loop)}
+function fit(){
+  if(!nodes.size)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;nodes.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)});
+  const k=Math.min(2,Math.max(.25,Math.min((W-120)/Math.max(1,x1-x0),(H-100)/Math.max(1,y1-y0))));view.k=k;view.x=W/2-(x0+x1)/2*k;view.y=H/2-(y0+y1)/2*k;
+}
+const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+function nodeAt(px,py){let best=null;nodes.forEach(n=>{const [x,y]=sc(n.x,n.y);if(Math.hypot(x-px,y-py)<=nodeR(n)*view.k+3)best=n});return best}
+function distSeg(px,py,e){let m=1e9;for(let t=0;t<=1;t+=.05){const x=(1-t)*(1-t)*e.x1+2*(1-t)*t*e.cx+t*t*e.x2,y=(1-t)*(1-t)*e.y1+2*(1-t)*t*e.cy+t*t*e.y2;m=Math.min(m,Math.hypot(px-x,py-y))}return m}
+function edgeAt(px,py){let b=null,bd=8;hitEdges.forEach(h=>{const d=distSeg(px,py,h);if(d<bd){bd=d;b=h}});return b}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const [px,py]=pos(e),n=nodeAt(px,py);if(n){drag=n;n.moved=false}else pan={px,py,vx:view.x,vy:view.y,moved:false}});
+cv.addEventListener('pointermove',e=>{const [px,py]=pos(e);if(drag){const [x,y]=wc(px,py);drag.x=x;drag.y=y;drag.moved=true;alpha=Math.max(alpha,.3)}else if(pan){view.x=pan.vx+px-pan.px;view.y=pan.vy+py-pan.py;if(Math.abs(px-pan.px)+Math.abs(py-pan.py)>3)pan.moved=true}});
+cv.addEventListener('pointerup',e=>{const [px,py]=pos(e);
+  if(drag&&!drag.moved){sel={type:'node',id:drag.id};showNode(drag.id)}
+  else if(pan&&!pan.moved){const h=edgeAt(px,py);if(h){sel={type:'edge',e:h.e};showEdge(h.e)}else{sel=null;$('details').innerHTML='<span class="dd-muted">Click a node or an arrow to see its transfers.</span>'}}
+  drag=null;pan=null});
+cv.addEventListener('pointercancel',()=>{drag=null;pan=null});
+cv.addEventListener('dblclick',e=>{const [px,py]=pos(e),n=nodeAt(px,py);if(n)expand(n.id)});
+cv.addEventListener('wheel',e=>{e.preventDefault();const [px,py]=pos(e),[wx,wy]=wc(px,py),k=Math.min(4,Math.max(.2,view.k*(e.deltaY<0?1.12:.89)));view.k=k;view.x=px-wx*k;view.y=py-wy*k},{passive:false});
+
+/* ================= UI wiring ================= */
+loadSettings();fillEndpointSelect();setPill();renderRecents();$('lastresort').checked=EPCFG.lastResort!==false;
+$('ttl').value=String(settings.ttl??900000);
+$('form').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const names=[...new Set($('accts').value.toLowerCase().split(/[\s,;]+/).filter(Boolean))];
+  if(!names.length)return setStatus('Enter at least one account.','err');
+  const bad=names.filter(n=>!VALID.test(n));if(bad.length)return setStatus('Invalid account name: '+bad.join(', ')+' (1–12 chars: a–z, 1–5, dot).','err');
+  if($('from').value&&$('to').value&&$('from').value>$('to').value)return setStatus('"From" date is after "To" date.','err');
+  lookup(names);
+});
+$('cancel').onclick=()=>{if(ctl)ctl.abort()};
+$('recents').addEventListener('click',e=>{const c=e.target.closest('[data-dd-acct]');if(c){$('accts').value=c.dataset.ddAcct;$('form').requestSubmit()}});
+$('form').addEventListener('click',e=>{
+  const c=e.target.closest('[data-dd-days]');if(!c)return;const d=+c.dataset.ddDays;
+  if(!d){$('from').value='';$('to').value=''}else{const iso=x=>new Date(x).toISOString().slice(0,10);$('to').value=iso(Date.now());$('from').value=iso(Date.now()-d*864e5)}
+});
+['dir','sys','excl','agg','topn','accmin','accmax'].forEach(id=>$(id).addEventListener('change',()=>{derive(true);saveSettings()}));
+['from','to','qmin','qmax'].forEach(id=>$(id).addEventListener('change',()=>{if(data.size){derive(true);setStatus('Filters applied to the loaded data. Press Visualize to fetch again if you widened the range.')}saveSettings()}));
+['spread','freeze'].forEach(id=>$(id).addEventListener('input',()=>{alpha=Math.max(alpha,.5);saveSettings()}));
+$('endpoint').addEventListener('change',()=>{const v=$('endpoint').value;if(v){EPCFG.pin.hyperion=v;EPCFG.on[hk('hyperion',v)]=true}else delete EPCFG.pin.hyperion;saveEP()});
+$('fit').onclick=fit;
+$('csv').onclick=()=>{
+  if(!derived.list.length)return setStatus('Nothing to export.','err');
+  const q=v=>'"'+String(v).replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")+'"';
+  const csv=['timestamp_utc,from,to,wax,memo,tx'].concat(derived.list.slice().sort((a,b)=>b.ts-a.ts).map(t=>[new Date(t.ts).toISOString(),t.from,t.to,t.amount,q(t.memo),t.tx].join(','))).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='wax-transfers-'+[...roots].join('_')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+ROOT.addEventListener('click',e=>{
+  const n=e.target.closest('[data-dd-node]');if(n){const id=n.dataset.ddNode;if(nodes.has(id)){sel={type:'node',id};showNode(id);cv.scrollIntoView({behavior:'smooth',block:'center'})}}
+  const b=e.target.closest('[data-dd-act="expand"]');if(b)expand(b.dataset.ddId);
+  const kb=e.target.closest('[data-dd-act="keys"]');if(kb)sharedKeys(kb.dataset.ddId);
+  const ad=e.target.closest('[data-dd-addacct]');if(ad){const f=$('accts');const cur=f.value.split(/[\s,;]+/).filter(Boolean);if(!cur.includes(ad.dataset.ddAddacct)){cur.push(ad.dataset.ddAddacct);f.value=cur.join(', ')}setStatus('Added '+ad.dataset.ddAddacct+' to the lookup box. Press Visualize to include it.')}
+});
+
+/* ================= storage view ================= */
+const CATS=[
+  {label:'Transfer cache',color:'#8b7cf6',test:k=>k.startsWith('wd.cache.tx.')},
+  {label:'Balance cache',color:'#4fd1a1',test:k=>k==='wd.cache.bal'},
+  {label:'Search settings',color:'#f5b94a',test:k=>k==='wd.settings'},
+  {label:'Recent lookups',color:'#5aa9f6',test:k=>k==='wd.wallets'},
+  {label:'Interface preferences',color:'#e07bd0',test:k=>k==='wd.ui'},
+  {label:'Endpoint settings',color:'#7ad0e0',test:k=>k==='wd.endpoints'},
+  {label:'Endpoint health',color:'#b6e07a',test:k=>k==='wd.health'},
+];
+function toast(t){$('toast').textContent=t;clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').textContent='',4500)}
+function renderStats(){
+  const sizes=CATS.map(()=>0);let other=0;
+  allKeys().forEach(k=>{const b=(k.length+(sget(k)||'').length)*2,i=CATS.findIndex(c=>c.test(k));if(i>=0)sizes[i]+=b;else other+=b});
+  const total=sizes.reduce((a,b)=>a+b,0)+other;
+  $('summary').textContent=`${fmtKB(total)} used of roughly 5 MB browser storage (${Math.round(total/QUOTA*100)}%)`+(LS?'':' · localStorage blocked, using memory only');
+  $('bar').innerHTML=CATS.map((c,i)=>`<i style="width:${sizes[i]/QUOTA*100}%;background:${c.color}"></i>`).join('')+(other?`<i style="width:${other/QUOTA*100}%;background:#666"></i>`:'');
+  $('rows').innerHTML=CATS.map((c,i)=>`<div class="dd-srow" style="--c:${c.color}"><span>${c.label}</span><span>${fmtKB(sizes[i])}</span></div>`).join('')+(other?`<div class="dd-srow" style="--c:#666"><span>Other</span><span>${fmtKB(other)}</span></div>`:'');
+  const ents=allKeys().filter(k=>k.startsWith('wd.cache.tx.')).map(k=>{const v=jget(k,{});return {k,q:v.q||k,n:(v.rows||[]).length,t:v.t||0,b:(k.length+(sget(k)||'').length)*2}}).sort((a,b)=>b.t-a.t);
+  $('cachelist').innerHTML=ents.length?`<table><tr><th>Query</th><th class="dd-n">Rows</th><th class="dd-n">Size</th><th class="dd-n">Age</th><th></th></tr>${ents.map(e=>`<tr><td>${esc(e.q)}</td><td class="dd-n">${e.n}</td><td class="dd-n">${fmtKB(e.b)}</td><td class="dd-n">${ago(e.t)}</td><td><button class="dd-btn dd-sm" data-dd-del="${esc(e.k)}">Remove</button></td></tr>`).join('')}</table>`:'<span class="dd-muted">No cached lookups.</span>';
+  $('sess').innerHTML=[['Network requests',sess.reqs],['Cache hits',sess.hits],['Transfers fetched',sess.rows],['Failed requests',sess.fails],['Cached lookups',ents.length]].map(([l,v])=>`<div class="dd-stat"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+$('recalc').onclick=()=>{renderStats();toast('Recalculated.')};
+$('trim').onclick=()=>{cacheKeys().forEach(sdel);renderStats();toast('Caches trimmed. They refill on the next lookup.')};
+$('erase').onclick=()=>{if(confirm('Erase recent lookup history? This cannot be undone.')){sdel('wd.wallets');renderRecents();renderStats();toast('Lookup history erased.')}};
+$('ttl').onchange=()=>{settings.ttl=+$('ttl').value;saveSettings();toast('Cache lifetime updated.')};
+$('cachelist').addEventListener('click',e=>{const b=e.target.closest('[data-dd-del]');if(b){sdel(b.dataset.ddDel);renderStats()}});
+
+/* ================= routing (sub-tabs) ================= */
+function route(v){
+  const TABS=['explorer','endpoints','storage','help'];const view_=TABS.includes(v)?v:'explorer';route.last=view_;
+  TABS.forEach(id=>{$('v-'+id).hidden=id!==view_});
+  ROOT.querySelectorAll('.dd-stab').forEach(t=>t.classList.toggle('active',t.dataset.ddTab===view_));
+  if(view_==='storage')renderStats();if(view_==='endpoints')renderEndpoints();if(view_==='explorer')requestAnimationFrame(resize);
+}
+ROOT.addEventListener('click',e=>{const t=e.target.closest('.dd-stab');if(t){route(t.dataset.ddTab);return}const f=e.target.closest('[data-dd-fold]');if(f){f.parentElement.classList.toggle('dd-closed')}});
+window.__ddShow=()=>{ route(route.last||'explorer'); setTimeout(resize,30); };
+route('explorer');resize();loop();
+
+})();
 })();
 </script>
 </body>
