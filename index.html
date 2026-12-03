@@ -802,7 +802,7 @@ label.toggle-row:has(select) select{width:100%}
 
 .spark{flex:0 0 auto;display:inline-block;white-space:nowrap}
 @media (max-width:480px){.spark{width:36px;height:14px;margin-left:2px}}
-.link-row a[data-open-activity],.link-row a[data-open-acct]{cursor:pointer}
+.link-row a[data-open-activity],.link-row a[data-open-acct],.link-row a[data-open-dive]{cursor:pointer}
 .acct-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.acct-cols{grid-template-columns:1fr}}
 
 .acct{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.78rem;font-weight:650;color:var(--text);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent);word-break:break-all}
@@ -1056,6 +1056,7 @@ header .hdr-settings.dot::after{content:'';position:absolute;top:5px;right:5px;w
 #panel-dive .dd-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 #panel-dive .dd-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--dd-accent);color:#0a0b1a;font-weight:700;font-size:13px;margin-right:6px}
 #panel-dive .dd-muted{color:var(--dd-muted)}
+#panel-dive .dd-warn{margin:6px 0 10px;padding:8px 10px;border-radius:10px;border:1px solid var(--warning);background:var(--warning-soft);color:var(--warning);font-size:13px}
 #panel-dive code{background:#0d1030;padding:1px 6px;border-radius:6px}
 #panel-dive .dd-panel{border:1.5px solid var(--dd-accent);border-radius:20px;background:linear-gradient(180deg,#1b1f4d,#121537 40%);overflow:hidden;margin-bottom:16px}
 #panel-dive .dd-panel>header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--dd-line);cursor:pointer;font-size:22px;font-weight:700}
@@ -1486,7 +1487,7 @@ header .hdr-settings{top:0}
       <div id="dd-rows"></div>
       <div class="dd-actions">
         <button class="dd-btn" id="dd-recalc">Recalculate</button>
-        <button class="dd-btn" id="dd-trim">Trim caches</button>
+        <button class="dd-btn" id="dd-trim">Trim all caches</button>
         <button class="dd-btn dd-danger" id="dd-erase">Erase lookup history</button>
       </div>
       <div id="dd-toast" class="dd-muted" style="min-height:22px"></div>
@@ -1854,7 +1855,7 @@ header .hdr-settings{top:0}
 <li><b>Look up</b> (top of Wallets) opens any WAX account without saving it: balances, value, CPU/NET/RAM, voting, recent activity, tokens and NFTs in one view. Nothing is stored unless you tap <b>Save to my wallets</b>.</li>
 <li>Reach it from <b>Look up</b> on Wallets, the <b>More</b> sheet, or Ctrl+K (type any name and choose "Look up …").</li>
 <li>A wallet using more than 100% of CPU, NET or RAM gets an <b>Over limit</b> badge and a red chip in Needs attention. Turn on "Alert when a resource goes over its limit" in Settings, Alerts to be notified.</li>
-<li><b>Deep dive</b> tab: follow WAX between wallets on a live map. Look up accounts, double-tap a node to grow the network, filter by date or size, see shared counterparties, and export CSV. Its Endpoints, Storage and Help pages are inside it. Settings now lives in the ⚙ button at the top right.</li><li><b>Staking</b> section in an expanded card: who staked WAX to this account and who it staked to. Tap “Show who” to load. Names of people who staked to you come from recent history, so very old stakes may only appear in the total.</li><li><b>Collapsible sections</b>: tap any section title inside a card (Balances, Resources, Staking, Transfers, NFTs, Tokens) to fold it. Your choice is remembered and included in backups.</li><li>Transaction notes: tap a transfer, then add a private note.</li><li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
+<li><b>Deep dive</b> tab: follow WAX between wallets on a live map. Look up accounts, double-tap a node to grow the network, filter by date or size, see shared counterparties, and export CSV. Its Endpoints, Storage and Help pages are inside it. Settings now lives in the ⚙ button at the top right. Every expanded wallet card has a <b>Deep dive</b> link that opens a lookup of that wallet, and your Deep dive searches and node settings are included in the JSON backup.</li><li><b>Staking</b> section in an expanded card: who staked WAX to this account and who it staked to. Tap “Show who” to load. Names of people who staked to you come from recent history, so very old stakes may only appear in the total.</li><li><b>Collapsible sections</b>: tap any section title inside a card (Balances, Resources, Staking, Transfers, NFTs, Tokens) to fold it. Your choice is remembered and included in backups.</li><li>Transaction notes: tap a transfer, then add a private note.</li><li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
 <li>Each wallet card has an <b>Account</b> link that opens the same page, and names in its recent activity are tappable to look those accounts up too.</li>
 </ul></details>
 
@@ -3018,7 +3019,7 @@ function renderWallet(name){
         resBarHtml('RAM',ramPct,acc.ram_usage,acc.ram_quota,'b',' · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB')+'</div></div></div>'+
       refundHtml+stakeSecHtml(name,acc)+
       (state.showTransfers?('<div class="csec'+secCls('transfers')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="transfers" aria-expanded="'+secOpen('transfers')+'"><span>Recent transfers</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b"><input class="mini-input" data-memo-filter="'+name+'" placeholder="Filter memo / account…" value="'+(tokenFilters[name+'_memo']||'').replace(/"/g,'&quot;')+'" /><div class="list-scroll">'+txHtml+'</div></div></div>'):'')+
-      '<div class="link-row"><a href="https://www.yscdex.com/#/account" target="_blank" rel="noopener" title="Opens the YSCDEX account page. It does not take a wallet name, so connect your wallet there.">YSCDEX</a><a href="https://wax.atomichub.io/profile/'+name+'" target="_blank" rel="noopener">AtomicHub</a><a href="#" data-open-acct="'+name+'" title="Open the account page">Account</a><a href="#" data-open-activity="'+name+'" title="Show this wallet in the Activity tab">Activity</a></div>'+
+      '<div class="link-row"><a href="#" data-open-dive="'+esc(name)+'" title="Follow this wallet\'s WAX transfers in Deep dive">Deep dive</a><a href="https://www.yscdex.com/#/account" target="_blank" rel="noopener" title="Opens the YSCDEX account page. It does not take a wallet name, so connect your wallet there.">YSCDEX</a><a href="https://wax.atomichub.io/profile/'+name+'" target="_blank" rel="noopener">AtomicHub</a><a href="#" data-open-acct="'+name+'" title="Open the account page">Account</a><a href="#" data-open-activity="'+name+'" title="Show this wallet in the Activity tab">Activity</a></div>'+
     '</div><div>'+
       '<div class="csec'+secCls('nfts')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="nfts" aria-expanded="'+secOpen('nfts')+'"><span>NFTs · '+nftTotal.toLocaleString()+'</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b">'+
       '<input class="mini-input" data-nft-filter="'+name+'" placeholder="Filter collections…" value="'+(nftFilters[name]||'').replace(/"/g,'&quot;')+'" />'+
@@ -3080,6 +3081,7 @@ document.addEventListener('click',e=>{
     return; }
   const l=e.target.closest&&e.target.closest('[data-stake-load]'); if(l){ e.stopPropagation(); stakeLoad(l.getAttribute('data-stake-load')); }
 },true);
+document.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('[data-open-dive]'); if(!a) return; e.preventDefault(); e.stopPropagation(); const n=a.getAttribute('data-open-dive'); document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open')); activateTab('dive'); window.scrollTo({top:0}); if(window.__ddLookup) window.__ddLookup(n); },true);
 document.addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('[data-csec]')){ e.preventDefault(); e.target.click(); } });
 function bindCardButtons(){
   document.querySelectorAll('[data-remove]').forEach(btn=>btn.onclick=e=>{ e.stopPropagation(); removeWallet(btn.getAttribute('data-remove')); });
@@ -3706,10 +3708,10 @@ function initBulkExtras(){
 /* storage meter */
 function storageInfo(){
   const rows=[]; let total=0;
-  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!/^wax-/.test(k)) continue; const sz=(k.length+(localStorage.getItem(k)||'').length)*2; rows.push({k,sz}); total+=sz; } }catch(e){}
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(!/^(wax-|wd\.)/.test(k)) continue; const sz=(k.length+(localStorage.getItem(k)||'').length)*2; const kk=k.startsWith('wd.cache.tx.')?'wd.cache.tx':k; const ex=rows.find(r=>r.k===kk); if(ex) ex.sz+=sz; else rows.push({k:kk,sz}); total+=sz; } }catch(e){}
   rows.sort((a,b)=>b.sz-a.sz); return {rows,total};
 }
-const STORE_LABELS={'wax-tracker-v8':'Wallets and settings','wax-tracker-cache-v1':'Balance cache','wax-keycache-v1':'Key lookups','wax-childcache-v1':'Child lists','wax-xfer-v1':'Older transfers','wax-hist-v1':'Balance and price history','wax-alerts-v1':'Alerts','wax-backup-v1':'Backup reminder','wax-ui-v1':'Interface preferences'};
+const STORE_LABELS={'wd.cache.tx':'Deep dive transfer cache','wd.cache.bal':'Deep dive balance cache','wd.settings':'Deep dive search settings','wd.wallets':'Deep dive recent lookups','wd.ui':'Deep dive interface','wd.endpoints':'Deep dive node settings','wd.health':'Deep dive node health','wax-tracker-v8':'Wallets and settings','wax-tracker-cache-v1':'Balance cache','wax-keycache-v1':'Key lookups','wax-childcache-v1':'Child lists','wax-xfer-v1':'Older transfers','wax-hist-v1':'Balance and price history','wax-alerts-v1':'Alerts','wax-backup-v1':'Backup reminder','wax-ui-v1':'Interface preferences'};
 function kb(n){ return n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB'; }
 function renderStorage(){
   const el=$('storageOut'); if(!el) return; const {rows,total}=storageInfo(), quota=5*1024*1024, pc=Math.min(100,Math.round(total/quota*100));
@@ -3721,11 +3723,12 @@ function trimCaches(){
   keyCache={}; try{ saveKeyCache(); }catch(e){} childCache={}; try{ saveChildCache(); }catch(e){}
   try{ for(const k of Object.keys(xferStore)) delete xferStore[k]; saveXferStore(); }catch(e){}
   try{ localStorage.removeItem('wax-tracker-cache-v1'); }catch(e){}
+  try{ Object.keys(localStorage).filter(k=>k.startsWith('wd.cache.')).forEach(k=>localStorage.removeItem(k)); if(window.__ddStats) window.__ddStats(); }catch(e){}
   try{ updateCacheInfo(); }catch(e){} renderStorage(); toast('Caches cleared. Wallets, folders and history are untouched.');
 }
 function initStorage(){
   const on=(id,fn)=>{ const e=$(id); if(e) e.addEventListener('click',fn); };
-  on('trimCachesBtn',()=>confirmBox('Trim caches?','This clears saved key lookups, child lists, older transfers and the balance cache. Your wallets, folders, labels, notes and balance history are kept. Data reloads on the next refresh.','Trim caches',trimCaches,true));
+  on('trimCachesBtn',()=>confirmBox('Trim caches?','This clears saved key lookups, child lists, older transfers, the balance cache and the Deep dive cached lookups. Your wallets, folders, labels, notes and balance history are kept. Data reloads on the next refresh.','Trim caches',trimCaches,true));
   on('clearHistBtn',()=>confirmBox('Erase balance history?','This permanently deletes the recorded balance and price history used by Changes and the portfolio chart. Wallets and settings are kept. Export a backup first if you may want it.','Erase history',()=>{ hist={}; pxHist=[]; saveHist(); renderStorage(); renderChanges(); render(); toast('Balance history erased.'); }));
   on('storageRefreshBtn',renderStorage);
   const ds=$('densitySelect'); if(ds) ds.addEventListener('change',e=>setDensity(e.target.value));
@@ -4049,7 +4052,7 @@ function acctHtml(name,d,rows){
   const toks=(d.tokens||[]).slice().sort((a,b)=>(tokenUsdValue(b.symbol,Number(b.amount))||0)-(tokenUsdValue(a.symbol,Number(a.amount))||0)).slice(0,30).map(t=>{ const pr=Number(t.precision)||4; return '<div class="token-row"><span class="sym">'+esc(t.symbol||'?')+'</span><span class="amt">'+formatNum(t.amount,pr>4?4:pr)+'</span></div>'; }).join('')||'<div class="empty">No tokens</div>';
   const cols=(Array.isArray(d.nfts&&d.nfts.collections)?d.nfts.collections:[]).map(c=>({n:(c.collection&&c.collection.collection_name)||c.collection_name||'—',a:Number(c.assets)||0})).filter(c=>c.a>0).sort((a,b)=>b.a-a.a);
   const nftHtml=cols.slice(0,8).map(c=>'<div class="token-row"><span class="sym">'+esc(c.n)+'</span><span class="amt">'+c.a.toLocaleString()+'</span></div>').join('')||'<div class="empty">No NFTs</div>';
-  return '<div class="toolbar" style="margin:0 0 10px"><button type="button" class="'+(saved?'secondary':'')+' icon" id="acctSave" '+(saved?'disabled':'')+'>'+(saved?'✓ Tracked':'Save to my wallets')+'</button><button type="button" class="secondary icon" id="acctRefresh">Refresh</button><button type="button" class="secondary icon" data-acct-copy="'+esc(name)+'">Copy name</button>'+(saved?'<button type="button" class="secondary icon" data-open-activity="'+esc(name)+'">In Activity</button>':'')+'<button type="button" class="secondary icon" data-acct-ext="https://wax.atomichub.io/profile/'+esc(name)+'">AtomicHub ↗</button></div>'+
+  return '<div class="toolbar" style="margin:0 0 10px"><button type="button" class="'+(saved?'secondary':'')+' icon" id="acctSave" '+(saved?'disabled':'')+'>'+(saved?'✓ Tracked':'Save to my wallets')+'</button><button type="button" class="secondary icon" id="acctRefresh">Refresh</button><button type="button" class="secondary icon" data-acct-copy="'+esc(name)+'">Copy name</button>'+(saved?'<button type="button" class="secondary icon" data-open-activity="'+esc(name)+'">In Activity</button>':'')+'<button type="button" class="secondary icon" data-open-dive="'+esc(name)+'">Deep dive</button><button type="button" class="secondary icon" data-acct-ext="https://wax.atomichub.io/profile/'+esc(name)+'">AtomicHub ↗</button></div>'+
     '<div class="stat-grid" style="margin-bottom:10px">'+stat('Total WAX',formatNum(s.total,4))+stat('Value',usd(s.total)||'—')+stat('Liquid',formatNum(s.liquid,4))+stat('Staked',formatNum(s.staked,4))+stat('Refunding',formatNum(s.refund,4))+'</div>'+
     '<div class="meta" style="margin-bottom:10px">'+(acc.created?'Created '+esc(String(acc.created).slice(0,10))+' · ':'')+(v.proxy?'Votes via proxy <b>'+esc(v.proxy)+'</b>':v.prods?'Votes for <b>'+v.prods+'</b> producer'+(v.prods===1?'':'s'):v.staked>0?'Not voting':'No stake')+(d.fromCache?' · saved data':'')+'</div>'+
     '<div class="section-title">Resources</div><div class="resources">'+bar('CPU',cpu)+bar('NET',net)+bar('RAM',ram,' · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB')+'</div>'+
@@ -4535,9 +4538,16 @@ async function shareSnapshot(){
   try{ const f=new File([html],name,{type:'text/html'}); if(navigator.canShare&&navigator.canShare({files:[f]})){ await navigator.share({files:[f],title:'WAX wallet snapshot'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
   downloadText(name,html,'text/html'); toast('Snapshot saved. Open it or send the file.');
 }
+function ddBackup(){ const g=k=>{ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }; return {recent:g('wd.wallets'),settings:g('wd.settings'),ui:g('wd.ui'),endpoints:g('wd.endpoints')}; }
+function ddRestore(d){ if(!d||typeof d!=='object') return; const plain=o=>o&&typeof o==='object'&&!Array.isArray(o); const set=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+  if(Array.isArray(d.recent)) set('wd.wallets',d.recent.filter(x=>typeof x==='string'&&x.length<=200).slice(0,15));
+  if(plain(d.settings)){ const o={}; for(const [k,v] of Object.entries(d.settings)){ if(/^[a-z]{1,10}$/.test(k)&&(typeof v==='string'||typeof v==='number'||typeof v==='boolean')) o[k]=typeof v==='string'?v.slice(0,300):v; } set('wd.settings',o); }
+  if(plain(d.ui)){ const o={}; for(const [k,v] of Object.entries(d.ui)){ if(/^[a-z]{1,10}$/.test(k)&&(typeof v==='string'||typeof v==='number'||typeof v==='boolean')) o[k]=typeof v==='string'?v.slice(0,50):v; } set('wd.ui',o); }
+  if(plain(d.endpoints)){ const o={pin:{},on:{},lastResort:d.endpoints.lastResort!==false}; for(const sec of ['pin','on']) if(plain(d.endpoints[sec])) for(const [k,v] of Object.entries(d.endpoints[sec])){ if(/^[a-z]+(\|https:\/\/[\w.\-]+)?$/.test(k)&&k.length<120&&(typeof v==='boolean'||(sec==='pin'&&typeof v==='string'&&/^https:\/\/[\w.\-]+$/.test(v)))) o[sec][k]=v; } set('wd.endpoints',o); }
+  try{ if(window.__ddReload) window.__ddReload(); }catch(e){} }
 function exportJson(){
   const st=JSON.parse(JSON.stringify(state)); delete st.sessionBase;
-  const blob=new Blob([JSON.stringify({version:10,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,cardSecs:ui.cardSecs||{},dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound}},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({version:10,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,cardSecs:ui.cardSecs||{},dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound},deepDive:ddBackup()},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-tracker-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); try{ markBackup(); }catch(e){}
 }
 function parseImport(text){
@@ -6026,6 +6036,7 @@ $('jsonImportConfirm').addEventListener('click',()=>{
     for(const [k,v] of Object.entries(obj(data.keyCache))){ if(v&&Array.isArray(v.names)){ const o=keyCache[k]||{names:[]}; keyCache[k]={names:Array.from(new Set(o.names.concat(v.names.filter(x=>typeof x==='string')))),at:v.at||o.at||Date.now()}; } }
     for(const [k,v] of Object.entries(obj(data.childCache))){ if(v&&Array.isArray(v.list)){ const o=childCache[k]||{list:[]}; const m=new Map(o.list.map(c=>[c.name,c])); v.list.forEach(c=>{ if(c&&typeof c.name==='string'&&!m.has(c.name)) m.set(c.name,{name:c.name,createdAt:c.createdAt||null}); }); childCache[k]={list:Array.from(m.values()),at:v.at||o.at||Date.now(),complete:!!(v.complete||o.complete)}; } }
     saveKeyCache(); saveChildCache();
+    if(data.deepDive) ddRestore(data.deepDive);
     const added=addNames(names,labelsMap);
     $('jsonImportModal').classList.remove('open');
     showError(added.length?('Imported '+added.length+' wallet(s).'):'Backup applied (no new wallets).');
@@ -6709,16 +6720,22 @@ function toast(t){$('toast').textContent=t;clearTimeout(toast.t);toast.t=setTime
 function renderStats(){
   const sizes=CATS.map(()=>0);let other=0;
   allKeys().forEach(k=>{const b=(k.length+(sget(k)||'').length)*2,i=CATS.findIndex(c=>c.test(k));if(i>=0)sizes[i]+=b;else other+=b});
-  const total=sizes.reduce((a,b)=>a+b,0)+other;
-  $('summary').textContent=`${fmtKB(total)} used of roughly 5 MB browser storage (${Math.round(total/QUOTA*100)}%)`+(LS?'':' · localStorage blocked, using memory only');
-  $('bar').innerHTML=CATS.map((c,i)=>`<i style="width:${sizes[i]/QUOTA*100}%;background:${c.color}"></i>`).join('')+(other?`<i style="width:${other/QUOTA*100}%;background:#666"></i>`:'');
-  $('rows').innerHTML=CATS.map((c,i)=>`<div class="dd-srow" style="--c:${c.color}"><span>${c.label}</span><span>${fmtKB(sizes[i])}</span></div>`).join('')+(other?`<div class="dd-srow" style="--c:#666"><span>Other</span><span>${fmtKB(other)}</span></div>`:'');
+  const mine=sizes.reduce((a,b)=>a+b,0)+other;
+  let trk=0; try{ if(LS) Object.keys(LS).forEach(k=>{ if(!k.startsWith('wd.')) trk+=(k.length+(LS.getItem(k)||'').length)*2; }); }catch(e){}
+  const total=mine+trk;
+  $('summary').textContent=`${fmtKB(total)} used of roughly 5 MB browser storage (${Math.round(total/QUOTA*100)}%). Tracker ${fmtKB(trk)} · Deep dive ${fmtKB(mine)}`+(LS?'':' · localStorage blocked, using memory only');
+  $('bar').innerHTML=(trk?`<i style="width:${trk/QUOTA*100}%;background:#7d86b8"></i>`:'')+CATS.map((c,i)=>`<i style="width:${sizes[i]/QUOTA*100}%;background:${c.color}"></i>`).join('')+(other?`<i style="width:${other/QUOTA*100}%;background:#666"></i>`:'');
+  const pcUsed=Math.round(total/QUOTA*100); const warnHtml=pcUsed>=80?'<div class="dd-warn">Browser storage is nearly full ('+pcUsed+'%). Use Trim all caches to free space, or saves may start failing.</div>':'';
+  $('rows').innerHTML=warnHtml+`<div class="dd-srow" style="--c:#7d86b8"><span>Tracker (wallets, caches, settings)</span><span>${fmtKB(trk)}</span></div>`+CATS.map((c,i)=>`<div class="dd-srow" style="--c:${c.color}"><span>${c.label}</span><span>${fmtKB(sizes[i])}</span></div>`).join('')+(other?`<div class="dd-srow" style="--c:#666"><span>Other</span><span>${fmtKB(other)}</span></div>`:'');
   const ents=allKeys().filter(k=>k.startsWith('wd.cache.tx.')).map(k=>{const v=jget(k,{});return {k,q:v.q||k,n:(v.rows||[]).length,t:v.t||0,b:(k.length+(sget(k)||'').length)*2}}).sort((a,b)=>b.t-a.t);
   $('cachelist').innerHTML=ents.length?`<table><tr><th>Query</th><th class="dd-n">Rows</th><th class="dd-n">Size</th><th class="dd-n">Age</th><th></th></tr>${ents.map(e=>`<tr><td>${esc(e.q)}</td><td class="dd-n">${e.n}</td><td class="dd-n">${fmtKB(e.b)}</td><td class="dd-n">${ago(e.t)}</td><td><button class="dd-btn dd-sm" data-dd-del="${esc(e.k)}">Remove</button></td></tr>`).join('')}</table>`:'<span class="dd-muted">No cached lookups.</span>';
   $('sess').innerHTML=[['Network requests',sess.reqs],['Cache hits',sess.hits],['Transfers fetched',sess.rows],['Failed requests',sess.fails],['Cached lookups',ents.length]].map(([l,v])=>`<div class="dd-stat"><b>${v}</b><span>${l}</span></div>`).join('');
 }
 $('recalc').onclick=()=>{renderStats();toast('Recalculated.')};
-$('trim').onclick=()=>{cacheKeys().forEach(sdel);renderStats();toast('Caches trimmed. They refill on the next lookup.')};
+$('trim').onclick=()=>confirmBox('Trim all caches?','This clears the tracker caches (key lookups, child lists, older transfers, balances) and Deep dive lookups. Wallets, folders, labels, notes and balance history are kept.','Trim caches',()=>{trimCaches();renderStats();},true);
+window.__ddStats=renderStats;
+window.__ddReload=()=>{ settings=jget('wd.settings',{}); EPCFG=Object.assign({pin:{},on:{},lastResort:true},jget('wd.endpoints',{})); loadSettings(); fillEndpointSelect(); renderRecents(); $('lastresort').checked=EPCFG.lastResort!==false; $('ttl').value=String(settings.ttl??900000); setPill(); };
+window.__ddLookup=name=>{ route('explorer'); $('accts').value=name; $('form').requestSubmit(); };
 $('erase').onclick=()=>{if(confirm('Erase recent lookup history? This cannot be undone.')){sdel('wd.wallets');renderRecents();renderStats();toast('Lookup history erased.')}};
 $('ttl').onchange=()=>{settings.ttl=+$('ttl').value;saveSettings();toast('Cache lifetime updated.')};
 $('cachelist').addEventListener('click',e=>{const b=e.target.closest('[data-dd-del]');if(b){sdel(b.dataset.ddDel);renderStats()}});
