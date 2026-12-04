@@ -1097,6 +1097,8 @@ header .hdr-settings.dot::after{content:'';position:absolute;top:5px;right:5px;w
 #panel-dive .dd-btn.dd-primary{background:var(--dd-accent);border-color:var(--dd-accent);color:#0a0b1a}
 #panel-dive .dd-btn.dd-sm{padding:5px 10px;font-size:13px}
 #panel-dive .dd-chip{width:auto;min-height:0}
+#panel-dive .dd-chip.dd-on{border-color:var(--dd-accent);color:var(--dd-text);background:var(--dd-panel2)}
+#panel-dive #dd-toks .dd-chip small{opacity:.75;margin-left:6px}
 #panel-dive input[type=text],#panel-dive input[type=number],#panel-dive input[type=date],#panel-dive select{background:var(--bg-elevated);color:var(--dd-text);border:1px solid var(--dd-line);border-radius:10px;padding:9px 11px;width:100%;min-height:0;font-size:15px}
 #panel-dive input[type=checkbox]{width:auto;min-height:0}
 #panel-dive input[type=range]{width:110px;min-height:0;padding:0}
@@ -1421,10 +1423,13 @@ header .hdr-settings{top:0}
       <label class="dd-f">Direction
         <select id="dd-dir"><option value="both">Both</option><option value="in">Incoming only</option><option value="out">Outgoing only</option></select>
       </label>
+      <label class="dd-f">Token
+        <select id="dd-token"><option value="WAX">WAX (default)</option><option value="*">All tokens</option><option value="NFT@atomicassets">NFTs (AtomicAssets)</option></select>
+      </label>
       <label class="dd-f">From date <input type="date" id="dd-from"></label>
       <label class="dd-f">To date <input type="date" id="dd-to"></label>
-      <label class="dd-f">Min WAX per transfer <input type="number" id="dd-qmin" min="0" step="any" placeholder="0"></label>
-      <label class="dd-f">Max WAX per transfer <input type="number" id="dd-qmax" min="0" step="any" placeholder="no limit"></label>
+      <label class="dd-f"><span id="dd-qminl">Min WAX per transfer</span> <input type="number" id="dd-qmin" min="0" step="any" placeholder="0"></label>
+      <label class="dd-f"><span id="dd-qmaxl">Max WAX per transfer</span> <input type="number" id="dd-qmax" min="0" step="any" placeholder="no limit"></label>
       <label class="dd-f">Max transfers fetched / direction
         <select id="dd-cap"><option>200</option><option selected>500</option><option>1000</option><option>2500</option><option>5000</option></select>
       </label>
@@ -1446,6 +1451,7 @@ header .hdr-settings{top:0}
   </form>
 
   <div id="dd-status"></div>
+  <div class="dd-card" id="dd-toks" hidden></div>
 
   <div class="dd-card">
     <div class="dd-row">
@@ -1520,7 +1526,7 @@ header .hdr-settings{top:0}
   <div class="dd-h1">Deep dive help</div>
   <p class="dd-sub">Simple interactions, powerful insight into WAX token flows.</p>
   <div class="dd-grid">
-    <div class="dd-card"><div class="dd-h3" style="margin-top:0"><span class="dd-num">1</span>Lookup accounts</div><p class="dd-muted">Enter one or more WAX accounts. Incoming and outgoing WAX transfers are fetched from a public Hyperion history API.</p></div>
+    <div class="dd-card"><div class="dd-h3" style="margin-top:0"><span class="dd-num">1</span>Lookup accounts</div><p class="dd-muted">Enter one or more WAX accounts. Incoming and outgoing transfers (WAX by default, or any token) are fetched from a public Hyperion history API.</p></div>
     <div class="dd-card"><div class="dd-h3" style="margin-top:0"><span class="dd-num">2</span>Double-click to expand</div><p class="dd-muted">Grow the network outward from any node to discover connected parties.</p></div>
     <div class="dd-card"><div class="dd-h3" style="margin-top:0"><span class="dd-num">3</span>Click for details</div><p class="dd-muted">Click a node for its balance and all transfers, or an arrow for individual amounts, memos and transaction links.</p></div>
     <div class="dd-card"><div class="dd-h3" style="margin-top:0"><span class="dd-num">4</span>Toggle views</div><p class="dd-muted">Switch between every transfer and aggregated totals; filter by direction, date, size and accumulated value.</p></div>
@@ -1534,7 +1540,7 @@ header .hdr-settings{top:0}
   <div class="dd-h3">Notes</div>
   <div class="dd-card dd-muted">
     <p style="margin-top:0">Data comes from public Hyperion endpoints (<code>/v2/history/get_transfers</code>). Requests go from your browser directly to those servers. Nodes are tried fastest first; if one is down or rate-limited, the router skips it for a while and tries the next (see the Nodes page).</p>
-    <p>Only the WAX token (<code>eosio.token</code>) is covered. Large, busy accounts hit the "max transfers" cap, so results are the most recent transfers in range, not necessarily everything. Narrow the date range or raise the cap for completeness.</p>
+    <p>The Token menu starts on WAX (<code>eosio.token</code>). Choose <b>NFTs (AtomicAssets)</b> to follow NFT transfers: arrows are sized by how many NFTs moved and the details list each NFT by name and collection. Mints and burns are not transfers and are not shown, and marketplace sales appear as transfers through the market escrow account. Choose <b>All tokens</b> to load every token transfer (NFTs are separate): amounts of different tokens are not added together, so arrows are sized by transfer count and the amount filters are off. After an all-token lookup, the menu lists every token found so you can focus on one without fetching again. Tokens are told apart by contract as well as symbol, so lookalikes are shown separately. Large, busy accounts hit the "max transfers" cap, so results are the most recent transfers in range, not necessarily everything. Narrow the date range or raise the cap for completeness.</p>
     <p style="margin-bottom:0">If lookups fail when opening this file directly, try another endpoint, or serve the file over http (for example <code>python3 -m http.server</code>). Independent project; not affiliated with EOS Nation. For other explorers see <a href="https://waxblock.io" target="_blank" rel="noopener">waxblock.io</a>.</p>
   </div>
 </div>
@@ -1855,7 +1861,7 @@ header .hdr-settings{top:0}
 <li><b>Look up</b> (top of Wallets) opens any WAX account without saving it: balances, value, CPU/NET/RAM, voting, recent activity, tokens and NFTs in one view. Nothing is stored unless you tap <b>Save to my wallets</b>.</li>
 <li>Reach it from <b>Look up</b> on Wallets, the <b>More</b> sheet, or Ctrl+K (type any name and choose "Look up …").</li>
 <li>A wallet using more than 100% of CPU, NET or RAM gets an <b>Over limit</b> badge and a red chip in Needs attention. Turn on "Alert when a resource goes over its limit" in Settings, Alerts to be notified.</li>
-<li><b>Deep dive</b> tab: follow WAX between wallets on a live map. Look up accounts, double-tap a node to grow the network, filter by date or size, see shared counterparties, and export CSV. Its Endpoints, Storage and Help pages are inside it. Settings now lives in the ⚙ button at the top right. Every expanded wallet card has a <b>Deep dive</b> link that opens a lookup of that wallet, and your Deep dive searches and node settings are included in the JSON backup.</li><li><b>Staking</b> section in an expanded card: who staked WAX to this account and who it staked to. Tap “Show who” to load. Names of people who staked to you come from recent history, so very old stakes may only appear in the total.</li><li><b>Collapsible sections</b>: tap any section title inside a card (Balances, Resources, Staking, Transfers, NFTs, Tokens) to fold it. Your choice is remembered and included in backups.</li><li>Transaction notes: tap a transfer, then add a private note.</li><li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
+<li><b>Deep dive</b> tab: follow WAX between wallets on a live map. Look up accounts (WAX, one token, all tokens, or NFTs), double-tap a node to grow the network, filter by date or size, see shared counterparties, and export CSV. Its Endpoints, Storage and Help pages are inside it. Settings now lives in the ⚙ button at the top right. Every expanded wallet card has a <b>Deep dive</b> link that opens a lookup of that wallet, and your Deep dive searches and node settings are included in the JSON backup.</li><li><b>Staking</b> section in an expanded card: who staked WAX to this account and who it staked to. Tap “Show who” to load. Names of people who staked to you come from recent history, so very old stakes may only appear in the total.</li><li><b>Collapsible sections</b>: tap any section title inside a card (Balances, Resources, Staking, Transfers, NFTs, Tokens) to fold it. Your choice is remembered and included in backups.</li><li>Transaction notes: tap a transfer, then add a private note.</li><li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
 <li>Each wallet card has an <b>Account</b> link that opens the same page, and names in its recent activity are tappable to look those accounts up too.</li>
 </ul></details>
 
@@ -6238,7 +6244,7 @@ const QUOTA=5*1024*1024, CACHE_BUDGET=3.5*1024*1024;
 const ROOT=document.getElementById('panel-dive');const $=id=>document.getElementById('dd-'+id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const fmtAmt=a=>(+a).toLocaleString(undefined,{maximumFractionDigits:2});
+const fmtAmt=a=>{ a=+a; return a.toLocaleString(undefined,{maximumFractionDigits:Math.abs(a)>0&&Math.abs(a)<1?6:2}); };
 const fmtDate=ts=>new Date(ts).toISOString().replace('T',' ').slice(0,16);
 const fmtKB=b=>b>=1048576?(b/1048576).toFixed(2)+' MB':Math.max(b>0?1:0,Math.round(b/1024))+' KB';
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
@@ -6285,7 +6291,7 @@ const POOLS={
   light:{label:'Light API',use:'Reverse key lookups: wallets sharing a public key (/api/key/wax/*)',probe:'/api/account/wax/eosio',nodes:[
     ...mk([['wax.eosusa.io',563],['wax.eosphere.io',564],['api.waxsweden.org',576],['lightapi-wax.tacocrypto.io',579],['wax.light-api.net',582]],'primary'),
     ...fb(['lightapi.wax.detroitledger.tech','lightapi.wax.cryptolions.io','light-api.hivebp.io','light-api.sentnl.io','wax-lightapi.eosdac.io'])]},
-  atomic:{label:'AtomicAssets API',use:'NFT holdings (/atomicassets/v1/accounts/*)',probe:'/atomicassets/v1/config',nodes:[
+  atomic:{label:'AtomicAssets API',use:'NFT holdings and NFT transfers (/atomicassets/v1/accounts/*, /transfers)',probe:'/atomicassets/v1/config',nodes:[
     ...mk([['wax.eosusa.io',290],['atomic.wax.detroitledger.tech',291],['wax.api.atomicassets.io',293],['api.waxsweden.org',410],['wax-atomic.alcor.exchange',430],['atomic.wax.eosrio.io',575],['wax-atomic-api.eosphere.io',772],['wax-aa.eu.eosamsterdam.net',810]],'primary'),
     ...fb(['atomic.hivebp.io','wax-aa.eosdac.io','atomic-api.wax.cryptolions.io','aa.wax.blacklusion.io','atomic.sentnl.io'])]}
 };
@@ -6387,32 +6393,44 @@ $('resethealth').onclick=()=>{HEALTH={};sdel('wd.health');renderEndpoints()};
 $('lastresort').onchange=e=>{EPCFG.lastResort=e.target.checked;saveEP()};
 $('pill').onclick=()=>route('endpoints');
 function tsParse(s){if(!s)return 0;if(typeof s==='number')return s;return Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z')}
-function norm(a){
+let dataMode='wax', capHit=false;
+const NFTK='NFT@atomicassets';
+const supports=()=>{ const s=selTok(); return dataMode==='all'?s!==NFTK:dataMode==='wax'?s==='WAX':s===NFTK; };
+const tokKey=t=>(t.sym==='WAX'&&(!t.con||t.con==='eosio.token'))?'WAX@eosio.token':t.sym+'@'+(t.con||'');
+const isAll=()=>$('token').value==='*';
+function normNft(tr){
+  const as=Array.isArray(tr.assets)?tr.assets:[]; const from=tr.sender_name,to=tr.recipient_name;
+  if(!from||!to||!as.length||from===to)return null;
+  return {sym:'NFT',con:'atomicassets',from,to,amount:as.length,ts:tsParse(+tr.created_at_time||0),memo:String(tr.memo||'').slice(0,140),tx:String(tr.txid||tr.transfer_id||''),nfts:as.slice(0,60).map(a=>[String(a.asset_id||''),String((a.name||(a.template&&a.template.immutable_data&&a.template.immutable_data.name)||('#'+a.asset_id))).slice(0,60),String((a.collection&&a.collection.collection_name)||''),String((a.template&&a.template.template_id)||'')])};
+}
+function norm(a,all){
   const d=(a.act&&a.act.data)||a;
   let amount=d.amount!=null?parseFloat(d.amount):parseFloat(d.quantity);
-  const sym=d.symbol||String(d.quantity||'').split(' ')[1]||'WAX';
-  if(!d.from||!d.to||!isFinite(amount)||amount<=0||sym!=='WAX'||d.from===d.to)return null;
-  return {from:d.from,to:d.to,amount,ts:tsParse(a['@timestamp']||a.timestamp),memo:String(d.memo||'').slice(0,140),tx:a.trx_id||a.transaction_id||''};
+  const sym=String(d.symbol||String(d.quantity||'').split(' ')[1]||'WAX').slice(0,12), con=String(d.contract||(a.act&&a.act.account)||'').slice(0,13);
+  if(!d.from||!d.to||!isFinite(amount)||amount<=0||d.from===d.to)return null;
+  if(!all&&(sym!=='WAX'||(con&&con!=='eosio.token')))return null;
+  return {sym,con:con||(sym==='WAX'?'eosio.token':''),from:d.from,to:d.to,amount,ts:tsParse(a['@timestamp']||a.timestamp),memo:String(d.memo||'').slice(0,140),tx:a.trx_id||a.transaction_id||''};
 }
 function cacheGet(key){
   const ttl=+(settings.ttl??900000);if(!ttl)return null;
   const v=jget('wd.cache.tx.'+key,null);if(!v||Date.now()-v.t>ttl)return null;
-  sess.hits++;return v.rows.map(r=>({from:r[0],to:r[1],amount:r[2],ts:r[3],memo:r[4],tx:r[5]}));
+  sess.hits++;return v.rows.map(r=>({from:r[0],to:r[1],amount:r[2],ts:r[3],memo:r[4],tx:r[5],sym:r[6]||'WAX',con:r[7]!=null?r[7]:'eosio.token',nfts:r[8]||undefined}));
 }
 function cacheSet(key,label,rows){
-  sset('wd.cache.tx.'+key,JSON.stringify({t:Date.now(),q:label,rows:rows.map(t=>[t.from,t.to,t.amount,t.ts,t.memo,t.tx])}));
+  sset('wd.cache.tx.'+key,JSON.stringify({t:Date.now(),q:label,rows:rows.map(t=>[t.from,t.to,t.amount,t.ts,t.memo,t.tx,t.sym,t.con].concat(t.nfts?[t.nfts]:[]))}));
 }
 let TRANSFER_MODE='transfers';   // flips to 'actions' for the session if no node serves get_transfers
 async function fetchPage(acct,dir,f,limit,skip,signal){
   const nf=f.after?Date.parse(f.after):(f.before?Date.parse(f.before):0);
   const viaActions=async()=>{
-    const q={account:acct,filter:'eosio.token:transfer','transfer.symbol':'WAX',['transfer.'+dir]:acct,limit,skip,sort:'desc'};
+    const q=f.all?{account:acct,filter:'*:transfer',['transfer.'+dir]:acct,limit,skip,sort:'desc'}:{account:acct,filter:'eosio.token:transfer','transfer.symbol':'WAX',['transfer.'+dir]:acct,limit,skip,sort:'desc'};
     if(f.after)q.after=f.after;if(f.before)q.before=f.before;
     return (await apiGet('/v2/history/get_actions',q,signal,nf)).actions||[];
   };
+  if(f.nft){ const qs={limit:100,page:Math.floor(skip/100)+1,order:'desc',sort:'created',[dir==='from'?'sender':'recipient']:acct}; if(f.after)qs.after=Date.parse(f.after); if(f.before)qs.before=Date.parse(f.before); const j=await call('atomic','/atomicassets/v1/transfers',{qs,signal}); return (j&&j.data)||[]; }
   if(TRANSFER_MODE==='actions')return viaActions();
-  const qs={[dir]:acct,symbol:'WAX',contract:'eosio.token',limit,skip};
-  if(f.after)qs.after=f.after;if(f.before)qs.before=f.before;if(f.min)qs.min=f.min;if(f.max)qs.max=f.max;
+  const qs=f.all?{[dir]:acct,limit,skip}:{[dir]:acct,symbol:'WAX',contract:'eosio.token',limit,skip};
+  if(f.after)qs.after=f.after;if(f.before)qs.before=f.before;if(!f.all){if(f.min)qs.min=f.min;if(f.max)qs.max=f.max;}
   try{return (await apiGet('/v2/history/get_transfers',qs,signal,nf)).actions||[]}
   catch(e){
     if(signal&&signal.aborted)throw e;
@@ -6421,23 +6439,26 @@ async function fetchPage(acct,dir,f,limit,skip,signal){
   }
 }
 async function fetchDir(acct,dir,f,signal,prog){
-  const key=hash([acct,dir,f.after,f.before,f.min,f.max,f.cap].join('|')),label=`${acct} · ${dir==='from'?'outgoing':'incoming'}${f.after?' · from '+f.after.slice(0,10):''}${f.before?' · to '+f.before.slice(0,10):''}`;
+  const key=hash([acct,dir,f.after,f.before,f.all?'':f.min,f.all?'':f.max,f.cap].join('|')+(f.all?'|all':'')+(f.nft?'|nft':'')),label=`${acct} · ${f.all?'all tokens · ':''}${f.nft?'NFTs · ':''}${dir==='from'?'outgoing':'incoming'}${f.after?' · from '+f.after.slice(0,10):''}${f.before?' · to '+f.before.slice(0,10):''}`;
   const c=cacheGet(key);if(c){prog(c.length,true);return c}
   const rows=[];let skip=0;
   while(rows.length<f.cap){
-    const limit=Math.min(1000,f.cap-rows.length);
+    const limit=f.nft?100:Math.min(1000,f.cap-rows.length);
     const acts=await fetchPage(acct,dir,f,limit,skip,signal);
-    acts.forEach(a=>{const t=norm(a);if(t&&(!f.min||t.amount>=f.min)&&(!f.max||t.amount<=f.max))rows.push(t)});
+    acts.forEach(a=>{const t=f.nft?normNft(a):norm(a,f.all);if(t&&(f.all||((!f.min||t.amount>=f.min)&&(!f.max||t.amount<=f.max))))rows.push(t)});
+    if(f.nft&&rows.length>f.cap)rows.length=f.cap;
     sess.rows+=acts.length;prog(rows.length,false);
     if(acts.length<limit)break;skip+=acts.length;await sleep(200);
   }
+  if(rows.length>=f.cap)capHit=true;
   cacheSet(key,label,rows);return rows;
 }
-async function getBalance(acct){
-  const bc=jget('wd.cache.bal',{});const c=bc[acct];if(c&&Date.now()-c.t<600000){sess.hits++;return c.v}
+async function getBalance(acct,con,sym){
+  con=con||'eosio.token';sym=sym||'WAX';const ck=(con==='eosio.token'&&sym==='WAX')?acct:acct+'|'+con+'|'+sym;
+  const bc=jget('wd.cache.bal',{});const c=bc[ck];if(c&&Date.now()-c.t<600000){sess.hits++;return c.v}
   try{
-    const j=await call('chain','/v1/chain/get_currency_balance',{method:'POST',body:JSON.stringify({code:'eosio.token',account:acct,symbol:'WAX'})});
-    const v=j&&j[0]?parseFloat(j[0]):0;const b2=jget('wd.cache.bal',{});b2[acct]={v,t:Date.now()};
+    const j=await call('chain','/v1/chain/get_currency_balance',{method:'POST',body:JSON.stringify({code:con,account:acct,symbol:sym})});
+    const v=j&&j[0]?parseFloat(j[0]):0;const b2=jget('wd.cache.bal',{});b2[ck]={v,t:Date.now()};
     const keys=Object.keys(b2);if(keys.length>400){keys.sort((x,y)=>b2[y].t-b2[x].t).slice(300).forEach(k=>delete b2[k])}
     sset('wd.cache.bal',JSON.stringify(b2));return v;
   }catch(e){return null}
@@ -6471,9 +6492,10 @@ async function sharedKeys(id){
 
 /* ================= settings ================= */
 let settings=jget('wd.settings',{});
-const FIELDS=['accts','dir','from','to','qmin','qmax','cap','excl','topn','accmin','accmax','spread'];
+const FIELDS=['accts','token','dir','from','to','qmin','qmax','cap','excl','topn','accmin','accmax','spread'];
 const CHECKS=['sys','agg','freeze'];
 function loadSettings(){
+  if(settings.token&&![...$('token').options].some(o=>o.value===settings.token)){ const o=document.createElement('option'); o.value=settings.token; o.textContent=tokLabel(settings.token); $('token').appendChild(o); }
   FIELDS.forEach(f=>{if(settings[f]!=null)$(f).value=settings[f]});CHECKS.forEach(c=>{if(settings[c]!=null)$(c).checked=settings[c]});
 }
 function saveSettings(){
@@ -6493,11 +6515,37 @@ let derived={list:[],edges:[]},nodes=new Map(),ctl=null,sel=null,alpha=1;
 const pairKey=t=>t.from<t.to?t.from+'|'+t.to:t.to+'|'+t.from;
 const VALID=/^[a-z1-5.]{1,12}$/;
 function setStatus(t,cls){const s=$('status');s.textContent=t;s.className=cls?'dd-'+cls:''}
+const knownToks=new Map();
+function tokLabel(k){ const [sym,con]=String(k).split('@'); return k==='WAX@eosio.token'||k==='WAX'?'WAX':k==='NFT@atomicassets'?'NFTs':sym+(con?' · '+con:''); }
+function refreshTokens(){
+  const sel=$('token'), cur=sel.value; const counts=new Map(); for(const t of data.values()){ const k=tokKey(t); counts.set(k,(counts.get(k)||0)+1); }
+  counts.forEach((n,k)=>knownToks.set(k,n));
+  const opts=[['WAX','WAX (default)'],['*','All tokens'],[NFTK,'NFTs (AtomicAssets)']]; [...knownToks.entries()].filter(([k])=>k!=='WAX@eosio.token'&&k!==NFTK).sort((a,b)=>b[1]-a[1]).slice(0,200).forEach(([k,n])=>opts.push([k,tokLabel(k)+' ('+n+')']));
+  if(cur&&!opts.some(o=>o[0]===cur)) opts.push([cur,tokLabel(cur)]);
+  sel.innerHTML=opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join(''); sel.value=cur;
+}
+function renderTokStrip(){
+  const el=$('toks'); if(!el)return; if(dataMode!=='all'||!data.size){ el.hidden=true; return; }
+  const dir=$('dir').value,sys=$('sys').checked,exRe=exclusions(),ff=fetchFilters(),after=ff.after?Date.parse(ff.after):0,before=ff.before?Date.parse(ff.before):Infinity;
+  const keepName=n=>roots.has(n)||!((sys&&n.startsWith('eosio'))||exRe.some(r=>r.test(n)));
+  const m=new Map();
+  for(const t of data.values()){ if(!keepName(t.from)||!keepName(t.to))continue; const fo=expanded.has(t.from),fi=expanded.has(t.to); if(!(fo||fi))continue; if(dir==='in'&&!fi)continue; if(dir==='out'&&!fo)continue; if(t.ts<after||t.ts>before)continue;
+    const k=tokKey(t); let r=m.get(k); if(!r){ r={n:0,acc:new Set()}; m.set(k,r); } r.n++; if(!roots.has(t.from))r.acc.add(t.from); if(!roots.has(t.to))r.acc.add(t.to); }
+  const list=[...m.entries()].sort((a,b)=>b[1].n-a[1].n); if(!list.length){ el.hidden=true; return; }
+  const cur=selTok(), total=list.reduce((a,x)=>a+x[1].n,0);
+  el.hidden=false;
+  el.innerHTML='<div class="dd-muted" style="font-size:12px;margin-bottom:6px">Tokens found: '+list.length+' · '+total+' transfers. Tap one to focus the map on it.</div><div class="dd-chips"><span class="dd-chip'+(cur==='*'?' dd-on':'')+'" data-dd-tok="*">All tokens<small>'+total+'</small></span>'+list.slice(0,14).map(([k,r])=>'<span class="dd-chip'+((cur===k||(cur==='WAX'&&k==='WAX@eosio.token'))?' dd-on':'')+'" data-dd-tok="'+esc(k==='WAX@eosio.token'?'WAX':k)+'" title="'+esc(k)+'">'+esc(tokLabel(k))+'<small>'+r.n+' · '+r.acc.size+' acct</small></span>').join('')+(list.length>14?'<span class="dd-muted" style="font-size:12px">+'+(list.length-14)+' more in the Token menu</span>':'')+'</div>';
+}
+function selTok(){ return $('token').value; }
+const unitLabel=()=>{ const s=selTok(); return s==='*'?'transfers':s===NFTK?'NFTs':tokLabel(s==='WAX'?'WAX@eosio.token':s).split(' · ')[0]; };
+const V=t=>selTok()==='*'?1:t.amount;
+const tokOk=t=>{ const s=selTok(); return s==='*'||(s==='WAX'?tokKey(t)==='WAX@eosio.token':tokKey(t)===s); };
+function applyTokenUi(){ const a=selTok()==='*', u=unitLabel(); $('qmin').disabled=a; $('qmax').disabled=a; $('accmin').disabled=a; $('accmax').disabled=a; $('qminl').textContent='Min '+(a?'amount (off for all tokens)':u)+(a?'':' per transfer'); $('qmaxl').textContent='Max '+(a?'amount (off for all tokens)':u)+(a?'':' per transfer'); }
 function fetchFilters(){
   const d=(v,end)=>v?v+(end?'T23:59:59Z':'T00:00:00Z'):'';
-  return {after:d($('from').value,false),before:d($('to').value,true),min:+$('qmin').value||0,max:+$('qmax').value||0,cap:+$('cap').value};
+  return {after:d($('from').value,false),before:d($('to').value,true),min:+$('qmin').value||0,max:+$('qmax').value||0,cap:+$('cap').value,all:dataMode==='all',nft:dataMode==='nft'};
 }
-function addRows(rows){rows.forEach(t=>{data.set(t.tx+'|'+t.from+'|'+t.to+'|'+t.amount+'|'+t.ts+'|'+t.memo,t)})}
+function addRows(rows){rows.forEach(t=>{data.set(t.tx+'|'+t.from+'|'+t.to+'|'+t.amount+'|'+t.sym+'|'+t.con+'|'+t.ts+'|'+t.memo,t)})}
 async function loadAccount(a,signal){
   const f=fetchFilters();
   for(const dir of ['from','to']){
@@ -6510,11 +6558,12 @@ function setBusy(b){$('go').disabled=b;$('cancel').hidden=!b}
 async function lookup(names){
   if(ctl)ctl.abort();ctl=new AbortController();const signal=ctl.signal;
   data.clear();roots.clear();expanded.clear();nodes.clear();sel=null;names.forEach(n=>roots.add(n));
+  dataMode=selTok()==='WAX'?'wax':selTok()===NFTK?'nft':'all';capHit=false;
   setBusy(true);setStatus('Starting…');
   try{
     for(const n of names)await loadAccount(n,signal);
-    derive(true);try{addRecent(names);saveSettings()}catch(e){}
-    setStatus(`Loaded ${data.size} transfers for ${names.join(', ')}.`,'ok');
+    refreshTokens();derive(true);try{addRecent(names);saveSettings()}catch(e){}
+    setStatus(`Loaded ${data.size} ${dataMode==='all'?'token ':dataMode==='nft'?'NFT ':''}transfers for ${names.join(', ')}.`+(capHit?' Reached the max-transfers cap, so older transfers may be missing. Raise the cap or narrow the dates.':''),'ok');
     sel=null;
   }catch(e){
     if(ctl.signal!==signal)return;   // superseded by a newer lookup
@@ -6525,7 +6574,7 @@ async function lookup(names){
 async function expand(id){
   if(expanded.has(id)||ctl&&!$('cancel').hidden)return;
   const my=new AbortController();ctl=my;setBusy(true);
-  try{await loadAccount(id,my.signal);derive(true);setStatus(`Expanded ${id}. ${data.size} transfers loaded.`,'ok')}
+  try{await loadAccount(id,my.signal);refreshTokens();derive(true);setStatus(`Expanded ${id}. ${data.size} transfers loaded.`,'ok')}
   catch(e){if(ctl===my)setStatus(my.signal.aborted?'Cancelled.':'Expand failed: '+e.message,'err')}
   finally{if(ctl===my)setBusy(false)}
 }
@@ -6533,7 +6582,7 @@ async function expand(id){
 /* ================= derive (filters → edges/nodes) ================= */
 function exclusions(){return $('excl').value.split(/[,\s]+/).filter(Boolean).map(p=>new RegExp('^'+p.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*')+'$'))}
 function derive(reheat){
-  const dir=$('dir').value,sys=$('sys').checked,exRe=exclusions(),topN=Math.max(1,+$('topn').value||25),accMin=+$('accmin').value||0,accMax=+$('accmax').value||0,ff=fetchFilters();
+  const dir=$('dir').value,sys=$('sys').checked,exRe=exclusions(),topN=Math.max(1,+$('topn').value||25),accMin=isAll()?0:(+$('accmin').value||0),accMax=isAll()?0:(+$('accmax').value||0),ff=fetchFilters(),allTok=isAll();
   const after=ff.after?Date.parse(ff.after):0,before=ff.before?Date.parse(ff.before):Infinity;
   const keepName=n=>roots.has(n)||!((sys&&n.startsWith('eosio'))||exRe.some(r=>r.test(n)));
   let list=[];
@@ -6541,10 +6590,11 @@ function derive(reheat){
     if(!keepName(t.from)||!keepName(t.to))continue;
     const fo=expanded.has(t.from),fi=expanded.has(t.to);
     if(!(fo||fi))continue;if(dir==='in'&&!fi)continue;if(dir==='out'&&!fo)continue;
-    if(t.ts<after||t.ts>before)continue;if(ff.min&&t.amount<ff.min)continue;if(ff.max&&t.amount>ff.max)continue;
+    if(!tokOk(t))continue;
+    if(t.ts<after||t.ts>before)continue;if(!allTok&&ff.min&&t.amount<ff.min)continue;if(!allTok&&ff.max&&t.amount>ff.max)continue;
     list.push(t);
   }
-  const ps=new Map();list.forEach(t=>{const k=pairKey(t);ps.set(k,(ps.get(k)||0)+t.amount)});
+  const ps=new Map();list.forEach(t=>{const k=pairKey(t);ps.set(k,(ps.get(k)||0)+V(t))});
   const perF=new Map();
   ps.forEach((s,k)=>{if(s<accMin||(accMax&&s>accMax))return;k.split('|').forEach(x=>{if(expanded.has(x)){if(!perF.has(x))perF.set(x,[]);perF.get(x).push([k,s])}})});
   const keep=new Set();perF.forEach(a=>a.sort((x,y)=>y[1]-x[1]).slice(0,topN).forEach(([k])=>keep.add(k)));
@@ -6552,11 +6602,11 @@ function derive(reheat){
   let agg=$('agg').checked;
   if(!agg&&list.length>1500){agg=true;setStatus('Too many transfers for individual view; showing aggregated.')}
   let edges;
-  if(agg){const m=new Map();list.forEach(t=>{const k=t.from+'>'+t.to;if(!m.has(k))m.set(k,{a:t.from,b:t.to,sum:0,items:[]});const e=m.get(k);e.sum+=t.amount;e.items.push(t)});edges=[...m.values()]}
-  else edges=list.map(t=>({a:t.from,b:t.to,sum:t.amount,items:[t]}));
+  if(agg){const m=new Map();list.forEach(t=>{const k=t.from+'>'+t.to;if(!m.has(k))m.set(k,{a:t.from,b:t.to,sum:0,items:[]});const e=m.get(k);e.sum+=V(t);e.items.push(t)});edges=[...m.values()]}
+  else edges=list.map(t=>({a:t.from,b:t.to,sum:V(t),items:[t]}));
   derived={list,edges,agg};
   // node sync
-  const vol=new Map();list.forEach(t=>{vol.set(t.from,(vol.get(t.from)||0)+t.amount);vol.set(t.to,(vol.get(t.to)||0)+t.amount)});
+  const vol=new Map();list.forEach(t=>{vol.set(t.from,(vol.get(t.from)||0)+V(t));vol.set(t.to,(vol.get(t.to)||0)+V(t))});
   [...nodes.keys()].forEach(k=>{if(!vol.has(k))nodes.delete(k)});
   vol.forEach((v,id)=>{
     let n=nodes.get(id);
@@ -6564,23 +6614,25 @@ function derive(reheat){
     n.vol=v;
   });
   $('empty').hidden=nodes.size>0;
-  if(nodes.size===0&&data.size>0)$('empty').textContent='No transfers match the current filters.';
+  if(nodes.size===0&&data.size>0)$('empty').textContent=!supports()?'The loaded data does not include that. Press Visualize to load '+(allTok?'all tokens':unitLabel())+'.':'No transfers match the current filters.';
   else if(nodes.size===0)$('empty').innerHTML='Enter an account above and press Visualize.<br>Drag nodes · scroll to zoom · double-click a node to expand it.';
   if(sel&&sel.type==='edge')sel=null;
   if(reheat)alpha=1;
+  renderTokStrip();
   insights();
 }
 
 /* ================= insights ================= */
 function insights(){
   const R=[...roots];
+  const U=isAll()?'transfers':unitLabel();
   if(!derived.list.length){$('ins-top').innerHTML='<span class="dd-muted">Nothing to show.</span>';$('ins-shared').innerHTML='<span class="dd-muted">Nothing to show.</span>';return}
   const cp=new Map();
   derived.list.forEach(t=>{
     const ri=roots.has(t.to),ro=roots.has(t.from);if(!ri&&!ro)return;
     const other=ri?t.from:t.to;if(roots.has(other))return;
     if(!cp.has(other))cp.set(other,{id:other,in:0,out:0,n:0,roots:new Set()});
-    const c=cp.get(other);if(ri)c.in+=t.amount;else c.out+=t.amount;c.n++;c.roots.add(ri?t.to:t.from);
+    const c=cp.get(other);if(ri)c.in+=V(t);else c.out+=V(t);c.n++;c.roots.add(ri?t.to:t.from);
   });
   const top=[...cp.values()].sort((a,b)=>(b.in+b.out)-(a.in+a.out));
   $('ins-top').innerHTML=top.length?`<table><tr><th>Account</th><th class="dd-n">In</th><th class="dd-n">Out</th><th class="dd-n">#</th></tr>${top.slice(0,50).map(c=>`<tr><td><span class="dd-link" data-dd-node="${esc(c.id)}">${esc(c.id)}</span></td><td class="dd-n">${fmtAmt(c.in)}</td><td class="dd-n">${fmtAmt(c.out)}</td><td class="dd-n">${c.n}</td></tr>`).join('')}</table>`:'<span class="dd-muted">No counterparties of the looked-up accounts in range.</span>';
@@ -6594,22 +6646,24 @@ function insights(){
     html+=direct.length?txTable(direct):'<p class="dd-muted">No direct transfers in the loaded range.</p>';
   }else html='<span class="dd-muted">Look up two or more accounts to see shared counterparties and direct transfers between them.</span>';
   $('ins-shared').innerHTML=html;
+  if(isAll())$('ins-top').insertAdjacentHTML('afterbegin','<p class="dd-muted" style="margin:0 0 6px">All tokens: In and Out are transfer counts, since token amounts cannot be added together.</p>');
 }
+function nftCell(t){ if(!t.nfts||!t.nfts.length)return ''; const show=t.nfts.slice(0,3).map(n=>`<a href="https://wax.atomichub.io/explorer/asset/wax-mainnet/${encodeURIComponent(n[0])}" target="_blank" rel="noopener">${esc(n[1])}</a>${n[2]?` <span class="dd-muted">${esc(n[2])}</span>`:''}`).join(', '); return `<div style="margin-bottom:3px">${show}${t.amount>3?` <span class="dd-muted">+${t.amount-3} more</span>`:''}</div>`; }
 function txTable(items){
   const rows=items.slice().sort((a,b)=>b.ts-a.ts).slice(0,100);
-  return `<div class="dd-scroll"><table><tr><th>Date (UTC)</th><th>From → To</th><th class="dd-n">WAX</th><th>Memo</th></tr>${rows.map(t=>`<tr><td>${fmtDate(t.ts)}</td><td>${esc(t.from)} → ${esc(t.to)}</td><td class="dd-n">${fmtAmt(t.amount)}</td><td>${t.tx?`<a href="https://waxblock.io/transaction/${encodeURIComponent(t.tx)}" target="_blank" rel="noopener">${esc(t.memo)||'tx ↗'}</a>`:esc(t.memo)}</td></tr>`).join('')}</table></div>${items.length>100?`<p class="dd-muted">Showing newest 100 of ${items.length}. Export CSV for all.</p>`:''}`;
+  return `<div class="dd-scroll"><table><tr><th>Date (UTC)</th><th>From → To</th><th class="dd-n">Amount</th><th>Memo</th></tr>${rows.map(t=>`<tr><td>${fmtDate(t.ts)}</td><td>${esc(t.from)} → ${esc(t.to)}</td><td class="dd-n" title="${esc(t.con||'')}">${fmtAmt(t.amount)} ${esc(t.sym)}</td><td>${nftCell(t)}${t.tx?`<a href="https://waxblock.io/transaction/${encodeURIComponent(t.tx)}" target="_blank" rel="noopener">${esc(t.memo)||'tx ↗'}</a>`:esc(t.memo)}</td></tr>`).join('')}</table></div>${items.length>100?`<p class="dd-muted">Showing newest 100 of ${items.length}. Export CSV for all.</p>`:''}`;
 }
 async function showNode(id){
   const items=derived.list.filter(t=>t.from===id||t.to===id);
-  const inn=items.filter(t=>t.to===id).reduce((s,t)=>s+t.amount,0),out=items.filter(t=>t.from===id).reduce((s,t)=>s+t.amount,0);
+  const inn=items.filter(t=>t.to===id).reduce((s,t)=>s+V(t),0),out=items.filter(t=>t.from===id).reduce((s,t)=>s+V(t),0),UU=unitLabel(),bt=(selTok()==='*'||selTok()==='WAX'||selTok()===NFTK)?['eosio.token','WAX']:selTok().split('@').reverse();
   const el=$('details');
   el.innerHTML=`<div class="dd-row" style="justify-content:space-between"><div class="dd-h2" style="margin:0">${esc(id)}</div><span class="dd-row"><button class="dd-btn dd-sm" data-dd-act="expand" data-dd-id="${esc(id)}" ${expanded.has(id)?'disabled':''}>${expanded.has(id)?'Expanded':'Expand'}</button><button class="dd-btn dd-sm" data-dd-act="keys" data-dd-id="${esc(id)}">Shared keys</button><a class="dd-btn dd-sm" style="text-decoration:none" href="https://waxblock.io/account/${encodeURIComponent(id)}" target="_blank" rel="noopener">Explorer ↗</a></span></div>
-  <p class="dd-muted">${items.length} transfers shown · in ${fmtAmt(inn)} WAX · out ${fmtAmt(out)} WAX · balance <span id="dd-bal">…</span> · NFTs <span id="dd-nft">…</span></p><div id="dd-xtra" style="margin-bottom:8px"></div>${txTable(items)}`;
-  getBalance(id).then(b=>{const bs=$('bal');if(bs&&sel&&sel.id===id)bs.textContent=b==null?'unavailable':fmtAmt(b)+' WAX'});
+  <p class="dd-muted">${items.length} transfers shown · in ${fmtAmt(inn)} ${esc(UU)} · out ${fmtAmt(out)} ${esc(UU)} · balance <span id="dd-bal">…</span> · NFTs <span id="dd-nft">…</span></p><div id="dd-xtra" style="margin-bottom:8px"></div>${txTable(items)}`;
+  getBalance(id,bt[0],bt[1]).then(b=>{const bs=$('bal');if(bs&&sel&&sel.id===id)bs.textContent=b==null?'unavailable':fmtAmt(b)+' '+bt[1]});
   nftCount(id).then(n=>{const el=$('nft');if(el&&sel&&sel.id===id)el.textContent=n==null?'unavailable':Number(n).toLocaleString()});
 }
 function showEdge(e){
-  $('details').innerHTML=`<div class="dd-h2" style="margin:0 0 4px">${esc(e.a)} → ${esc(e.b)}</div><p class="dd-muted">${e.items.length} transfer(s) · total ${fmtAmt(e.sum)} WAX</p>${txTable(e.items)}`;
+  $('details').innerHTML=`<div class="dd-h2" style="margin:0 0 4px">${esc(e.a)} → ${esc(e.b)}</div><p class="dd-muted">${e.items.length} transfer(s) · total ${fmtAmt(e.sum)} ${esc(unitLabel())}</p>${txTable(e.items)}`;
 }
 
 /* ================= canvas graph ================= */
@@ -6672,7 +6726,7 @@ cv.addEventListener('dblclick',e=>{const [px,py]=pos(e),n=nodeAt(px,py);if(n)exp
 cv.addEventListener('wheel',e=>{e.preventDefault();const [px,py]=pos(e),[wx,wy]=wc(px,py),k=Math.min(4,Math.max(.2,view.k*(e.deltaY<0?1.12:.89)));view.k=k;view.x=px-wx*k;view.y=py-wy*k},{passive:false});
 
 /* ================= UI wiring ================= */
-loadSettings();fillEndpointSelect();setPill();renderRecents();$('lastresort').checked=EPCFG.lastResort!==false;
+loadSettings();applyTokenUi();fillEndpointSelect();setPill();renderRecents();$('lastresort').checked=EPCFG.lastResort!==false;
 $('ttl').value=String(settings.ttl??900000);
 $('form').addEventListener('submit',ev=>{
   ev.preventDefault();
@@ -6688,6 +6742,7 @@ $('form').addEventListener('click',e=>{
   const c=e.target.closest('[data-dd-days]');if(!c)return;const d=+c.dataset.ddDays;
   if(!d){$('from').value='';$('to').value=''}else{const iso=x=>new Date(x).toISOString().slice(0,10);$('to').value=iso(Date.now());$('from').value=iso(Date.now()-d*864e5)}
 });
+$('token').addEventListener('change',()=>{applyTokenUi();derive(true);saveSettings();if(data.size&&!supports())setStatus('The loaded data does not include that. Press Visualize to load '+(isAll()?'all tokens':unitLabel())+'.');else if(data.size)setStatus('Showing '+(isAll()?'all tokens':unitLabel())+' from the loaded data.')});
 ['dir','sys','excl','agg','topn','accmin','accmax'].forEach(id=>$(id).addEventListener('change',()=>{derive(true);saveSettings()}));
 ['from','to','qmin','qmax'].forEach(id=>$(id).addEventListener('change',()=>{if(data.size){derive(true);setStatus('Filters applied to the loaded data. Press Visualize to fetch again if you widened the range.')}saveSettings()}));
 ['spread','freeze'].forEach(id=>$(id).addEventListener('input',()=>{alpha=Math.max(alpha,.5);saveSettings()}));
@@ -6696,7 +6751,7 @@ $('fit').onclick=fit;
 $('csv').onclick=()=>{
   if(!derived.list.length)return setStatus('Nothing to export.','err');
   const q=v=>'"'+String(v).replace(/"/g,'""').replace(/^([=+\-@])/,"'$1")+'"';
-  const csv=['timestamp_utc,from,to,wax,memo,tx'].concat(derived.list.slice().sort((a,b)=>b.ts-a.ts).map(t=>[new Date(t.ts).toISOString(),t.from,t.to,t.amount,q(t.memo),t.tx].join(','))).join('\n');
+  const csv=['timestamp_utc,from,to,amount,symbol,contract,memo,tx,assets'].concat(derived.list.slice().sort((a,b)=>b.ts-a.ts).map(t=>[new Date(t.ts).toISOString(),t.from,t.to,t.amount,q(t.sym),q(t.con),q(t.memo),t.tx,q((t.nfts||[]).map(n=>n[0]+'|'+n[1]+'|'+n[2]).join(' ; '))].join(','))).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='wax-transfers-'+[...roots].join('_')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
 ROOT.addEventListener('click',e=>{
@@ -6734,7 +6789,7 @@ function renderStats(){
 $('recalc').onclick=()=>{renderStats();toast('Recalculated.')};
 $('trim').onclick=()=>confirmBox('Trim all caches?','This clears the tracker caches (key lookups, child lists, older transfers, balances) and Deep dive lookups. Wallets, folders, labels, notes and balance history are kept.','Trim caches',()=>{trimCaches();renderStats();},true);
 window.__ddStats=renderStats;
-window.__ddReload=()=>{ settings=jget('wd.settings',{}); EPCFG=Object.assign({pin:{},on:{},lastResort:true},jget('wd.endpoints',{})); loadSettings(); fillEndpointSelect(); renderRecents(); $('lastresort').checked=EPCFG.lastResort!==false; $('ttl').value=String(settings.ttl??900000); setPill(); };
+window.__ddReload=()=>{ settings=jget('wd.settings',{}); EPCFG=Object.assign({pin:{},on:{},lastResort:true},jget('wd.endpoints',{})); loadSettings(); applyTokenUi(); fillEndpointSelect(); renderRecents(); $('lastresort').checked=EPCFG.lastResort!==false; $('ttl').value=String(settings.ttl??900000); setPill(); };
 window.__ddLookup=name=>{ route('explorer'); $('accts').value=name; $('form').requestSubmit(); };
 $('erase').onclick=()=>{if(confirm('Erase recent lookup history? This cannot be undone.')){sdel('wd.wallets');renderRecents();renderStats();toast('Lookup history erased.')}};
 $('ttl').onchange=()=>{settings.ttl=+$('ttl').value;saveSettings();toast('Cache lifetime updated.')};
@@ -6747,7 +6802,7 @@ function route(v){
   ROOT.querySelectorAll('.dd-stab').forEach(t=>t.classList.toggle('active',t.dataset.ddTab===view_));
   if(view_==='storage')renderStats();if(view_==='endpoints')renderEndpoints();if(view_==='explorer')requestAnimationFrame(resize);
 }
-ROOT.addEventListener('click',e=>{const t=e.target.closest('.dd-stab');if(t){route(t.dataset.ddTab);return}const f=e.target.closest('[data-dd-fold]');if(f){f.parentElement.classList.toggle('dd-closed')}});
+ROOT.addEventListener('click',e=>{const tk=e.target.closest('[data-dd-tok]');if(tk){const v=tk.getAttribute('data-dd-tok');if([...$('token').options].some(o=>o.value===v)){$('token').value=v;$('token').dispatchEvent(new Event('change'))}return}const t=e.target.closest('.dd-stab');if(t){route(t.dataset.ddTab);return}const f=e.target.closest('[data-dd-fold]');if(f){f.parentElement.classList.toggle('dd-closed')}});
 window.__ddShow=()=>{ route(route.last||'explorer'); setTimeout(resize,30); };
 route('explorer');resize();loop();
 
