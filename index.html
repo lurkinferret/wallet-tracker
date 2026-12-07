@@ -1114,6 +1114,33 @@ header .hdr-settings.dot::after{content:'';position:absolute;top:5px;right:5px;w
 @media(max-width:520px){#panel-dive .dd-stab{padding:7px 10px;font-size:14px}#panel-dive #dd-pill{display:none}}
 header .badge,header .node-status,header .price-pill{max-width:calc(100% - 54px)!important}
 header .hdr-settings{top:0}
+.nft-th{border-radius:8px;object-fit:cover;vertical-align:middle;margin-right:6px;background:var(--bg-elevated);display:inline-block}
+.nft-th.bad{opacity:.25}
+.nft-th.ph{display:inline-block;border:1px dashed var(--border);margin:0}
+.tx-nfts{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0}
+.tx-nft{width:92px;text-align:center;font-size:.7rem;line-height:1.25}
+.tx-nft .nft-th{display:block;margin:0 auto 4px}
+.nft-hide{font-size:.68rem;margin-left:4px;opacity:.8}
+.tx-nft .nft-hide{display:block;margin:2px auto 0}
+.wallet-card .wallet-body{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.wallet-card .wallet-body{grid-template-columns:minmax(0,1fr)}}
+.wallet-card .wallet-body>div{min-width:0}
+.wallet-card .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wallet-card .stat{min-width:0}
+.wallet-card .stat .k,.wallet-card .stat .v{overflow-wrap:anywhere}
+.tx-row,.tx-row *,.tx-card,.tx-card *,.token-row .sym,.nft-row>span,.child-row,.child-row *{overflow-wrap:anywhere;min-width:0}
+.tx-row .tx-note-chip{overflow-wrap:normal}
+.acct-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.acct-cols>div{min-width:0}
+@media (max-width:560px){.acct-cols{grid-template-columns:minmax(0,1fr)}}
+.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-grid>*{min-width:0}
+@media(max-width:720px){.compare-grid{grid-template-columns:minmax(0,1fr)}.health-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.web-main{grid-template-columns:minmax(0,1fr)}}
+label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55%)}
+.web-main>*{min-width:0}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.note-tag{width:auto;min-height:0;padding:4px 10px;border-radius:99px;font-size:.78rem;background:var(--surface);border:1px solid var(--border);color:var(--text-secondary);cursor:pointer;box-shadow:none}
+.note-tag small{margin-left:6px;opacity:.7}
+.note-tag.on{border-color:var(--accent);color:var(--text);background:var(--accent-soft)}
 </style>
 
 
@@ -1347,6 +1374,7 @@ header .hdr-settings{top:0}
     <div class="multi" id="activityTypes"><button type="button" class="secondary" id="activityTypesBtn" aria-haspopup="true" aria-expanded="false">All activity ▾</button><div class="multi-panel" id="activityTypesPanel" role="group" aria-label="Activity types" hidden></div></div>
     <input type="text" id="activityFilter" placeholder="Filter wallet, account, token, memo…" style="flex:1;min-width:140px" />
   </div>
+  <div id="activityTags" class="tag-row" hidden></div>
   <div class="last-refresh" id="activityStatus" style="margin-bottom:8px"></div>
   <details class="help"><summary>ⓘ How this works</summary><div style="padding-top:6px">The latest 25 transfers of every token, plus NFT mints, for each wallet in the folder you pick here, merged and sorted by time. Load more fetches older ones. A transfer between two of your wallets is shown once.</div></details>
 <div class="web-wrap" id="activityWeb" hidden></div>
@@ -1440,6 +1468,8 @@ header .hdr-settings{top:0}
         <input type="text" id="dd-excl" placeholder="optional" spellcheck="false">
       </label>
       <label class="dd-chk"><input type="checkbox" id="dd-sys" checked> Exclude system accounts (eosio*)</label>
+      <label class="dd-chk" id="dd-nimgl" hidden><input type="checkbox" id="dd-nimg"> Show NFT pictures</label>
+      <label class="dd-chk" id="dd-mbl" hidden><input type="checkbox" id="dd-mb"> Include NFT mints and burns (by the looked-up account)</label>
       <div class="dd-row dd-wide">
         <button class="dd-btn dd-primary" type="submit" id="dd-go">Visualize</button>
         <button class="dd-btn" type="button" id="dd-cancel" hidden>Cancel</button>
@@ -1540,7 +1570,7 @@ header .hdr-settings{top:0}
   <div class="dd-h3">Notes</div>
   <div class="dd-card dd-muted">
     <p style="margin-top:0">Data comes from public Hyperion endpoints (<code>/v2/history/get_transfers</code>). Requests go from your browser directly to those servers. Nodes are tried fastest first; if one is down or rate-limited, the router skips it for a while and tries the next (see the Nodes page).</p>
-    <p>The Token menu starts on WAX (<code>eosio.token</code>). Choose <b>NFTs (AtomicAssets)</b> to follow NFT transfers: arrows are sized by how many NFTs moved and the details list each NFT by name and collection. Mints and burns are not transfers and are not shown, and marketplace sales appear as transfers through the market escrow account. Choose <b>All tokens</b> to load every token transfer (NFTs are separate): amounts of different tokens are not added together, so arrows are sized by transfer count and the amount filters are off. After an all-token lookup, the menu lists every token found so you can focus on one without fetching again. Tokens are told apart by contract as well as symbol, so lookalikes are shown separately. Large, busy accounts hit the "max transfers" cap, so results are the most recent transfers in range, not necessarily everything. Narrow the date range or raise the cap for completeness.</p>
+    <p>The Token menu starts on WAX (<code>eosio.token</code>). Choose <b>NFTs (AtomicAssets)</b> to follow NFT transfers: arrows are sized by how many NFTs moved and the details list each NFT by name and collection. Tick <b>Include NFT mints and burns</b> to also show mints the account made and NFTs the account burned (burns point to a node named (burned)); mints sent to the account by someone else are not always listed by history servers. Marketplace sales appear as transfers through the market escrow account. Choose <b>All tokens</b> to load every token transfer (NFTs are separate): amounts of different tokens are not added together, so arrows are sized by transfer count and the amount filters are off. After an all-token lookup, the menu lists every token found so you can focus on one without fetching again. Tokens are told apart by contract as well as symbol, so lookalikes are shown separately. Large, busy accounts hit the "max transfers" cap, so results are the most recent transfers in range, not necessarily everything. Narrow the date range or raise the cap for completeness.</p>
     <p style="margin-bottom:0">If lookups fail when opening this file directly, try another endpoint, or serve the file over http (for example <code>python3 -m http.server</code>). Independent project; not affiliated with EOS Nation. For other explorers see <a href="https://waxblock.io" target="_blank" rel="noopener">waxblock.io</a>.</p>
   </div>
 </div>
@@ -1670,6 +1700,14 @@ header .hdr-settings{top:0}
       </div>
       <div id="watchNftList" class="stack" style="margin-top:8px"></div>
       <div class="empty" style="padding:6px 0 0">Watched collections stay on top in NFT lists.</div>
+  </div></details>
+
+  <details class="settings-group"><summary>NFT pictures</summary><div class="panel-card-body">
+      <label class="toggle-row"><input type="checkbox" id="nftImgChk" /> Show NFT pictures in Deep dive and transaction details</label>
+      <div class="toolbar" style="margin:8px 0 0;display:block"><select id="nftGwSel" style="width:100%;max-width:100%"><option value="atomichub">AtomicHub gateway</option><option value="ipfs">ipfs.io</option><option value="custom">My own gateway</option></select></div>
+      <input type="text" id="nftGwCustom" class="mini-input" placeholder="https://your-gateway.example/ipfs/" style="margin-top:6px" hidden />
+      <div id="nftHideList"></div>
+      <div class="empty" style="padding:6px 0 0">Off by default. Pictures load from the gateway you choose, which can see your IP address and which pictures you view. Saved transaction pictures stay text only.</div>
   </div></details>
 
   <details class="settings-group"><summary>Saved lookups</summary><div class="panel-card-body">
@@ -1861,7 +1899,7 @@ header .hdr-settings{top:0}
 <li><b>Look up</b> (top of Wallets) opens any WAX account without saving it: balances, value, CPU/NET/RAM, voting, recent activity, tokens and NFTs in one view. Nothing is stored unless you tap <b>Save to my wallets</b>.</li>
 <li>Reach it from <b>Look up</b> on Wallets, the <b>More</b> sheet, or Ctrl+K (type any name and choose "Look up …").</li>
 <li>A wallet using more than 100% of CPU, NET or RAM gets an <b>Over limit</b> badge and a red chip in Needs attention. Turn on "Alert when a resource goes over its limit" in Settings, Alerts to be notified.</li>
-<li><b>Deep dive</b> tab: follow WAX between wallets on a live map. Look up accounts (WAX, one token, all tokens, or NFTs), double-tap a node to grow the network, filter by date or size, see shared counterparties, and export CSV. Its Endpoints, Storage and Help pages are inside it. Settings now lives in the ⚙ button at the top right. Every expanded wallet card has a <b>Deep dive</b> link that opens a lookup of that wallet, and your Deep dive searches and node settings are included in the JSON backup.</li><li><b>Staking</b> section in an expanded card: who staked WAX to this account and who it staked to. Tap “Show who” to load. Names of people who staked to you come from recent history, so very old stakes may only appear in the total.</li><li><b>Collapsible sections</b>: tap any section title inside a card (Balances, Resources, Staking, Transfers, NFTs, Tokens) to fold it. Your choice is remembered and included in backups.</li><li>Transaction notes: tap a transfer, then add a private note.</li><li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
+<li><b>Deep dive</b> tab: follow WAX between wallets on a live map. Look up accounts (WAX, one token, all tokens, or NFTs), double-tap a node to grow the network, filter by date or size, see shared counterparties, and export CSV. Its Endpoints, Storage and Help pages are inside it. Settings now lives in the ⚙ button at the top right. NFT pictures are off by default; turn them on in Settings under NFT pictures or from the Deep dive form, and pick a gateway. Every expanded wallet card has a <b>Deep dive</b> link that opens a lookup of that wallet, and your Deep dive searches and node settings are included in the JSON backup.</li><li><b>Staking</b> section in an expanded card: who staked WAX to this account and who it staked to. Tap “Show who” to load. Names of people who staked to you come from recent history, so very old stakes may only appear in the total.</li><li><b>Collapsible sections</b>: tap any section title inside a card (Balances, Resources, Staking, Transfers, NFTs, Tokens) to fold it. Your choice is remembered and included in backups.</li><li>Transaction notes: tap a transfer, then add a private note. Words starting with # become tags: they appear as chips at the top of Activity, and tapping one filters to those notes.</li><li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
 <li>Each wallet card has an <b>Account</b> link that opens the same page, and names in its recent activity are tappable to look those accounts up too.</li>
 </ul></details>
 
@@ -3664,6 +3702,54 @@ function initExtras(){
 const UIKEY='wax-ui-v1'; let ui={density:'comfortable'};
 function loadUi(){ try{ Object.assign(ui,JSON.parse(localStorage.getItem(UIKEY)||'{}')); }catch(e){} applyDensity(); }
 function saveUi(){ try{ localStorage.setItem(UIKEY,JSON.stringify(ui)); }catch(e){} }
+
+/* NFT pictures (off by default) */
+const NFT_GWS={atomichub:['AtomicHub','https://atomichub-ipfs.com/ipfs/'],ipfs:['ipfs.io','https://ipfs.io/ipfs/']};
+function nftCfg(){ const c=ui.nftImg; return (c&&typeof c==='object')?c:{on:false,gw:'atomichub',custom:'',ok:false}; }
+function nftImgOn(){ const c=nftCfg(); return !!(c.on&&c.ok); }
+function nftGwBase(){ const c=nftCfg(); if(c.gw==='custom'){ const v=String(c.custom||'').trim(); return /^https:\/\/[^\s"'<>]+\/$/.test(v)?v:''; } return (NFT_GWS[c.gw]||NFT_GWS.atomichub)[1]; }
+function nftImgUrl(ref){ ref=String(ref||'').trim(); if(!ref) return ''; ref=ref.replace(/^ipfs:\/\//,'').replace(/^ipfs\//,''); if(/^https:\/\/[^\s"'<>]+$/.test(ref)) return ref.length<400?ref:''; if(/^(Qm[1-9A-HJ-NP-Za-km-z]{44}|baf[a-z2-7]{20,})(\/[\w.\-\/]*)?$/.test(ref)){ const b=nftGwBase(); return b?b+ref:''; } return ''; }
+const nftHideList=()=>Array.isArray(ui.nftHide)?ui.nftHide.filter(x=>typeof x==='string'):[];
+const nftHidden=c=>!!c&&nftHideList().includes(c);
+function nftHideBtn(c){ return (nftImgOn()&&c&&!nftHidden(c))?' <button type="button" class="linkbtn nft-hide" data-nft-hide="'+esc(c)+'" title="Hide pictures from this collection">hide pictures</button>':''; }
+function nftThumb(ref,alt,px,coll){ if(coll&&nftHidden(coll)) return ''; const u=nftImgUrl(ref); if(!u||!nftImgOn()) return ''; px=px||36; return '<img class="nft-th" data-coll="'+esc(coll||'')+'" src="'+esc(u)+'" alt="'+esc(alt||'NFT')+'" width="'+px+'" height="'+px+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.classList.add(\'bad\')">'; }
+function nftImgRef(a){ const g=o=>o&&typeof o==='object'?(o.img||o.image||''):''; return String(g(a&&a.data)||g(a&&a.template&&a.template.immutable_data)||g(a&&a.immutable_data)||g(a&&a.mutable_data)||'').slice(0,200); }
+function syncNftUi(){ const c=nftCfg(), on=nftImgOn();
+  const k=$('nftImgChk'); if(k) k.checked=on; const sl=$('nftGwSel'); if(sl) sl.value=c.gw||'atomichub'; const cu=$('nftGwCustom'); if(cu){ cu.hidden=(c.gw!=='custom'); cu.value=c.custom||''; }
+  const hl=$('nftHideList'); if(hl){ const a=nftHideList(); hl.innerHTML=a.length?'<div class="meta" style="margin:8px 0 4px">Hidden collections:</div>'+a.map(c=>'<div class="toolbar" style="margin:3px 0;justify-content:space-between"><span class="mono">'+esc(c)+'</span><button type="button" class="secondary icon" data-nft-unhide="'+esc(c)+'">Show again</button></div>').join(''):''; }
+  const d=document.getElementById('dd-nimg'); if(d) d.checked=on; try{ if(window.__ddRefreshImgs) window.__ddRefreshImgs(); }catch(e){} }
+function setNftImages(on){ const c=nftCfg(); if(on&&!c.ok){ askNftImages(); return; } ui.nftImg=Object.assign({},c,{on:!!on}); saveUi(); syncNftUi(); toast(on?'NFT pictures are on.':'NFT pictures are off.'); }
+function askNftImages(){
+  let bd=$('nftImgBackdrop');
+  if(!bd){ bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='nftImgBackdrop';
+    bd.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-labelledby="nftImgTitle" style="max-width:440px"><h3 id="nftImgTitle" style="margin:0 0 8px">Show NFT pictures?</h3><p style="margin:0 0 8px">Pictures are loaded from an IPFS gateway, so the gateway you choose can see your IP address and which pictures you look at. Some NFTs host pictures on their own website, and those load from there. Anyone can mint an NFT with any picture, so unknown collections may show things you do not expect. Nothing loads until you open a transfer.</p><div class="stack" style="gap:6px"><label class="toggle-row"><input type="radio" name="nftGw" value="atomichub" checked /> AtomicHub gateway</label><label class="toggle-row"><input type="radio" name="nftGw" value="ipfs" /> ipfs.io</label><label class="toggle-row"><input type="radio" name="nftGw" value="custom" /> My own gateway</label><input type="text" id="nftGwAsk" class="mini-input" placeholder="https://your-gateway.example/ipfs/" hidden /></div><div class="meta" style="margin-top:6px">Off by default. You can turn it off or switch gateway any time in Settings.</div><div class="modal-actions"><button type="button" class="secondary" id="nftImgNo">Not now</button><button type="button" id="nftImgYes">Turn on</button></div></div>';
+    document.body.appendChild(bd); }
+  const c=nftCfg(); bd.querySelectorAll('input[name=nftGw]').forEach(r=>{ r.checked=r.value===(c.gw||'atomichub'); }); const ask=$('nftGwAsk'); ask.value=c.custom||''; ask.hidden=(c.gw!=='custom');
+  bd.querySelectorAll('input[name=nftGw]').forEach(r=>{ r.onchange=()=>{ ask.hidden=!bd.querySelector('input[name=nftGw][value=custom]').checked; }; });
+  const close=()=>{ bd.classList.remove('open'); document.removeEventListener('keydown',onKey,true); syncNftUi(); };
+  const onKey=e=>{ if(e.key==='Escape'){ e.stopPropagation(); close(); } };
+  $('nftImgNo').onclick=close; bd.onclick=e=>{ if(e.target===bd) close(); };
+  $('nftImgYes').onclick=()=>{ const gw=(bd.querySelector('input[name=nftGw]:checked')||{}).value||'atomichub'; let cu=ask.value.trim(); if(gw==='custom'){ if(cu&&!cu.endsWith('/')) cu+='/'; if(!/^https:\/\/[^\s"'<>]+\/$/.test(cu)){ toast('Enter an https address for your gateway.'); return; } }
+    ui.nftImg={on:true,ok:true,gw,custom:gw==='custom'?cu:(c.custom||'')}; saveUi(); close(); toast('NFT pictures are on.'); };
+  document.addEventListener('keydown',onKey,true); bd.classList.add('open'); $('nftImgYes').focus();
+}
+function txNftBlock(act){ if(!nftImgOn()||!act||act.account!=='atomicassets'||act.name!=='transfer'||!act.data||!Array.isArray(act.data.asset_ids)) return ''; const ids=act.data.asset_ids.map(String).filter(x=>/^\d{1,20}$/.test(x)); if(!ids.length) return ''; return '<div class="kv"><span class="kk">NFTs</span><span><div class="tx-nfts" data-nft-ids="'+ids.slice(0,8).join(',')+'" data-nft-total="'+ids.length+'"><span class="meta">Loading pictures…</span></div></span></div>'; }
+async function fillTxNfts(root){ if(!nftImgOn()||!root) return; const els=[...root.querySelectorAll('.tx-nfts:not([data-done])')];
+  for(const el of els){ el.setAttribute('data-done','1'); const ids=el.getAttribute('data-nft-ids'), total=+el.getAttribute('data-nft-total')||0;
+    try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+ids+'&limit=8',null,12000); const by=new Map(((j&&j.data)||[]).map(a=>[String(a.asset_id),a]));
+      el.innerHTML=ids.split(',').map(id=>{ const a=by.get(id), name=a?(a.name||('#'+id)):('#'+id), coll=a&&a.collection?a.collection.collection_name:''; return '<div class="tx-nft">'+(nftThumb(a&&nftImgRef(a),name,64,coll)||'<span class="nft-th ph" style="width:64px;height:64px"></span>')+'<span class="meta">'+esc(name)+(coll?'<br>'+esc(coll):'')+'</span>'+nftHideBtn(coll)+'</div>'; }).join('')+(total>8?'<span class="meta">+'+(total-8)+' more</span>':'');
+    }catch(e){ el.innerHTML='<span class="meta">Pictures are unavailable right now.</span>'; } } }
+document.addEventListener('click',e=>{ const h=e.target.closest&&e.target.closest('[data-nft-hide],[data-nft-unhide]'); if(!h) return; e.preventDefault(); e.stopPropagation();
+  const un=h.hasAttribute('data-nft-unhide'), c=h.getAttribute(un?'data-nft-unhide':'data-nft-hide'); let a=nftHideList();
+  if(un) a=a.filter(x=>x!==c); else if(!a.includes(c)) a=a.concat([c]).slice(-200);
+  ui.nftHide=a; saveUi();
+  if(!un){ document.querySelectorAll('img.nft-th').forEach(im=>{ if(im.getAttribute('data-coll')===c){ const ph=document.createElement('span'); ph.className='nft-th ph'; ph.style.width=im.width+'px'; ph.style.height=im.height+'px'; im.replaceWith(ph); } }); document.querySelectorAll('[data-nft-hide]').forEach(b=>{ if(b.getAttribute('data-nft-hide')===c) b.remove(); }); toast('Pictures from '+c+' are hidden. Undo in Settings under NFT pictures.'); }
+  syncNftUi(); },true);
+document.addEventListener('change',e=>{ const t=e.target; if(!t||!t.id) return;
+  if(t.id==='nftImgChk'||t.id==='dd-nimg'){ const want=t.checked; t.checked=nftImgOn(); setNftImages(want); }
+  else if(t.id==='nftGwSel'){ ui.nftImg=Object.assign({},nftCfg(),{gw:t.value}); saveUi(); syncNftUi(); }
+  else if(t.id==='nftGwCustom'){ let v=t.value.trim(); if(v&&!v.endsWith('/')) v+='/'; if(v&&!/^https:\/\/[^\s"'<>]+\/$/.test(v)){ toast('Enter an https address for your gateway.'); t.value=nftCfg().custom||''; return; } ui.nftImg=Object.assign({},nftCfg(),{custom:v}); saveUi(); syncNftUi(); } });
+
 function applyDensity(){ document.body.classList.toggle('dense',ui.density==='compact'); const s=$('densitySelect'); if(s) s.value=ui.density; }
 function setDensity(v){ ui.density=v==='compact'?'compact':'comfortable'; saveUi(); applyDensity(); }
 
@@ -4553,7 +4639,7 @@ function ddRestore(d){ if(!d||typeof d!=='object') return; const plain=o=>o&&typ
   try{ if(window.__ddReload) window.__ddReload(); }catch(e){} }
 function exportJson(){
   const st=JSON.parse(JSON.stringify(state)); delete st.sessionBase;
-  const blob=new Blob([JSON.stringify({version:10,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,cardSecs:ui.cardSecs||{},dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound},deepDive:ddBackup()},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({version:10,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,cardSecs:ui.cardSecs||{},nftImg:{gw:nftCfg().gw,custom:nftCfg().custom||'',hide:nftHideList()},dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound},deepDive:ddBackup()},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-tracker-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); try{ markBackup(); }catch(e){}
 }
 function parseImport(text){
@@ -5002,7 +5088,7 @@ function txBodyLoaded(res,id){
     const act=a.act||{}, au=(Array.isArray(act.authorization)?act.authorization:[]), involved=au.some(x=>tracked.has(x.actor))||JSON.stringify(act.data||{}).split('"').some(s=>tracked.has(s));
     return '<div class="tx-card'+(involved?' mine':'')+'"><div><span class="src-badge">'+esc((act.account||'')+'::'+(act.name||''))+'</span> '+(a.creator_action_ordinal>0?'<span class="meta">inline</span> ':'')+(involved?'<span class="src-badge cached">your wallet</span>':'')+'<span class="meta" style="float:right">#'+(i+1)+'</span></div>'+
       (au.length?'<div class="kv"><span class="kk">Authorized</span><span style="word-break:break-word">'+au.map(x=>acctChip(x.actor)+'<span class="meta">@'+esc(x.permission)+'</span> '+'<button type="button" class="cp" data-cp="'+esc(x.actor)+'" aria-label="Copy" title="Copy">⧉</button>').join(' ')+'</span></div>':'')+
-      kvObj(act.data||{})+
+      kvObj(act.data||{})+txNftBlock(act)+
       (Array.isArray(a.notified)&&a.notified.length?'<div class="kv"><span class="kk">Notified</span><span class="meta" style="word-break:break-word">'+esc(a.notified.join(', '))+'</span></div>':'')+'</div>';
   }).join('');
   return h;
@@ -5014,6 +5100,7 @@ async function openTx(id){
     let res=txCache.get(id);
     if(!res){ res=await withFallback(getHyperionList(), base=>fetchJSON(base+'/v2/history/get_transaction?id='+encodeURIComponent(id),null,20000)); if(res&&Array.isArray(res.actions)&&res.actions.length) txCache.set(id,res); }
     body.innerHTML=txBodyLoaded(res||{},id)+(/^[0-9a-f]{64}$/.test(id)?'<div class="tx-note-box"><label for="txNoteInput">Your note or tag</label><div class="toolbar" style="margin:4px 0 0;flex-wrap:nowrap"><input type="text" id="txNoteInput" class="mini-input" maxlength="160" placeholder="e.g. rent, swap #tax" value="'+esc(txNote(id))+'" data-trx="'+esc(id)+'" style="flex:1;min-width:0" /><button type="button" class="secondary" data-tx-note-save="'+esc(id)+'">Save</button></div><div class="meta" style="margin-top:4px">Only on this device. It shows on the transfer rows and is searchable.</div></div>':'')+'<div class="toolbar" style="margin:10px 0 0"><button type="button" class="secondary icon" data-tx-copy="'+esc(id)+'">Copy ID</button>'+(explorerTpl()?'<button type="button" class="secondary icon" data-tx-link="'+esc(id)+'">Copy link</button><button type="button" class="secondary icon" data-tx-ext="'+esc(id)+'">Open in explorer ↗</button>':'')+((res&&Array.isArray(res.actions)&&res.actions.length)?'<button type="button" class="secondary icon" data-tx-pic="'+esc(id)+'">Save picture</button>':'')+'</div>';
+    fillTxNfts(body);
   }catch(e){
     body.innerHTML='<div class="empty" style="text-align:center;padding:20px 0">'+esc(friendlyError(e&&e.message))+'</div><div class="toolbar" style="justify-content:center"><button type="button" class="secondary icon" data-tx-full="'+esc(id)+'">Try again</button></div>';
   }
@@ -5096,7 +5183,7 @@ function explorerLink(id){ const t=explorerTpl(); return t?t.replace('{id}',enco
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target&&e.target.id==='txNoteInput'){ e.preventDefault(); setTxNote(e.target.getAttribute('data-trx'),e.target.value); toast(e.target.value.trim()?'Note saved.':'Note removed.'); } });
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-cp]'); if(!b) return; e.preventDefault(); e.stopPropagation(); const v=b.getAttribute('data-cp'); copyText(v,'Copied: '+(v.length>28?v.slice(0,26)+'…':v)); b.classList.add('done'); b.textContent='✓'; setTimeout(()=>{ b.classList.remove('done'); b.textContent='⧉'; },900); },true);
 function txNote(trx){ return (trx&&state.txNotes&&typeof state.txNotes[trx]==='string')?state.txNotes[trx]:''; }
-function setTxNote(trx,val){ if(!/^[0-9a-f]{64}$/.test(trx||'')) return; if(!state.txNotes) state.txNotes={}; val=String(val||'').trim().slice(0,160); if(val) state.txNotes[trx]=val; else delete state.txNotes[trx]; saveState(); decorateTxNotes(document); }
+function setTxNote(trx,val){ if(!/^[0-9a-f]{64}$/.test(trx||'')) return; if(!state.txNotes) state.txNotes={}; val=String(val||'').trim().slice(0,160); if(val) state.txNotes[trx]=val; else delete state.txNotes[trx]; saveState(); decorateTxNotes(document); try{ renderTagRow(); }catch(e){} }
 function decorateTxNotes(root){
   (root||document).querySelectorAll('[data-tx-open]').forEach(row=>{
     if(row.closest('#txBackdrop')) return;
@@ -5195,8 +5282,13 @@ function activityRows(){
   for(const r of rows) r.internal=r.kind!=='mint'&&r.kind!=='act'&&(r.wallets.length>1||(tracked.has(r.from)&&tracked.has(r.to)));
   return rows;
 }
+function noteTags(){ const m=new Map(); const nn=state.txNotes||{}; for(const k of Object.keys(nn)){ const v=String(nn[k]||'').toLowerCase(); const seen=new Set(v.match(/#[\p{L}\p{N}_-]{1,30}/gu)||[]); seen.forEach(t=>m.set(t,(m.get(t)||0)+1)); } return [...m.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])); }
+function renderTagRow(){ const el=$('activityTags'); if(!el) return; const tags=noteTags(); if(!tags.length){ el.hidden=true; el.innerHTML=''; return; } const cur=(($('activityFilter')||{}).value||'').trim().toLowerCase();
+  el.hidden=false; el.innerHTML='<span class="meta">Note tags</span>'+tags.slice(0,16).map(([t,n])=>'<button type="button" class="note-tag'+(cur===t?' on':'')+'" data-note-tag="'+esc(t)+'" aria-pressed="'+(cur===t)+'">'+esc(t)+'<small>'+n+'</small></button>').join('')+(tags.length>16?'<span class="meta">+'+(tags.length-16)+' more</span>':''); }
+document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-note-tag]'); if(!b) return; e.preventDefault(); const f=$('activityFilter'); if(!f) return; const t=b.getAttribute('data-note-tag'); f.value=(f.value.trim().toLowerCase()===t)?'':t; actLimit=100; renderActivity(); });
 function renderActivity(){
   const el=$('activityList'); if(!el) return;
+  renderTagRow();
   fillActivityFolders(); if($('activitySort')) $('activitySort').value=state.activitySort||'newest';
   const q=($('activityFilter')?$('activityFilter').value:'').trim().toLowerCase();
   const loaded=activityWallets().filter(n=>dataCache[n]&&Array.isArray(dataCache[n].transfers)).length;
@@ -6016,6 +6108,7 @@ $('jsonImportConfirm').addEventListener('click',()=>{
     if(data.hist&&data.hist.h&&typeof data.hist.h==='object'){ for(const k of Object.keys(data.hist.h)){ const a=data.hist.h[k]; if(!Array.isArray(a)||!/^[a-z1-5.]{1,12}$/.test(k)) continue; const m=new Map((hist[k]||[]).map(x=>[x[0],x])); for(const q of a){ if(Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])) m.set(q[0],[q[0],q[1]]); } hist[k]=Array.from(m.values()).sort((x,y)=>x[0]-y[0]).slice(-150); } if(Array.isArray(data.hist.px)&&!pxHist.length) pxHist=data.hist.px.filter(q=>Array.isArray(q)&&Number.isFinite(q[0])&&Number.isFinite(q[1])).slice(-600); saveHist(); }
     if(data.ui&&typeof data.ui==='object'){ const u=data.ui;
       if(u.density==='compact'||u.density==='comfortable') ui.density=u.density;
+      if(u.nftImg&&typeof u.nftImg==='object'){ const g=u.nftImg.gw; const cu=typeof u.nftImg.custom==='string'&&/^https:\/\/[^\s"'<>]+\/$/.test(u.nftImg.custom)?u.nftImg.custom:''; ui.nftImg={on:false,ok:false,gw:(g==='ipfs'||g==='custom'||g==='atomichub')?g:'atomichub',custom:cu}; ui.nftHide=Array.isArray(u.nftImg.hide)?u.nftImg.hide.filter(x=>typeof x==='string'&&/^[a-z1-5.]{1,13}$/.test(x)).slice(0,200):[]; }
       if(u.cardSecs&&typeof u.cardSecs==='object'&&!Array.isArray(u.cardSecs)){ ui.cardSecs={}; for(const k of ['balances','resources','transfers','nfts','tokens','staking']) if(typeof u.cardSecs[k]==='boolean') ui.cardSecs[k]=u.cardSecs[k]; } if(['24h','7d','30d'].includes(u.dailyPer)) ui.dailyPer=u.dailyPer; if(['all','gain','loss','changed','flat'].includes(u.chgShow)) ui.chgShow=u.chgShow; if(['none','folder','dir'].includes(u.chgGroup)) ui.chgGroup=u.chgGroup; if(typeof u.daily==='boolean'){ ui.daily=u.daily; const c=$('dailyChk'); if(c) c.checked=u.daily; } if(typeof u.snapHide==='boolean'){ ui.snapHide=u.snapHide; const c=$('snapHideChk'); if(c) c.checked=u.snapHide; } if(typeof u.haptics==='boolean') ui.haptics=u.haptics; if(typeof u.swipe==='boolean') ui.swipe=u.swipe;
       if(typeof u.accent==='string'&&u.accent.length<20) ui.accent=u.accent;
       if(u.actView==='web'||u.actView==='list') ui.actView=u.actView; if(u.acctView==='web'||u.acctView==='list') ui.acctView=u.acctView;
@@ -6393,15 +6486,15 @@ $('resethealth').onclick=()=>{HEALTH={};sdel('wd.health');renderEndpoints()};
 $('lastresort').onchange=e=>{EPCFG.lastResort=e.target.checked;saveEP()};
 $('pill').onclick=()=>route('endpoints');
 function tsParse(s){if(!s)return 0;if(typeof s==='number')return s;return Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z')}
-let dataMode='wax', capHit=false;
-const NFTK='NFT@atomicassets';
+let dataMode='wax', capHit=false, dataMb=false;
+const NFTK='NFT@atomicassets', BURNED='(burned)';
 const supports=()=>{ const s=selTok(); return dataMode==='all'?s!==NFTK:dataMode==='wax'?s==='WAX':s===NFTK; };
 const tokKey=t=>(t.sym==='WAX'&&(!t.con||t.con==='eosio.token'))?'WAX@eosio.token':t.sym+'@'+(t.con||'');
 const isAll=()=>$('token').value==='*';
 function normNft(tr){
   const as=Array.isArray(tr.assets)?tr.assets:[]; const from=tr.sender_name,to=tr.recipient_name;
   if(!from||!to||!as.length||from===to)return null;
-  return {sym:'NFT',con:'atomicassets',from,to,amount:as.length,ts:tsParse(+tr.created_at_time||0),memo:String(tr.memo||'').slice(0,140),tx:String(tr.txid||tr.transfer_id||''),nfts:as.slice(0,60).map(a=>[String(a.asset_id||''),String((a.name||(a.template&&a.template.immutable_data&&a.template.immutable_data.name)||('#'+a.asset_id))).slice(0,60),String((a.collection&&a.collection.collection_name)||''),String((a.template&&a.template.template_id)||'')])};
+  return {sym:'NFT',con:'atomicassets',from,to,amount:as.length,ts:tsParse(+tr.created_at_time||0),memo:String(tr.memo||'').slice(0,140),tx:String(tr.txid||tr.transfer_id||''),nfts:as.slice(0,60).map((a,i)=>[String(a.asset_id||''),String((a.name||(a.template&&a.template.immutable_data&&a.template.immutable_data.name)||('#'+a.asset_id))).slice(0,60),String((a.collection&&a.collection.collection_name)||''),String((a.template&&a.template.template_id)||''),i<3?nftImgRef(a):''])};
 }
 function norm(a,all){
   const d=(a.act&&a.act.data)||a;
@@ -6414,10 +6507,10 @@ function norm(a,all){
 function cacheGet(key){
   const ttl=+(settings.ttl??900000);if(!ttl)return null;
   const v=jget('wd.cache.tx.'+key,null);if(!v||Date.now()-v.t>ttl)return null;
-  sess.hits++;return v.rows.map(r=>({from:r[0],to:r[1],amount:r[2],ts:r[3],memo:r[4],tx:r[5],sym:r[6]||'WAX',con:r[7]!=null?r[7]:'eosio.token',nfts:r[8]||undefined}));
+  sess.hits++;return v.rows.map(r=>({from:r[0],to:r[1],amount:r[2],ts:r[3],memo:r[4],tx:r[5],sym:r[6]||'WAX',con:r[7]!=null?r[7]:'eosio.token',nfts:r[8]||undefined,gs:r[9]||undefined}));
 }
 function cacheSet(key,label,rows){
-  sset('wd.cache.tx.'+key,JSON.stringify({t:Date.now(),q:label,rows:rows.map(t=>[t.from,t.to,t.amount,t.ts,t.memo,t.tx,t.sym,t.con].concat(t.nfts?[t.nfts]:[]))}));
+  sset('wd.cache.tx.'+key,JSON.stringify({t:Date.now(),q:label,rows:rows.map(t=>[t.from,t.to,t.amount,t.ts,t.memo,t.tx,t.sym,t.con].concat(t.nfts||t.gs?[t.nfts||null,t.gs||'']:[]))}));
 }
 let TRANSFER_MODE='transfers';   // flips to 'actions' for the session if no node serves get_transfers
 async function fetchPage(acct,dir,f,limit,skip,signal){
@@ -6438,8 +6531,20 @@ async function fetchPage(acct,dir,f,limit,skip,signal){
     catch(e2){if(signal&&signal.aborted)throw e2;throw new Error(e.message+' || get_actions fallback: '+e2.message)}
   }
 }
+async function fetchMB(acct,f,signal){
+  const out=[]; let skip=0; const nf=f.after?Date.parse(f.after):(f.before?Date.parse(f.before):0);
+  while(out.length<f.cap){
+    const q={account:acct,filter:'atomicassets:mintasset,atomicassets:burnasset',limit:200,skip,sort:'desc'}; if(f.after)q.after=f.after; if(f.before)q.before=f.before;
+    const acts=((await apiGet('/v2/history/get_actions',q,signal,nf))||{}).actions||[];
+    for(const a of acts){ const d=(a.act&&a.act.data)||{}, nm=a.act&&a.act.name, ts=tsParse(a['@timestamp']||a.timestamp), tx=a.trx_id||''; const gs=String(a.global_sequence||'');
+      if(nm==='mintasset'&&d.authorized_minter&&d.new_asset_owner&&d.authorized_minter!==d.new_asset_owner) out.push({sym:'NFT',con:'atomicassets',from:String(d.authorized_minter),to:String(d.new_asset_owner),amount:1,ts,memo:'Mint',tx,gs,nfts:[['','Template #'+String(d.template_id||'?'),String(d.collection_name||''),String(d.template_id||'')]]});
+      else if(nm==='burnasset'&&d.asset_owner) out.push({sym:'NFT',con:'atomicassets',from:String(d.asset_owner),to:BURNED,amount:1,ts,memo:'Burn',tx,gs,nfts:[[String(d.asset_id||''),'Asset #'+String(d.asset_id||'?'),'','']]}); }
+    if(acts.length<200)break; skip+=acts.length; await sleep(200);
+  }
+  return out.slice(0,f.cap);
+}
 async function fetchDir(acct,dir,f,signal,prog){
-  const key=hash([acct,dir,f.after,f.before,f.all?'':f.min,f.all?'':f.max,f.cap].join('|')+(f.all?'|all':'')+(f.nft?'|nft':'')),label=`${acct} · ${f.all?'all tokens · ':''}${f.nft?'NFTs · ':''}${dir==='from'?'outgoing':'incoming'}${f.after?' · from '+f.after.slice(0,10):''}${f.before?' · to '+f.before.slice(0,10):''}`;
+  const key=hash([acct,dir,f.after,f.before,f.all?'':f.min,f.all?'':f.max,f.cap].join('|')+(f.all?'|all':'')+(f.nft?'|nft':'')+(f.mb?'|mb':'')),label=`${acct} · ${f.all?'all tokens · ':''}${f.nft?'NFTs · ':''}${dir==='from'?'outgoing':'incoming'}${f.after?' · from '+f.after.slice(0,10):''}${f.before?' · to '+f.before.slice(0,10):''}`;
   const c=cacheGet(key);if(c){prog(c.length,true);return c}
   const rows=[];let skip=0;
   while(rows.length<f.cap){
@@ -6450,6 +6555,7 @@ async function fetchDir(acct,dir,f,signal,prog){
     sess.rows+=acts.length;prog(rows.length,false);
     if(acts.length<limit)break;skip+=acts.length;await sleep(200);
   }
+  if(f.nft&&f.mb&&dir==='from'){ const mb=await fetchMB(acct,f,signal); mb.forEach(t=>rows.push(t)); }
   if(rows.length>=f.cap)capHit=true;
   cacheSet(key,label,rows);return rows;
 }
@@ -6493,7 +6599,7 @@ async function sharedKeys(id){
 /* ================= settings ================= */
 let settings=jget('wd.settings',{});
 const FIELDS=['accts','token','dir','from','to','qmin','qmax','cap','excl','topn','accmin','accmax','spread'];
-const CHECKS=['sys','agg','freeze'];
+const CHECKS=['sys','agg','freeze','mb'];
 function loadSettings(){
   if(settings.token&&![...$('token').options].some(o=>o.value===settings.token)){ const o=document.createElement('option'); o.value=settings.token; o.textContent=tokLabel(settings.token); $('token').appendChild(o); }
   FIELDS.forEach(f=>{if(settings[f]!=null)$(f).value=settings[f]});CHECKS.forEach(c=>{if(settings[c]!=null)$(c).checked=settings[c]});
@@ -6540,12 +6646,12 @@ function selTok(){ return $('token').value; }
 const unitLabel=()=>{ const s=selTok(); return s==='*'?'transfers':s===NFTK?'NFTs':tokLabel(s==='WAX'?'WAX@eosio.token':s).split(' · ')[0]; };
 const V=t=>selTok()==='*'?1:t.amount;
 const tokOk=t=>{ const s=selTok(); return s==='*'||(s==='WAX'?tokKey(t)==='WAX@eosio.token':tokKey(t)===s); };
-function applyTokenUi(){ const a=selTok()==='*', u=unitLabel(); $('qmin').disabled=a; $('qmax').disabled=a; $('accmin').disabled=a; $('accmax').disabled=a; $('qminl').textContent='Min '+(a?'amount (off for all tokens)':u)+(a?'':' per transfer'); $('qmaxl').textContent='Max '+(a?'amount (off for all tokens)':u)+(a?'':' per transfer'); }
+function applyTokenUi(){ $('mbl').hidden=selTok()!==NFTK; $('nimgl').hidden=selTok()!==NFTK; { const d=$('nimg'); if(d) d.checked=nftImgOn(); } const a=selTok()==='*', u=unitLabel(); $('qmin').disabled=a; $('qmax').disabled=a; $('accmin').disabled=a; $('accmax').disabled=a; $('qminl').textContent='Min '+(a?'amount (off for all tokens)':u)+(a?'':' per transfer'); $('qmaxl').textContent='Max '+(a?'amount (off for all tokens)':u)+(a?'':' per transfer'); }
 function fetchFilters(){
   const d=(v,end)=>v?v+(end?'T23:59:59Z':'T00:00:00Z'):'';
-  return {after:d($('from').value,false),before:d($('to').value,true),min:+$('qmin').value||0,max:+$('qmax').value||0,cap:+$('cap').value,all:dataMode==='all',nft:dataMode==='nft'};
+  return {after:d($('from').value,false),before:d($('to').value,true),min:+$('qmin').value||0,max:+$('qmax').value||0,cap:+$('cap').value,all:dataMode==='all',nft:dataMode==='nft',mb:dataMode==='nft'&&dataMb};
 }
-function addRows(rows){rows.forEach(t=>{data.set(t.tx+'|'+t.from+'|'+t.to+'|'+t.amount+'|'+t.sym+'|'+t.con+'|'+t.ts+'|'+t.memo,t)})}
+function addRows(rows){rows.forEach(t=>{data.set(t.tx+'|'+t.from+'|'+t.to+'|'+t.amount+'|'+t.sym+'|'+t.con+'|'+t.ts+'|'+t.memo+'|'+(t.gs||''),t)})}
 async function loadAccount(a,signal){
   const f=fetchFilters();
   for(const dir of ['from','to']){
@@ -6558,7 +6664,7 @@ function setBusy(b){$('go').disabled=b;$('cancel').hidden=!b}
 async function lookup(names){
   if(ctl)ctl.abort();ctl=new AbortController();const signal=ctl.signal;
   data.clear();roots.clear();expanded.clear();nodes.clear();sel=null;names.forEach(n=>roots.add(n));
-  dataMode=selTok()==='WAX'?'wax':selTok()===NFTK?'nft':'all';capHit=false;
+  dataMode=selTok()==='WAX'?'wax':selTok()===NFTK?'nft':'all';dataMb=$('mb').checked;capHit=false;
   setBusy(true);setStatus('Starting…');
   try{
     for(const n of names)await loadAccount(n,signal);
@@ -6572,7 +6678,7 @@ async function lookup(names){
   }finally{if(ctl.signal===signal)setBusy(false)}
 }
 async function expand(id){
-  if(expanded.has(id)||ctl&&!$('cancel').hidden)return;
+  if(id===BURNED||expanded.has(id)||ctl&&!$('cancel').hidden)return;
   const my=new AbortController();ctl=my;setBusy(true);
   try{await loadAccount(id,my.signal);refreshTokens();derive(true);setStatus(`Expanded ${id}. ${data.size} transfers loaded.`,'ok')}
   catch(e){if(ctl===my)setStatus(my.signal.aborted?'Cancelled.':'Expand failed: '+e.message,'err')}
@@ -6648,7 +6754,7 @@ function insights(){
   $('ins-shared').innerHTML=html;
   if(isAll())$('ins-top').insertAdjacentHTML('afterbegin','<p class="dd-muted" style="margin:0 0 6px">All tokens: In and Out are transfer counts, since token amounts cannot be added together.</p>');
 }
-function nftCell(t){ if(!t.nfts||!t.nfts.length)return ''; const show=t.nfts.slice(0,3).map(n=>`<a href="https://wax.atomichub.io/explorer/asset/wax-mainnet/${encodeURIComponent(n[0])}" target="_blank" rel="noopener">${esc(n[1])}</a>${n[2]?` <span class="dd-muted">${esc(n[2])}</span>`:''}`).join(', '); return `<div style="margin-bottom:3px">${show}${t.amount>3?` <span class="dd-muted">+${t.amount-3} more</span>`:''}</div>`; }
+function nftCell(t){ if(!t.nfts||!t.nfts.length)return ''; const show=t.nfts.slice(0,3).map(n=>`${nftThumb(n[4],n[1],36,n[2])}${n[0]?`<a href="https://wax.atomichub.io/explorer/asset/wax-mainnet/${encodeURIComponent(n[0])}" target="_blank" rel="noopener">${esc(n[1])}</a>`:esc(n[1])}${n[2]?` <span class="dd-muted">${esc(n[2])}</span>`:''}${nftThumb(n[4],'',1,n[2])?nftHideBtn(n[2]):''}`).join(', '); return `<div style="margin-bottom:3px">${show}${t.amount>3?` <span class="dd-muted">+${t.amount-3} more</span>`:''}</div>`; }
 function txTable(items){
   const rows=items.slice().sort((a,b)=>b.ts-a.ts).slice(0,100);
   return `<div class="dd-scroll"><table><tr><th>Date (UTC)</th><th>From → To</th><th class="dd-n">Amount</th><th>Memo</th></tr>${rows.map(t=>`<tr><td>${fmtDate(t.ts)}</td><td>${esc(t.from)} → ${esc(t.to)}</td><td class="dd-n" title="${esc(t.con||'')}">${fmtAmt(t.amount)} ${esc(t.sym)}</td><td>${nftCell(t)}${t.tx?`<a href="https://waxblock.io/transaction/${encodeURIComponent(t.tx)}" target="_blank" rel="noopener">${esc(t.memo)||'tx ↗'}</a>`:esc(t.memo)}</td></tr>`).join('')}</table></div>${items.length>100?`<p class="dd-muted">Showing newest 100 of ${items.length}. Export CSV for all.</p>`:''}`;
@@ -6657,7 +6763,7 @@ async function showNode(id){
   const items=derived.list.filter(t=>t.from===id||t.to===id);
   const inn=items.filter(t=>t.to===id).reduce((s,t)=>s+V(t),0),out=items.filter(t=>t.from===id).reduce((s,t)=>s+V(t),0),UU=unitLabel(),bt=(selTok()==='*'||selTok()==='WAX'||selTok()===NFTK)?['eosio.token','WAX']:selTok().split('@').reverse();
   const el=$('details');
-  el.innerHTML=`<div class="dd-row" style="justify-content:space-between"><div class="dd-h2" style="margin:0">${esc(id)}</div><span class="dd-row"><button class="dd-btn dd-sm" data-dd-act="expand" data-dd-id="${esc(id)}" ${expanded.has(id)?'disabled':''}>${expanded.has(id)?'Expanded':'Expand'}</button><button class="dd-btn dd-sm" data-dd-act="keys" data-dd-id="${esc(id)}">Shared keys</button><a class="dd-btn dd-sm" style="text-decoration:none" href="https://waxblock.io/account/${encodeURIComponent(id)}" target="_blank" rel="noopener">Explorer ↗</a></span></div>
+  el.innerHTML=`<div class="dd-row" style="justify-content:space-between"><div class="dd-h2" style="margin:0">${esc(id)}</div><span class="dd-row"><button class="dd-btn dd-sm" data-dd-act="expand" data-dd-id="${esc(id)}" ${expanded.has(id)||id===BURNED?'disabled':''}>${expanded.has(id)?'Expanded':'Expand'}</button><button class="dd-btn dd-sm" data-dd-act="keys" data-dd-id="${esc(id)}">Shared keys</button><a class="dd-btn dd-sm" style="text-decoration:none" href="https://waxblock.io/account/${encodeURIComponent(id)}" target="_blank" rel="noopener">Explorer ↗</a></span></div>
   <p class="dd-muted">${items.length} transfers shown · in ${fmtAmt(inn)} ${esc(UU)} · out ${fmtAmt(out)} ${esc(UU)} · balance <span id="dd-bal">…</span> · NFTs <span id="dd-nft">…</span></p><div id="dd-xtra" style="margin-bottom:8px"></div>${txTable(items)}`;
   getBalance(id,bt[0],bt[1]).then(b=>{const bs=$('bal');if(bs&&sel&&sel.id===id)bs.textContent=b==null?'unavailable':fmtAmt(b)+' '+bt[1]});
   nftCount(id).then(n=>{const el=$('nft');if(el&&sel&&sel.id===id)el.textContent=n==null?'unavailable':Number(n).toLocaleString()});
@@ -6789,6 +6895,7 @@ function renderStats(){
 $('recalc').onclick=()=>{renderStats();toast('Recalculated.')};
 $('trim').onclick=()=>confirmBox('Trim all caches?','This clears the tracker caches (key lookups, child lists, older transfers, balances) and Deep dive lookups. Wallets, folders, labels, notes and balance history are kept.','Trim caches',()=>{trimCaches();renderStats();},true);
 window.__ddStats=renderStats;
+window.__ddRefreshImgs=()=>{ try{ applyTokenUi(); if(sel&&sel.type==='node'&&nodes.has(sel.id))showNode(sel.id); else if(sel&&sel.type==='edge')showEdge(sel.e); }catch(e){} };
 window.__ddReload=()=>{ settings=jget('wd.settings',{}); EPCFG=Object.assign({pin:{},on:{},lastResort:true},jget('wd.endpoints',{})); loadSettings(); applyTokenUi(); fillEndpointSelect(); renderRecents(); $('lastresort').checked=EPCFG.lastResort!==false; $('ttl').value=String(settings.ttl??900000); setPill(); };
 window.__ddLookup=name=>{ route('explorer'); $('accts').value=name; $('form').requestSubmit(); };
 $('erase').onclick=()=>{if(confirm('Erase recent lookup history? This cannot be undone.')){sdel('wd.wallets');renderRecents();renderStats();toast('Lookup history erased.')}};
