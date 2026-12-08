@@ -1496,6 +1496,16 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
     </div>
   </div>
 
+  <div class="dd-card" id="dd-webcard">
+    <div class="dd-row">
+      <label class="dd-chk">Reach <select id="dd-expn" style="width:auto"><option value="10">top 10</option><option value="25" selected>top 25</option><option value="50">top 50</option><option value="100">top 100</option></select></label>
+      <label class="dd-chk">Steps <select id="dd-exph" style="width:auto"><option value="1" selected>1 step</option><option value="2">2 steps</option><option value="3">3 steps</option></select></label>
+      <button class="dd-btn dd-primary dd-sm" id="dd-expall" type="button" title="Load the web of every connected account into this same map">Expand all connected</button>
+      <button class="dd-btn dd-sm" id="dd-mine" type="button" title="Put your tracked wallets in one map">My tracked wallets</button>
+    </div>
+    <div class="dd-row" style="margin-top:8px"><input type="text" id="dd-find" placeholder="Find an account in the map…" autocomplete="off" style="flex:1;min-width:160px;max-width:340px"><span id="dd-findres" class="dd-muted" style="font-size:12px"></span></div>
+  </div>
+
   <div class="dd-stage">
     <canvas id="dd-cv"></canvas>
     <div class="dd-empty" id="dd-empty">Enter an account above and press Visualize.<br>Drag nodes · scroll to zoom · double-click a node to expand it.</div>
@@ -1570,7 +1580,7 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
   <div class="dd-h3">Notes</div>
   <div class="dd-card dd-muted">
     <p style="margin-top:0">Data comes from public Hyperion endpoints (<code>/v2/history/get_transfers</code>). Requests go from your browser directly to those servers. Nodes are tried fastest first; if one is down or rate-limited, the router skips it for a while and tries the next (see the Nodes page).</p>
-    <p>The Token menu starts on WAX (<code>eosio.token</code>). Choose <b>NFTs (AtomicAssets)</b> to follow NFT transfers: arrows are sized by how many NFTs moved and the details list each NFT by name and collection. Tick <b>Include NFT mints and burns</b> to also show mints the account made and NFTs the account burned (burns point to a node named (burned)); mints sent to the account by someone else are not always listed by history servers. Marketplace sales appear as transfers through the market escrow account. Choose <b>All tokens</b> to load every token transfer (NFTs are separate): amounts of different tokens are not added together, so arrows are sized by transfer count and the amount filters are off. After an all-token lookup, the menu lists every token found so you can focus on one without fetching again. Tokens are told apart by contract as well as symbol, so lookalikes are shown separately. Large, busy accounts hit the "max transfers" cap, so results are the most recent transfers in range, not necessarily everything. Narrow the date range or raise the cap for completeness.</p>
+    <p>The Token menu starts on WAX (<code>eosio.token</code>). <b>Expand all connected</b> loads the web of the busiest connected accounts into the same map: pick how many (Reach) and how many steps outward, and press Cancel any time. Use the exclude box to skip huge hubs like marketplaces first. <b>My tracked wallets</b> puts up to 10 of your wallets in one map, and the Find box highlights an account and jumps to it. The Bridges table lists accounts that connect two or more webs. Choose <b>NFTs (AtomicAssets)</b> to follow NFT transfers: arrows are sized by how many NFTs moved and the details list each NFT by name and collection. Tick <b>Include NFT mints and burns</b> to also show mints the account made and NFTs the account burned (burns point to a node named (burned)); mints sent to the account by someone else are not always listed by history servers. Marketplace sales appear as transfers through the market escrow account. Choose <b>All tokens</b> to load every token transfer (NFTs are separate): amounts of different tokens are not added together, so arrows are sized by transfer count and the amount filters are off. After an all-token lookup, the menu lists every token found so you can focus on one without fetching again. Tokens are told apart by contract as well as symbol, so lookalikes are shown separately. Large, busy accounts hit the "max transfers" cap, so results are the most recent transfers in range, not necessarily everything. Narrow the date range or raise the cap for completeness.</p>
     <p style="margin-bottom:0">If lookups fail when opening this file directly, try another endpoint, or serve the file over http (for example <code>python3 -m http.server</code>). Independent project; not affiliated with EOS Nation. For other explorers see <a href="https://waxblock.io" target="_blank" rel="noopener">waxblock.io</a>.</p>
   </div>
 </div>
@@ -6598,7 +6608,7 @@ async function sharedKeys(id){
 
 /* ================= settings ================= */
 let settings=jget('wd.settings',{});
-const FIELDS=['accts','token','dir','from','to','qmin','qmax','cap','excl','topn','accmin','accmax','spread'];
+const FIELDS=['accts','token','expn','exph','dir','from','to','qmin','qmax','cap','excl','topn','accmin','accmax','spread'];
 const CHECKS=['sys','agg','freeze','mb'];
 function loadSettings(){
   if(settings.token&&![...$('token').options].some(o=>o.value===settings.token)){ const o=document.createElement('option'); o.value=settings.token; o.textContent=tokLabel(settings.token); $('token').appendChild(o); }
@@ -6726,6 +6736,7 @@ function derive(reheat){
   if(reheat)alpha=1;
   renderTokStrip();
   insights();
+  if(findQ) runFind();
 }
 
 /* ================= insights ================= */
@@ -6750,7 +6761,8 @@ function insights(){
     const direct=derived.list.filter(t=>roots.has(t.from)&&roots.has(t.to));
     html+='<div class="dd-h3">Direct transfers between them</div>';
     html+=direct.length?txTable(direct):'<p class="dd-muted">No direct transfers in the loaded range.</p>';
-  }else html='<span class="dd-muted">Look up two or more accounts to see shared counterparties and direct transfers between them.</span>';
+  }else html='<span class="dd-muted">Look up two or more accounts, or use Expand all connected, to see shared counterparties and bridges between webs.</span>';
+  html+=bridgesHtml();
   $('ins-shared').innerHTML=html;
   if(isAll())$('ins-top').insertAdjacentHTML('afterbegin','<p class="dd-muted" style="margin:0 0 6px">All tokens: In and Out are transfer counts, since token amounts cannot be added together.</p>');
 }
@@ -6807,12 +6819,66 @@ function draw(){
   });
   nodes.forEach(n=>{
     const [x,y]=sc(n.x,n.y),r=nodeR(n)*view.k,isRoot=roots.has(n.id),isSel=sel&&sel.type==='node'&&sel.id===n.id;
+    const fm=findQ&&n.id.includes(findQ); ctx.globalAlpha=(findQ&&!fm)?.22:1;
     ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=isRoot?'#8b7cf6':expanded.has(n.id)?'#4a3fae':'#232866';ctx.fill();
     ctx.lineWidth=isSel?3:1.5;ctx.strokeStyle=isSel?'#fff':isRoot?'#c5bcff':'#5b62b8';ctx.stroke();
-    if(view.k>.55||isRoot||isSel){ctx.fillStyle='#d8dafc';ctx.font=(11*Math.min(1.2,Math.max(.8,view.k)))+'px system-ui';ctx.textAlign='center';ctx.fillText(n.id,x,y+r+13)}
+    if(fm){ ctx.beginPath();ctx.arc(x,y,r+5,0,7);ctx.lineWidth=3;ctx.strokeStyle='#ffd166';ctx.stroke(); }
+    if(view.k>.55||isRoot||isSel||fm){ctx.fillStyle='#d8dafc';ctx.font=(11*Math.min(1.2,Math.max(.8,view.k)))+'px system-ui';ctx.textAlign='center';ctx.fillText(n.id,x,y+r+13)}
+    ctx.globalAlpha=1;
   });
 }
 function loop(){if(ROOT.classList.contains('active')&&!$('v-explorer').hidden){tick();draw()}requestAnimationFrame(loop)}
+
+/* ===== connected webs: expand many accounts into one map, find, bridges ===== */
+const MAXROWS=60000; let findQ='';
+async function expandConnected(){
+  if(!roots.size||!data.size){ setStatus('Run a lookup first, then expand its connected accounts.','err'); return; }
+  if(ctl&&!$('cancel').hidden) return;
+  const N=+$('expn').value||25, H=+$('exph').value||1;
+  if(N*H>60&&!confirm('This may load the history of up to '+(N*H)+' accounts and can take a while. Continue?')) return;
+  const my=new AbortController(); ctl=my; setBusy(true);
+  let done=0,total=0,failed=0,why='';
+  try{
+    for(let h=1;h<=H&&!why;h++){
+      const cand=[...nodes.values()].filter(n=>!expanded.has(n.id)&&n.id!==BURNED&&VALID.test(n.id)).sort((a,b)=>(b.vol||0)-(a.vol||0)).slice(0,N).map(n=>n.id);
+      if(!cand.length){ if(h===1) why='Every account in the map is already expanded.'; break; }
+      total+=cand.length;
+      await runPool(cand,3,async id=>{
+        if(my.signal.aborted||why) return;
+        if(data.size>MAXROWS){ why='Stopped at '+MAXROWS.toLocaleString()+' transfers to keep the page responsive. Narrow the dates or lower the reach.'; return; }
+        try{ await loadAccount(id,my.signal); }catch(e){ if(!my.signal.aborted) failed++; }
+        done++; setStatus('Step '+h+' of '+H+': expanded '+done+' of '+total+' accounts · '+data.size.toLocaleString()+' transfers'); if(done%5===0){ try{ derive(false); }catch(e){} }
+      });
+      refreshTokens(); derive(true);
+    }
+    if(my.signal.aborted) setStatus('Cancelled. Kept what was already loaded: '+expanded.size+' accounts expanded.');
+    else setStatus((why&&!done?why:'Expanded '+done+' connected account'+(done===1?'':'s')+' · '+data.size.toLocaleString()+' transfers · '+expanded.size+' accounts in total.'+(failed?' '+failed+' could not be loaded.':'')+(capHit?' Some accounts hit the max-transfers cap, so their older transfers may be missing.':'')+(why&&done?' '+why:'')),'ok');
+  }catch(e){ setStatus('Expand failed: '+e.message,'err'); }
+  finally{ if(ctl===my) setBusy(false); }
+}
+function focusNode(id){ const n=nodes.get(id); if(!n) return; view.k=Math.max(view.k,.9); view.x=W/2-n.x*view.k; view.y=H/2-n.y*view.k; sel={type:'node',id}; showNode(id); }
+function runFind(){
+  findQ=$('find').value.trim().toLowerCase(); const out=$('findres');
+  if(!findQ){ out.innerHTML=''; return; }
+  const hit=[...nodes.keys()].filter(k=>k.includes(findQ)).sort((a,b)=>(nodes.get(b).vol||0)-(nodes.get(a).vol||0));
+  if(hit.length){ out.innerHTML=hit.length+' in map: '+hit.slice(0,8).map(k=>'<span class="dd-link" data-dd-find="'+esc(k)+'">'+esc(k)+'</span>').join(' · ')+(hit.length>8?' …':''); return; }
+  const ids=new Set(); for(const t of data.values()){ if(t.from.includes(findQ))ids.add(t.from); if(t.to.includes(findQ))ids.add(t.to); }
+  out.textContent=ids.size?ids.size+' loaded but hidden by the current filters or the top-counterparties limit.':'No match in the loaded data.';
+}
+function bridgesHtml(){
+  if(expanded.size<2) return '';
+  const m=new Map();
+  derived.list.forEach(t=>{ const fo=expanded.has(t.from),fi=expanded.has(t.to); if(fo&&!fi){ if(!m.has(t.to))m.set(t.to,new Set()); m.get(t.to).add(t.from); } else if(fi&&!fo){ if(!m.has(t.from))m.set(t.from,new Set()); m.get(t.from).add(t.to); } });
+  const rows=[...m.entries()].filter(([k,v])=>v.size>=2&&k!==BURNED).sort((a,b)=>b[1].size-a[1].size||(nodes.get(b[0])&&nodes.get(b[0]).vol||0)-(nodes.get(a[0])&&nodes.get(a[0]).vol||0)).slice(0,40);
+  let h='<div class="dd-h3">Bridges between webs</div><p class="dd-muted" style="margin:0 0 6px">Accounts connected to two or more of the expanded accounts. They tie the webs together.</p>';
+  h+=rows.length?'<table><tr><th>Account</th><th class="dd-n">Webs</th><th>Connected to</th></tr>'+rows.map(([k,v])=>'<tr><td><span class="dd-link" data-dd-node="'+esc(k)+'">'+esc(k)+'</span></td><td class="dd-n">'+v.size+'</td><td>'+[...v].slice(0,5).map(esc).join(', ')+(v.size>5?' +'+(v.size-5):'')+'</td></tr>').join('')+'</table>':'<p class="dd-muted">No account links two of the expanded webs yet. Expand more accounts to find bridges.</p>';
+  return h;
+}
+$('expall').onclick=expandConnected;
+$('mine').onclick=()=>{ const w=(state.wallets||[]).filter(n=>VALID.test(n)); if(!w.length){ setStatus('No tracked wallets to use yet.','err'); return; } const use=w.slice(0,10); $('accts').value=use.join(', '); $('form').requestSubmit(); if(w.length>10) setTimeout(()=>setStatus('Using the first 10 of your '+w.length+' tracked wallets. Add the rest by name if you need them.'),50); };
+$('find').addEventListener('input',runFind);
+$('find').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const f=[...nodes.keys()].filter(k=>k.includes(findQ)).sort((a,b)=>(nodes.get(b).vol||0)-(nodes.get(a).vol||0))[0]; if(f) focusNode(f); } });
+ROOT.addEventListener('click',e=>{ const f=e.target.closest('[data-dd-find]'); if(f) focusNode(f.getAttribute('data-dd-find')); });
 function fit(){
   if(!nodes.size)return;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;nodes.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y);x1=Math.max(x1,n.x);y1=Math.max(y1,n.y)});
   const k=Math.min(2,Math.max(.25,Math.min((W-120)/Math.max(1,x1-x0),(H-100)/Math.max(1,y1-y0))));view.k=k;view.x=W/2-(x0+x1)/2*k;view.y=H/2-(y0+y1)/2*k;
