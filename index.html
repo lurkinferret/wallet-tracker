@@ -1166,6 +1166,24 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
 .bid-pill.bid-err{color:var(--danger)}
 @media(max-width:760px){.bid-row,.bid-free-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bid-nm{grid-column:1/-1}.bid-lb,.bid-cl,.bid-hw,.bid-bd{grid-column:1/-1}.bid-am{grid-column:1/-1}}
 .bid-sec{margin:12px 2px 2px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.bid-pill.bid-chk,.bid-pill.bid-taken{color:var(--muted)}
+.bid-row.bid-card{display:block;padding:0;overflow:hidden}
+.bid-toggle{display:block;width:100%;text-align:left;background:transparent!important;border:none!important;box-shadow:none!important;padding:10px 38px 10px 12px;min-height:0!important;color:inherit;font:inherit;cursor:pointer;position:relative;border-radius:0!important}
+.bid-toggle:hover{filter:none;transform:none}
+.bid-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
+.bid-amt{margin-left:auto;font-size:.95rem}
+.bid-eta{display:block;font-size:.84rem;margin-top:3px;overflow-wrap:anywhere}
+.bid-chev{position:absolute;right:12px;top:12px;color:var(--muted);transition:transform .15s}
+.bid-card.open .bid-chev{transform:rotate(180deg)}
+.bid-body{padding:10px 12px 12px;border-top:1px solid var(--border-soft);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.bid-body .bid-wide{grid-column:1/-1}
+@media(max-width:760px){.bid-body{grid-template-columns:minmax(0,1fr)}}
+.bid-all{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:4px}
+.bid-all th{font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;font-weight:600;padding:2px 4px}
+.bid-all td{padding:5px 4px;border-top:1px solid var(--border-soft);vertical-align:top;overflow-wrap:anywhere}
+.bid-all .bid-r,.bid-all th.bid-r{text-align:right}
+.bid-who{color:var(--c,var(--accent))!important}
+.bid-top .bid-pill{padding:0 9px}
+.bid-ec{display:flex;gap:8px;margin:0 0 8px}.bid-ec button{flex:1;min-height:36px;font-size:.82rem}
 .bid-pos{color:var(--muted);font-size:.78rem;font-weight:700;margin-right:4px}.bid-sub{display:block;margin-top:2px}
 </style>
 
@@ -1474,6 +1492,7 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
 
       <button type="button" class="secondary icon" id="bidsRefresh">Refresh</button>
     </div>
+    <div class="bid-ec"><button type="button" class="secondary" id="bidsExpA">Expand all shown</button><button type="button" class="secondary" id="bidsColA">Collapse all</button></div>
     <div class="last-refresh" id="bidsStatus" style="margin-bottom:8px"></div>
     <div id="bidsList" class="bid-list"></div>
   </div>
@@ -1486,6 +1505,7 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
       <button type="button" class="secondary icon" id="bidsCheck">Re-check</button>
       <label class="toggle-row" id="bidsShowTakenRow" style="grid-column:1/-1"><input type="checkbox" id="bidsShowTaken" /> Show names already created too</label>
     </div>
+    <div class="bid-ec"><button type="button" class="secondary" id="bidsExpW">Expand all shown</button><button type="button" class="secondary" id="bidsColW">Collapse all</button></div>
     <div class="last-refresh" id="bidsFreeStatus" style="margin-bottom:8px"></div>
     <div id="bidsFreeList" class="bid-list"></div>
   </div>
@@ -6406,7 +6426,7 @@ ensureNodeLists(); loadHist(); loadXferStore(); loadCaches(); state.wallets.forE
 if($('autoRefreshSelect')) $('autoRefreshSelect').value=String(state.autoRefresh||0);
 setupAutoRefresh(); wireListClicks(); updateCacheInfo(); render(); fetchWaxPrice(); if(state.wallets.length) refreshAll();
 /* ===== Name bids: active auctions + unclaimed folder names ===== */
-const BID={run:0,scanned:0,scanning:false,onScan:null,step:'',rows:[],hist:{},t:0,busy:false,err:'',histN:0,histDone:false,claim:{},claimBusy:false,tick:null};
+const BID={open:new Set(),full:{},run:0,scanned:0,scanning:false,onScan:null,step:'',rows:[],hist:{},t:0,busy:false,err:'',histN:0,histDone:false,claim:{},claimBusy:false,tick:null};
 const DAYMS=86400000;
 function bidTime(v){ if(v==null) return 0; const s=String(v); if(/^\d+$/.test(s)){ const n=Number(s); return n>1e14?Math.floor(n/1000):n>1e11?n:n*1000; } return Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z')||0; }
 function bidWax(v){ if(typeof v==='string'&&/[A-Za-z]/.test(v)) return parseFloat(v)||0; return (Number(v)||0)/1e8; }
@@ -6414,6 +6434,9 @@ function bidFmtWax(n){ return n.toLocaleString(undefined,{maximumFractionDigits:
 function bidFmtDate(ts){ return ts?new Date(ts).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'; }
 function bidLeft(due){ const ms=due-Date.now(); if(ms<=0){ const o=-ms; if(o<120000) return 'closing now'; if(o>2*DAYMS) return 'overdue '+Math.floor(o/DAYMS)+' days'; const h=Math.floor(o/3600000), m=Math.floor(o%3600000/60000); return 'overdue '+(h?h+'h ':'')+m+'m'; } if(ms>=100*DAYMS) return 'in '+Math.floor(ms/DAYMS).toLocaleString()+' days'; if(ms>=DAYMS) return 'in '+Math.floor(ms/DAYMS)+'d '+Math.floor(ms%DAYMS/3600000)+'h'; const h=Math.floor(ms/3600000), m=Math.floor(ms%3600000/60000); return 'in '+(h?h+'h ':'')+(h||m>=1?String(m).padStart(h?2:1,'0')+'m':'<1m'); }
 function bidMineNames(){ const m=bidFolderMap(); (state.wallets||[]).forEach(n=>{ if(!m.has(n)) m.set(n,[]); }); return m; }
+const BID_COLS=['#8f7cff','#f5a623','#2dd4bf','#f472b6','#60a5fa','#a3e635','#ef6a5b','#22d3ee','#e0b0ff','#facc15'], BID_COLMAP={}; let BID_COLN=0;
+function bidCol(n){ n=String(n||''); if(!(n in BID_COLMAP)) BID_COLMAP[n]=BID_COLS[BID_COLN++%BID_COLS.length]; return BID_COLMAP[n]; }
+function bidChip(n){ return '<span class="acct" style="--c:'+bidCol(n)+'">'+(state.wallets.includes(n)?'★ ':'')+esc(n)+'</span>'; }
 function bidFolderMap(){ const m=new Map(); (state.folders||[]).forEach(f=>{ (f.wallets||[]).forEach(n=>{ if(!m.has(n)) m.set(n,[]); m.get(n).push(f); }); }); return m; }
 function bidFolderChip(f){ return '<span class="folder-chip" style="--fc:'+folderColor(f)+'">'+esc(f.name)+'</span>'; }
 async function bidsPost(base,body,ms){ return fetchJSON(base+'/v1/chain/get_table_rows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({json:true,code:'eosio',scope:'eosio',table:'namebids'},body))},ms||10000); }
@@ -6520,21 +6543,67 @@ function bidsFiltered(){
   const by={queue:(a,b)=>a.pos-b.pos,last:(a,b)=>b.last-a.last,name:(a,b)=>a.name.localeCompare(b.name),len:(a,b)=>a.name.length-b.name.length||a.name.localeCompare(b.name)};
   return L.sort(by[sort]||by.queue);
 }
+/* every bid on one name, newest first: recent global history + the name's own filter if the node has it + each known bidder's history */
+async function bidsFetchNameHist(r){
+  const out=[]; const add=a=>{ const x=(a.act&&a.act.data)||{}; if(x.newname!==r.name||!x.bidder) return; out.push({bidder:x.bidder,bid:bidWax(x.bid),ts:bidTime(a['@timestamp']||a.timestamp),tx:a.trx_id||''}); };
+  let direct=false;
+  try{ const d=await withFallback(getHyperionList(),base=>fetchJSON(base+'/v2/history/get_actions?account=eosio&filter=eosio:bidname&act.data.newname='+encodeURIComponent(r.name)+'&limit=500&sort=desc',null,15000)); const acts=d.actions||[]; if(acts.length&&acts.every(a=>((a.act||{}).data||{}).newname===r.name)){ acts.forEach(add); direct=true; } }catch(e){}
+  const known=new Set([r.bidder].concat((BID.hist[r.name]||[]).map(x=>x.bidder)));
+  (BID.hist[r.name]||[]).forEach(x=>out.push({bidder:x.bidder,bid:x.bid,ts:x.ts,tx:''}));
+  if(!direct){
+    await runPool([...known],3,async who=>{
+      await withFallback(getHyperionList(),async base=>{ for(let p=0;p<3;p++){ const d=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter=eosio:bidname&limit=1000&sort=desc&skip='+(p*1000),null,20000); const acts=d.actions||[]; acts.forEach(add); if(acts.length<1000) break; } return true; });
+    });
+  }
+  out.push({bidder:r.bidder,bid:r.bid,ts:r.last,tx:'top'});
+  const seen=new Set(), list=[];
+  out.sort((a,b)=>b.ts-a.ts||b.bid-a.bid).forEach(x=>{ const k=x.bidder+'|'+x.bid; if(seen.has(k)) return; seen.add(k); list.push(x); });
+  return {list,direct};
+}
+async function bidsOpenCard(name){
+  const r=BID.rows.find(x=>x.name===name); if(!r) return;
+  if(BID.open.has(name)){ BID.open.delete(name); bidsRefreshCard(name); return; }
+  BID.open.add(name); bidsRefreshCard(name);
+  if(!BID.full[name]){
+    BID.full[name]={busy:true}; bidsRefreshCard(name);
+    try{ const h=await bidsFetchNameHist(r); BID.full[name]={list:h.list,direct:h.direct}; }catch(e){ BID.full[name]={err:String(e&&e.message||e)}; }
+    bidsRefreshCard(name);
+  }
+}
+function bidsRefreshWon(name){ const w=BID.won.find(x=>x.name===name); const el=document.querySelector('#bidsFreeList .bid-row[data-won="'+(window.CSS&&CSS.escape?CSS.escape(name):name)+'"]'); if(!el||!w) return; const t=document.createElement('div'); t.innerHTML=bidWonRow(w,bidMineNames()); el.replaceWith(t.firstElementChild); }
+async function bidsExpandAll(kind,open){
+  if(kind==='active'){
+    if(!open){ BID.open.clear(); bidsRender(); return; }
+    const L=bidsFiltered().slice(0,BID.limit||100); L.forEach(r=>BID.open.add(r.name)); bidsRender();
+    await runPool(L.filter(r=>!BID.full[r.name]),3,async r=>{ BID.full[r.name]={busy:true}; bidsRefreshCard(r.name); try{ const h=await bidsFetchNameHist(r); BID.full[r.name]={list:h.list,direct:h.direct}; }catch(e){ BID.full[r.name]={err:String(e&&e.message||e)}; } bidsRefreshCard(r.name); });
+  } else {
+    if(!open){ BID.wopen.clear(); bidsRender(); return; }
+    const L=bidsWonRows(ui.bidView).L.slice(0,BID.flimit); L.forEach(w=>BID.wopen.add(w.name)); bidsRender();
+    await runPool(L.filter(w=>!BID.full[w.name]),3,async w=>{ BID.full[w.name]={busy:true}; bidsRefreshWon(w.name); try{ const h=await bidsFetchNameHist({name:w.name,bidder:w.winner,bid:w.price,last:w.last}); BID.full[w.name]={list:h.list,direct:h.direct}; }catch(e){ BID.full[w.name]={err:String(e&&e.message||e)}; } bidsRefreshWon(w.name); });
+  }
+}
+function bidsRefreshCard(name){
+  const el=document.querySelector('#bidsList .bid-row[data-bid-name="'+(window.CSS&&CSS.escape?CSS.escape(name):name)+'"]'), r=BID.rows.find(x=>x.name===name); if(!el||!r) return;
+  const t=document.createElement('div'); t.innerHTML=bidRowHtml(r,bidFolderMap()); el.replaceWith(t.firstElementChild);
+}
+function bidAllHtml(r){
+  const f=BID.full[r.name];
+  if(!f||f.busy) return '<div class="bid-dim">Loading every bid on this name…</div>';
+  if(f.err) return '<div class="bid-dim">Could not load the full bid list: '+esc(f.err)+'</div>';
+  const asc=f.list.slice().reverse(), step=new Map(); let prev=0; asc.forEach(x=>{ step.set(x,prev?x.bid-prev:0); prev=x.bid; });
+  return '<div class="bid-lbl">All bids on this name ('+f.list.length+')</div><table class="bid-all"><tr><th>When</th><th>Bidder</th><th class="bid-r">Bid</th><th class="bid-r">Raise</th></tr>'+f.list.map(x=>'<tr><td>'+esc(bidFmtDate(x.ts))+'<div class="bid-dim">'+esc(relTime(x.ts))+'</div></td><td><button type="button" class="bid-who" style="--c:'+bidCol(x.bidder)+'" data-bid-web="'+esc(x.bidder)+'">'+(state.wallets.includes(x.bidder)?'★ ':'')+esc(x.bidder)+'</button></td><td class="bid-r"><b>'+esc(bidFmtWax(x.bid))+'</b></td><td class="bid-r bid-dim">'+(step.get(x)>0?'+'+esc(bidFmtWax(step.get(x))):'—')+'</td></tr>').join('')+'</table>'+(f.direct?'':'<div class="bid-dim" style="margin-top:4px">Built from each bidder’s own history, so a bid by an account not listed above could be missing.</div>');
+}
 function bidRowHtml(r,fm){
-  const hist=(BID.hist[r.name]||[]), prev=hist.filter((x,i)=>i>0), fl=(fm.get(r.name)||[]);
-  const left=r.mark-Date.now(), pct=Math.max(0,Math.min(100,left/DAYMS*100));
-  const eleft=r.est-Date.now();
-  const cls='bid-row'+(eleft<3600000?' bid-soon':'')+(fl.length?' bid-watch':'')+(state.wallets.includes(r.bidder)?' bid-mine':'');
-  const who=n=>'<button type="button" class="bid-who" data-bid-web="'+esc(n)+'" title="Open the web of '+esc(n)+' in Deep dive">'+(state.wallets.includes(n)?'★ ':'')+esc(n)+'</button>';
-  const chips=prev.slice(0,4).map(x=>'<span class="bid-h">'+who(x.bidder)+' <span class="bid-dim">'+esc(bidFmtWax(x.bid))+' · '+esc(relTime(x.ts))+'</span></span>').join('');
-  return '<div class="'+cls+'" data-bid-name="'+esc(r.name)+'">'+
-    '<div class="bid-c bid-nm"><span class="bid-pos">#'+r.pos+'</span> <b class="bid-name">'+esc(r.name)+'</b><span class="bid-dim"> '+r.name.length+' chars</span>'+(fl.length?' '+fl.map(bidFolderChip).join(' '):'')+'</div>'+
-    '<div class="bid-c bid-am"><span class="bid-lbl">Top bid</span><b>'+esc(bidFmtWax(r.bid))+'</b></div>'+
-    '<div class="bid-c bid-lb"><span class="bid-lbl">Last bid by</span>'+who(r.bidder)+'<span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+esc(relTime(r.last))+'</span></div>'+
-    '<div class="bid-c bid-cl"><span class="bid-lbl">Est. close (if no new bids)</span><b>'+esc(bidFmtDate(r.est))+'</b> <span class="bid-cd" data-due="'+r.est+'">'+esc(bidLeft(r.est))+'</span>'+
-      '<span class="bid-dim bid-sub">24h after last bid: '+esc(bidFmtDate(r.mark))+' <span class="bid-cd2" data-due="'+r.mark+'">('+esc(bidLeft(r.mark))+')</span>'+(r.gated?' · waits for its daily close slot':'')+'</span><i class="bid-bar"><b data-mark="'+r.mark+'" style="width:'+pct.toFixed(1)+'%"></b></i></div>'+
-    (chips?'<div class="bid-c bid-hs"><span class="bid-lbl">Earlier bids</span>'+chips+(hist.length>1?'<span class="bid-dim"> · '+hist.length+(BID.histN>=3000?'+':'')+' bids seen</span>':'')+'</div>':'')+
-  '</div>';
+  const open=BID.open.has(r.name), fl=(fm.get(r.name)||[]), eleft=r.est-Date.now(), pct=Math.max(0,Math.min(100,(r.mark-Date.now())/DAYMS*100));
+  const cls='bid-row bid-card'+(open?' open':'')+(eleft<3600000?' bid-soon':'')+(fl.length?' bid-watch':'')+(state.wallets.includes(r.bidder)?' bid-mine':'');
+  const who=n=>'<button type="button" class="bid-who" style="--c:'+bidCol(n)+'" data-bid-web="'+esc(n)+'" title="Open the web of '+esc(n)+' in Deep dive">'+(state.wallets.includes(n)?'★ ':'')+esc(n)+'</button>';
+  const head='<button type="button" class="bid-toggle" data-bid-toggle="'+esc(r.name)+'" aria-expanded="'+open+'"><span class="bid-top"><span class="bid-pos">#'+r.pos+'</span><b class="bid-name">'+esc(r.name)+'</b><span class="bid-dim">'+r.name.length+' chars</span>'+(fl.length?fl.map(bidFolderChip).join(' '):'')+'<b class="bid-amt">'+esc(bidFmtWax(r.bid))+'</b></span>'+
+    '<span class="bid-eta"><span class="bid-dim">Bidder </span>'+bidChip(r.bidder)+'</span><span class="bid-eta"><span class="bid-dim">Est. close </span><b>'+esc(bidFmtDate(r.est))+'</b> <span class="bid-cd" data-due="'+r.est+'">'+esc(bidLeft(r.est))+'</span></span><span class="bid-chev" aria-hidden="true">▾</span></button>';
+  const body=open?'<div class="bid-body"><div class="bid-c"><span class="bid-lbl">Last bid by</span>'+who(r.bidder)+'<span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+esc(relTime(r.last))+'</span></div>'+
+    '<div class="bid-c"><span class="bid-lbl">24 hours after last bid</span><b>'+esc(bidFmtDate(r.mark))+'</b> <span class="bid-cd2" data-due="'+r.mark+'">('+esc(bidLeft(r.mark))+')</span>'+(r.gated?'<span class="bid-dim bid-sub">Waits for its daily close slot.</span>':'')+'</div>'+
+    '<div class="bid-c bid-wide"><i class="bid-bar"><b data-mark="'+r.mark+'" style="width:'+pct.toFixed(1)+'%"></b></i></div>'+
+    '<div class="bid-c bid-wide">'+bidAllHtml(r)+'</div></div>':'';
+  return '<div class="'+cls+'" data-bid-name="'+esc(r.name)+'">'+head+body+'</div>';
 }
 function bidsTick(){
   document.querySelectorAll('#bidsList .bid-row').forEach(row=>{
@@ -6563,7 +6632,7 @@ function bidsRender(){
 const CLAIMKEY='wax-bidclaim-v1';
 function bidsLoadClaims(){ try{ const o=JSON.parse(localStorage.getItem(CLAIMKEY)||'{}'); Object.keys(o.t||{}).forEach(n=>{ BID.claim[n]={s:'taken',t:0}; }); Object.keys(o.f||{}).forEach(n=>{ BID.claim[n]={s:'free',t:o.f[n]}; }); }catch(e){} }
 function bidsSaveClaims(){ try{ const t={},f={}; Object.keys(BID.claim).forEach(n=>{ const c=BID.claim[n]; if(c.s==='taken') t[n]=1; else if(c.s==='free') f[n]=c.t; }); localStorage.setItem(CLAIMKEY,JSON.stringify({t,f})); }catch(e){} }
-BID.won=[]; BID.wonBusy=false; BID.wonScanned=0; BID.wonErr=''; BID.wonT=0; BID.chkQ=[]; BID.chkRun=0; BID.chkDone=0; BID.chkTotal=0; BID.flimit=100;
+BID.wopen=new Set(); BID.won=[]; BID.wonBusy=false; BID.wonScanned=0; BID.wonErr=''; BID.wonT=0; BID.chkQ=[]; BID.chkRun=0; BID.chkDone=0; BID.chkTotal=0; BID.flimit=100;
 async function bidsLoadWon(force){
   if(BID.wonBusy||(!force&&BID.won.length)) return;
   BID.wonBusy=true; BID.wonErr=''; BID.wonScanned=0; bidsRender();
@@ -6623,13 +6692,20 @@ function bidsWonRows(kind){
   return {L:L.sort(by[sort]||by.last),cnt,total:base.length};
 }
 function bidWonRow(w,mine){
-  const c=BID.claim[w.name], tr=mine.has(w.winner), fl=tr?mine.get(w.winner):[];
+  const c=BID.claim[w.name], tr=mine.has(w.winner), fl=tr?mine.get(w.winner):[], open=BID.wopen.has(w.name);
   const pill=!c?['chk','Checking…']:c.s==='free'?['free','Not created yet']:c.s==='taken'?['taken','Created']:['err','Check failed'];
-  const who='<button type="button" class="bid-who" data-bid-web="'+esc(w.winner)+'" title="Open the web of '+esc(w.winner)+' in Deep dive">'+(tr?'★ ':'')+esc(w.winner)+'</button>';
-  return '<div class="bid-row bid-free-row'+(tr?' bid-mine':'')+'" data-won="'+esc(w.name)+'"><div class="bid-c bid-nm"><b class="bid-name">'+esc(w.name)+'</b><span class="bid-dim"> '+w.name.length+' chars</span></div>'+
-    '<div class="bid-c bid-st"><span class="bid-pill bid-'+pill[0]+'"'+(c&&c.m?' title="'+esc(c.m)+'"':'')+'>'+pill[1]+'</span></div>'+
-    '<div class="bid-c bid-hw"><span class="bid-lbl">Won by</span>'+who+(fl.length?' '+fl.map(bidFolderChip).join(' '):'')+'<span class="bid-dim"> for <b>'+esc(bidFmtWax(w.price))+'</b></span></div>'+
-    '<div class="bid-c bid-bd"><span class="bid-lbl">Last bid</span>'+esc(bidFmtDate(w.last))+'<span class="bid-dim"> · '+esc(relTime(w.last))+'</span>'+(c&&c.s==='free'?'<span class="bid-dim bid-sub">Only the winner can create this account.</span>':'')+'</div></div>';
+  const head='<button type="button" class="bid-toggle" data-won-toggle="'+esc(w.name)+'" aria-expanded="'+open+'"><span class="bid-top"><b class="bid-name">'+esc(w.name)+'</b><span class="bid-dim">'+w.name.length+' chars</span><span class="bid-pill bid-'+pill[0]+' bid-amt"'+(c&&c.m?' title="'+esc(c.m)+'"':'')+'>'+pill[1]+'</span></span><span class="bid-eta"><span class="bid-dim">Won by </span>'+bidChip(w.winner)+(fl.length?' '+fl.map(bidFolderChip).join(' '):'')+'</span><span class="bid-chev" aria-hidden="true">▾</span></button>';
+  const body=open?'<div class="bid-body"><div class="bid-c"><span class="bid-lbl">Winning bid</span><b>'+esc(bidFmtWax(w.price))+'</b></div><div class="bid-c"><span class="bid-lbl">Last bid</span>'+esc(bidFmtDate(w.last))+'<span class="bid-dim"> · '+esc(relTime(w.last))+'</span></div>'+
+    '<div class="bid-c bid-wide"><span class="bid-lbl">Winner</span><button type="button" class="bid-who" style="--c:'+bidCol(w.winner)+'" data-bid-web="'+esc(w.winner)+'" title="Open the web of '+esc(w.winner)+' in Deep dive">'+esc(w.winner)+'</button>'+(c&&c.s==='free'?'<span class="bid-dim bid-sub">Only the winner can create this account.</span>':'')+'</div>'+
+    '<div class="bid-c bid-wide">'+bidAllHtml({name:w.name})+'</div></div>':'';
+  return '<div class="bid-row bid-card'+(open?' open':'')+(tr?' bid-mine':'')+'" data-won="'+esc(w.name)+'">'+head+body+'</div>';
+}
+async function bidsOpenWon(name){
+  const w=BID.won.find(x=>x.name===name); if(!w) return;
+  const redo=()=>{ const el=document.querySelector('#bidsFreeList .bid-row[data-won="'+(window.CSS&&CSS.escape?CSS.escape(name):name)+'"]'); if(!el) return; const t=document.createElement('div'); t.innerHTML=bidWonRow(w,bidMineNames()); el.replaceWith(t.firstElementChild); };
+  if(BID.wopen.has(name)){ BID.wopen.delete(name); redo(); return; }
+  BID.wopen.add(name); redo();
+  if(!BID.full[name]){ BID.full[name]={busy:true}; redo(); try{ const h=await bidsFetchNameHist({name,bidder:w.winner,bid:w.price,last:w.last}); BID.full[name]={list:h.list,direct:h.direct}; }catch(e){ BID.full[name]={err:String(e&&e.message||e)}; } redo(); }
 }
 function bidsRenderFree(){
   const kind=ui.bidView, st=$('bidsFreeStatus'), list=$('bidsFreeList'), mine=bidMineNames(), folders=state.folders||[];
@@ -6663,9 +6739,10 @@ function initBids(){
   $('bidsQ').addEventListener('input',()=>{ BID.limit=100; bidsRender(); });
   ['bidsFreeQ','bidsFolder','bidsShowTaken','bidsWonStatus','bidsWonSort'].forEach(id=>$(id).addEventListener(id==='bidsFreeQ'?'input':'change',()=>{ BID.flimit=100; bidsRender(); }));
   $('bidsRefresh').onclick=()=>bidsLoad(true);
+  $('bidsExpA').onclick=()=>bidsExpandAll('active',true); $('bidsColA').onclick=()=>bidsExpandAll('active',false); $('bidsExpW').onclick=()=>bidsExpandAll('won',true); $('bidsColW').onclick=()=>bidsExpandAll('won',false);
   $('bidsCheck').onclick=()=>{ bidsLoad(true); if(BID.won.length){ const mine=bidMineNames(); const names=[...mine.keys()].concat(BID.won.filter(w=>mine.has(w.winner)).map(w=>w.name)); bidsEnqueue(names,true,true); bidsStartChecks(); } else bidsLoadWon(true); };
   $('bidsSwitch').addEventListener('click',e=>{ const b=e.target.closest('button[data-bview]'); if(!b) return; ui.bidView=b.dataset.bview; BID.limit=100; BID.flimit=100; bidsShow(); });
-  P.addEventListener('click',e=>{ const w=e.target.closest('[data-bid-web]'); if(w){ bidsOpenWeb(w.getAttribute('data-bid-web')); return; } if(e.target.id==='bidsRetry') bidsLoad(true); if(e.target.id==='bidsRetryWon') bidsLoadWon(true); if(e.target.id==='bidsMore'){ BID.limit=(BID.limit||100)+100; bidsRender(); } if(e.target.id==='bidsFreeMore'){ BID.flimit+=100; bidsRender(); } });
+  P.addEventListener('click',e=>{ const w=e.target.closest('[data-bid-web]'); if(w){ bidsOpenWeb(w.getAttribute('data-bid-web')); return; } const tg=e.target.closest('[data-bid-toggle]'); if(tg){ bidsOpenCard(tg.getAttribute('data-bid-toggle')); return; } const tw=e.target.closest('[data-won-toggle]'); if(tw){ bidsOpenWon(tw.getAttribute('data-won-toggle')); return; } if(e.target.id==='bidsRetry') bidsLoad(true); if(e.target.id==='bidsRetryWon') bidsLoadWon(true); if(e.target.id==='bidsMore'){ BID.limit=(BID.limit||100)+100; bidsRender(); } if(e.target.id==='bidsFreeMore'){ BID.flimit+=100; bidsRender(); } });
   BID.tick=setInterval(bidsTick,20000);
   window.__bids=BID;
 }
