@@ -6556,9 +6556,9 @@ function picRender(spec,mode){
   const W=585,PAD=28,S=2,LW=132,LH=21,font=(w,sz,m)=>(w?w+' ':'')+sz+'px '+(m?'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace':'system-ui,-apple-system,Segoe UI,sans-serif');
   const mc=document.createElement('canvas').getContext('2d');
   const wrap=(txt,f,maxW)=>{ mc.font=f; const out=[]; for(const para of String(txt).split('\n')){ let line=''; for(const word of para.split(/(\s+)/)){ if(!word) continue; if(mc.measureText(line+word).width<=maxW){ line+=word; continue; } if(line.trim()) out.push(line.replace(/\s+$/,'')); line=word.trim()?word:''; while(line&&mc.measureText(line).width>maxW){ let k=line.length; while(k>1&&mc.measureText(line.slice(0,k)).width>maxW) k--; out.push(line.slice(0,k)); line=line.slice(k); } } out.push(line.replace(/\s+$/,'')); } return out.length?out:['']; };
-  const exp=mode==='expanded', rows=(exp?spec.expanded:spec.collapsed).map(r=>({k:r[0],kl:wrap(String(r[0]).toUpperCase(),font('600',13),LW-12),lines:wrap(r[1],font('',15,r[2]),W-PAD*2-LW),mono:!!r[2]}));rows.forEach(r=>{ r.n=Math.max(r.lines.length,Math.ceil(r.kl.length*16/LH)); });
+  const exp=mode==='expanded', rows=(exp?spec.expanded:spec.collapsed).map(r=>({k:r[0],kl:wrap(String(r[0]).toUpperCase(),font('600',13),LW-12),lines:wrap(r[1],font('',15,r[2]),W-PAD*2-LW),mono:!!r[2],hdr:/^action \d+$/i.test(String(r[0]))}));rows.forEach(r=>{ r.n=Math.max(r.lines.length,Math.ceil(r.kl.length*16/LH)); });
   const tables=exp?(spec.tables||[]):[]; const cw=W-PAD*2;
-  let H=PAD+30+(spec.sub?24:0)+22; rows.forEach(r=>{ H+=r.n*LH+9; });
+  let H=PAD+30+(spec.sub?24:0)+22; rows.forEach(r=>{ H+=r.hdr?48:r.n*LH+9; });
   tables.forEach(t=>{ H+=34+24+Math.min(t.rows.length,t.max||40)*24+(t.rows.length>(t.max||40)?24:0)+10; });
   H+=PAD+8;
   const cv=document.createElement('canvas'); cv.width=W*S; cv.height=Math.ceil(H)*S; const g=cv.getContext('2d'); g.scale(S,S);
@@ -6568,7 +6568,12 @@ function picRender(spec,mode){
   if(spec.badge){ g.font=font('700',12); const bw=g.measureText(spec.badge).width+22; rr(W-PAD-bw,y-20,bw,26,13); g.strokeStyle=spec.badgeColor==='ok'?C.ok:spec.badgeColor==='warn'?C.warn:C.bd; g.lineWidth=1.3; g.stroke(); g.fillStyle=spec.badgeColor==='ok'?C.ok:spec.badgeColor==='warn'?C.warn:C.dim; g.fillText(spec.badge,W-PAD-bw+11,y-2); }
   y+=10; if(spec.sub){ g.font=font('',14); g.fillStyle=C.mut; g.fillText(spec.sub,PAD,y+14); y+=24; } y+=14;
   g.strokeStyle=C.bd; g.lineWidth=1; g.beginPath(); g.moveTo(PAD,y-8); g.lineTo(W-PAD,y-8); g.stroke();
-  for(const r of rows){ g.font=font('600',13); g.fillStyle=C.mut; r.kl.forEach((ln,i)=>g.fillText(ln,PAD,y+15+i*16)); g.font=font('',15,r.mono); g.fillStyle=C.text; r.lines.forEach((ln,i)=>g.fillText(ln,PAD+LW,y+16+i*LH)); y+=r.n*LH+9; }
+  for(let ri=0;ri<rows.length;ri++){ const r=rows[ri], nx=rows[ri+1];
+    if(r.hdr){ y+=8; rr(PAD-8,y,cw+16,34,10); g.globalAlpha=.18; g.fillStyle=C.acc; g.fill(); g.globalAlpha=.7; g.strokeStyle=C.acc; g.lineWidth=1.2; g.stroke(); g.globalAlpha=1;
+      g.font=font('800',13); g.fillStyle=C.acc; g.fillText(r.k.toUpperCase(),PAD+2,y+22); g.font=font('700',15,r.mono); g.fillStyle=C.text; g.fillText(r.lines[0],PAD+LW,y+22); y+=40; continue; }
+    g.font=font('600',13); g.fillStyle=C.mut; r.kl.forEach((ln,i)=>g.fillText(ln,PAD,y+15+i*16)); g.font=font('',15,r.mono); g.fillStyle=C.text; r.lines.forEach((ln,i)=>g.fillText(ln,PAD+LW,y+16+i*LH));
+    y+=r.n*LH+9;
+    if(nx&&!nx.hdr){ g.globalAlpha=.9; g.strokeStyle=C.bd; g.lineWidth=1; g.beginPath(); g.moveTo(PAD,y-4.5); g.lineTo(W-PAD,y-4.5); g.stroke(); g.globalAlpha=1; } }
   for(const t of tables){ y+=6; g.font=font('700',13); g.fillStyle=C.dim; g.fillText(String(t.title).toUpperCase(),PAD,y+14); y+=24;
     const tw=t.w||t.head.map(()=>1/t.head.length), xs=[]; let ax=PAD; tw.forEach(f=>{ xs.push(ax); ax+=f*cw; });
     const cell=(s,i,fy,fnt,col)=>{ g.font=fnt; g.fillStyle=col; const colw=tw[i]*cw-10; let x=String(s); while(g.measureText(x).width>colw&&x.length>2) x=x.slice(0,-2); if(x!==String(s)) x+='…'; if(t.r&&t.r[i]){ g.textAlign='right'; g.fillText(x,xs[i]+tw[i]*cw-4,fy); g.textAlign='left'; } else g.fillText(x,xs[i],fy); };
