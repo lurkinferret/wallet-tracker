@@ -1168,6 +1168,8 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
 .bid-sec{margin:12px 2px 2px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.bid-pill.bid-chk,.bid-pill.bid-taken{color:var(--muted)}
 .bid-row.bid-card{display:block;padding:0;overflow:hidden}
 .bid-toggle{display:block;width:100%;text-align:left;background:transparent!important;border:none!important;box-shadow:none!important;padding:10px 38px 10px 12px;min-height:0!important;color:inherit;font:inherit;cursor:pointer;position:relative;border-radius:0!important}
+.bid-cam{position:absolute;top:6px;right:40px;z-index:2;width:30px;height:30px;min-height:0!important;padding:0!important;border-radius:8px;background:transparent!important;border:1px solid var(--border-soft)!important;box-shadow:none!important;font-size:.9rem;line-height:1}
+.bid-card .bid-toggle{padding-right:76px}
 .bid-toggle:hover{filter:none;transform:none}
 .bid-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
 .bid-amt{margin-left:auto;font-size:.95rem}
@@ -3163,6 +3165,7 @@ function renderWallet(name){
           '<button class="secondary icon" data-copy="'+name+'">Copy name</button>'+
           '<button class="secondary icon" data-copy-link="'+name+'">Copy links</button>'+
           '<button class="secondary icon" data-report="'+name+'">Report</button>'+
+          '<button class="secondary icon" data-pic="wallet" data-pic-name="'+esc(name)+'">📷 Picture</button>'+
           '<button class="secondary icon" data-reviewed="'+name+'">'+(state.reviewed[name]?'Unreview':'Reviewed')+'</button>'+
           '<button class="secondary icon move-btn" data-move-up="'+name+'">↑</button>'+
           '<button class="secondary icon move-btn" data-move-down="'+name+'">↓</button>'+
@@ -5227,6 +5230,19 @@ async function openTx(id){
   }
 }
 
+function txPicSpec(id){
+  const res=txCache.get(id); if(!res||!Array.isArray(res.actions)||!res.actions.length){ toast('Open the transaction first.'); return; }
+  const acts=res.actions.slice().sort((a,b)=>(a.action_ordinal||0)-(b.action_ordinal||0)), a0=acts[0];
+  const when=a0['@timestamp']||a0.timestamp||'', ms=Date.parse(String(when).endsWith('Z')?when:when+'Z'), blk=a0.block_num||0, lib=res.lib||res.cached_lib||0, ok=res.executed!==false;
+  const val=x=>{ if(x==null||x==='') return ''; if(typeof x==='object'){ try{ x=JSON.stringify(x); }catch(e){ x=String(x); } } x=String(x); return x.length>240?x.slice(0,240)+'…':x; };
+  const base=[['Transaction',id,1]]; if(ms) base.push(['Time',fullTime(ms)]); if(blk) base.push(['Block',String(blk)]); base.push(['Actions',String(acts.length)]);
+  const col=base.concat(acts.slice(0,6).map((a,i)=>['Action '+(i+1),((a.act||{}).account||'')+'::'+((a.act||{}).name||'')]));
+  if(acts.length>6) col.push(['',' + '+(acts.length-6)+' more actions (see Expanded)']);
+  const ex=base.slice();
+  acts.forEach((a,i)=>{ const act=a.act||{}, au=Array.isArray(act.authorization)?act.authorization:[]; ex.push(['Action '+(i+1),(act.account||'')+'::'+(act.name||'')]); if(au.length) ex.push(['Authorized',au.map(x=>x.actor+'@'+x.permission).join(', ')]); for(const k of Object.keys(act.data||{}).slice(0,24)){ const t=val(act.data[k]); if(t!=='') ex.push([friendlyKey(k),t]); } });
+  const fin=blk&&lib?(blk<=lib?'IRREVERSIBLE':'PENDING FINALITY'):'';
+  picOpen({file:'tx-'+id.slice(0,10),title:'Transaction',badge:(ok?'EXECUTED':'FAILED')+(fin?' · '+fin:''),badgeColor:ok?'ok':'warn',sub:id.slice(0,16)+'…',collapsed:col,expanded:ex,tables:[]});
+}
 function txPicture(id){
   const res=txCache.get(id); if(!res||!Array.isArray(res.actions)||!res.actions.length){ toast('Open the transaction first.'); return; }
   const cs=getComputedStyle(document.body), v=(n,f)=>(cs.getPropertyValue(n)||'').trim()||f;
@@ -5331,7 +5347,7 @@ function initTx(){
     const ns=e.target.closest&&e.target.closest('[data-tx-note-save]'); if(ns){ const id=ns.getAttribute('data-tx-note-save'), inp=$('txNoteInput'); setTxNote(id,inp?inp.value:''); toast(inp&&inp.value.trim()?'Note saved.':'Note removed.'); return; }
     const lk=e.target.closest&&e.target.closest('[data-tx-link]'); if(lk){ copyText(explorerLink(lk.getAttribute('data-tx-link')),'Explorer link copied.'); return; }
     const ex=e.target.closest&&e.target.closest('[data-tx-ext]'); if(ex){ { const u=explorerLink(ex.getAttribute('data-tx-ext')); if(u) openExternal(u); }; return; }
-    const pic=e.target.closest&&e.target.closest('[data-tx-pic]'); if(pic){ txPicture(pic.getAttribute('data-tx-pic')); return; }
+    const pic=e.target.closest&&e.target.closest('[data-tx-pic]'); if(pic){ txPicSpec(pic.getAttribute('data-tx-pic')); return; }
     const f=e.target.closest&&e.target.closest('[data-tx-full]'); if(f){ openTx(f.getAttribute('data-tx-full')); return; }
     const c=e.target.closest&&e.target.closest('[data-tx-copy]'); if(c){ copyText(c.getAttribute('data-tx-copy'),'Transaction ID copied.'); }
   });
@@ -6452,6 +6468,126 @@ if($('toolbarMoreBtn')) $('toolbarMoreBtn').addEventListener('click',()=>{ const
 ensureNodeLists(); loadHist(); loadXferStore(); loadCaches(); state.wallets.forEach(attachXfer); applyTheme(); applyAccent();
 if($('autoRefreshSelect')) $('autoRefreshSelect').value=String(state.autoRefresh||0);
 setupAutoRefresh(); wireListClicks(); updateCacheInfo(); render(); fetchWaxPrice(); if(state.wallets.length) refreshAll();
+/* ===== Card pictures: copy / save a card as a PNG, collapsed or expanded ===== */
+const PIC={mode:'expanded',spec:null,blob:null,busy:false};
+function picRender(spec,mode){
+  const cs=getComputedStyle(document.body), v=(n,f)=>(cs.getPropertyValue(n)||'').trim()||f;
+  const C={bg:v('--bg-elevated','#151a33'),card:v('--bg','#0a0c1c'),text:v('--text','#f2f4ff'),dim:v('--text-secondary','#a2a8cf'),mut:v('--muted','#7e86b3'),bd:v('--border','#2c3260'),acc:v('--accent','#8f7cff'),ok:v('--ok','#4ade9a'),warn:v('--warn','#f5b942')};
+  const W=585,PAD=28,S=2,LW=132,LH=21,font=(w,sz,m)=>(w?w+' ':'')+sz+'px '+(m?'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace':'system-ui,-apple-system,Segoe UI,sans-serif');
+  const mc=document.createElement('canvas').getContext('2d');
+  const wrap=(txt,f,maxW)=>{ mc.font=f; const out=[]; for(const para of String(txt).split('\n')){ let line=''; for(const word of para.split(/(\s+)/)){ if(!word) continue; if(mc.measureText(line+word).width<=maxW){ line+=word; continue; } if(line.trim()) out.push(line.replace(/\s+$/,'')); line=word.trim()?word:''; while(line&&mc.measureText(line).width>maxW){ let k=line.length; while(k>1&&mc.measureText(line.slice(0,k)).width>maxW) k--; out.push(line.slice(0,k)); line=line.slice(k); } } out.push(line.replace(/\s+$/,'')); } return out.length?out:['']; };
+  const exp=mode==='expanded', rows=(exp?spec.expanded:spec.collapsed).map(r=>({k:r[0],lines:wrap(r[1],font('',15,r[2]),W-PAD*2-LW),mono:!!r[2]}));
+  const tables=exp?(spec.tables||[]):[]; const cw=W-PAD*2;
+  let H=PAD+30+(spec.sub?24:0)+22; rows.forEach(r=>{ H+=r.lines.length*LH+9; });
+  tables.forEach(t=>{ H+=34+24+Math.min(t.rows.length,t.max||40)*24+(t.rows.length>(t.max||40)?24:0)+10; });
+  H+=PAD+8;
+  const cv=document.createElement('canvas'); cv.width=W*S; cv.height=Math.ceil(H)*S; const g=cv.getContext('2d'); g.scale(S,S);
+  const rr=(x,y,w,h,r)=>{ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); };
+  g.fillStyle=C.bg; g.fillRect(0,0,W,H); g.textBaseline='alphabetic';
+  let y=PAD+26; g.fillStyle=C.text; g.font=font('700',26); let tt=spec.title; while(g.measureText(tt).width>cw-(spec.badge?110:0)&&tt.length>3) tt=tt.slice(0,-2); if(tt!==spec.title) tt+='…'; g.fillText(tt,PAD,y);
+  if(spec.badge){ g.font=font('700',12); const bw=g.measureText(spec.badge).width+22; rr(W-PAD-bw,y-20,bw,26,13); g.strokeStyle=spec.badgeColor==='ok'?C.ok:spec.badgeColor==='warn'?C.warn:C.bd; g.lineWidth=1.3; g.stroke(); g.fillStyle=spec.badgeColor==='ok'?C.ok:spec.badgeColor==='warn'?C.warn:C.dim; g.fillText(spec.badge,W-PAD-bw+11,y-2); }
+  y+=10; if(spec.sub){ g.font=font('',14); g.fillStyle=C.mut; g.fillText(spec.sub,PAD,y+14); y+=24; } y+=14;
+  g.strokeStyle=C.bd; g.lineWidth=1; g.beginPath(); g.moveTo(PAD,y-8); g.lineTo(W-PAD,y-8); g.stroke();
+  for(const r of rows){ g.font=font('600',13); g.fillStyle=C.mut; g.fillText(r.k.toUpperCase(),PAD,y+15); g.font=font('',15,r.mono); g.fillStyle=C.text; r.lines.forEach((ln,i)=>g.fillText(ln,PAD+LW,y+16+i*LH)); y+=r.lines.length*LH+9; }
+  for(const t of tables){ y+=6; g.font=font('700',13); g.fillStyle=C.dim; g.fillText(String(t.title).toUpperCase(),PAD,y+14); y+=24;
+    const tw=t.w||t.head.map(()=>1/t.head.length), xs=[]; let ax=PAD; tw.forEach(f=>{ xs.push(ax); ax+=f*cw; });
+    const cell=(s,i,fy,fnt,col)=>{ g.font=fnt; g.fillStyle=col; const colw=tw[i]*cw-10; let x=String(s); while(g.measureText(x).width>colw&&x.length>2) x=x.slice(0,-2); if(x!==String(s)) x+='…'; if(t.r&&t.r[i]){ g.textAlign='right'; g.fillText(x,xs[i]+tw[i]*cw-4,fy); g.textAlign='left'; } else g.fillText(x,xs[i],fy); };
+    t.head.forEach((h,i)=>cell(h,i,y+14,font('600',12),C.mut)); y+=22; g.strokeStyle=C.bd; g.beginPath(); g.moveTo(PAD,y-4); g.lineTo(W-PAD,y-4); g.stroke();
+    const lim=t.max||40; t.rows.slice(0,lim).forEach(row=>{ row.forEach((c,i)=>cell(c,i,y+14,font('',13,i===(t.mono||-1)),C.text)); y+=24; });
+    if(t.rows.length>lim){ g.font=font('',13); g.fillStyle=C.mut; g.fillText('+ '+(t.rows.length-lim)+' more not shown',PAD,y+14); y+=24; } y+=10; }
+  g.font=font('',11); g.fillStyle=C.mut; g.textAlign='right'; g.fillText('WAX tracker · '+(exp?'expanded':'collapsed')+' · '+new Date().toLocaleString([], {dateStyle:'medium',timeStyle:'short'}),W-PAD,H-14); g.textAlign='left';
+  return cv;
+}
+function picEnsure(){
+  let bd=$('picBackdrop'); if(bd) return bd;
+  bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='picBackdrop';
+  bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="picTitle" style="width:min(640px,100%)"><h3 id="picTitle">Picture of this card</h3><div class="view-switch" id="picMode" style="margin-bottom:10px"><button type="button" data-pm="collapsed">Collapsed</button><button type="button" data-pm="expanded">Expanded</button></div><div id="picPrev" style="text-align:center;margin-bottom:10px;max-height:56vh;overflow:auto;border:1px solid var(--border-soft);border-radius:10px"></div><div class="modal-actions"><button class="secondary" id="picClose">Close</button><button class="secondary" id="picSave">Save / share</button><button id="picCopy">Copy picture</button></div></div>';
+  document.body.appendChild(bd);
+  bd.addEventListener('click',e=>{ if(e.target===bd) picClose(); });
+  $('picClose').onclick=picClose;
+  $('picMode').addEventListener('click',e=>{ const b=e.target.closest('[data-pm]'); if(!b) return; PIC.mode=b.dataset.pm; try{ ui.picMode=PIC.mode; saveUi(); }catch(x){} picDraw(); });
+  $('picCopy').onclick=picCopy; $('picSave').onclick=picSave;
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&bd.classList.contains('open')) picClose(); });
+  return bd;
+}
+function picClose(){ const bd=$('picBackdrop'); if(bd) bd.classList.remove('open'); PIC.spec=null; PIC.blob=null; }
+function picDraw(){
+  if(!PIC.spec) return; const spec=PIC.spec;
+  document.querySelectorAll('#picMode button').forEach(b=>{ const on=b.dataset.pm===PIC.mode; b.classList.toggle('active',on); b.setAttribute('aria-pressed',on); });
+  let cv; try{ cv=picRender(spec,PIC.mode); }catch(e){ $('picPrev').textContent='Could not draw this card.'; return; }
+  PIC.blob=null; const prev=$('picPrev'); prev.innerHTML=''; cv.style.cssText='width:100%;height:auto;display:block'; prev.appendChild(cv);
+  cv.toBlob(b=>{ PIC.blob=b; },'image/png');
+}
+async function picOpen(spec){
+  picEnsure(); PIC.spec=spec; PIC.mode=(ui&&ui.picMode==='collapsed')?'collapsed':'expanded';
+  $('picTitle').textContent='Picture · '+spec.title; $('picBackdrop').classList.add('open'); picDraw();
+}
+function picName(){ return 'wax-'+String((PIC.spec&&PIC.spec.file)||'card').replace(/[^a-z0-9._-]/gi,'_')+'-'+PIC.mode+'.png'; }
+async function picCopy(){
+  if(!PIC.blob){ toast('Picture is still drawing, try again.'); return; }
+  try{
+    if(navigator.clipboard&&window.ClipboardItem){ await navigator.clipboard.write([new ClipboardItem({'image/png':PIC.blob})]); toast('Picture copied.'); return; }
+  }catch(e){}
+  picSave(true);
+}
+async function picSave(fromCopy){
+  const blob=PIC.blob; if(!blob){ toast('Picture is still drawing, try again.'); return; }
+  const name=picName(), file=new File([blob],name,{type:'image/png'});
+  try{ if(navigator.canShare&&navigator.canShare({files:[file]})){ await navigator.share({files:[file],title:(PIC.spec&&PIC.spec.title)||'WAX card'}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+  const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),4000);
+  toast(fromCopy===true?'Copy is not supported here, so the picture was saved instead.':'Picture saved.');
+}
+function picBidRows(){ return BID.full; }
+function picTable(name){
+  const f=BID.full[name]; if(!f||!f.list||!f.list.length) return null;
+  const asc=f.list.slice().reverse(), step=new Map(); let prev=0; asc.forEach(x=>{ step.set(x,prev?x.bid-prev:0); prev=x.bid; });
+  return {title:'All bids on this name ('+f.list.length+')',head:['When','Bidder','Bid','Raise'],w:[.3,.3,.22,.18],r:[0,0,1,1],max:40,rows:f.list.map(x=>[bidFmtDate(x.ts),x.bidder||'',bidFmtWax(x.bid),step.get(x)>0?'+'+bidFmtWax(step.get(x)):'—'])};
+}
+async function picBid(kind,name){
+  let spec;
+  if(kind==='active'){
+    const r=BID.rows.find(x=>x.name===name); if(!r) return;
+    if(!BID.full[name]){ try{ const h=await bidsFetchNameHist(r); BID.full[name]={list:h.list,direct:h.direct}; }catch(e){} }
+    const base=[['Top bid',bidFmtWax(r.bid)],['Bidder',r.bidder],['Est. close',bidFmtDate(r.est)+' · '+bidLeft(r.est)]];
+    spec={file:'bid-'+name,title:name,badge:'#'+r.pos+' in queue',badgeColor:'warn',sub:name.length+' characters · active name bid',collapsed:base,
+      expanded:base.concat([['Last bid by',r.bidder+' · '+bidFmtDate(r.last)],['Next bid min',bidNextMin(r.bid),1],['24h after last',bidFmtDate(r.mark)+' · '+bidLeft(r.mark)]]),tables:[picTable(name)].filter(Boolean)};
+  } else if(kind==='won'){
+    const w=BID.won.find(x=>x.name===name); if(!w) return; const c=BID.claim[name];
+    if(!BID.full[name]){ try{ const h=await bidsFetchNameHist({name,bidder:w.winner,bid:w.price,last:w.last}); BID.full[name]={list:h.list,direct:h.direct}; }catch(e){} }
+    const st=!c?'Checking…':c.s==='free'?'Not created yet':c.s==='taken'?'Created':'Check failed', day=ts=>ts?new Date(ts).toLocaleString([], {weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+    const base=[['Won by',w.winner],['Winning bid',bidFmtWax(w.price)],['Status',st]];
+    spec={file:'won-'+name,title:name,badge:st,badgeColor:c&&c.s==='taken'?'ok':'warn',sub:name.length+' characters · won name',collapsed:base,
+      expanded:base.concat([['Last bid',day(w.last)],['Account created',c&&c.s==='taken'?(c.cr?day(c.cr):'Created'):'Not yet']]),tables:[picTable(name)].filter(Boolean)};
+  } else {
+    const i=BID.watch.info[name]; if(!i){ toast('Still checking this name.'); return; }
+    const stt=watchState(i), r=i.row, q=BID.rows.find(x=>x.name===name), day=ts=>ts?new Date(ts).toLocaleString([], {weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+    if(r&&!BID.full[name]){ try{ const h=await bidsFetchNameHist({name,bidder:r.bidder,bid:Math.abs(r.bid),last:r.last}); BID.full[name]={list:h.list,direct:h.direct}; }catch(e){} }
+    const base=[['Status',stt.pill]]; if(r) base.push([r.bid>0?'Top bid':'Winning bid',bidFmtWax(Math.abs(r.bid))]); if(q) base.push(['Est. close',bidFmtDate(q.est)+' · '+bidLeft(q.est)]);
+    const ex=[]; if(r&&r.bid>0) ex.push(['Next bid min',bidNextMin(r.bid),1]); if(q) ex.push(['Queue position','#'+q.pos]); if(i.exists) ex.push(['Account created',i.created?day(i.created):'date unavailable']);
+    spec={file:'list-'+name,title:name,badge:stt.pill,badgeColor:stt.k==='created'||stt.k==='won'?'ok':'warn',sub:name.length+' characters · from my list',collapsed:base,expanded:base.concat(ex),tables:[picTable(name)].filter(Boolean)};
+  }
+  picOpen(spec);
+}
+function picWallet(name){
+  const d=dataCache[name]; if(!d||!d.account){ toast('This wallet has not loaded yet.'); return; }
+  const acc=d.account, s=accountStats(acc), label=state.labels[name]||'';
+  const cpu=pct(acc.cpu_limit&&acc.cpu_limit.used,acc.cpu_limit&&acc.cpu_limit.max), net=pct(acc.net_limit&&acc.net_limit.used,acc.net_limit&&acc.net_limit.max), ram=pct(acc.ram_usage,acc.ram_quota);
+  const base=[['Liquid',formatNum(s.liquid,4)+' WAX'],['Total',formatNum(s.total,4)+' WAX'+(waxPrice!=null?' '+usd(s.total):'')],['CPU / NET / RAM',cpu+'% / '+net+'% / '+ram+'%']];
+  const ex=[['CPU staked',formatNum(s.cpuStaked,4)+' WAX'],['NET staked',formatNum(s.netStaked,4)+' WAX']]; if(s.refund) ex.push(['Refunding',formatNum(s.refund,4)+' WAX']);
+  const vi=acc.voter_info||{}; if(vi.proxy) ex.push(['Proxy',vi.proxy]); else if(Array.isArray(vi.producers)&&vi.producers.length) ex.push(['Votes for',vi.producers.length+' producer'+(vi.producers.length===1?'':'s')]);
+  const nftTotal=Number(d.nfts&&d.nfts.assets)||0; if(nftTotal) ex.push(['NFTs',nftTotal.toLocaleString()]);
+  const tables=[]; const toks=(Array.isArray(d.tokens)?d.tokens:[]).filter(t=>Number(t.amount)>0).sort((a,b)=>(Number(b.amount)||0)-(Number(a.amount)||0));
+  if(toks.length) tables.push({title:'Tokens ('+toks.length+')',head:['Token','Amount'],w:[.5,.5],r:[0,1],max:20,rows:toks.map(t=>[t.symbol||'?',formatNum(Number(t.amount),Math.min(4,Number(t.precision)||4))])});
+  const cols=(Array.isArray(d.nfts&&d.nfts.collections)?d.nfts.collections:[]).map(c=>[(c.collection&&c.collection.collection_name)||c.collection_name||'—',Number(c.assets)||0]).sort((a,b)=>b[1]-a[1]);
+  if(cols.length) tables.push({title:'NFT collections ('+cols.length+')',head:['Collection','Items'],w:[.7,.3],r:[0,1],max:15,rows:cols.map(c=>[c[0],c[1].toLocaleString()])});
+  picOpen({file:'wallet-'+name,title:name,badge:label||'wallet',sub:label?'Label: '+label:'tracked wallet',collapsed:base,expanded:base.concat(ex),tables});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-pic]'); if(!b) return; e.preventDefault(); e.stopPropagation();
+  const k=b.getAttribute('data-pic'), n=b.getAttribute('data-pic-name');
+  if(k==='wallet') picWallet(n); else picBid(k,n);
+},true);
+
 /* ===== Name bids: active auctions + unclaimed folder names ===== */
 const BID={open:new Set(),full:{},run:0,scanned:0,scanning:false,onScan:null,step:'',rows:[],hist:{},t:0,busy:false,err:'',histN:0,histDone:false,claim:{},claimBusy:false,tick:null};
 const DAYMS=86400000;
@@ -6688,7 +6824,7 @@ function bidRowHtml(r,fm){
     '<div class="bid-c"><span class="bid-lbl">24 hours after last bid</span><b>'+esc(bidFmtDate(r.mark))+'</b> <span class="bid-cd2" data-due="'+r.mark+'">('+esc(bidLeft(r.mark))+')</span>'+(r.gated?'<span class="bid-dim bid-sub">Waits for its daily close slot.</span>':'')+'</div>'+
     '<div class="bid-c bid-wide"><i class="bid-bar"><b data-mark="'+r.mark+'" style="width:'+pct.toFixed(1)+'%"></b></i></div>'+
     '<div class="bid-c bid-wide">'+bidAllHtml(r)+'</div></div>':'';
-  return '<div class="'+cls+'" data-bid-name="'+esc(r.name)+'">'+head+body+'</div>';
+  return '<div class="'+cls+'" data-bid-name="'+esc(r.name)+'">'+head+'<button type="button" class="bid-cam" data-pic="active" data-pic-name="'+esc(r.name)+'" title="Copy a picture of this card" aria-label="Picture of this card">📷</button>'+body+'</div>';
 }
 function bidsRefreshCurrent(){ bidsLoad(true); if(ui.bidView==='watch') watchRefresh(true); }
 function bidsTick(){
@@ -6789,7 +6925,7 @@ function bidWonRow(w,mine){
     '<div class="bid-c"><span class="bid-lbl">Account created</span>'+(c&&c.s==='taken'?(c.cr?'<b>'+esc(day(c.cr))+'</b><span class="bid-dim"> · '+esc(relTime(c.cr))+'</span>':'<span class="bid-dim">Created (date loading…)</span>'):c&&c.s==='free'?'<span class="bid-dim">Not yet</span>':'<span class="bid-dim">Checking…</span>')+'</div>'+
     '<div class="bid-c bid-wide"><span class="bid-lbl">Winner</span><button type="button" class="bid-who" style="--c:'+bidCol(w.winner)+'" data-bid-web="'+esc(w.winner)+'" title="Open the web of '+esc(w.winner)+' in Deep dive">'+esc(w.winner)+'</button> <button type="button" class="bid-flt" data-bid-filter="'+esc(w.winner)+'" data-bid-in="w">show only this winner</button> <button type="button" class="bid-flt" data-watch-add="'+esc(w.name)+'">add name to my list</button>'+(c&&c.s==='free'?'<span class="bid-dim bid-sub">Only the winner can create this account.</span>':'')+'</div>'+
     '<div class="bid-c bid-wide">'+bidAllHtml({name:w.name})+'</div></div>':'';
-  return '<div class="bid-row bid-card'+(open?' open':'')+(tr?' bid-mine':'')+'" data-won="'+esc(w.name)+'">'+head+body+'</div>';
+  return '<div class="bid-row bid-card'+(open?' open':'')+(tr?' bid-mine':'')+'" data-won="'+esc(w.name)+'">'+head+'<button type="button" class="bid-cam" data-pic="won" data-pic-name="'+esc(w.name)+'" title="Copy a picture of this card" aria-label="Picture of this card">📷</button>'+body+'</div>';
 }
 async function bidsOpenWon(name){
   const w=BID.won.find(x=>x.name===name); if(!w) return;
@@ -6872,7 +7008,7 @@ function watchRow(n){
       (r?'<div class="bid-c bid-wide">'+bidAllHtml({name:n})+'</div>':'')+
       '<div class="bid-c bid-wide"><button type="button" class="secondary" data-watch-del="'+esc(n)+'" style="min-height:36px">Remove from my list</button></div></div>';
   }
-  return '<div class="bid-row bid-card'+(open?' open':'')+(ch?' bid-watch':'')+'" data-watch="'+esc(n)+'">'+head+body+'</div>';
+  return '<div class="bid-row bid-card'+(open?' open':'')+(ch?' bid-watch':'')+'" data-watch="'+esc(n)+'">'+head+'<button type="button" class="bid-cam" data-pic="watch" data-pic-name="'+esc(n)+'" title="Copy a picture of this card" aria-label="Picture of this card">📷</button>'+body+'</div>';
 }
 function bidsRenderWatch(){
   { const sel=$('bidsWatchFolder'), cur=sel.value||'all', fs=state.folders||[]; sel.innerHTML='<option value="all">All tracked wallets ('+state.wallets.length+')</option>'+fs.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.name)+' ('+(f.wallets||[]).length+')</option>').join(''); sel.value=[...sel.options].some(o=>o.value===cur)?cur:'all'; }
