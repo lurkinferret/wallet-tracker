@@ -6818,9 +6818,10 @@ function bidRowHtml(r,fm){
   const cls='bid-row bid-card'+(open?' open':'')+(eleft<3600000?' bid-soon':'')+(fl.length?' bid-watch':'')+(state.wallets.includes(r.bidder)?' bid-mine':'');
   const who=n=>'<button type="button" class="bid-who" style="--c:'+bidCol(n)+'" data-bid-web="'+esc(n)+'" title="Open the web of '+esc(n)+' in Deep dive">'+(state.wallets.includes(n)?'★ ':'')+esc(n)+'</button>';
   const head='<button type="button" class="bid-toggle" data-bid-toggle="'+esc(r.name)+'" aria-expanded="'+open+'"><span class="bid-top"><span class="bid-pos">#'+r.pos+'</span><b class="bid-name">'+esc(r.name)+'</b><span class="bid-dim">'+r.name.length+' chars</span>'+(fl.length?fl.map(bidFolderChip).join(' '):'')+'<b class="bid-amt">'+esc(bidFmtWax(r.bid))+'</b></span>'+
-    '<span class="bid-eta"><span class="bid-dim">Bidder </span>'+bidChip(r.bidder)+(BID.outbidOf&&String(r.bidder).toLowerCase()!==BID.outbidOf?' <span class="bid-dim">· '+esc(BID.outbidOf)+' was outbid</span>':'')+'</span><span class="bid-eta"><span class="bid-dim">Est. close </span><b>'+esc(bidFmtDate(r.est))+'</b> <span class="bid-cd" data-due="'+r.est+'">'+esc(bidLeft(r.est))+'</span></span><span class="bid-chev" aria-hidden="true">▾</span></button>';
+    '<span class="bid-eta"><span class="bid-dim">Bidder </span>'+bidChip(r.bidder)+(BID.outbidOf&&String(r.bidder).toLowerCase()!==BID.outbidOf?' <span class="bid-dim">· '+esc(BID.outbidOf)+' was outbid</span>':'')+'</span>'+(r.pos<=2?'<span class="bid-eta"><span class="bid-dim">Est. close </span><b>'+esc(bidFmtDate(r.est))+'</b> <span class="bid-cd" data-due="'+r.est+'">'+esc(bidLeft(r.est))+'</span></span>':'')+'<span class="bid-chev" aria-hidden="true">▾</span></button>';
   const body=open?'<div class="bid-body"><div class="bid-c"><span class="bid-lbl">Last bid by</span>'+who(r.bidder)+'<span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+esc(relTime(r.last))+'</span> <button type="button" class="bid-flt" data-bid-filter="'+esc(r.bidder)+'" data-bid-in="a">show only this bidder</button> <button type="button" class="bid-flt" data-watch-add="'+esc(r.name)+'">add name to my list</button></div>'+
     '<div class="bid-c"><span class="bid-lbl">Next bid minimum</span><b>'+esc(bidNextMin(r.bid))+'</b> <button type="button" class="bid-flt" data-copy-amt="'+esc(bidNextMin(r.bid).replace(' WAX',''))+'">copy</button> <button type="button" class="bid-flt" data-copy-bid="'+esc(r.name)+'">copy bid details</button><span class="bid-dim bid-sub">To outbid '+esc(bidFmtWax(r.bid))+' (more than 10% higher).</span></div>'+
+    (r.pos>2?'<div class="bid-c"><span class="bid-lbl">Est. close</span><b>'+esc(bidFmtDate(r.est))+'</b> <span class="bid-cd" data-due="'+r.est+'">'+esc(bidLeft(r.est))+'</span></div>':'')+
     '<div class="bid-c"><span class="bid-lbl">24 hours after last bid</span><b>'+esc(bidFmtDate(r.mark))+'</b> <span class="bid-cd2" data-due="'+r.mark+'">('+esc(bidLeft(r.mark))+')</span>'+(r.gated?'<span class="bid-dim bid-sub">Waits for its daily close slot.</span>':'')+'</div>'+
     '<div class="bid-c bid-wide"><i class="bid-bar"><b data-mark="'+r.mark+'" style="width:'+pct.toFixed(1)+'%"></b></i></div>'+
     '<div class="bid-c bid-wide">'+bidAllHtml(r)+'</div></div>':'';
@@ -6830,7 +6831,7 @@ function bidsRefreshCurrent(){ bidsLoad(true); if(ui.bidView==='watch') watchRef
 function bidsTick(){
   document.querySelectorAll('#bidsList .bid-row').forEach(row=>{
     const cd=row.querySelector('.bid-cd'), c2=row.querySelector('.bid-cd2'), bar=row.querySelector('.bid-bar b');
-    if(cd){ const d=+cd.dataset.due; cd.textContent=bidLeft(d); row.classList.toggle('bid-soon',d-Date.now()<3600000); }
+    if(cd){ const d=+cd.dataset.due; row.querySelectorAll('.bid-cd').forEach(x=>{ x.textContent=bidLeft(+x.dataset.due); }); row.classList.toggle('bid-soon',d-Date.now()<3600000); }
     if(c2) c2.textContent='('+bidLeft(+c2.dataset.due)+')';
     if(bar) bar.style.width=Math.max(0,Math.min(100,(+bar.dataset.mark-Date.now())/DAYMS*100)).toFixed(1)+'%';
   });
