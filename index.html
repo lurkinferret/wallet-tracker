@@ -1494,7 +1494,7 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
       <select id="bidsLen" title="Name length"><option value="all">Any length</option><option value="short">1–4 chars</option><option value="mid">5–7 chars</option><option value="long">8–11 chars</option></select>
       <select id="bidsShow" title="Show"><option value="all">All bids</option><option value="folders">Names in my folders</option><option value="mine">Led by my wallets</option></select>
 
-      <button type="button" class="secondary icon" id="bidsRefresh">Refresh</button>
+      <select id="bidsAuto" title="Auto-refresh"><option value="0">Auto-refresh: off</option><option value="1">Every 1 minute</option><option value="5">Every 5 minutes</option><option value="15">Every 15 minutes</option><option value="30">Every 30 minutes</option></select>
     </div>
     <div class="bid-ec"><button type="button" class="secondary" id="bidsExpA">Expand all shown</button><button type="button" class="secondary" id="bidsColA">Collapse all</button><button type="button" class="secondary" id="bidsCsvA">Export CSV</button></div>
     <div class="last-refresh" id="bidsStatus" style="margin-bottom:8px"></div>
@@ -4637,6 +4637,7 @@ async function refreshOne(name){
   render();
 }
 async function refreshAll(){
+  try{ const bp=$('panel-bids'); if(bp&&bp.classList.contains('active')) bidsRefreshCurrent(); }catch(e){}
   if(navigator.onLine===false){ showError('You are offline. Showing saved data; refresh when you are back online.'); return; }
   showError('');
   state.wallets.forEach(n=>{ if(!dataCache[n]) dataCache[n]=null; if(state.defaultCollapsed&&state.collapsed[n]===undefined) state.collapsed[n]=true; });
@@ -6689,6 +6690,7 @@ function bidRowHtml(r,fm){
     '<div class="bid-c bid-wide">'+bidAllHtml(r)+'</div></div>':'';
   return '<div class="'+cls+'" data-bid-name="'+esc(r.name)+'">'+head+body+'</div>';
 }
+function bidsRefreshCurrent(){ bidsLoad(true); if(ui.bidView==='watch') watchRefresh(true); }
 function bidsTick(){
   document.querySelectorAll('#bidsList .bid-row').forEach(row=>{
     const cd=row.querySelector('.bid-cd'), c2=row.querySelector('.bid-cd2'), bar=row.querySelector('.bid-bar b');
@@ -6697,7 +6699,7 @@ function bidsTick(){
     if(bar) bar.style.width=Math.max(0,Math.min(100,(+bar.dataset.mark-Date.now())/DAYMS*100)).toFixed(1)+'%';
   });
   document.querySelectorAll('#bidsFreeList .bid-cd').forEach(el=>{ el.textContent=bidLeft(+el.dataset.due); });
-  const p=$('panel-bids'); if(p&&p.classList.contains('active')&&!BID.busy&&BID.t&&Date.now()-BID.t>300000){ bidsLoad(true); if(ui.bidView==='watch') watchRefresh(true); }
+  const p=$('panel-bids'); const mins=ui.bidAuto!=null?ui.bidAuto:5; if(mins>0&&p&&p.classList.contains('active')&&!BID.busy&&BID.t&&Date.now()-BID.t>mins*60000-1000){ bidsRefreshCurrent(); }
 }
 function bidsRender(){
   const view=['mine','won','watch'].includes(ui.bidView)?ui.bidView:'active';
@@ -6708,7 +6710,7 @@ function bidsRender(){
     if(BID.busy&&!BID.rows.length){ list.innerHTML=skelRows(5); st.textContent=BID.step||'Loading name bids…'; return; }
     if(BID.err&&!BID.rows.length){ list.innerHTML=emptyHtml('⚠','Could not load bids',BID.err,'<button type="button" class="secondary" id="bidsRetry">Try again</button>'); st.textContent=''; return; }
     const L=bidsFiltered(), fm=bidFolderMap(), top=BID.rows[0], lim=BID.limit||100, shown=L.slice(0,lim);
-    st.textContent=BID.rows.length.toLocaleString()+' active bid'+(BID.rows.length===1?'':'s')+(L.length!==BID.rows.length?' · '+L.length.toLocaleString()+' match':'')+(BID.t?' · updated '+new Date(BID.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'')+(BID.busy?' · refreshing…':'')+(()=>{ const q=($('bidsWho').value||'').trim().toLowerCase(), e=$('bidsWhoAll').checked&&BID.byWho[q]; return e?(e.busy?' · loading '+q+'’s bids…':e.err?' · could not load '+q+'’s bids':' · '+e.names.size+' names '+q+' has bid on'):''; })()+(BID.scanning?' · still reading the full table ('+BID.scanned.toLocaleString()+' rows), list may grow':'')+(top?' · next to close: '+top.name+' '+bidLeft(top.est):'')+(BID.lastClose?' · last close '+relTime(BID.lastClose):' · close schedule unavailable')+(BID.viaHist?' · table unavailable, built from recent bid history':'');
+    st.textContent=BID.rows.length.toLocaleString()+' active bid'+(BID.rows.length===1?'':'s')+(L.length!==BID.rows.length?' · '+L.length.toLocaleString()+' match':'')+(BID.t?' · updated '+new Date(BID.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'')+(BID.busy?' · refreshing…':'')+(()=>{ const q=($('bidsWho').value||'').trim().toLowerCase(), e=$('bidsWhoAll').checked&&BID.byWho[q]; return e?(e.busy?' · loading '+q+'’s bids…':e.err?' · could not load '+q+'’s bids':' · '+e.names.size+' names '+q+' has bid on'):''; })()+(BID.scanning?' · still reading the full table ('+BID.scanned.toLocaleString()+' rows), list may grow':'')+(top?' · next to close: '+top.name+' '+bidLeft(top.est):'')+(BID.lastClose?' · last close '+relTime(BID.lastClose):' · close schedule unavailable')+(BID.viaHist?' · table unavailable, built from recent bid history':'')+(ui.bidAuto===0?'':' · auto-refresh '+(ui.bidAuto!=null?ui.bidAuto:5)+' min');
     list.innerHTML=L.length?shown.map(r=>bidRowHtml(r,fm)).join('')+(L.length>shown.length?'<button type="button" class="secondary" id="bidsMore" style="width:100%">Show '+Math.min(100,L.length-shown.length)+' more ('+(L.length-shown.length).toLocaleString()+' left)</button>':''):emptyHtml('🔨',BID.rows.length?'No bids match':'No active name bids','Nothing to show right now.','');
   } else if(view==='watch') bidsRenderWatch(); else bidsRenderFree();
 }
@@ -6892,7 +6894,7 @@ function initBids(){
   ['bidsSort','bidsLen','bidsShow'].forEach(id=>$(id).addEventListener('change',()=>{ BID.limit=100; bidsRender(); }));
   $('bidsQ').addEventListener('input',()=>{ BID.limit=100; bidsRender(); }); $('bidsWho').addEventListener('input',()=>{ BID.limit=100; bidsRender(); }); $('bidsWhoAll').addEventListener('change',()=>{ BID.limit=100; bidsRender(); });
   ['bidsFreeQ','bidsWhoW','bidsFolder','bidsShowTaken','bidsWonStatus','bidsWonSort'].forEach(id=>$(id).addEventListener(id==='bidsFreeQ'||id==='bidsWhoW'?'input':'change',()=>{ BID.flimit=100; bidsRender(); }));
-  $('bidsRefresh').onclick=()=>bidsLoad(true);
+  { const au=$('bidsAuto'); au.value=String(ui.bidAuto!=null?ui.bidAuto:5); if(au.value!==String(ui.bidAuto!=null?ui.bidAuto:5)) au.value='5'; au.addEventListener('change',()=>{ ui.bidAuto=+au.value; saveUi(); bidsRender(); toast(ui.bidAuto?'Auto-refresh every '+ui.bidAuto+' minute'+(ui.bidAuto===1?'':'s')+' while this tab is open.':'Auto-refresh off.'); }); }
   const doAdd=()=>{ const inp=$('bidsWatchAdd'); if(watchAdd(inp.value)){ inp.value=''; watchRefresh(true); } };
   $('bidsWatchAddBtn').onclick=doAdd; $('bidsWatchAdd').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); doAdd(); } }); $('bidsWatchImport').onclick=()=>{ const v=$('bidsWatchFolder').value, f=(state.folders||[]).find(x=>x.id===v), names=v==='all'?state.wallets.slice():(f?(f.wallets||[]).slice():[]); if(!names.length){ toast('Nothing to import.'); return; } const before=BID.watch.list.length; watchAdd(names.join(' ')); if(BID.watch.list.length>before) watchRefresh(true); else bidsRender(); }; $('bidsWatchRefresh').onclick=()=>{ bidsLoad(true); watchRefresh(true); }; $('bidsWatchQ').addEventListener('input',bidsRender);
   $('bidsExpA').onclick=()=>bidsExpandAll('active',true); $('bidsColA').onclick=()=>bidsExpandAll('active',false); $('bidsCsvW').onclick=bidsCsv; $('bidsCsvA').onclick=bidsCsvActive; $('bidsExpW').onclick=()=>bidsExpandAll('won',true); $('bidsColW').onclick=()=>bidsExpandAll('won',false);
