@@ -335,7 +335,6 @@ button.move-btn{padding:4px 8px;font-size:.72rem;min-width:30px}
 
 .child-group-body,.panel-card-body{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
 .name,.mono{font-family:var(--mono);font-weight:700}
-.child-actions{display:flex;gap:5px;flex-wrap:wrap}
 
 .link-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .link-row a{
@@ -485,7 +484,6 @@ input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
 .compare-card h4{font-family:var(--mono);font-size:1rem;margin-bottom:10px}
 .compare-row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--border-soft);font-size:.84rem}
 .compare-row:last-child{border-bottom:none}
-.compare-diff{font-size:.75rem;color:var(--muted)}
 .activity-pill{display:inline-block;font-size:.62rem;padding:2px 7px;border-radius:999px;font-weight:700;background:rgba(79,214,255,.14);color:var(--pin);border:1px solid rgba(79,214,255,.35)}
 .token-usd{color:var(--muted);font-size:.72rem;margin-left:6px}
 
@@ -498,8 +496,6 @@ input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
 .toolbar-secondary.open{display:flex}
 .wallet-actions-more{display:none;flex-wrap:wrap;gap:5px;width:100%;margin-top:6px}
 .wallet-card.show-more .wallet-actions-more{display:flex}
-.advanced-block{display:none;margin-top:8px}
-.advanced-block.open{display:block}
 details.settings-group{
   background:var(--surface);
   border:1px solid var(--border);
@@ -520,7 +516,6 @@ details.settings-group[open]>summary{border-bottom-color:var(--border-soft)}
 details.settings-group[open]>summary::after{content:'▾'}
 details.settings-group .panel-card-body{border:none}
 details.settings-group .panel-card{border:none;box-shadow:none;border-radius:0;margin:0}
-.header-sub{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
 
 @media print {
   body{background:#fff!important;color:#111!important}
@@ -592,7 +587,6 @@ details.settings-group:focus-within{border-color:var(--accent)}
   .move-btn{min-height:34px;min-width:36px}
   button.linkbtn{min-height:30px;min-width:30px;padding:4px 6px}
 }
-details.settings-group.essentials-open{display:block}
 
 .tag-chip,.folder-chip{
   display:inline-flex;align-items:center;gap:3px;
@@ -611,7 +605,6 @@ details.settings-group.essentials-open{display:block}
 .wallet-actions>button:not(.act-menu),.wallet-actions .wallet-actions-more{display:none!important}.act-item{display:block;width:100%;text-align:left;margin-bottom:6px;min-height:44px}
 .bid-viewbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;text-align:left;font-weight:700;margin-bottom:10px}
 .bv-item{display:flex!important;align-items:center;gap:12px}.bv-item.on{border-color:var(--accent);color:var(--accent)}.bv-ico{font-size:1.3rem}.bv-t{display:flex;flex-direction:column;flex:1;min-width:0}.bv-t small{color:var(--muted);font-weight:400;white-space:normal}
-.bid-ref{display:block;padding:10px 12px}.bid-ref .bid-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .fp-row{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--border-soft);cursor:pointer;min-width:0}.fp-row input{flex:0 0 auto;width:18px;height:18px}.fp-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:7px}.fp-name .fdot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
 .folder-bar button.active{color:var(--accent);border-color:rgba(143,124,255,.45);background:var(--accent-soft)}
 .folder-bar button:hover{filter:none;transform:none;color:var(--text)}
@@ -655,7 +648,6 @@ body.theme-contrast .total-card .value, body.theme-contrast .token-row .amt{colo
 .cmd-item:hover,.cmd-item.active{background:var(--accent-soft);border-left-color:var(--accent)}
 .cmd-item .muted{color:var(--muted);font-size:.75rem}
 .cmd-empty{padding:16px;color:var(--muted);font-size:.86rem}
-.interval-badge{font-size:.62rem;color:var(--muted);border:1px solid var(--border-soft);border-radius:999px;padding:1px 6px}
 .src-badge{display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:1px 7px;border:1px solid var(--border-soft);color:var(--muted);vertical-align:middle}
 .src-badge.live{color:var(--accent);border-color:rgba(143,124,255,.45);background:var(--accent-soft)}
 .src-badge.cached{color:var(--warning);border-color:rgba(245,166,35,.4);background:rgba(245,166,35,.1)}
@@ -729,19 +721,18 @@ input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
   .wallet-header button{min-height:38px}
   .tab{padding-top:12px;padding-bottom:12px}
 }
-@media (max-width:640px){
-  .more-actions-row,#moreBar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+@media (max-width:640px){#moreBar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
   .total-card{scroll-snap-align:start}
   .totals{scroll-snap-type:x proximity}
 }
 @keyframes shimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
-.wallet-card.loading,.skeleton{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);background-size:400px 100%;background-repeat:no-repeat;animation:shimmer 1.2s linear infinite}
+.wallet-card.loading{background-image:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);background-size:400px 100%;background-repeat:no-repeat;animation:shimmer 1.2s linear infinite}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 body.theme-light .section-label{background:var(--bg)}
 /* ---- look & feel pass ---- */
 :root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px}
 .toolbar{gap:var(--s2);margin-bottom:var(--s3)}
-.toolbar>select,.toolbar>input,.toolbar>button,.tb-row>*,.multi>button{min-height:40px}
+.toolbar>select,.toolbar>input,.toolbar>button,.multi>button{min-height:40px}
 .panel-card-body{padding:var(--s4)}
 .panel-card-header strong{font-size:.95rem;font-weight:700}
 .tb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1155,24 +1146,16 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
 .bid-row.bid-watch{border-left:4px solid var(--warning)}
 .bid-row.bid-mine{border-color:rgba(143,124,255,.55)}
 .bid-row.bid-soon .bid-cd{color:var(--warning)}
-.bid-row.bid-over .bid-cd{color:var(--danger)}
 .bid-c{min-width:0;overflow-wrap:anywhere;font-size:.85rem;line-height:1.35}
 .bid-c .bid-lbl{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:1px}
-.bid-hs{grid-column:1/-1}
-.bid-hs .bid-lbl{display:inline;margin-right:6px}
 .bid-name{font-size:1.02rem}
 .bid-dim{color:var(--muted);font-size:.78rem}
 .bid-who{display:inline;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;min-height:0!important;width:auto!important;color:var(--accent)!important;font-weight:650;font-size:inherit;text-decoration:underline dotted;cursor:pointer;text-align:left}
-.bid-h{display:inline-block;margin:0 10px 2px 0}
 .bid-bar{display:block;height:4px;border-radius:3px;background:var(--surface3);margin-top:5px;overflow:hidden}
 .bid-bar b{display:block;height:100%;background:linear-gradient(90deg,var(--accent-dim),var(--accent))}
-.bid-row.bid-soon .bid-bar b{background:var(--warning)}.bid-row.bid-over .bid-bar b{background:var(--danger)}
-.bid-free-row{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1.6fr) minmax(0,1.5fr)}
+.bid-row.bid-soon .bid-bar b{background:var(--warning)}
 .bid-pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid var(--border)}
-.bid-pill.bid-free{color:var(--accent);border-color:rgba(143,124,255,.55);background:var(--accent-soft)}
-.bid-pill.bid-err{color:var(--danger)}
-@media(max-width:760px){.bid-row,.bid-free-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bid-nm{grid-column:1/-1}.bid-lb,.bid-cl,.bid-hw,.bid-bd{grid-column:1/-1}.bid-am{grid-column:1/-1}}
-.bid-sec{margin:12px 2px 2px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.bid-pill.bid-chk,.bid-pill.bid-taken{color:var(--muted)}
+@media(max-width:760px){.bid-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .bid-row.bid-card{display:block;padding:0;overflow:hidden}
 .bid-toggle{display:block;width:100%;text-align:left;background:transparent!important;border:none!important;box-shadow:none!important;padding:10px 38px 10px 12px;min-height:0!important;color:inherit;font:inherit;cursor:pointer;position:relative;border-radius:0!important}
 .bid-cam{position:absolute;top:6px;right:40px;z-index:2;width:30px;height:30px;min-height:0!important;padding:0!important;border-radius:8px;background:transparent!important;border:1px solid var(--border-soft)!important;box-shadow:none!important;font-size:.9rem;line-height:1}
@@ -1193,8 +1176,7 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
 .bid-who{color:var(--c,var(--accent))!important}
 .bid-top .bid-pill{padding:0 9px}
 .bid-ec{display:flex;gap:8px;margin:0 0 8px}.bid-ec button{flex:1;min-height:36px;font-size:.82rem}
-.bid-flt{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;min-height:0!important;width:auto!important;color:var(--muted)!important;font-size:.74rem;text-decoration:underline;cursor:pointer;display:inline}
-.bid-pill.bid-hot{color:var(--warning);border-color:var(--warning)}.bid-new{color:var(--warning);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.bid-flt{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;min-height:0!important;width:auto!important;color:var(--muted)!important;font-size:.74rem;text-decoration:underline;cursor:pointer;display:inline}.bid-new{color:var(--warning);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
 .bid-pos{color:var(--muted);font-size:.78rem;font-weight:700;margin-right:4px}.bid-sub{display:block;margin-top:2px}
 
 /* header: the four quick buttons sit in a column under the settings icon */
@@ -1235,7 +1217,11 @@ body:not([data-tab="main"]) header .controls{display:none}
 .bid-stats{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--surface)),color-mix(in srgb,var(--accent) 8%,var(--surface)))!important;border-color:color-mix(in srgb,var(--accent) 45%,transparent)!important}
 .bid-stats .bs-k{color:var(--accent)!important}
 .bid-stats .bs-f .bs-v{color:var(--text)!important;opacity:.8}
-.bid-stats .bs-d{font-size:.72rem;color:var(--muted)}.bid-stats .bs-d summary{cursor:pointer;min-height:24px}.bid-stats .bs-d div{padding:4px 0;word-break:break-word}
+.bs-go{all:unset;cursor:pointer;color:var(--text);text-decoration:underline dotted;text-underline-offset:3px;min-height:24px}.bs-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.bid-flash{animation:bidflash 1.6s ease}@keyframes bidflash{0%,60%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.bs-nx{display:flex;align-items:center;gap:8px;min-width:0}.bs-nx .acct{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:normal;flex:0 1 auto}.bs-nx .bid-cd{margin-left:auto;white-space:nowrap;flex:none}
+.bid-stats .bs-k .bs-go{text-transform:none;letter-spacing:0;font-size:.9rem;margin-left:4px;vertical-align:baseline}.bs-nx .acct{flex:none;overflow:visible}
+.bid-stats .bs-kr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.bid-stats .bs-kr .bs-go{margin-left:0;font-size:.95rem}
 </style>
 
 
@@ -1553,19 +1539,6 @@ body:not([data-tab="main"]) header .controls{display:none}
     </details>
     <div class="last-refresh" id="bidsStatus" style="margin-bottom:8px"></div>
     <div id="bidsList" class="bid-list"></div>
-  </div>
-  <div id="bidsRefunds" hidden>
-    <details class="bid-fold" data-fold="refunds"><summary>🔎 Search, filters &amp; options <small class="bid-foldsum"></small></summary>
-    <div class="toolbar tb-grid">
-      <input type="text" id="bidsRefQ" placeholder="Search name or bidder…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search refunds by name or bidder" style="grid-column:1/-1;flex:1 1 220px;min-width:0" />
-      <select id="bidsRefSort" title="Sort"><option value="amt">Largest refund first</option><option value="amtlo">Smallest refund first</option><option value="name">Name A–Z</option><option value="bidder">Bidder A–Z</option><option value="len">Shortest name first</option></select>
-      <select id="bidsRefShow" title="Show"><option value="all">All bidders</option><option value="mine">Only my tracked wallets</option></select>
-      <input type="text" id="bidsRefName" placeholder="Check one name, e.g. odin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Check refunds on one name" style="min-width:0" /><button type="button" class="secondary icon" id="bidsRefCheck">Check name</button><button type="button" class="secondary icon" id="bidsRefReload">Reload</button>
-      <button type="button" class="secondary icon" id="bidsRefCsv">Export CSV</button>
-    </div>
-    </details>
-    <div class="meta" id="bidsRefStatus" role="status" style="margin:6px 2px"></div>
-    <div id="bidsRefList"></div>
   </div>
   <div id="bidsWatch" hidden>
     <details class="bid-fold" data-fold="watch"><summary>🔎 Search, filters &amp; options <small class="bid-foldsum"></small></summary>
@@ -2250,9 +2223,6 @@ const DEFAULTS={
 const SEED_MS={}, SECONDARY=new Set();
 for(const k of Object.keys(DEFAULTS)){ for(const [u,ms] of DEFAULTS[k].active){ if(SEED_MS[u]==null||ms<SEED_MS[u]) SEED_MS[u]=ms; } for(const u of DEFAULTS[k].fallback) SECONDARY.add(u); }
 function defaultNodes(kind){ return DEFAULTS[kind].active.map(([url])=>({url,enabled:true})).concat(DEFAULTS[kind].fallback.map(url=>({url,enabled:false,fallback:true}))); }
-const DEFAULT_RPCS=DEFAULTS.rpc.active.map(x=>x[0]);
-const DEFAULT_HYPERIONS=DEFAULTS.hyperion.active.map(x=>x[0]);
-const DEFAULT_LIGHTS=DEFAULTS.light.active.map(x=>x[0]);
 const ATOMIC='https://wax.api.atomicassets.io';
 const NODE_LISTS={
   rpc:{key:'rpcNodes',el:'rpcNodeList',probe:b=>fetch(b+'/v1/chain/get_info',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})},
@@ -2402,10 +2372,6 @@ function folderColor(f){ let h=0; const id=String(f&&f.id||''); for(let i=0;i<id
 function walletFolders(name){ return (state.folders||[]).filter(f=>f&&Array.isArray(f.wallets)&&f.wallets.includes(name)); }
 function walletFolder(name){ return walletFolders(name)[0]||null; }
 function newFolderId(){ return 'f_'+Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
-function setWalletFolders(name, ids){
-  for(const f of state.folders){ if(!Array.isArray(f.wallets)) f.wallets=[]; f.wallets=f.wallets.filter(n=>n!==name); }
-  for(const id of ids){ const f=state.folders.find(x=>x.id===id); if(f&&!f.wallets.includes(name)) f.wallets.push(name); }
-}
 /* "1,3" adds to folders 1 and 3; "-2" removes from 2; "0" clears all; any other text makes a new folder */
 function applyFolderSpec(names, spec, replaceMode){
   const toks=String(spec||'').split(',').map(t=>t.trim()).filter(Boolean);
@@ -2565,7 +2531,7 @@ function ensureNodeLists(){
 const STORAGE_KEY='wax-tracker-v8';
 const STALE_MS=10*60*1000;
 
-let state={wallets:[],labels:{},notes:{},txNotes:{},pins:{},collapsed:{},snapshots:[],autoRefresh:0,defaultCollapsed:true,showTransfers:true,hideDust:false,showShare:true,hideZeroLiq:false,compact:false,alertCritical:false,alertHigh:false,watchTokens:[],watchNfts:[],alertSent:{},autoSnap:false,accent:"#8f7cff",quickFilter:"all",stickyTotals:false,focusMode:false,keepPinnedOpen:false,reviewed:{},sessionBase:null,tokenUsd:true,activityWatch:true,seenActivity:{},rpcNodes:null,hyperionNodes:null,lightNodes:null,activityFolder:'all',tokenFolder:'all',nftFolder:'all',nftSort:'most',chgPeriod:'24h',chgFolder:'all',chgSort:'gain',keysSort:'wallet',sortMode:'pinned',sortRev:false,tokenSort:'amount',activitySort:'newest',childSort:'newest',tags:{},folders:[],folderFilter:"all",theme:"dark",defaultInterval:0,intervals:{}};
+let state={wallets:[],labels:{},notes:{},txNotes:{},pins:{},collapsed:{},snapshots:[],autoRefresh:0,defaultCollapsed:true,showTransfers:true,hideDust:false,showShare:true,hideZeroLiq:false,compact:false,alertCritical:false,alertHigh:false,watchTokens:[],watchNfts:[],alertSent:{},autoSnap:false,accent:"#8f7cff",quickFilter:"all",stickyTotals:false,focusMode:false,keepPinnedOpen:false,reviewed:{},sessionBase:null,tokenUsd:true,activityWatch:true,seenActivity:{},rpcNodes:null,hyperionNodes:null,lightNodes:null,activityFolder:'all',tokenFolder:'all',nftFolder:'all',nftSort:'most',chgPeriod:'24h',chgSort:'gain',keysSort:'wallet',sortMode:'pinned',sortRev:false,tokenSort:'amount',activitySort:'newest',childSort:'newest',tags:{},folders:[],folderFilter:"all",theme:"dark",defaultInterval:0,intervals:{}};
 const _defState=JSON.parse(JSON.stringify(state));
 try{
   const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
@@ -2700,7 +2666,6 @@ function cmdItems(q){
           if(state.focusMode){ state.wallets.forEach(n=>{ if(n!==name) state.collapsed[n]=true; }); }
           saveState(); render();
           setTimeout(()=>{
-            const el=document.querySelector('[data-wallet="'+name+'"]')||document.querySelector('.wallet-card');
             // scroll to card containing name
             document.querySelectorAll('.wallet-name').forEach(node=>{
               if(node.textContent.includes(name)) node.closest('.wallet-card')&&node.closest('.wallet-card').scrollIntoView({behavior:'smooth',block:'center'});
@@ -2787,7 +2752,7 @@ function saveState(){
     snapshots:state.snapshots.slice(-40),autoRefresh:state.autoRefresh,defaultCollapsed:state.defaultCollapsed,
     showTransfers:state.showTransfers,hideDust:state.hideDust,showShare:state.showShare,hideZeroLiq:state.hideZeroLiq,compact:state.compact,
     alertCritical:state.alertCritical,alertHigh:state.alertHigh,watchTokens:state.watchTokens,watchNfts:state.watchNfts,alertSent:state.alertSent,autoSnap:state.autoSnap,accent:state.accent,quickFilter:state.quickFilter,stickyTotals:state.stickyTotals,focusMode:state.focusMode,keepPinnedOpen:state.keepPinnedOpen,reviewed:state.reviewed,tokenUsd:state.tokenUsd,activityWatch:state.activityWatch,seenActivity:state.seenActivity,tags:state.tags,folders:state.folders,folderFilter:state.folderFilter,folderSel:state.folderSel,fsx:state.fsx,theme:state.theme,defaultInterval:state.defaultInterval,intervals:state.intervals,
-    rpcNodes:state.rpcNodes,hyperionNodes:state.hyperionNodes,lightNodes:state.lightNodes,activityFolder:state.activityFolder,tokenFolder:state.tokenFolder,chgPeriod:state.chgPeriod,chgFolder:state.chgFolder,chgSort:state.chgSort,keysSort:state.keysSort,nftFolder:state.nftFolder,nftSort:state.nftSort,sortMode:state.sortMode,sortRev:state.sortRev,tokenSort:state.tokenSort,activitySort:state.activitySort,childSort:state.childSort
+    rpcNodes:state.rpcNodes,hyperionNodes:state.hyperionNodes,lightNodes:state.lightNodes,activityFolder:state.activityFolder,tokenFolder:state.tokenFolder,chgPeriod:state.chgPeriod,chgSort:state.chgSort,keysSort:state.keysSort,nftFolder:state.nftFolder,nftSort:state.nftSort,sortMode:state.sortMode,sortRev:state.sortRev,tokenSort:state.tokenSort,activitySort:state.activitySort,childSort:state.childSort
   })); }catch(e){ try{ toast('Browser storage is full. Recent changes may not be saved.'); }catch(_){} }
 }
 function showError(msg){ const box=$('errorBox'); box.textContent=msg||''; box.style.display=msg?'block':'none'; }
@@ -2975,10 +2940,6 @@ function printReport(){
     const s=accountStats(d.account);
     liquid+=s.liquid; staked+=s.staked;
     const nft=Number(d.nfts&&d.nfts.assets)||0; nfts+=nft;
-    if(Array.isArray(d.tokens)){
-      for(const t of d.tokens){
-      }
-    }
     const cpu=pct(d.account.cpu_limit&&d.account.cpu_limit.used,d.account.cpu_limit&&d.account.cpu_limit.max);
     const net=pct(d.account.net_limit&&d.account.net_limit.used,d.account.net_limit&&d.account.net_limit.max);
     const ram=pct(d.account.ram_usage,d.account.ram_quota);
@@ -3043,10 +3004,6 @@ function renderTotals(){
     const d=dataCache[name]; if(!d||!d.account) continue;
     const s=accountStats(d.account); liquid+=s.liquid; staked+=s.staked;
     nfts+=Number(d.nfts&&d.nfts.assets)||0; tokens+=Array.isArray(d.tokens)?d.tokens.length:0;
-    if(Array.isArray(d.tokens)){
-      for(const t of d.tokens){
-      }
-    }
     const cpu=pct(d.account.cpu_limit&&d.account.cpu_limit.used,d.account.cpu_limit&&d.account.cpu_limit.max);
     const net=pct(d.account.net_limit&&d.account.net_limit.used,d.account.net_limit&&d.account.net_limit.max);
     const ram=pct(d.account.ram_usage,d.account.ram_quota);
@@ -3083,11 +3040,6 @@ function renderTotals(){
   }
   // deltas vs last snapshot
   const lastSnap=state.snapshots.length?state.snapshots[state.snapshots.length-1]:null;
-  function setDelta(id, cur, oldv){
-    const el=$(id); if(!el) return;
-    if(!lastSnap||oldv==null){ el.textContent=el.textContent.split(' · ')[0]; return; }
-    // sub elements: keep usd line, append delta on value's sibling if present
-  }
   const dEl=document.getElementById('totalWax');
   if(dEl){
     let base=formatNum(total,4);
@@ -3690,7 +3642,7 @@ function chgSpark(name,per){
 function renderChanges(){
   const el=$('chgList'); if(!el) return;
   fillChangeFolders(); renderPortfolio(); $('chgPeriod').value=state.chgPeriod||'24h'; $('chgSort').value=state.chgSort||'gain'; $('chgShow').value=ui.chgShow||'all'; $('chgGroup').value=ui.chgGroup||'none';
-  const per=state.chgPeriod||'24h', fm=state.chgFolder||'all';
+  const per=state.chgPeriod||'24h';
   const names=state.wallets.filter(n=>passK(n,'chg'));
   let rows=[], none=0;
   for(const n of names){ const c=walletChange(n,per); if(c) rows.push({n,c}); else if(dataCache[n]&&dataCache[n].account) none++; }
@@ -3831,7 +3783,7 @@ function portfolioSeries(names,per){
   return out;
 }
 function renderPortfolio(){
-  const el=$('chgPortfolio'); if(!el) return; const unit=$('chgUnit')?$('chgUnit').value:'wax', per=state.chgPeriod||'24h', fm='all';
+  const el=$('chgPortfolio'); if(!el) return; const unit=$('chgUnit')?$('chgUnit').value:'wax', per=state.chgPeriod||'24h';
   const names=state.wallets.filter(n=>passK(n,'chg'));
   let pts=portfolioSeries(names,per);
   if(unit==='usd'){ pts=pts.map(p=>[p[0],p[1]*(pxAt(p[0])||0)]); if(!pxHist.length&&waxPrice==null){ el.innerHTML='<div class="meta">USD needs the WAX price, which could not be loaded.</div>'; return; } }
@@ -3863,7 +3815,6 @@ function fillShareFolders(){ fillFpBtn('share'); }
 /* self-test */
 async function runSelfTest(){
   const out=$('selfTestOut'), btn=$('selfTestBtn'); btn.disabled=true; out.innerHTML='<div class="meta">Running…</div>';
-  const A=encodeURIComponent;
   const tests=[
     ['RPC node (get_info)',()=>withFallback(getRpcList(),b=>fetchJSON(b+'/v1/chain/get_info',null,10000)),r=>r&&r.head_block_num?'block '+r.head_block_num:null],
     ['Account lookup',()=>getAccount('eosio'),r=>r&&r.account_name?'ok':null],
@@ -4108,7 +4059,6 @@ function dailySpark(per,total){
   const ys=pts.map(p=>p[1]), lo=Math.min.apply(null,ys), hi=Math.max.apply(null,ys), W=300, H=44, pad=4, rg=hi-lo||1;
   const xy=pts.map(p=>[((p[0]-t0)/span*W).toFixed(1),(H-pad-((p[1]-lo)/rg)*(H-pad*2)).toFixed(1)]);
   const up=pts[pts.length-1][1]>=pts[0][1], col=up?'var(--accent)':'var(--danger)', line=xy.map(p=>p.join(',')).join(' ');
-  const last=xy[xy.length-1];
   return '<button type="button" class="daily-sp" data-open-changes="'+per+'" title="Open the Changes tab for the per-wallet breakdown" aria-label="Open the Changes tab"><svg class="daily-spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Total WAX over the period: from '+formatNum(pts[0][1],2)+' to '+formatNum(pts[pts.length-1][1],2)+'"><polygon points="0,'+H+' '+line+' '+W+','+H+'" fill="'+col+'" opacity=".12"/><polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div class="daily-sp-l"><span>'+formatNum(lo,2)+' low</span><span>'+formatNum(hi,2)+' high</span></div></button>';
 }
 function renderDaily(){
@@ -5218,9 +5168,6 @@ async function fetchActPage(name,skip){
 }
 
 /* multi-select activity types */
-const ACT_CATS=[
-  ['cat:stake','Staking & refunds'],['cat:vote','Voting & proxies'],['cat:ram','RAM'],['cat:account','Accounts & permissions'],
-  ['cat:claim','Rewards & claims'],['cat:nftact','NFT actions (offers, burns…)'],['cat:market','NFT marketplace'],['cat:other','Other contract actions']];
 const ACT_GROUPS=[
   ['Transfers',[['in','Incoming'],['out','Outgoing'],['internal','Between my wallets'],['tx','All transfers']]],
   ['NFTs',[['mint','NFT mints'],['cat:nftact','NFT actions (offers, burns…)'],['cat:market','NFT marketplace']]],
@@ -5530,7 +5477,7 @@ function renderActivity(){
   for(const r of rows.slice(0,actLimit)){
     const day=new Date(r.time).toLocaleDateString(undefined,{weekday:'short',year:'numeric',month:'short',day:'numeric'});
     if((so2==='newest'||so2==='oldest')&&day!==lastDay){ html+='<div class="section-label">'+esc(day)+'</div>'; lastDay=day; }
-    const tr=state.wallets.includes(r.to), fr=state.wallets.includes(r.from);
+    const tr=state.wallets.includes(r.to);
     const label=r.internal?'<span class="dir-in" style="color:var(--muted)">BETWEEN</span>':(tr?'<span class="dir-in">IN</span>':'<span class="dir-out">OUT</span>');
     const mine=acctChips(r.wallets);
     const other=r.internal?(esc(r.from)+' → '+esc(r.to)):(tr?esc(r.from):esc(r.to));
@@ -5770,7 +5717,6 @@ function webDraw(ctx,W,H,dpr,t,solid){
   ctx.setTransform(dpr*k,0,0,dpr*k,dpr*(W/2+WEB.tx),dpr*(H/2+WEB.ty));
   const A=webActiveSets(), N=WEB.nodes, E=WEB.edges, cut=WEB.cut, span=Math.max(1,WEB.tmax-WEB.tmin);
   if(cut!=null){ const vn=new Set(); for(const e of E) if(e.first<=cut){ vn.add(e.a); vn.add(e.b); } WEB.vn=vn; } else WEB.vn=null;
-  const col=e=>e.kind==='in'?C.ok:e.kind==='out'?C.out:e.kind==='mine'?C.acc:C.muted;
   const mix=(h1,h2,u)=>{ const a=parseInt(h1.slice(1),16), c=parseInt(h2.slice(1),16); const ch=s=>Math.round(((a>>s)&255)*(1-u)+((c>>s)&255)*u); return 'rgb('+ch(16)+','+ch(8)+','+ch(0)+')'; };
   const fade=e=>cut==null?1:Math.max(.08,Math.min(1,(cut-e.first)/(span*.05)));
   ctx.lineCap='round';
@@ -5933,7 +5879,7 @@ function webTip(hit,p){
 }
 
 function webName(id){ return id.indexOf('__more:')===0?'+'+((WEB.hidden.get(id.slice(7))||[]).length)+' quiet accounts':id; }
-function webUsd(sym,amt){ return (sym==='WAX'&&typeof waxPrice==='number'&&waxPrice>0&&amt)?' <small style="color:var(--muted)">≈'+esc(fmtUsd(waxPrice*amt))+'</small>':''; }
+function webUsd(sym,amt){ return (sym==='WAX'&&typeof waxPrice==='number'&&waxPrice>0&&amt)?' <small style="color:var(--muted)">≈'+esc(usd(waxPrice*amt).replace(/^≈\s*/,''))+'</small>':''; }
 async function webExpand(id){
   const inst=WEB; if(!id||inst.loading.has(id)||id.indexOf('__more:')===0) return;
   inst.loading.add(id); webRenderSide(); webKick();
@@ -6143,7 +6089,7 @@ function webInit(){
   const up=e=>{
     const p=webPoint(e); WEB.ptr.delete(e.pointerId);
     if(WEB.pinch){ if(WEB.ptr.size<2) WEB.pinch=null; return; }
-    const wasDrag=WEB.drag, wasPan=WEB.pan; WEB.drag=null; WEB.pan=null; if(wasDrag) wasDrag.n.fixed=!!(wasDrag.n.center||wasDrag.n.ring);
+    const wasDrag=WEB.drag; WEB.drag=null; WEB.pan=null; if(wasDrag) wasDrag.n.fixed=!!(wasDrag.n.center||wasDrag.n.ring);
     if(e.type==='pointercancel') return;
     if(WEB.moved<5){
       const h=webHit(p);
@@ -6886,8 +6832,8 @@ async function bidsOpenCard(name){
 function bidsRefreshWon(name){ const w=BID.won.find(x=>x.name===name); const el=document.querySelector('#bidsFreeList .bid-row[data-won="'+(window.CSS&&CSS.escape?CSS.escape(name):name)+'"]'); if(!el||!w) return; const t=document.createElement('div'); t.innerHTML=bidWonRow(w,bidMineNames()); el.replaceWith(t.firstElementChild); }
 function bidsCsvActive(){
   const L=bidsFiltered(); if(!L.length){ toast('Nothing to export.'); return; }
-  const iso=t=>t?new Date(t).toISOString():'', head=['queue','name','top_bid_wax','last_bidder','last_bid_utc','est_close_utc','24h_after_last_bid_utc'];
-  downloadText('wax-active-bids-'+new Date().toISOString().slice(0,10)+'.csv',[head].concat(L.map(r=>[r.pos,r.name,r.bid,r.bidder,iso(r.last),iso(r.est),iso(r.mark)])).map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv');
+  const iso=t=>t?new Date(t).toISOString():'', head=['queue','name','top_bid_wax','last_bidder','last_bid_utc','est_close_utc'];
+  downloadText('wax-active-bids-'+new Date().toISOString().slice(0,10)+'.csv',[head].concat(L.map(r=>[r.pos,r.name,r.bid,r.bidder,iso(r.last),iso(r.est)])).map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv');
   toast('Exported '+L.length.toLocaleString()+' bids.');
 }
 function bidsCsv(){
@@ -6920,7 +6866,7 @@ function bidAllHtml(r){
   return '<div class="bid-lbl">All bids on this name ('+f.list.length+')</div><table class="bid-all"><tr><th>When</th><th>Bidder</th><th class="bid-r">Bid</th><th class="bid-r">Raise</th></tr>'+f.list.map(x=>'<tr><td>'+esc(bidFmtDate(x.ts))+'<div class="bid-dim">'+esc(relTime(x.ts))+'</div></td><td><button type="button" class="bid-who" style="--c:'+bidCol(x.bidder)+'" data-bid-web="'+esc(x.bidder)+'">'+(state.wallets.includes(x.bidder)?'★ ':'')+esc(x.bidder)+'</button></td><td class="bid-r"><b>'+esc(bidFmtWax(x.bid))+'</b></td><td class="bid-r bid-dim">'+(step.get(x)>0?'+'+esc(bidFmtWax(step.get(x))):'—')+'</td></tr>').join('')+'</table>'+(f.direct?'':'<div class="bid-dim" style="margin-top:4px">Built from each bidder’s own history, so a bid by an account not listed above could be missing.</div>');
 }
 function bidRowHtml(r,fm){
-  const open=BID.open.has(r.name), fl=(fm.get(r.name)||[]), eleft=r.est-Date.now(), pct=Math.max(0,Math.min(100,(r.mark-Date.now())/DAYMS*100));
+  const open=BID.open.has(r.name), fl=(fm.get(r.name)||[]), eleft=r.est-Date.now();
   const cls='bid-row bid-card'+(open?' open':'')+(eleft<3600000?' bid-soon':'')+(fl.length?' bid-watch':'')+(state.wallets.includes(r.bidder)?' bid-mine':'');
   const who=n=>'<button type="button" class="bid-who" style="--c:'+bidCol(n)+'" data-bid-web="'+esc(n)+'" title="Open the web of '+esc(n)+' in Deep dive">'+(state.wallets.includes(n)?'★ ':'')+esc(n)+'</button>';
   const head='<button type="button" class="bid-toggle" data-bid-toggle="'+esc(r.name)+'" aria-expanded="'+open+'"><span class="bid-top"><span class="bid-pos">#'+r.pos+'</span><b class="bid-name">'+esc(r.name)+'</b><span class="bid-dim">'+r.name.length+' chars</span>'+(fl.length?fl.map(bidFolderChip).join(' '):'')+'<b class="bid-amt">'+esc(bidFmtWax(r.bid))+'</b></span>'+
@@ -6931,20 +6877,32 @@ function bidRowHtml(r,fm){
             '<div class="bid-c bid-wide">'+bidAllHtml(r)+'</div></div>':'';
   return '<div class="'+cls+'" data-bid-name="'+esc(r.name)+'">'+head+'<button type="button" class="bid-cam" data-pic="active" data-pic-name="'+esc(r.name)+'" title="Copy a picture of this card" aria-label="Picture of this card">📷</button>'+body+'</div>';
 }
-function bidsRefreshCurrent(manual){ bidsLoad(true); if(ui.bidView==='watch') watchRefresh(true); if(manual===true&&ui.bidView==='refunds') bidsLoadRefunds(true); }
+function cardGoto(kind,name){
+  const sel=()=>document.querySelector('['+(kind==='watch'?'data-watch':'data-won')+'="'+(window.CSS&&CSS.escape?CSS.escape(name):name)+'"]');
+  let el=sel(); if(!el){ BID.flimit=1e9; bidsRender(); el=sel(); }
+  if(!el){ toast(name+' is hidden by your filters.'); return; }
+  const t=el.querySelector('[data-'+kind+'-toggle]'); if(t&&t.getAttribute('aria-expanded')!=='true'){ t.click(); el=sel()||el; }
+  setTimeout(()=>{ const e2=sel()||el; e2.scrollIntoView({block:'center',behavior:'smooth'}); e2.classList.add('bid-flash'); setTimeout(()=>e2.classList.remove('bid-flash'),1600); },60);
+}
+function bidsGoto(name){
+  const r=BID.rows.find(x=>x.name===name); if(!r){ toast(name+' is no longer in the active bids.'); return; }
+  if(!bidsFiltered().some(x=>x.name===name)){ ['bidsQ','bidsWho'].forEach(id=>{ const e=$(id); if(e) e.value=''; }); ['bidsLen','bidsShow'].forEach(id=>{ const e=$(id); if(e) e.value='all'; }); toast('Filters cleared to show '+name+'.'); }
+  const idx=bidsFiltered().findIndex(x=>x.name===name); if(idx>=(BID.limit||100)) BID.limit=idx+1;
+  if(!BID.open.has(name)){ bidsRender(); bidsOpenCard(name); } else bidsRender();
+  setTimeout(()=>{ const el=document.querySelector('#bidsList [data-bid-name="'+(window.CSS&&CSS.escape?CSS.escape(name):name)+'"]'); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.classList.add('bid-flash'); setTimeout(()=>el.classList.remove('bid-flash'),1600); } },60);
+}
+function bidsRefreshCurrent(manual){ bidsLoad(true); if(ui.bidView==='watch') watchRefresh(true); }
 function bidsTick(){
   document.querySelectorAll('#bidsList .bid-row').forEach(row=>{
-    const cd=row.querySelector('.bid-cd'), c2=row.querySelector('.bid-cd2'), bar=row.querySelector('.bid-bar b');
+    const cd=row.querySelector('.bid-cd');
     if(cd){ const d=+cd.dataset.due; row.querySelectorAll('.bid-cd').forEach(x=>{ x.textContent=bidLeft(+x.dataset.due); }); row.classList.toggle('bid-soon',d-Date.now()<3600000); }
-    if(c2) c2.textContent='('+bidLeft(+c2.dataset.due)+')';
-    if(bar) bar.style.width=Math.max(0,Math.min(100,(+bar.dataset.mark-Date.now())/DAYMS*100)).toFixed(1)+'%';
   });
-  document.querySelectorAll('#bidsFreeList .bid-cd,#bidsStatus .bid-cd').forEach(el=>{ el.textContent=bidLeft(+el.dataset.due); });
+  document.querySelectorAll('#bidsFreeList .bid-cd,#bidsStatus .bid-cd,#bidsWatchStatus .bid-cd').forEach(el=>{ el.textContent=bidLeft(+el.dataset.due); });
   const p=$('panel-bids'); const mins=ui.bidAuto!=null?ui.bidAuto:5; if(mins>0&&p&&p.classList.contains('active')&&!BID.busy&&BID.t&&Date.now()-BID.t>mins*60000-1000){ bidsRefreshCurrent(); }
 }
 function bidsRender(){
-  const view=['mine','won','watch','refunds'].includes(ui.bidView)?ui.bidView:'active';
-  $('bidsActive').hidden=view!=='active'; $('bidsFree').hidden=view==='active'||view==='watch'||view==='refunds'; $('bidsWatch').hidden=view!=='watch'; $('bidsRefunds').hidden=view!=='refunds';
+  const view=['mine','won','watch'].includes(ui.bidView)?ui.bidView:'active';
+  $('bidsActive').hidden=view!=='active'; $('bidsFree').hidden=view==='active'||view==='watch'; $('bidsWatch').hidden=view!=='watch';
   { const o=BID_VIEWS.find(x=>x[0]===view); if($('bidsViewTxt')&&o) $('bidsViewTxt').textContent=o[1]+' '+o[2]; }
   document.querySelectorAll('#bidsSwitch button').forEach(b=>{ const on=b.dataset.bview===view; b.classList.toggle('active',on); b.setAttribute('aria-pressed',on); });
   if(view==='active'){
@@ -6956,11 +6914,11 @@ function bidsRender(){
       const state=BID.busy?'Refreshing…':BID.scanning?'Reading table ('+BID.scanned.toLocaleString()+' rows)':BID.viaHist?'From recent bid history':e&&e.busy?'Loading '+q+'’s bids…':e&&e.err?'Could not load '+q+'’s bids':'Up to date';
       const cell=(k,v,wide)=>'<div class="bs-c'+(wide?' bs-w':'')+'"><span class="bs-k">'+k+'</span><span class="bs-v">'+v+'</span></div>';
       st.className='bid-stats'; st.setAttribute('role','status');
-      st.innerHTML=cell('Next to close',top?'<b>'+esc(top.name)+'</b> <span class="bid-cd" data-due="'+top.est+'">'+esc(bidLeft(top.est))+'</span>':'—',true)
+      st.innerHTML='<div class="bs-c bs-w"><span class="bs-k bs-kr"><span>Next to close</span>'+(top?'<button type="button" class="bs-go" data-bid-goto="'+esc(top.name)+'" title="Show this name’s card"><b>'+esc(top.name)+'</b></button>':'')+'</span><span class="bs-v">'+(top?'<span class="bs-nx">'+bidChip(top.bidder)+'<span class="bid-cd" data-due="'+top.est+'">'+esc(bidLeft(top.est))+'</span></span>':'—')+'</span></div>'
         +cell('Active bids',BID.rows.length.toLocaleString()+(L.length!==BID.rows.length?' ('+L.length.toLocaleString()+')':''))+cell('Updated',BID.t?esc(new Date(BID.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})):'—')+cell('Last close',BID.lastClose?esc(relTime(BID.lastClose)):'n/a')
         +'<div class="bs-c bs-w bs-f"><span class="bs-v">'+esc(state)+(e&&!e.busy&&!e.err?' · '+e.names.size+' names '+esc(q)+' has bid on':'')+' · auto-refresh '+(ui.bidAuto===0?'off':(ui.bidAuto!=null?ui.bidAuto:5)+' min')+'</span></div>'; }
     list.innerHTML=L.length?shown.map(r=>bidRowHtml(r,fm)).join('')+(L.length>shown.length?'<button type="button" class="secondary" id="bidsMore" style="width:100%">Show '+Math.min(100,L.length-shown.length)+' more ('+(L.length-shown.length).toLocaleString()+' left)</button>':''):emptyHtml('🔨',BID.rows.length?'No bids match':'No active name bids','Nothing to show right now.','');
-  } else if(view==='watch') bidsRenderWatch(); else if(view==='refunds') bidsRenderRefunds(); else bidsRenderFree();
+  } else if(view==='watch') bidsRenderWatch(); else bidsRenderFree();
 }
 /* ---- won names: closed auctions, who won them, and whether the account was ever created ---- */
 const CLAIMKEY='wax-bidclaim-v1';
@@ -7011,7 +6969,7 @@ function bidsStartChecks(){
   if(v!=='mine') bidsEnqueue(rest,false,false);
 }
 function bidsWonRows(kind){
-  const mine=bidMineNames(), q=($('bidsFreeQ').value||'').trim().toLowerCase(), fol='', st=$('bidsWonStatus').value, sort=$('bidsWonSort').value, showTaken=$('bidsShowTaken').checked;
+  const mine=bidMineNames(), q=($('bidsFreeQ').value||'').trim().toLowerCase(), st=$('bidsWonStatus').value, sort=$('bidsWonSort').value, showTaken=$('bidsShowTaken').checked;
   let base=BID.won; if(kind==='mine') base=base.filter(w=>mine.has(w.winner));
   const wq=($('bidsWhoW').value||'').trim().toLowerCase(), wset=new Set(base.map(w=>w.winner.toLowerCase()));
   bidWhoList('bidsWhoListW',base.map(w=>w.winner),'w'+kind+'|'+base.length);
@@ -7029,7 +6987,7 @@ function bidsWonRows(kind){
   return {L:L.sort(by[sort]||by.last),cnt,total:base.length};
 }
 function bidWonRow(w,mine){
-  const c=BID.claim[w.name], tr=mine.has(w.winner), fl=tr?mine.get(w.winner):[], open=BID.wopen.has(w.name);
+  const c=BID.claim[w.name], tr=mine.has(w.winner), open=BID.wopen.has(w.name);
   const pill=!c?['chk','Checking…']:c.s==='free'?['free','Not created yet']:c.s==='taken'?['taken','Created']:['err','Check failed'];
   const head='<button type="button" class="bid-toggle" data-won-toggle="'+esc(w.name)+'" aria-expanded="'+open+'"><span class="bid-top"><b class="bid-name">'+esc(w.name)+'</b><span class="bid-dim">'+w.name.length+' chars</span><span class="bid-pill bid-'+pill[0]+' bid-amt"'+(c&&c.m?' title="'+esc(c.m)+'"':'')+'>'+pill[1]+'</span></span><span class="bid-eta"><span class="bid-dim">Won by </span>'+bidChip(w.winner)+(c&&c.s==='taken'&&c.cr?'<span class="bid-dim"> · created '+esc(new Date(c.cr).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}))+'</span>':c&&c.s==='free'?'<span class="bid-dim"> · last bid '+esc(new Date(w.last).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}))+'</span>':'')+'</span><span class="bid-chev" aria-hidden="true">▾</span></button>';
   const day=ts=>ts?new Date(ts).toLocaleString([], {weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
@@ -7048,18 +7006,18 @@ async function bidsOpenWon(name){
   if(!BID.full[name]){ BID.full[name]={busy:true}; redo(); try{ const h=await bidsFetchNameHist({name,bidder:w.winner,bid:w.price,last:w.last}); BID.full[name]={list:h.list,direct:h.direct}; }catch(e){ BID.full[name]={err:String(e&&e.message||e)}; } redo(); }
 }
 function bidsRenderFree(){
-  const kind=ui.bidView, st=$('bidsFreeStatus'), list=$('bidsFreeList'), mine=bidMineNames(), folders=state.folders||[];
+  const kind=ui.bidView, st=$('bidsFreeStatus'), list=$('bidsFreeList'), mine=bidMineNames();
   fillFpBtn('bids');
   $('bidsFolder').style.display=kind==='mine'?'':'none'; $('bidsShowTakenRow').style.display=kind==='mine'?'':'none'; $('bidsWonStatus').style.display=kind==='won'?'':'none';
   $('bidsFreeQ').placeholder=kind==='mine'?'Search my names…':'Search name or winner…';
   if(BID.wonBusy&&!BID.won.length){ list.innerHTML=skelRows(5); st.textContent='Reading every closed auction… '+BID.wonScanned.toLocaleString()+' rows'; return; }
   if(BID.wonErr&&!BID.won.length){ list.innerHTML=emptyHtml('⚠','Could not load won names',BID.wonErr,'<button type="button" class="secondary" id="bidsRetryWon">Try again</button>'); st.textContent=''; return; }
   const R=bidsWonRows(kind), shown=R.L.slice(0,BID.flimit);
-  const prog=BID.claimBusy?' · checking which exist… '+BID.chkQ.length.toLocaleString()+' left':'';
   { const cell=(k,v)=>'<div class="bs-c"><span class="bs-k">'+k+'</span><span class="bs-v">'+v+'</span></div>', n=x=>x.toLocaleString();
     const foot=[BID.wonBusy?'Reading history ('+n(BID.wonScanned)+' rows)':'',BID.claimBusy?'Checking which exist, '+n(BID.chkQ.length)+' left':'',R.cnt.none?n(R.cnt.none)+' not checked yet':'',R.cnt.err?R.cnt.err+' could not be checked':''].filter(Boolean).join(' · ')||'Up to date';
     st.className='bid-stats'; st.setAttribute('role','status');
-    st.innerHTML=cell(kind==='mine'?'Won by me':'Names won',n(R.total))+cell('Created',n(R.cnt.taken))+cell('Not created',n(R.cnt.free))+'<div class="bs-c bs-w bs-f"><span class="bs-v">'+esc(foot)+'</span></div>'; }
+    const lw=R.L.slice().sort((a,b)=>b.last-a.last)[0];
+    st.innerHTML='<div class="bs-c bs-w"><span class="bs-k bs-kr"><span>Latest won</span>'+(lw?'<button type="button" class="bs-go" data-card-goto="won" data-card-name="'+esc(lw.name)+'" title="Show this name’s card"><b>'+esc(lw.name)+'</b></button>':'')+'</span><span class="bs-v">'+(lw?'<span class="bs-nx">'+bidChip(lw.winner)+'<span class="bid-dim" style="margin-left:auto">'+esc(relTime(lw.last))+'</span></span>':'—')+'</span></div>'+cell(kind==='mine'?'Won by me':'Names won',n(R.total))+cell('Created',n(R.cnt.taken))+cell('Not created',n(R.cnt.free))+'<div class="bs-c bs-w bs-f"><span class="bs-v">'+esc(foot)+'</span></div>'; }
   let html=shown.map(w=>bidWonRow(w,mine)).join('')+(R.L.length>shown.length?'<button type="button" class="secondary" id="bidsFreeMore" style="width:100%">Show '+Math.min(100,R.L.length-shown.length)+' more ('+(R.L.length-shown.length).toLocaleString()+' left)</button>':'');
   if(!R.L.length) html=emptyHtml('🏷',kind==='unc'?(BID.claimBusy||R.cnt.none?'Still checking':'No uncreated won names found'):kind==='mine'?'None of your tracked wallets have an uncreated won name':'Nothing matches',kind==='unc'?'Names appear here as each one is checked, newest wins first.':kind==='mine'?'Names your tracked wallets won, that are not yet created accounts, show up here.':'Try another filter.','');
   list.innerHTML=html;
@@ -7131,82 +7089,13 @@ function bidsRenderWatch(){
   const c={}; W.list.forEach(n=>{ const k=W.info[n]?watchState(W.info[n]).k:'chk'; c[k]=(c[k]||0)+1; });
   { const cell=(k,v)=>'<div class="bs-c"><span class="bs-k">'+k+'</span><span class="bs-v">'+v+'</span></div>';
     st.className=W.list.length?'bid-stats':''; st.setAttribute('role','status');
-    st.innerHTML=W.list.length?cell('Names',W.list.length)+cell('Bidding',c.bid||0)+cell('Won, not created',c.won||0)+cell('Open',c.open||0)+cell('Created',c.created||0)+cell('Changed',W.changed||0)+'<div class="bs-c bs-w bs-f"><span class="bs-v">'+(W.busy?'Checking…':'Up to date')+'</span></div>':''; }
+    const nx=W.list.map(n=>W.info[n]).filter(i=>i&&watchState(i).k==='bid').map(i=>({i,q:BID.rows.find(x=>x.name===i.name)})).filter(x=>x.q).sort((a,b)=>a.q.est-b.q.est)[0];
+    st.innerHTML=W.list.length?'<div class="bs-c bs-w"><span class="bs-k bs-kr"><span>Next to close</span>'+(nx?'<button type="button" class="bs-go" data-card-goto="watch" data-card-name="'+esc(nx.i.name)+'" title="Show this name’s card"><b>'+esc(nx.i.name)+'</b></button>':'')+'</span><span class="bs-v">'+(nx?'<span class="bs-nx">'+bidChip(nx.q.bidder)+'<span class="bid-cd" data-due="'+nx.q.est+'">'+esc(bidLeft(nx.q.est))+'</span></span>':'None of your names is being bid on')+'</span></div>'+cell('Names',W.list.length)+cell('Bidding',c.bid||0)+cell('Not created',c.won||0)+cell('Open',c.open||0)+cell('Created',c.created||0)+cell('Changed',W.changed||0)+'<div class="bs-c bs-w bs-f"><span class="bs-v">'+(W.busy?'Checking…':'Up to date')+'</span></div>':''; }
   list.innerHTML=names.length?names.map(watchRow).join(''):emptyHtml('⭐',W.list.length?'No names match':'Your list is empty','Add any name above, even one that has no bids or does not exist yet. It shows its status here, and flags when it changes.','');
 }
 
-/* ---- unclaimed refunds: money owed back to outbid bidders until they claim it ---- */
+/* ---- Name bids view picker ---- */
 const BID_VIEWS=[['active','🔨','Active bids','Names being bid on now, in closing order'],['watch','⭐','My list','Names you chose to follow, even with no bids'],['mine','📁','My unclaimed wins','Names your tracked wallets won but never created'],['won','📜','All won','Every closed auction']];
-BID.ref={rows:[],busy:false,err:'',t:0,done:0,total:0,limit:100};
-async function bidsRefRows(nm){
-  const r=await withFallback(getRpcList(),base=>bidsPost(base,{scope:nm,table:'bidrefunds',limit:1000},12000));
-  const out=[]; (r.rows||[]).forEach(x=>{ const a=parseFloat(String(x.amount||'0').split(' ')[0])||0; if(x&&x.bidder&&a>0) out.push({name:nm,bidder:x.bidder,amt:a}); }); return out;
-}
-function bidRefMerge(list){ const R=BID.ref, have=new Set(R.rows.map(x=>x.name+'|'+x.bidder)); let n=0; list.forEach(x=>{ const k=x.name+'|'+x.bidder; if(!have.has(k)){ have.add(k); R.rows.push(x); n++; } }); return n; }
-async function bidsLoadRefunds(force){
-  const R=BID.ref; if(R.busy||(!force&&R.t)) return;
-  R.busy=true; R.err=''; R.diag=''; R.done=0; R.total=0; R.fail=0; R.rows=[]; bidsRender();
-  const notes=[]; const out=[];
-  /* 1) every name that has refund records, straight from the contract's table scopes */
-  let scopes=[];
-  try{
-    const nodes=getRpcList().slice(0,8);
-    for(const base of nodes){
-      try{
-        const list=[]; let lb='';
-        for(let p=0;p<100;p++){
-          const r=await fetchJSON(base+'/v1/chain/get_table_by_scope',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({code:'eosio',table:'bidrefunds',limit:1000},lb?{lower_bound:lb}:{}))},20000);
-          (r.rows||[]).forEach(x=>{ if(x&&x.scope) list.push(x.scope); });
-          if(r.more&&String(r.more)!==lb){ lb=String(r.more); } else break;
-        }
-        if(list.length){ scopes=list; notes.push(list.length.toLocaleString()+' names with refund records (from '+base.replace(/^https?:\/\//,'')+')'); break; }
-        notes.push(base.replace(/^https?:\/\//,'')+' listed none');
-      }catch(e){ notes.push(base.replace(/^https?:\/\//,'')+': '+String(e&&e.message||e).slice(0,40)); }
-    }
-  }catch(e){ notes.push(String(e&&e.message||e)); }
-  R.total=scopes.length; R.diag=notes.join(' · '); bidsRender();
-  await runPool(scopes,6,async nm=>{
-    try{ out.push(...await bidsRefRows(nm)); }catch(e){ R.fail++; }
-    R.done++; if(R.done%25===0){ R.rows=out.slice(); if(ui.bidView==='refunds') bidsRender(); }
-  });
-  R.rows=out.slice();
-  /* 2) always also check the names your tracked wallets have bid on, which works even when a node will not list scopes */
-  try{
-    const mine=state.wallets.slice(0,40), names=new Map();
-    await runPool(mine,3,async w=>{ try{ await withFallback(getHyperionList(),async base=>{ for(let p=0;p<3;p++){ const d=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(w)+'&filter=eosio:bidname&limit=1000&sort=desc&skip='+(p*1000),null,20000); const acts=d.actions||[]; acts.forEach(a=>{ const x=(a.act&&a.act.data)||{}; if(x.newname&&x.bidder===w) names.set(x.newname,1); }); if(acts.length<1000) break; } }); }catch(e){} });
-    const todo=[...names.keys()].filter(n=>!scopes.includes(n)); let added=0;
-    await runPool(todo,6,async nm=>{ try{ const rows=(await bidsRefRows(nm)).filter(x=>state.wallets.includes(x.bidder)); added+=bidRefMerge(rows); }catch(e){} });
-    if(names.size) R.diag+=(R.diag?' · ':'')+'also checked '+names.size.toLocaleString()+' names your wallets bid on'+(added?' (+'+added+' found)':'');
-  }catch(e){}
-  if(R.fail) R.diag+=' · '+R.fail+' names could not be read';
-  R.t=Date.now(); R.busy=false; if(ui.bidView==='refunds') bidsRender();
-}
-async function bidsRefCheckName(){
-  const nm=($('bidsRefName').value||'').trim().toLowerCase().replace(/\.wam$/,'.wam'); if(!nm){ toast('Type a name first.'); return; }
-  try{ const rows=await bidsRefRows(nm); const n=bidRefMerge(rows); if(!BID.ref.t) BID.ref.t=Date.now(); toast(rows.length?(rows.length+' refund'+(rows.length===1?'':'s')+' waiting on '+nm+(n?' (added to the list)':'')):'No refund waiting on '+nm+'.'); bidsRender(); }
-  catch(e){ toast('Could not check '+nm+': '+String(e&&e.message||e).slice(0,60)); }
-}
-function bidRefFiltered(){
-  const q=($('bidsRefQ').value||'').trim().toLowerCase(), sh=$('bidsRefShow').value, so=$('bidsRefSort').value;
-  let L=BID.ref.rows.filter(r=>(!q||r.name.includes(q)||r.bidder.toLowerCase().includes(q))&&(sh!=='mine'||state.wallets.includes(r.bidder)));
-  L=L.slice().sort((a,b)=>so==='amtlo'?a.amt-b.amt:so==='name'?a.name.localeCompare(b.name):so==='bidder'?a.bidder.localeCompare(b.bidder)||b.amt-a.amt:so==='len'?a.name.length-b.name.length||a.name.localeCompare(b.name):b.amt-a.amt);
-  return L;
-}
-function bidFmtRef(n){ return n.toLocaleString(undefined,{maximumFractionDigits:8})+' WAX'; }
-function bidsRenderRefunds(){
-  const R=BID.ref, st=$('bidsRefStatus'), list=$('bidsRefList');
-  if(R.busy&&!R.rows.length){ list.innerHTML=skelRows(5); st.textContent=R.total?'Reading refunds… '+R.done.toLocaleString()+' of '+R.total.toLocaleString()+' names':'Finding names with refunds…'; return; }
-  if(R.err&&!R.rows.length){ list.innerHTML=emptyHtml('⚠','Could not load refunds',R.err+' Some public nodes do not allow listing every name; try again later.','<button type="button" class="secondary" id="bidsRefRetry">Try again</button>'); st.textContent=''; return; }
-  if(!R.t&&!R.busy){ list.innerHTML=emptyHtml('💸','Unclaimed refunds','Outbid money stays in the system contract until its owner claims it. Load the list to see all of it.','<button type="button" class="secondary" id="bidsRefRetry">Load refunds</button>'); st.textContent=''; return; }
-  const L=bidRefFiltered(), tot=L.reduce((a,r)=>a+r.amt,0), all=R.rows.reduce((a,r)=>a+r.amt,0), lim=R.limit||100, shown=L.slice(0,lim);
-  { const cell=(k,v)=>'<div class="bs-c"><span class="bs-k">'+k+'</span><span class="bs-v">'+v+'</span></div>';
-    st.className='bid-stats'; st.setAttribute('role','status');
-    st.innerHTML=cell('Refunds',R.rows.length.toLocaleString()+(L.length!==R.rows.length?' ('+L.length.toLocaleString()+')':''))+cell('Total',esc(formatNum(all,2))+' WAX')+cell('Updated',R.t?esc(new Date(R.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})):'—')
-      +'<div class="bs-c bs-w bs-f"><span class="bs-v">'+(R.busy?'Reading '+R.done.toLocaleString()+' of '+R.total.toLocaleString()+'…':R.rows.length?'Up to date':'Nothing found on '+(R.diag?'the nodes checked':'any node'))+'</span></div>'
-      +(R.diag?'<details class="bs-w bs-d"><summary>Node check details</summary><div>'+esc(R.diag).split(' · ').join('<br>')+'</div></details>':''); }
-  list.innerHTML=L.length?shown.map(r=>'<div class="bid-row bid-ref'+(state.wallets.includes(r.bidder)?' bid-mine':'')+'"><div class="bid-top"><b class="bid-name">'+esc(r.name)+'</b><span class="bid-dim">'+r.name.length+' chars</span><b class="bid-amt" style="margin-left:auto">'+esc(bidFmtRef(r.amt))+'</b></div><div class="bid-eta"><span class="bid-dim">Owed to </span><button type="button" class="bid-who" style="--c:'+bidCol(r.bidder)+'" data-bid-web="'+esc(r.bidder)+'" title="Open the web of '+esc(r.bidder)+' in Deep dive">'+(state.wallets.includes(r.bidder)?'★ ':'')+esc(r.bidder)+'</button> <button type="button" class="bid-flt" data-ref-copy="'+esc(r.name)+'|'+esc(r.bidder)+'">copy claim details</button></div></div>').join('')+(L.length>shown.length?'<button type="button" class="secondary" id="bidsRefMore" style="width:100%">Show '+Math.min(100,L.length-shown.length)+' more ('+(L.length-shown.length).toLocaleString()+' left)</button>':''):emptyHtml('💸',R.rows.length?'No refunds match':'No unclaimed refunds',R.rows.length?'Try a different search or filter.':'No refund records came back from the nodes. Open Node check details above, or use Check name to test a specific name.','');
-}
-function bidsRefCsv(){ const L=bidRefFiltered(); if(!L.length){ toast('Nothing to export.'); return; } downloadText('wax-unclaimed-refunds.csv',['name','bidder','refund_wax'].join(',')+'\n'+L.map(r=>[r.name,r.bidder,r.amt].map(csvCell).join(',')).join('\n'),'text/csv'); }
 function bidsViewPick(){
   let bd=$('bvBackdrop');
   if(!bd){ bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='bvBackdrop'; bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="bvTitle"><h3 id="bvTitle">Name bids</h3><div id="bvList"></div><div class="modal-actions"><button class="secondary" id="bvClose">Close</button></div></div>'; document.body.appendChild(bd);
@@ -7220,7 +7109,6 @@ function bidsViewPick(){
 function bidFoldSum(){
   const v=(id)=>{ const e=$(id); return e?e.value:''; }, c=(id)=>{ const e=$(id); return e&&e.checked; };
   const n={active:[v('bidsQ').trim(),v('bidsWho').trim(),v('bidsLen')!=='all'&&v('bidsLen'),v('bidsShow')!=='all'&&v('bidsShow'),v('bidsSort')!=='queue'&&v('bidsSort')].filter(Boolean).length,
-    refunds:[v('bidsRefQ').trim(),v('bidsRefShow')!=='all'&&v('bidsRefShow'),v('bidsRefSort')!=='amt'&&v('bidsRefSort')].filter(Boolean).length,
     watch:[v('bidsWatchQ').trim()].filter(Boolean).length,
     free:[v('bidsFreeQ').trim(),v('bidsWhoW').trim(),v('bidsWonStatus')!=='all'&&v('bidsWonStatus'),v('bidsWonSort')!=='last'&&v('bidsWonSort'),c('bidsShowTaken')].filter(Boolean).length};
   document.querySelectorAll('.bid-fold').forEach(d=>{ const k=d.getAttribute('data-fold'), sm=d.querySelector('.bid-foldsum'); if(sm) sm.textContent=n[k]?'· '+n[k]+' active':''; });
@@ -7228,7 +7116,6 @@ function bidFoldSum(){
 function bidsShow(){
   bidsRender(); bidsLoad(false);
   if(ui.bidView==='watch'){ watchRefresh(false); return; }
-  if(ui.bidView==='refunds'){ bidsLoadRefunds(false); return; }
   if(ui.bidView==='mine'||ui.bidView==='won'){ if(BID.won.length) bidsStartChecks(); else bidsLoadWon(false); }
 }
 function bidsOpenWeb(n){ activateTab('dive'); setTimeout(()=>{ if(window.__ddLookup) window.__ddLookup(n); },30); }
@@ -7246,11 +7133,8 @@ function initBids(){
   $('bidsViewBtn').addEventListener('click',bidsViewPick);
   document.querySelectorAll('.bid-fold').forEach(d=>{ const k=d.getAttribute('data-fold'); d.open=!!(ui.bidFold&&ui.bidFold[k]); d.addEventListener('toggle',()=>{ ui.bidFold=Object.assign({},ui.bidFold||{}); ui.bidFold[k]=d.open; saveUi(); }); });
   P.addEventListener('input',bidFoldSum); P.addEventListener('change',bidFoldSum); bidFoldSum();
-  ['bidsRefQ','bidsRefSort','bidsRefShow'].forEach(id=>$(id).addEventListener(id==='bidsRefQ'?'input':'change',()=>{ BID.ref.limit=100; bidsRender(); }));
-  $('bidsRefReload').onclick=()=>bidsLoadRefunds(true); $('bidsRefCheck').onclick=bidsRefCheckName; $('bidsRefName').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); bidsRefCheckName(); } }); $('bidsRefCsv').onclick=bidsRefCsv;
-  $('bidsRefunds').addEventListener('click',e=>{ if(e.target.closest('#bidsRefRetry')){ bidsLoadRefunds(true); return; } if(e.target.closest('#bidsRefMore')){ BID.ref.limit+=100; bidsRender(); return; } const c=e.target.closest('[data-ref-copy]'); if(c){ const p=c.getAttribute('data-ref-copy').split('|'); copyText('Claim bid refund\nContract: eosio\nAction: bidrefund\nbidder: '+p[1]+'\nnewname: '+p[0],'Claim details copied.'); return; } const w=e.target.closest('[data-bid-web]'); if(w) bidsOpenWeb(w.getAttribute('data-bid-web')); });
   $('bidsSwitch').addEventListener('click',e=>{ const b=e.target.closest('button[data-bview]'); if(!b) return; ui.bidView=b.dataset.bview; BID.limit=100; BID.flimit=100; bidsShow(); });
-  P.addEventListener('click',e=>{ const cb=e.target.closest('[data-copy-bid]'); if(cb){ const n=cb.getAttribute('data-copy-bid'), x=BID.rows.find(y=>y.name===n)||(BID.watch.info[n]&&BID.watch.info[n].row&&{bid:BID.watch.info[n].row.bid}); if(x&&x.bid>0){ const amt=bidNextMin(x.bid); copyText('Name bid\nContract: eosio\nAction: bidname\nbidder: (your account)\nnewname: '+n+'\nbid: '+amt,'Bid details copied.'); } return; } const w=e.target.closest('[data-bid-web]'); if(w){ bidsOpenWeb(w.getAttribute('data-bid-web')); return; } const ca=e.target.closest('[data-copy-amt]'); if(ca){ const v=ca.getAttribute('data-copy-amt'); copyText(v,'Copied '+v+' WAX'); return; } const wd=e.target.closest('[data-watch-del]'); if(wd){ const n=wd.getAttribute('data-watch-del'); BID.watch.list=BID.watch.list.filter(x=>x!==n); delete BID.watch.snap[n]; BID.watch.open.delete(n); watchSave(); bidsRender(); return; } const wt=e.target.closest('[data-watch-toggle]'); if(wt){ const n=wt.getAttribute('data-watch-toggle'), W=BID.watch; if(W.open.has(n)){ W.open.delete(n); bidsRender(); return; } W.open.add(n); bidsRender(); const i=W.info[n]; if(i&&i.row&&!BID.full[n]){ BID.full[n]={busy:true}; bidsRender(); bidsFetchNameHist({name:n,bidder:i.row.bidder,bid:Math.abs(i.row.bid),last:i.row.last}).then(h=>{ BID.full[n]={list:h.list,direct:h.direct}; }).catch(er=>{ BID.full[n]={err:String(er&&er.message||er)}; }).then(()=>bidsRender()); } return; } const wa=e.target.closest('[data-watch-add]'); if(wa){ watchAdd(wa.getAttribute('data-watch-add')); wa.textContent='added to my list ✓'; return; } const fb=e.target.closest('[data-bid-filter]'); if(fb){ const inp=$(fb.dataset.bidIn==='w'?'bidsWhoW':'bidsWho'); inp.value=fb.getAttribute('data-bid-filter'); BID.limit=100; BID.flimit=100; bidsRender(); inp.scrollIntoView({block:'center',behavior:'smooth'}); return; } const tg=e.target.closest('[data-bid-toggle]'); if(tg){ bidsOpenCard(tg.getAttribute('data-bid-toggle')); return; } const tw=e.target.closest('[data-won-toggle]'); if(tw){ bidsOpenWon(tw.getAttribute('data-won-toggle')); return; } if(e.target.id==='bidsRetry') bidsLoad(true); if(e.target.id==='bidsRetryWon') bidsLoadWon(true); if(e.target.id==='bidsMore'){ BID.limit=(BID.limit||100)+100; bidsRender(); } if(e.target.id==='bidsFreeMore'){ BID.flimit+=100; bidsRender(); } });
+  P.addEventListener('click',e=>{ const gt=e.target.closest('[data-bid-goto]'); if(gt){ bidsGoto(gt.getAttribute('data-bid-goto')); return; } const g2=e.target.closest('[data-card-goto]'); if(g2){ cardGoto(g2.getAttribute('data-card-goto'),g2.getAttribute('data-card-name')); return; } const cb=e.target.closest('[data-copy-bid]'); if(cb){ const n=cb.getAttribute('data-copy-bid'), x=BID.rows.find(y=>y.name===n)||(BID.watch.info[n]&&BID.watch.info[n].row&&{bid:BID.watch.info[n].row.bid}); if(x&&x.bid>0){ const amt=bidNextMin(x.bid); copyText('Name bid\nContract: eosio\nAction: bidname\nbidder: (your account)\nnewname: '+n+'\nbid: '+amt,'Bid details copied.'); } return; } const w=e.target.closest('[data-bid-web]'); if(w){ bidsOpenWeb(w.getAttribute('data-bid-web')); return; } const ca=e.target.closest('[data-copy-amt]'); if(ca){ const v=ca.getAttribute('data-copy-amt'); copyText(v,'Copied '+v+' WAX'); return; } const wd=e.target.closest('[data-watch-del]'); if(wd){ const n=wd.getAttribute('data-watch-del'); BID.watch.list=BID.watch.list.filter(x=>x!==n); delete BID.watch.snap[n]; BID.watch.open.delete(n); watchSave(); bidsRender(); return; } const wt=e.target.closest('[data-watch-toggle]'); if(wt){ const n=wt.getAttribute('data-watch-toggle'), W=BID.watch; if(W.open.has(n)){ W.open.delete(n); bidsRender(); return; } W.open.add(n); bidsRender(); const i=W.info[n]; if(i&&i.row&&!BID.full[n]){ BID.full[n]={busy:true}; bidsRender(); bidsFetchNameHist({name:n,bidder:i.row.bidder,bid:Math.abs(i.row.bid),last:i.row.last}).then(h=>{ BID.full[n]={list:h.list,direct:h.direct}; }).catch(er=>{ BID.full[n]={err:String(er&&er.message||er)}; }).then(()=>bidsRender()); } return; } const wa=e.target.closest('[data-watch-add]'); if(wa){ watchAdd(wa.getAttribute('data-watch-add')); wa.textContent='added to my list ✓'; return; } const fb=e.target.closest('[data-bid-filter]'); if(fb){ const inp=$(fb.dataset.bidIn==='w'?'bidsWhoW':'bidsWho'); inp.value=fb.getAttribute('data-bid-filter'); BID.limit=100; BID.flimit=100; bidsRender(); inp.scrollIntoView({block:'center',behavior:'smooth'}); return; } const tg=e.target.closest('[data-bid-toggle]'); if(tg){ bidsOpenCard(tg.getAttribute('data-bid-toggle')); return; } const tw=e.target.closest('[data-won-toggle]'); if(tw){ bidsOpenWon(tw.getAttribute('data-won-toggle')); return; } if(e.target.id==='bidsRetry') bidsLoad(true); if(e.target.id==='bidsRetryWon') bidsLoadWon(true); if(e.target.id==='bidsMore'){ BID.limit=(BID.limit||100)+100; bidsRender(); } if(e.target.id==='bidsFreeMore'){ BID.flimit+=100; bidsRender(); } });
   BID.tick=setInterval(bidsTick,1000);
   window.__bids=BID;
 }
@@ -7657,7 +7541,6 @@ function derive(reheat){
 /* ================= insights ================= */
 function insights(){
   const R=[...roots];
-  const U=isAll()?'transfers':unitLabel();
   if(!derived.list.length){$('ins-top').innerHTML='<span class="dd-muted">Nothing to show.</span>';$('ins-shared').innerHTML='<span class="dd-muted">Nothing to show.</span>';return}
   const cp=new Map();
   derived.list.forEach(t=>{
