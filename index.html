@@ -1222,6 +1222,7 @@ body:not([data-tab="main"]) header .controls{display:none}
 .bs-nx{display:flex;align-items:center;gap:8px;min-width:0}.bs-nx .acct{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;word-break:normal;flex:0 1 auto}.bs-nx .bid-cd{margin-left:auto;white-space:nowrap;flex:none}
 .bid-stats .bs-k .bs-go{text-transform:none;letter-spacing:0;font-size:.9rem;margin-left:4px;vertical-align:baseline}.bs-nx .acct{flex:none;overflow:visible}
 .bid-stats .bs-kr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.bid-stats .bs-kr .bs-go{margin-left:0;font-size:.95rem}
+.settings-back{justify-self:start;min-height:44px;font-weight:600;margin-bottom:4px}.settings-back[hidden]{display:none}
 </style>
 
 
@@ -1561,7 +1562,7 @@ body:not([data-tab="main"]) header .controls{display:none}
       <input type="text" id="bidsWhoW" list="bidsWhoListW" placeholder="Filter by winner…" autocomplete="off" autocapitalize="off" spellcheck="false" style="grid-column:1/-1;flex:1 1 200px;min-width:0" /><datalist id="bidsWhoListW"></datalist>
       <button type="button" id="bidsFolder" class="secondary fpbtn" title="Folders of the winning wallet">📁 All wallets</button>
       <select id="bidsWonStatus" title="Status"><option value="all">Any status</option><option value="taken">Created</option><option value="free">Not created yet</option><option value="none">Not checked yet</option></select>
-      <select id="bidsWonSort" title="Sort"><option value="last">Newest first</option><option value="price">Highest price</option><option value="name">Name A–Z</option><option value="len">Shortest name</option></select>
+      <select id="bidsWonSort" title="Sort"><option value="last">Newest closed</option><option value="price">Highest price</option><option value="name">Name A–Z</option><option value="len">Shortest name</option></select>
       <button type="button" class="secondary icon" id="bidsCheck">Re-check</button>
       <label class="toggle-row" id="bidsShowTakenRow" style="grid-column:1/-1"><input type="checkbox" id="bidsShowTaken" /> Show names already created too</label>
     </div>
@@ -1731,6 +1732,7 @@ body:not([data-tab="main"]) header .controls{display:none}
 </div>
 </div>
 <div class="tab-panel" id="panel-settings">
+  <button type="button" class="secondary settings-back" id="settingsBack" hidden></button>
   <div class="empty settings-intro">Tap a section to open it. Only one stays open at a time, and it takes the full width.</div>
 
   <details class="settings-group"><summary>Alerts</summary><div class="panel-card-body">
@@ -3066,7 +3068,7 @@ function renderTotals(){
     }
     lEl.innerHTML=base;
   }
-  if(lastRefreshAt) $('lastRefresh').textContent='Updated '+(typeof relTime==='function'?relTime(lastRefreshAt):new Date(lastRefreshAt).toLocaleTimeString());
+  if(lastRefreshAt) $('lastRefresh').textContent='Updated '+bidAgo(lastRefreshAt);
   // session delta
   captureSessionBase();
   const base=state.sessionBase;
@@ -3919,8 +3921,8 @@ function friendlyError(msg){
   if(/all endpoints failed/.test(m)) return 'None of the enabled nodes answered. Run the self-test in Settings to see which ones work.';
   return String(msg||'Something went wrong. Retry.');
 }
-function relAgo(ts){ if(!ts) return '—'; const d=Date.now()-ts; return d<7*86400000?relTime(ts):dayStr(ts); }
-function actTime(ms){ const d=Date.now()-ms; if(d>=0&&d<86400000) return relTime(ms); return new Date(ms).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }
+function relAgo(ts){ if(!ts) return '—'; const d=Date.now()-ts; return d<7*86400000?bidAgo(ts):dayStr(ts); }
+function actTime(ms){ const d=Date.now()-ms; if(d>=0&&d<86400000) return bidAgo(ms); return new Date(ms).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); }
 
 /* in-page confirmation (replaces native confirm) */
 let confirmFn=null;
@@ -4030,7 +4032,7 @@ function initStorage(){
 }
 function initQol(){
   loadUi(); initPull(); initBulkExtras(); initStorage(); renderStorage(); updateStaleBtn();
-  setInterval(()=>{ if(lastRefreshAt&&$('lastRefresh')) $('lastRefresh').textContent='Updated '+relTime(lastRefreshAt); updateStaleBtn(); },30000);
+  setInterval(()=>{ if(lastRefreshAt&&$('lastRefresh')) $('lastRefresh').textContent='Updated '+bidAgo(lastRefreshAt); },1000); setInterval(updateStaleBtn,30000);
 }
 
 /* ---- attention strip, swipe, haptics, keyboard, accessibility ---- */
@@ -4231,7 +4233,7 @@ function initA11yAll(){ initAttention(); initSwipe(); initKeys(); initA11y(); re
 function updateOnline(){ const p=$('offlinePill'); if(p) p.hidden=navigator.onLine!==false; }
 function initOffline(){
   updateOnline(); window.addEventListener('online',()=>{ updateOnline(); toast('Back online.'); }); window.addEventListener('offline',updateOnline);
-  try{ const hs=document.getElementById('hdrSettings'); if(hs) hs.addEventListener('click',()=>{ activateTab('settings'); window.scrollTo({top:0,behavior:'smooth'}); }); }catch(e){}
+  try{ const hs=document.getElementById('hdrSettings'); if(hs) hs.addEventListener('click',()=>{ if(curTabName()==='settings'&&settingsBack()) return; activateTab('settings'); window.scrollTo({top:0,behavior:'smooth'}); }); }catch(e){}
   try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
 }
 
@@ -4872,7 +4874,15 @@ function parseImport(text){
 }
 
 // Tabs
-function activateTab(name){
+let setPrev=null;
+function curTabName(){ const p=document.querySelector('.tab-panel.active'); return p?p.id.replace(/^panel-/,''):''; }
+function settingsBackLabel(){ if(!setPrev) return ''; const t=document.querySelector('.tab[data-tab="'+setPrev.tab+'"]'); return (t&&t.textContent.trim().replace(/\s+/g,' '))||setPrev.tab; }
+function settingsBack(){ if(!setPrev) return false; const p=setPrev; setPrev=null; activateTab(p.tab,true); [30,250,700,1500].forEach(ms=>setTimeout(()=>{ if(Math.abs(window.scrollY-p.y)>2&&curTabName()===p.tab) window.scrollTo({top:p.y,behavior:'instant'}); },ms)); return true; }
+function syncSettingsBack(){ const hs=$('hdrSettings'); if(hs&&!hs.classList.contains('dot')) hs.title=setPrev?'Close settings':'Settings'; const b=$('settingsBack'); if(!b) return; const l=settingsBackLabel(); b.hidden=!l; b.textContent=l?'← Back to '+l:''; }
+function activateTab(name,keepScroll){
+  if(name==='settings'){ const c=curTabName(); if(c&&c!=='settings') setPrev={tab:c,y:window.scrollY}; }
+  else if(curTabName()==='settings'){ setPrev=null; document.querySelectorAll('#panel-settings details.settings-group[open]').forEach(d=>{ d.open=false; }); }
+  if(!keepScroll&&curTabName()!==name) window.scrollTo({top:0,behavior:'instant'});
   document.querySelectorAll('.tab').forEach(t=>{
     t.classList.toggle('active', t.getAttribute('data-tab')===name);
   });
@@ -4889,7 +4899,7 @@ function activateTab(name){
   if(name==='health') renderHealth();
   if(name==='compare') renderCompare();
   if(name==='snapshots'){ renderSnaps(); renderChanges(); }
-  if(name==='settings'){ try{ renderStorage(); }catch(e){} }
+  if(name==='settings'){ try{ renderStorage(); }catch(e){} syncSettingsBack(); }
   try{ a11yTabs(name); syncMoreBtn(name); document.body.dataset.tab=name; }catch(e){}
   if(name==='children') renderChildren();
   if(name==='activity'){ renderActivity(); ensureActs(false); }
@@ -4897,6 +4907,7 @@ function activateTab(name){
   if(name==='keys') renderKeys();
   if(name==='settings' && typeof renderNodeLists==='function') renderNodeLists();
 }
+$('settingsBack').addEventListener('click',()=>{ settingsBack(); });
 document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{
   activateTab(tab.getAttribute('data-tab'));
 }));
@@ -6649,6 +6660,8 @@ function bidFmtWax(n){ return n.toLocaleString(undefined,{maximumFractionDigits:
 function bidNextMin(wax){ const u=Math.round(Math.abs(wax)*1e8), n=u+Math.floor(u/10)+1; return (n/1e8).toFixed(8).replace(/(\.\d*?[1-9])0+$/,'$1').replace(/\.0+$/,'.0')+' WAX'; }
 function bidFmtShort(ts){ if(!ts) return '—'; const d=new Date(ts); return d.toLocaleDateString([], {month:'short',day:'numeric'})+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); }
 function bidFmtDate(ts){ return ts?new Date(ts).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'; }
+function bidAgoHtml(t){ return '<span class="bid-ago" data-ago="'+(+t)+'">'+esc(bidAgo(t))+'</span>'; }
+function bidAgo(t){ const a=Math.max(0,Date.now()-t), d=Math.floor(a/DAYMS), h=Math.floor(a%DAYMS/3600000), m=Math.floor(a%3600000/60000), sc=Math.floor(a%60000/1000), p2=x=>String(x).padStart(2,'0'); if(d>=2) return d+'d '+h+'h ago'; if(d) return d+'d '+p2(h)+'h '+p2(m)+'m ago'; return (h?h+'h '+p2(m)+'m '+p2(sc):m?m+'m '+p2(sc):sc)+(h||m?'s ago':'s ago'); }
 function bidLeft(due){ const ms=due-Date.now(), a=Math.abs(ms), d=Math.floor(a/DAYMS), h=Math.floor(a%DAYMS/3600000), m=Math.floor(a%3600000/60000), sc=Math.floor(a%60000/1000), p2=x=>String(x).padStart(2,'0'); if(ms<=0){ if(a<5000) return 'closing now'; if(a>2*DAYMS) return 'overdue '+d+' days'; return 'overdue '+(h?h+'h ':'')+(h||m?p2(m)+'m ':'')+p2(sc)+'s'; } if(ms>=100*DAYMS) return 'in '+d.toLocaleString()+' days'; return 'in '+(d?d+'d ':'')+(d||h?h+'h ':'')+(d||h?p2(m):m)+'m '+p2(sc)+'s'; }
 function bidMineNames(){ const m=bidFolderMap(); (state.wallets||[]).forEach(n=>{ if(!m.has(n)) m.set(n,[]); }); return m; }
 const BID_COLS=['#8f7cff','#f5a623','#2dd4bf','#f472b6','#60a5fa','#a3e635','#ef6a5b','#22d3ee','#e0b0ff','#facc15'], COLKEY='wax-bidcols-v1'; let BID_COLMAP={}, BID_COLN=0;
@@ -6863,7 +6876,7 @@ function bidAllHtml(r){
   if(!f||f.busy) return '<div class="bid-dim">Loading every bid on this name…</div>';
   if(f.err) return '<div class="bid-dim">Could not load the full bid list: '+esc(f.err)+'</div>';
   const asc=f.list.slice().reverse(), step=new Map(); let prev=0; asc.forEach(x=>{ step.set(x,prev?x.bid-prev:0); prev=x.bid; });
-  return '<div class="bid-lbl">All bids on this name ('+f.list.length+')</div><table class="bid-all"><tr><th>When</th><th>Bidder</th><th class="bid-r">Bid</th><th class="bid-r">Raise</th></tr>'+f.list.map(x=>'<tr><td>'+esc(bidFmtDate(x.ts))+'<div class="bid-dim">'+esc(relTime(x.ts))+'</div></td><td><button type="button" class="bid-who" style="--c:'+bidCol(x.bidder)+'" data-bid-web="'+esc(x.bidder)+'">'+(state.wallets.includes(x.bidder)?'★ ':'')+esc(x.bidder)+'</button></td><td class="bid-r"><b>'+esc(bidFmtWax(x.bid))+'</b></td><td class="bid-r bid-dim">'+(step.get(x)>0?'+'+esc(bidFmtWax(step.get(x))):'—')+'</td></tr>').join('')+'</table>'+(f.direct?'':'<div class="bid-dim" style="margin-top:4px">Built from each bidder’s own history, so a bid by an account not listed above could be missing.</div>');
+  return '<div class="bid-lbl">All bids on this name ('+f.list.length+')</div><table class="bid-all"><tr><th>When</th><th>Bidder</th><th class="bid-r">Bid</th><th class="bid-r">Raise</th></tr>'+f.list.map(x=>'<tr><td>'+esc(bidFmtDate(x.ts))+'<div class="bid-dim">'+bidAgoHtml(x.ts)+'</div></td><td><button type="button" class="bid-who" style="--c:'+bidCol(x.bidder)+'" data-bid-web="'+esc(x.bidder)+'">'+(state.wallets.includes(x.bidder)?'★ ':'')+esc(x.bidder)+'</button></td><td class="bid-r"><b>'+esc(bidFmtWax(x.bid))+'</b></td><td class="bid-r bid-dim">'+(step.get(x)>0?'+'+esc(bidFmtWax(step.get(x))):'—')+'</td></tr>').join('')+'</table>'+(f.direct?'':'<div class="bid-dim" style="margin-top:4px">Built from each bidder’s own history, so a bid by an account not listed above could be missing.</div>');
 }
 function bidRowHtml(r,fm){
   const open=BID.open.has(r.name), fl=(fm.get(r.name)||[]), eleft=r.est-Date.now();
@@ -6871,7 +6884,7 @@ function bidRowHtml(r,fm){
   const who=n=>'<button type="button" class="bid-who" style="--c:'+bidCol(n)+'" data-bid-web="'+esc(n)+'" title="Open the web of '+esc(n)+' in Deep dive">'+(state.wallets.includes(n)?'★ ':'')+esc(n)+'</button>';
   const head='<button type="button" class="bid-toggle" data-bid-toggle="'+esc(r.name)+'" aria-expanded="'+open+'"><span class="bid-top"><span class="bid-pos">#'+r.pos+'</span><b class="bid-name">'+esc(r.name)+'</b><span class="bid-dim">'+r.name.length+' chars</span>'+(fl.length?fl.map(bidFolderChip).join(' '):'')+'<b class="bid-amt">'+esc(bidFmtWax(r.bid))+'</b></span>'+
     '<span class="bid-eta"><span class="bid-dim">Bidder </span>'+bidChip(r.bidder)+(BID.outbidOf&&String(r.bidder).toLowerCase()!==BID.outbidOf?' <span class="bid-dim">· '+esc(BID.outbidOf)+' was outbid</span>':'')+'</span>'+(r.pos<=2?'<span class="bid-eta bid-eta1"><span class="bid-dim">Closes </span><b>'+esc(bidFmtShort(r.est))+'</b> <span class="bid-cd" data-due="'+r.est+'">'+esc(bidLeft(r.est))+'</span></span>':'')+'<span class="bid-chev" aria-hidden="true">▾</span></button>';
-  const body=open?'<div class="bid-body"><div class="bid-c"><span class="bid-lbl">Last bid by</span>'+who(r.bidder)+'<span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+esc(relTime(r.last))+'</span> <button type="button" class="bid-flt" data-bid-filter="'+esc(r.bidder)+'" data-bid-in="a">show only this bidder</button> <button type="button" class="bid-flt" data-watch-add="'+esc(r.name)+'">add name to my list</button></div>'+
+  const body=open?'<div class="bid-body"><div class="bid-c"><span class="bid-lbl">Last bid by</span>'+who(r.bidder)+'<span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+bidAgoHtml(r.last)+'</span> <button type="button" class="bid-flt" data-bid-filter="'+esc(r.bidder)+'" data-bid-in="a">show only this bidder</button> <button type="button" class="bid-flt" data-watch-add="'+esc(r.name)+'">add name to my list</button></div>'+
     '<div class="bid-c"><span class="bid-lbl">Next bid minimum</span><b>'+esc(bidNextMin(r.bid))+'</b> <button type="button" class="bid-flt" data-copy-amt="'+esc(bidNextMin(r.bid).replace(' WAX',''))+'">copy</button> <button type="button" class="bid-flt" data-copy-bid="'+esc(r.name)+'">copy bid details</button><span class="bid-dim bid-sub">To outbid '+esc(bidFmtWax(r.bid))+' (more than 10% higher).</span></div>'+
     (r.pos>2?'<div class="bid-c"><span class="bid-lbl">Est. close</span><b>'+esc(bidFmtDate(r.est))+'</b> <span class="bid-cd" data-due="'+r.est+'">'+esc(bidLeft(r.est))+'</span></div>':'')+
             '<div class="bid-c bid-wide">'+bidAllHtml(r)+'</div></div>':'';
@@ -6898,6 +6911,7 @@ function bidsTick(){
     if(cd){ const d=+cd.dataset.due; row.querySelectorAll('.bid-cd').forEach(x=>{ x.textContent=bidLeft(+x.dataset.due); }); row.classList.toggle('bid-soon',d-Date.now()<3600000); }
   });
   document.querySelectorAll('#bidsFreeList .bid-cd,#bidsStatus .bid-cd,#bidsWatchStatus .bid-cd').forEach(el=>{ el.textContent=bidLeft(+el.dataset.due); });
+  document.querySelectorAll('#bidsList .bid-ago,#bidsStatus .bid-ago,#bidsFreeList .bid-ago,#bidsFreeStatus .bid-ago,#bidsWatchList .bid-ago').forEach(el=>{ el.textContent=bidAgo(+el.dataset.ago); });
   const p=$('panel-bids'); const mins=ui.bidAuto!=null?ui.bidAuto:5; if(mins>0&&p&&p.classList.contains('active')&&!BID.busy&&BID.t&&Date.now()-BID.t>mins*60000-1000){ bidsRefreshCurrent(); }
 }
 function bidsRender(){
@@ -6915,7 +6929,7 @@ function bidsRender(){
       const cell=(k,v,wide)=>'<div class="bs-c'+(wide?' bs-w':'')+'"><span class="bs-k">'+k+'</span><span class="bs-v">'+v+'</span></div>';
       st.className='bid-stats'; st.setAttribute('role','status');
       st.innerHTML='<div class="bs-c bs-w"><span class="bs-k bs-kr"><span>Next to close</span>'+(top?'<button type="button" class="bs-go" data-bid-goto="'+esc(top.name)+'" title="Show this name’s card"><b>'+esc(top.name)+'</b></button>':'')+'</span><span class="bs-v">'+(top?'<span class="bs-nx">'+bidChip(top.bidder)+'<span class="bid-cd" data-due="'+top.est+'">'+esc(bidLeft(top.est))+'</span></span>':'—')+'</span></div>'
-        +cell('Active bids',BID.rows.length.toLocaleString()+(L.length!==BID.rows.length?' ('+L.length.toLocaleString()+')':''))+cell('Updated',BID.t?esc(new Date(BID.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})):'—')+cell('Last close',BID.lastClose?esc(relTime(BID.lastClose)):'n/a')
+        +cell('Active bids',BID.rows.length.toLocaleString()+(L.length!==BID.rows.length?' ('+L.length.toLocaleString()+')':''))+cell('Updated',BID.t?esc(new Date(BID.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})):'—')+cell('Last close',BID.lastClose?'<span class="bid-ago" data-ago="'+BID.lastClose+'">'+esc(bidAgo(BID.lastClose))+'</span>':'n/a')
         +'<div class="bs-c bs-w bs-f"><span class="bs-v">'+esc(state)+(e&&!e.busy&&!e.err?' · '+e.names.size+' names '+esc(q)+' has bid on':'')+' · auto-refresh '+(ui.bidAuto===0?'off':(ui.bidAuto!=null?ui.bidAuto:5)+' min')+'</span></div>'; }
     list.innerHTML=L.length?shown.map(r=>bidRowHtml(r,fm)).join('')+(L.length>shown.length?'<button type="button" class="secondary" id="bidsMore" style="width:100%">Show '+Math.min(100,L.length-shown.length)+' more ('+(L.length-shown.length).toLocaleString()+' left)</button>':''):emptyHtml('🔨',BID.rows.length?'No bids match':'No active name bids','Nothing to show right now.','');
   } else if(view==='watch') bidsRenderWatch(); else bidsRenderFree();
@@ -6939,7 +6953,27 @@ async function bidsLoadWon(force){
       }
     });
   }catch(e){ BID.wonErr='Could not read the auction history: '+(e&&e.message||e); }
-  const seen=new Set(); BID.won=out.filter(w=>!seen.has(w.name)&&seen.add(w.name)); BID.wonT=Date.now(); BID.wonBusy=false; bidsRender(); bidsStartChecks();
+  const seen=new Set(); BID.won=out.filter(w=>!seen.has(w.name)&&seen.add(w.name)); BID.wonT=Date.now(); BID.wonBusy=false; BID.wonCloseKey=''; bidsWonClose(); bidsRender(); bidsStartChecks();
+}
+/* Close time of won names. Only the last bid time is stored on chain, so the close time is rebuilt from the contract's rule:
+   one close per 24h, and only when the highest bid has been idle for 24h. Final prices stand in for past prices, so the result is an estimate (≈),
+   then shifted so the newest close lines up with the chain's last_name_close. */
+function bidsWonClose(){
+  const W=BID.won; if(!W.length) return;
+  const key=W.length+':'+(BID.lastClose||0); if(BID.wonCloseKey===key) return; BID.wonCloseKey=key;
+  const rem=W.slice().sort((a,b)=>a.last-b.last); let prev=-Infinity, lastT=0, i0=0; const pool=[];
+  let nextIdx=0, t=-Infinity, guard=0;
+  while((pool.length||nextIdx<rem.length)&&guard++<2e6){
+    t=Math.max(t,prev+DAYMS);
+    while(nextIdx<rem.length&&rem[nextIdx].last<=t) pool.push(rem[nextIdx++]);
+    if(!pool.length){ t=rem[nextIdx].last; continue; }
+    let top=pool[0]; for(const x of pool) if(x.price>top.price||(x.price===top.price&&x.last<top.last)) top=x;
+    const ready=top.last+DAYMS;
+    if(ready<=t){ top.sim=t; prev=t; lastT=t; pool.splice(pool.indexOf(top),1); }
+    else { const nx=nextIdx<rem.length?rem[nextIdx].last:Infinity; t=Math.min(ready,nx); }
+  }
+  let off=0; if(BID.lastClose&&lastT&&Math.abs(BID.lastClose-lastT)<2*DAYMS) off=BID.lastClose-lastT;
+  W.forEach(w=>{ w.close=(w.sim||w.last+DAYMS)+off; });
 }
 /* existence checks run through a shared queue, newest wins first, remembered between visits */
 function bidsEnqueue(names,front,force){
@@ -6964,7 +6998,7 @@ function bidsStartChecks(){
   const mine=bidMineNames();
   const mineWon=BID.won.filter(w=>mine.has(w.winner)).map(w=>w.name);
   const saved=[...mine.keys()];
-  const rest=BID.won.slice().sort((a,b)=>b.last-a.last).map(w=>w.name);
+  const rest=BID.won.slice().sort((a,b)=>(b.close||b.last)-(a.close||a.last)).map(w=>w.name);
   bidsEnqueue(saved.concat(mineWon),true,false);
   if(v!=='mine') bidsEnqueue(rest,false,false);
 }
@@ -6983,16 +7017,16 @@ function bidsWonRows(kind){
     if(kind==='won'){ if(st==='taken'&&!(c&&c.s==='taken')) return false; if(st==='free'&&!(c&&c.s==='free')) return false; if(st==='none'&&c&&c.s!=='err') return false; }
     return true;
   });
-  const by={last:(a,b)=>b.last-a.last,price:(a,b)=>b.price-a.price||b.last-a.last,name:(a,b)=>a.name.localeCompare(b.name),len:(a,b)=>a.name.length-b.name.length||a.name.localeCompare(b.name)};
+  bidsWonClose(); const by={last:(a,b)=>(b.close||b.last)-(a.close||a.last),price:(a,b)=>b.price-a.price||(b.close||b.last)-(a.close||a.last),name:(a,b)=>a.name.localeCompare(b.name),len:(a,b)=>a.name.length-b.name.length||a.name.localeCompare(b.name)};
   return {L:L.sort(by[sort]||by.last),cnt,total:base.length};
 }
 function bidWonRow(w,mine){
   const c=BID.claim[w.name], tr=mine.has(w.winner), open=BID.wopen.has(w.name);
   const pill=!c?['chk','Checking…']:c.s==='free'?['free','Not created yet']:c.s==='taken'?['taken','Created']:['err','Check failed'];
-  const head='<button type="button" class="bid-toggle" data-won-toggle="'+esc(w.name)+'" aria-expanded="'+open+'"><span class="bid-top"><b class="bid-name">'+esc(w.name)+'</b><span class="bid-dim">'+w.name.length+' chars</span><span class="bid-pill bid-'+pill[0]+' bid-amt"'+(c&&c.m?' title="'+esc(c.m)+'"':'')+'>'+pill[1]+'</span></span><span class="bid-eta"><span class="bid-dim">Won by </span>'+bidChip(w.winner)+(c&&c.s==='taken'&&c.cr?'<span class="bid-dim"> · created '+esc(new Date(c.cr).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}))+'</span>':c&&c.s==='free'?'<span class="bid-dim"> · last bid '+esc(new Date(w.last).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}))+'</span>':'')+'</span><span class="bid-chev" aria-hidden="true">▾</span></button>';
+  const head='<button type="button" class="bid-toggle" data-won-toggle="'+esc(w.name)+'" aria-expanded="'+open+'"><span class="bid-top"><b class="bid-name">'+esc(w.name)+'</b><span class="bid-dim">'+w.name.length+' chars</span><span class="bid-pill bid-'+pill[0]+' bid-amt"'+(c&&c.m?' title="'+esc(c.m)+'"':'')+'>'+pill[1]+'</span></span><span class="bid-eta"><span class="bid-dim">Won by </span>'+bidChip(w.winner)+(c&&c.s==='taken'&&c.cr?'<span class="bid-dim"> · created '+esc(new Date(c.cr).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}))+'</span>':c&&c.s==='free'?'<span class="bid-dim"> · closed ≈ '+esc(new Date(w.close||w.last).toLocaleDateString([], {month:'short',day:'numeric',year:'numeric'}))+'</span>':'')+'</span><span class="bid-chev" aria-hidden="true">▾</span></button>';
   const day=ts=>ts?new Date(ts).toLocaleString([], {weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
-  const body=open?'<div class="bid-body"><div class="bid-c"><span class="bid-lbl">Winning bid</span><b>'+esc(bidFmtWax(w.price))+'</b></div><div class="bid-c"><span class="bid-lbl">Last bid</span>'+esc(day(w.last))+'<span class="bid-dim"> · '+esc(relTime(w.last))+'</span></div>'+
-    '<div class="bid-c"><span class="bid-lbl">Account created</span>'+(c&&c.s==='taken'?(c.cr?'<b>'+esc(day(c.cr))+'</b><span class="bid-dim"> · '+esc(relTime(c.cr))+'</span>':'<span class="bid-dim">Created (date loading…)</span>'):c&&c.s==='free'?'<span class="bid-dim">Not yet</span>':'<span class="bid-dim">Checking…</span>')+'</div>'+
+  const body=open?'<div class="bid-body"><div class="bid-c"><span class="bid-lbl">Winning bid</span><b>'+esc(bidFmtWax(w.price))+'</b></div><div class="bid-c"><span class="bid-lbl">Closed (est.)</span>'+esc(day(w.close||w.last))+'<span class="bid-dim"> · '+bidAgoHtml(w.close||w.last)+'</span></div><div class="bid-c"><span class="bid-lbl">Last bid</span>'+esc(day(w.last))+'<span class="bid-dim"> · '+bidAgoHtml(w.last)+'</span></div>'+
+    '<div class="bid-c"><span class="bid-lbl">Account created</span>'+(c&&c.s==='taken'?(c.cr?'<b>'+esc(day(c.cr))+'</b><span class="bid-dim"> · '+bidAgoHtml(c.cr)+'</span>':'<span class="bid-dim">Created (date loading…)</span>'):c&&c.s==='free'?'<span class="bid-dim">Not yet</span>':'<span class="bid-dim">Checking…</span>')+'</div>'+
     '<div class="bid-c bid-wide"><span class="bid-lbl">Winner</span><button type="button" class="bid-who" style="--c:'+bidCol(w.winner)+'" data-bid-web="'+esc(w.winner)+'" title="Open the web of '+esc(w.winner)+' in Deep dive">'+esc(w.winner)+'</button> <button type="button" class="bid-flt" data-bid-filter="'+esc(w.winner)+'" data-bid-in="w">show only this winner</button> <button type="button" class="bid-flt" data-watch-add="'+esc(w.name)+'">add name to my list</button>'+(c&&c.s==='free'?'<span class="bid-dim bid-sub">Only the winner can create this account.</span>':'')+'</div>'+
     '<div class="bid-c bid-wide">'+bidAllHtml({name:w.name})+'</div></div>':'';
   return '<div class="bid-row bid-card'+(open?' open':'')+(tr?' bid-mine':'')+'" data-won="'+esc(w.name)+'">'+head+'<button type="button" class="bid-cam" data-pic="won" data-pic-name="'+esc(w.name)+'" title="Copy a picture of this card" aria-label="Picture of this card">📷</button>'+body+'</div>';
@@ -7016,8 +7050,8 @@ function bidsRenderFree(){
   { const cell=(k,v)=>'<div class="bs-c"><span class="bs-k">'+k+'</span><span class="bs-v">'+v+'</span></div>', n=x=>x.toLocaleString();
     const foot=[BID.wonBusy?'Reading history ('+n(BID.wonScanned)+' rows)':'',BID.claimBusy?'Checking which exist, '+n(BID.chkQ.length)+' left':'',R.cnt.none?n(R.cnt.none)+' not checked yet':'',R.cnt.err?R.cnt.err+' could not be checked':''].filter(Boolean).join(' · ')||'Up to date';
     st.className='bid-stats'; st.setAttribute('role','status');
-    const lw=R.L.slice().sort((a,b)=>b.last-a.last)[0];
-    st.innerHTML='<div class="bs-c bs-w"><span class="bs-k bs-kr"><span>Latest won</span>'+(lw?'<button type="button" class="bs-go" data-card-goto="won" data-card-name="'+esc(lw.name)+'" title="Show this name’s card"><b>'+esc(lw.name)+'</b></button>':'')+'</span><span class="bs-v">'+(lw?'<span class="bs-nx">'+bidChip(lw.winner)+'<span class="bid-dim" style="margin-left:auto">'+esc(relTime(lw.last))+'</span></span>':'—')+'</span></div>'+cell(kind==='mine'?'Won by me':'Names won',n(R.total))+cell('Created',n(R.cnt.taken))+cell('Not created',n(R.cnt.free))+'<div class="bs-c bs-w bs-f"><span class="bs-v">'+esc(foot)+'</span></div>'; }
+    const lw=R.L.slice().sort((a,b)=>(b.close||b.last)-(a.close||a.last))[0];
+    st.innerHTML='<div class="bs-c bs-w"><span class="bs-k bs-kr"><span>Latest won</span>'+(lw?'<button type="button" class="bs-go" data-card-goto="won" data-card-name="'+esc(lw.name)+'" title="Show this name’s card"><b>'+esc(lw.name)+'</b></button>':'')+'</span><span class="bs-v">'+(lw?'<span class="bs-nx">'+bidChip(lw.winner)+'<span class="bid-dim bid-ago" style="margin-left:auto" data-ago="'+(lw.close||lw.last)+'">'+esc(bidAgo(lw.close||lw.last))+'</span></span>':'—')+'</span></div>'+cell(kind==='mine'?'Won by me':'Names won',n(R.total))+cell('Created',n(R.cnt.taken))+cell('Not created',n(R.cnt.free))+'<div class="bs-c bs-w bs-f"><span class="bs-v">'+esc(foot)+'</span></div>'; }
   let html=shown.map(w=>bidWonRow(w,mine)).join('')+(R.L.length>shown.length?'<button type="button" class="secondary" id="bidsFreeMore" style="width:100%">Show '+Math.min(100,R.L.length-shown.length)+' more ('+(R.L.length-shown.length).toLocaleString()+' left)</button>':'');
   if(!R.L.length) html=emptyHtml('🏷',kind==='unc'?(BID.claimBusy||R.cnt.none?'Still checking':'No uncreated won names found'):kind==='mine'?'None of your tracked wallets have an uncreated won name':'Nothing matches',kind==='unc'?'Names appear here as each one is checked, newest wins first.':kind==='mine'?'Names your tracked wallets won, that are not yet created accounts, show up here.':'Try another filter.','');
   list.innerHTML=html;
@@ -7074,7 +7108,7 @@ function watchRow(n){
   let body='';
   if(open&&i){
     const r=i.row, q=BID.rows.find(x=>x.name===n);
-    body='<div class="bid-body">'+(r?'<div class="bid-c"><span class="bid-lbl">'+(r.bid>0?'Top bid':'Winning bid')+'</span><b>'+esc(bidFmtWax(Math.abs(r.bid)))+'</b></div>'+(r.bid>0?'<div class="bid-c"><span class="bid-lbl">Next bid minimum</span><b>'+esc(bidNextMin(r.bid))+'</b> <button type="button" class="bid-flt" data-copy-amt="'+esc(bidNextMin(r.bid).replace(' WAX',''))+'">copy</button> <button type="button" class="bid-flt" data-copy-bid="'+esc(n)+'">copy bid details</button></div>':'')+'<div class="bid-c"><span class="bid-lbl">'+(r.bid>0?'Last bid by':'Won by')+'</span><button type="button" class="bid-who" style="--c:'+bidCol(r.bidder)+'" data-bid-web="'+esc(r.bidder)+'">'+esc(r.bidder)+'</button><span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+esc(relTime(r.last))+'</span></div>':'<div class="bid-c bid-wide"><span class="bid-dim">No auction on this name yet. '+esc(bidHow(n))+'</span></div>')+
+    body='<div class="bid-body">'+(r?'<div class="bid-c"><span class="bid-lbl">'+(r.bid>0?'Top bid':'Winning bid')+'</span><b>'+esc(bidFmtWax(Math.abs(r.bid)))+'</b></div>'+(r.bid>0?'<div class="bid-c"><span class="bid-lbl">Next bid minimum</span><b>'+esc(bidNextMin(r.bid))+'</b> <button type="button" class="bid-flt" data-copy-amt="'+esc(bidNextMin(r.bid).replace(' WAX',''))+'">copy</button> <button type="button" class="bid-flt" data-copy-bid="'+esc(n)+'">copy bid details</button></div>':'')+'<div class="bid-c"><span class="bid-lbl">'+(r.bid>0?'Last bid by':'Won by')+'</span><button type="button" class="bid-who" style="--c:'+bidCol(r.bidder)+'" data-bid-web="'+esc(r.bidder)+'">'+esc(r.bidder)+'</button><span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+bidAgoHtml(r.last)+'</span></div>':'<div class="bid-c bid-wide"><span class="bid-dim">No auction on this name yet. '+esc(bidHow(n))+'</span></div>')+
       (q?'<div class="bid-c"><span class="bid-lbl">Queue position</span><b>#'+q.pos+'</b></div><div class="bid-c"><span class="bid-lbl">Est. close</span><b>'+esc(bidFmtDate(q.est))+'</b> <span class="bid-dim">'+esc(bidLeft(q.est))+'</span></div>':'')+
       (i.exists?'<div class="bid-c"><span class="bid-lbl">Account created</span>'+(i.created?'<b>'+esc(new Date(i.created).toLocaleString([], {weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}))+'</b>':'<span class="bid-dim">date unavailable</span>')+'</div>':'')+
       (r?'<div class="bid-c bid-wide">'+bidAllHtml({name:n})+'</div>':'')+
