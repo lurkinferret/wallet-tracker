@@ -721,7 +721,7 @@ input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px}
   .wallet-header button{min-height:38px}
   .tab{padding-top:12px;padding-bottom:12px}
 }
-@media (max-width:640px){#moreBar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+@media (max-width:640px){
   .total-card{scroll-snap-align:start}
   .totals{scroll-snap-type:x proximity}
 }
@@ -1014,9 +1014,6 @@ header .hdr-settings:hover{color:var(--text)}
 header .brand h1{padding-right:50px}
 header .hdr-settings.dot::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#ff9f43;box-shadow:0 0 0 2px var(--bg,#080a18)}
 @media print{header .hdr-settings{display:none}}
-#panel-dive .dd-dd-h1{font-size:clamp(24px,4vw,34px);margin:.1em 0 .2em}
-#panel-dive .dd-dd-h2{margin:0 0 8px;font-size:22px}
-#panel-dive .dd-dd-h3{margin:18px 0 8px;font-size:16px}
 #panel-dive .dd-eyebrow{letter-spacing:.14em;font-size:11px;color:var(--dd-accent);font-weight:700}
 #panel-dive .dd-stab{color:var(--dd-muted);margin:0 0 16px}
 #panel-dive .dd-card{background:var(--dd-panel);border:1px solid var(--dd-line);border-radius:14px;padding:16px;margin-bottom:14px}
@@ -1151,9 +1148,9 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
 .bid-name{font-size:1.02rem}
 .bid-dim{color:var(--muted);font-size:.78rem}
 .bid-who{display:inline;background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;min-height:0!important;width:auto!important;color:var(--accent)!important;font-weight:650;font-size:inherit;text-decoration:underline dotted;cursor:pointer;text-align:left}
-.bid-bar{display:block;height:4px;border-radius:3px;background:var(--surface3);margin-top:5px;overflow:hidden}
-.bid-bar b{display:block;height:100%;background:linear-gradient(90deg,var(--accent-dim),var(--accent))}
-.bid-row.bid-soon .bid-bar b{background:var(--warning)}
+
+
+
 .bid-pill{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.76rem;font-weight:700;border:1px solid var(--border)}
 @media(max-width:760px){.bid-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .bid-row.bid-card{display:block;padding:0;overflow:hidden}
@@ -1176,7 +1173,7 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
 .bid-who{color:var(--c,var(--accent))!important}
 .bid-top .bid-pill{padding:0 9px}
 .bid-ec{display:flex;gap:8px;margin:0 0 8px}.bid-ec button{flex:1;min-height:36px;font-size:.82rem}
-.bid-flt{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;min-height:0!important;width:auto!important;color:var(--muted)!important;font-size:.74rem;text-decoration:underline;cursor:pointer;display:inline}.bid-new{color:var(--warning);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+body:has(.modal-backdrop.open) #toTop{display:none!important}.wa-wrap{max-width:640px}.wa-collbtn{background:transparent!important;border:none!important;box-shadow:none!important;padding:2px 0!important;min-height:0!important;width:auto!important;text-align:left;cursor:pointer;color:var(--accent)!important;text-decoration:underline dotted;text-underline-offset:3px;max-width:100%}.wa-coll{display:block;font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.01em;margin-bottom:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wa-won{border:1px solid var(--border-soft);border-radius:10px;padding:8px 10px;margin:2px 0 12px}.wa-won>summary{cursor:pointer;font-size:.86rem;line-height:1.4;list-style:none}.wa-won>summary::-webkit-details-marker{display:none}.wa-won>summary::after{content:" ▾";color:var(--muted)}.wa-won[open]>summary::after{content:" ▴"}.wa-won-l{margin-top:6px;max-height:300px;overflow-y:auto}.wa-won-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--border-soft)}.wa-won-r>div{min-width:0;overflow-wrap:anywhere}.wa-won-r .bid-flt{flex:0 0 auto}.wa-grp{margin-bottom:4px}.wa-gl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:8px 0 0}.wa-pick{margin:2px 0 10px}.wa-pick-h{font-size:.78rem;color:var(--muted);margin:2px 0 4px}.wa-pick-l{max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border-soft);border-radius:10px;padding:2px 10px;margin:4px 0 8px}.wa-pick-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 6px;padding:4px 0;border-bottom:1px solid var(--border-soft);font-size:.86rem;line-height:1.35}.wa-pick-r:last-child{border-bottom:none}.wa-pick-main{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer;min-width:0}.wa-pick-main input{flex:0 0 auto}.wa-pick-main>span{min-width:0;overflow-wrap:anywhere}.wa-exp{width:40px!important;min-height:40px!important;padding:0!important;background:transparent!important;border:1px solid var(--border-soft)!important;border-radius:10px!important;color:var(--muted)!important;font-size:.9rem}.wa-pick-more{grid-column:1/-1;padding:2px 0 8px 32px}.wa-nk{color:var(--text-secondary,var(--text));font-weight:600}.wa-nft>summary{cursor:pointer;list-style:none}.wa-nft>summary::-webkit-details-marker{display:none}.wa-nft>summary::after{content:" ▾";color:var(--muted);font-size:.8em}.wa-nft[open]>summary::after{content:" ▴"}.wa-nft-more{padding:4px 0 2px}.wa-nd{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}.wa-mint{color:var(--accent);font-weight:700;white-space:nowrap}.wa-bad{color:var(--bad,#ef6a5b)!important}.wa-nlist{text-align:left;font-weight:400}.wa-nlist>div{padding:6px 0;border-bottom:1px solid var(--border-soft);overflow-wrap:anywhere}.wa-nlist>div:last-child{border-bottom:none}.wa-ol{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:8px}.wa-warn{background:rgba(239,106,91,.12);border:1px solid rgba(239,106,91,.45);border-radius:10px;padding:8px 10px;font-size:.84rem;margin:4px 0 10px}.wa-offer{border:1px solid var(--border-soft);border-radius:10px;padding:10px;margin-bottom:8px}textarea.wa-in{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;width:100%}.wa-pad{padding:12px 14px}.wa-in{width:100%;margin-bottom:4px}select.wa-in{appearance:auto}.wa-hint{font-size:.78rem;color:var(--muted);margin:2px 0 10px;line-height:1.4}.wa-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wa-two>div{min-width:0}.wa-f{margin-bottom:6px}.wa-mode{margin:4px 0 10px}.wa-info{margin:8px 0 12px}.wa-info td:last-child{overflow-wrap:anywhere}.anc-t td.wa-for{text-align:left;font-weight:700;color:var(--accent)}.wa-chk{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:6px 0 10px}#waBackdrop .modal{overflow-y:auto;-webkit-overflow-scrolling:touch}#waBackdrop .anc-t td:last-child{overflow-wrap:anywhere;max-width:60vw}.bid-flt.on{background:var(--accent-dim)!important;border-color:var(--accent)!important;color:#fff!important}.bid-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}.bid-flt{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-height:36px!important;padding:6px 14px!important;background:var(--surface2)!important;border:1px solid var(--border)!important;border-radius:999px!important;box-shadow:0 1px 0 rgba(0,0,0,.25)!important;color:var(--text)!important;font-size:.82rem;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}.bid-flt:hover{border-color:var(--accent)!important}.bid-flt:active{transform:scale(.97)}.bid-flt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.bid-flt.bid-go{background:var(--accent-dim)!important;border-color:var(--accent)!important;color:#fff!important}.bid-new{color:var(--warning);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
 .bid-pos{color:var(--muted);font-size:.78rem;font-weight:700;margin-right:4px}.bid-sub{display:block;margin-top:2px}
 
 /* header: the four quick buttons sit in a column under the settings icon */
@@ -1224,6 +1221,7 @@ body:not([data-tab="main"]) header .controls{display:none}
 .bid-stats .bs-kr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.bid-stats .bs-kr .bs-go{margin-left:0;font-size:.95rem}
 .settings-back{justify-self:start;min-height:44px;font-weight:600;margin-bottom:4px}.settings-back[hidden]{display:none}
 .ptr{position:fixed;top:env(safe-area-inset-top,0);left:50%;transform:translate(-50%,-120%);z-index:60;padding:8px 16px;border-radius:999px;background:var(--surface);border:1px solid var(--border-soft);color:var(--muted);font-size:.85rem;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.35);pointer-events:none;transition:transform .15s,color .15s}.ptr.go{color:var(--accent);border-color:var(--accent)}
+.anc-l{display:block;font-size:.8rem;color:var(--muted);margin:2px 0 4px}.anc-err{min-height:1.2em;font-size:.8rem;color:var(--bad,#ef6a5b);margin:4px 0}.anc-t{width:100%;border-collapse:collapse;font-size:.85rem}.anc-t td{padding:5px 0;border-bottom:1px solid var(--border-soft)}.anc-t td:last-child{text-align:right;font-weight:600}#anchorBackdrop .modal{overflow-y:auto;-webkit-overflow-scrolling:touch}#ancOpen[aria-disabled=true],#ancCopy[aria-disabled=true],#ancWallet[aria-disabled=true],#ancQr[aria-disabled=true]{opacity:.5}
 </style>
 
 
@@ -1244,7 +1242,7 @@ body:not([data-tab="main"]) header .controls{display:none}
   </div>
   <div class="hdr-main">
     <div class="brand"><img class="brand-logo" src="data:image/png;base64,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" width="46" height="46" alt="" /><h1>WAX <span>Multi-Wallet</span> Tracker</h1></div>
-    <div class="badge">No login · Public data · Saved in this browser</div>
+    <div class="badge">No login · Public data · Wallet only when you bid</div>
     <div class="node-status good" id="nodeStatus" role="button" tabindex="0" title="Node status"></div>
     <div class="price-pill" id="pricePill">WAX price: …</div>
   </div>
@@ -1289,6 +1287,7 @@ body:not([data-tab="main"]) header .controls{display:none}
   <button type="button" class="tab" data-tab="snapshots">Changes</button>
   <button type="button" class="tab" data-tab="bids">Name bids</button>
   <button type="button" class="tab" data-tab="dive">Deep dive</button>
+  <button type="button" class="tab" data-tab="actions">Wallet actions</button>
 </div>
 
 <div class="tab-panel active" id="panel-main">
@@ -1545,7 +1544,7 @@ body:not([data-tab="main"]) header .controls{display:none}
   <div id="bidsWatch" hidden>
     <details class="bid-fold" data-fold="watch"><summary>🔎 Search, filters &amp; options <small class="bid-foldsum"></small></summary>
     <div class="toolbar tb-grid">
-      <input type="text" id="bidsWatchAdd" placeholder="Add names, e.g. gold, mynamehere" autocomplete="off" autocapitalize="off" spellcheck="false" style="grid-column:1/-1;flex:1 1 220px;min-width:0" />
+      <input type="text" id="bidsWatchAdd" placeholder="Add names, e.g. yolo" autocomplete="off" autocapitalize="off" spellcheck="false" style="grid-column:1/-1;flex:1 1 220px;min-width:0" />
       <button type="button" class="secondary icon" id="bidsWatchAddBtn">Add to list</button>
       <button type="button" class="secondary icon" id="bidsWatchRefresh">Refresh</button>
       <button type="button" id="bidsWatchFolder" class="secondary fpbtn" title="Choose folders">📁 All wallets</button>
@@ -1593,7 +1592,7 @@ body:not([data-tab="main"]) header .controls{display:none}
   <form class="dd-card" id="dd-form" autocomplete="off">
     <div class="dd-form">
       <label class="dd-f dd-wide">Account(s), comma or space separated
-        <input type="text" id="dd-accts" placeholder="e.g. alpha.wam, bridge.wam" spellcheck="false">
+        <input type="text" id="dd-accts" placeholder="e.g. yolo" spellcheck="false">
       </label>
       <label class="dd-f">Direction
         <select id="dd-dir"><option value="both">Both</option><option value="in">Incoming only</option><option value="out">Outgoing only</option></select>
@@ -1611,7 +1610,7 @@ body:not([data-tab="main"]) header .controls{display:none}
       <label class="dd-f">Hyperion endpoint
         <select id="dd-endpoint"></select>
       </label>
-      <label class="dd-f dd-wide"><span>Exclude accounts (wildcards ok, e.g. <code>*.gm, atomic*</code>)</span>
+      <label class="dd-f dd-wide"><span>Exclude accounts (wildcards ok, e.g. <code>yolo*</code>, <code>*.yolo</code>)</span>
         <input type="text" id="dd-excl" placeholder="optional" spellcheck="false">
       </label>
       <label class="dd-chk"><input type="checkbox" id="dd-sys" checked> Exclude system accounts (eosio*)</label>
@@ -1720,7 +1719,7 @@ body:not([data-tab="main"]) header .controls{display:none}
   </div>
   <div class="dd-h3">Example questions you can answer</div>
   <div class="dd-card"><ul class="dd-muted" style="margin:0;padding-left:20px;line-height:1.8">
-    <li>Which accounts sent account X more than 1,000 WAX in the last 24 hours? (Direction: incoming, range 24h, min 1000)</li>
+    <li>Which accounts sent yolo more than 1,000 WAX in the last 24 hours? (Direction: incoming, range 24h, min 1000)</li>
     <li>Over the last 3 months, which counterparties accumulated 10,000+ WAX? (range 90d, accumulated min 10000)</li>
     <li>Do accounts A and B share token transfers? (enter both; see "Shared &amp; direct links")</li>
   </ul></div>
@@ -1731,6 +1730,20 @@ body:not([data-tab="main"]) header .controls{display:none}
     <p style="margin-bottom:0">If lookups fail when opening this file directly, try another endpoint, or serve the file over http (for example <code>python3 -m http.server</code>). Independent project; not affiliated with EOS Nation. For other explorers see <a href="https://waxblock.io" target="_blank" rel="noopener">waxblock.io</a>.</p>
   </div>
 </div>
+</div>
+<div class="tab-panel" id="panel-actions">
+  <div class="panel-card wa-wrap">
+    <div class="panel-card-header"><strong>Wallet actions</strong></div>
+    <div class="wa-pad">
+      <p class="wa-hint" style="font-size:.84rem">No login. Each action opens a review, then your wallet signs it: Yellowstone or another browser wallet, the Anchor app, or a QR code for Anchor on another device. Nothing is signed on this page and no session is kept.</p>
+      <div class="bid-acts" id="waChips" role="group" aria-label="Action"></div>
+      <div id="waForWrap" style="margin-top:10px"><label class="anc-l" for="wa-for">Show info for</label><input type="text" id="wa-for" class="wa-in" list="waForList" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="account name"><datalist id="waForList"></datalist></div>
+      <div id="waInfo"></div>
+      <div id="waForm"></div>
+      <div id="waErr" class="anc-err" role="alert"></div>
+      <div class="modal-actions"><button type="button" id="waGo">Review and sign…</button></div>
+    </div>
+  </div>
 </div>
 <div class="tab-panel" id="panel-settings">
   <button type="button" class="secondary settings-back" id="settingsBack" hidden></button>
@@ -1943,6 +1956,7 @@ body:not([data-tab="main"]) header .controls{display:none}
     <button type="button" data-tab="snapshots"><span class="ico">±</span>Changes</button>
     <button type="button" data-tab="bids"><span class="ico">🔨</span>Name bids</button>
     <button type="button" data-tab="dive"><span class="ico">🔎</span>Deep dive</button>
+    <button type="button" data-tab="actions"><span class="ico">✍</span>Wallet actions</button>
   </div>
 </nav>
 
@@ -2640,6 +2654,7 @@ function cmdItems(q){
     {id:'tab-compare', label:'Go to Compare', run:()=>activateTab('compare')},
     {id:'tab-children', label:'Go to Children', run:()=>activateTab('children')},
     {id:'tab-snapshots', label:'Go to Snapshots', run:()=>activateTab('snapshots')},
+    {id:'tab-actions', label:'Go to Wallet actions (send, stake, RAM, refund, claim name)', run:()=>activateTab('actions')},
     {id:'tab-settings', label:'Go to Settings', run:()=>activateTab('settings')},
     {id:'tab-dive', label:'Go to Deep dive (follow WAX between wallets)', run:()=>activateTab('dive')},
     {id:'tab-nfts', label:'Go to NFTs', run:()=>activateTab('nfts')},
@@ -2780,6 +2795,18 @@ async function getAccount(name){
     } finally{ clearTimeout(t); }
   });
 }
+/* ---- shared chain lookups: main RPC/Hyperion nodes with fallback. Use these instead of writing the request by hand. ---- */
+function rpcPostAt(base,path,body,ms){ return fetchJSON(base+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)},ms||10000); }
+function rpcPost(path,body,ms){ return withFallback(getRpcList(),base=>rpcPostAt(base,path,body,ms)); }
+function tableRowsAt(base,q,ms){ return rpcPostAt(base,'/v1/chain/get_table_rows',Object.assign({json:true},q),ms); }
+function tableRows(q,ms){ return rpcPost('/v1/chain/get_table_rows',Object.assign({json:true},q),ms); }
+async function accountOrNull(n){ try{ return await getAccount(n); }catch(e){ return null; } }
+/* one name's auction row, or null if it has none */
+async function nameBidRow(n){ const r=await tableRows({code:'eosio',scope:'eosio',table:'namebids',lower_bound:n,upper_bound:n,limit:1}); const x=(r.rows||[])[0]; return x&&x.newname===n?x:null; }
+/* decimals of a token (from its supply), or null if the contract has no such token */
+async function tokenPrecision(contract,sym){ let st=null; try{ st=await rpcPost('/v1/chain/get_currency_stats',{code:contract,symbol:sym}); }catch(e){} const sup=st&&st[sym]&&st[sym].supply; if(!sup) return null; const d=String(sup).split(' ')[0].split('.'); return d[1]?d[1].length:0; }
+/* bidname actions of one account ('eosio' = everyone's recent bids), newest first. Only a server that returns every page counts, so a retry never doubles rows. */
+function bidnameActs(account,pages,list){ return withFallback(list||getHyperionList(),async base=>{ const all=[]; for(let p=0;p<pages;p++){ const d=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(account)+'&filter=eosio:bidname&limit=1000&sort=desc&skip='+(p*1000),null,20000); const acts=Array.isArray(d&&d.actions)?d.actions:[]; all.push(...acts); if(acts.length<1000) break; } return all; }); }
 async function getTokens(name){
   try{ return await withFallback(getHyperionList(), async base=>{ const data=await fetchJSON(base+'/v2/state/get_tokens?account='+encodeURIComponent(name)); return Array.isArray(data.tokens)?data.tokens:[]; }); }
   catch(e){ return null; }
@@ -3290,7 +3317,7 @@ function stakeSecHtml(name,acc){
 async function stakeLoad(name){
   if(stakeBusy.has(name)) return; stakeBusy.add(name); rerenderStake(name);
   try{
-    const out=await withFallback(getRpcList(),async base=>{ const r=await fetchJSON(base+'/v1/chain/get_table_rows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({json:true,code:'eosio',scope:name,table:'delband',limit:500})},15000); return (r.rows||[]).filter(x=>x.to&&x.to!==name).map(x=>({to:x.to,cpu:wxNum(x.cpu_weight),net:wxNum(x.net_weight)})).filter(x=>x.cpu+x.net>0).sort((a,b)=>(b.cpu+b.net)-(a.cpu+a.net)); });
+    const out=await withFallback(getRpcList(),async base=>{ const r=await tableRowsAt(base,{code:'eosio',scope:name,table:'delband',limit:500},15000); return (r.rows||[]).filter(x=>x.to&&x.to!==name).map(x=>({to:x.to,cpu:wxNum(x.cpu_weight),net:wxNum(x.net_weight)})).filter(x=>x.cpu+x.net>0).sort((a,b)=>(b.cpu+b.net)-(a.cpu+a.net)); });
     const map=new Map(); let scanned=0;
     try{ await withFallback(getHyperionList(),async base=>{ map.clear(); scanned=0;
       for(let page=0;page<4;page++){
@@ -3686,7 +3713,7 @@ function histChartHtml(name){
   const up=pts[pts.length-1][1]>=pts[0][1], col=up?'var(--accent)':'var(--danger)';
   const d=ts=>new Date(ts*1000).toLocaleDateString(undefined,{month:'short',day:'numeric'});
   return '<div class="chg-chart" style="padding:4px 4px 12px"><div class="meta" style="margin-bottom:2px">'+esc(periodName(per))+(b&&b.partial?' (history starts here)':'')+'</div><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;max-width:100%;height:auto;display:block" role="img" aria-label="Total WAX history for '+esc(name)+'"><polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/></svg>'+
-    '<div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>'+d(t0)+'</span><span>Low '+formatNum(lo>0&&hi-lo===2&&false?0:Math.min(...pts.map(p=>p[1])),2)+' · High '+formatNum(Math.max(...pts.map(p=>p[1])),2)+' WAX</span><span>'+d(t1)+'</span></div></div>';
+    '<div class="meta" style="display:flex;justify-content:space-between;gap:8px"><span>'+d(t0)+'</span><span>Low '+formatNum(Math.min(...pts.map(p=>p[1])),2)+' · High '+formatNum(Math.max(...pts.map(p=>p[1])),2)+' WAX</span><span>'+d(t1)+'</span></div></div>';
 }
 
 /* ---- node status ---- */
@@ -4279,7 +4306,7 @@ function initTotalsFade(){
   }
 }
 /* bottom navigation: four main tabs plus a More sheet */
-const MORE_TABS=[['health','▤','Health'],['compare','⇄','Compare'],['nfts','▣','NFTs'],['keys','⚿','Keys'],['bids','🔨','Name bids'],['dive','🔎','Deep dive']];
+const MORE_TABS=[['health','▤','Health'],['compare','⇄','Compare'],['nfts','▣','NFTs'],['keys','⚿','Keys'],['bids','🔨','Name bids'],['dive','🔎','Deep dive'],['actions','✍','Wallet actions']];
 function syncMoreBtn(name){ const b=$('moreNavBtn'); if(!b) return; const on=MORE_TABS.some(t=>t[0]===name); b.classList.toggle('active',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); }
 function initMoreSheet(){
   const inner=document.querySelector('#mobileNav .mobile-nav-inner'); if(!inner) return;
@@ -4403,7 +4430,6 @@ async function loadAcct(name){
     if(my!==acctSeq) return;
     acctMergeRows(((d.transfers||[]).map(t=>Object.assign({kind:'tr'},t))).concat(more));
     body.innerHTML=acctHtml(name,d,acctRows); acctData=d; acctWebAttach();
-    if(state.wallets.includes(name)&&dataCache[name]&&dataCache[name].account===undefined) {}
   }catch(e){ if(my!==acctSeq) return; body.innerHTML='<div class="empty" style="padding:18px 0">Could not load <b>'+esc(name)+'</b>: '+esc(friendlyError((e&&e.message)||'error'))+'</div>'; }
 }
 let acctData=null;
@@ -4895,7 +4921,7 @@ function activateTab(name,keepScroll){
     b.classList.toggle('active', b.getAttribute('data-tab')===name);
   });
   if(name==='dive'&&window.__ddShow) window.__ddShow();
-  if(name==='bids') bidsShow();
+  if(name==='bids') bidsShow();   if(name==='actions') waShow();
   if(name==='portfolio') renderAgg();
   if(name==='health') renderHealth();
   if(name==='compare') renderCompare();
@@ -5251,7 +5277,7 @@ function renderHiddenPanel(counts){
   const list=hiddenList(); wrap.hidden=!list.length; if(!list.length){ hidPanelOpen=false; panel.hidden=true; return; }
   const tot=list.reduce((a,h)=>a+(hidCounts.get(h.k)||0),0);
   btn.textContent='Hidden ('+list.length+') ▾'; btn.setAttribute('aria-expanded',hidPanelOpen?'true':'false'); panel.hidden=!hidPanelOpen; if(!hidPanelOpen) return;
-  const keep=panel.scrollTop; list.forEach(h=>{ if(hidPick.has(h.k)&&false) hidPick.delete(h.k); });
+  const keep=panel.scrollTop;
   panel.innerHTML='<div class="multi-head"><strong>Hidden actions</strong><span class="meta">'+tot+' rows hidden</span></div>'+
     list.map(h=>'<div class="multi-opt"><input type="checkbox" data-hid-pick="'+esc(h.k)+'"'+(hidPick.has(h.k)?' checked':'')+' aria-label="Select '+esc(h.k)+'" /> <span>'+esc(h.k)+'<div class="meta">hidden '+esc(new Date(h.t).toLocaleDateString())+' · '+(hidCounts.get(h.k)||0)+' rows</div></span> <button type="button" class="secondary icon" data-hid-show="'+esc(h.k)+'">Show</button></div>').join('')+
     '<div class="toolbar" style="margin:8px 0 0"><button type="button" class="secondary icon" id="hidShowSel"'+(hidPick.size?'':' disabled')+'>Show selected ('+hidPick.size+')</button><button type="button" class="secondary icon" id="hidShowAll">Show all</button></div>';
@@ -6658,6 +6684,754 @@ function bidTime(v){ if(v==null) return 0; const s=String(v); if(/^\d+$/.test(s)
 function bidWax(v){ if(typeof v==='string'&&/[A-Za-z]/.test(v)) return parseFloat(v)||0; return (Number(v)||0)/1e8; }
 function bidFmtWax(n){ return n.toLocaleString(undefined,{maximumFractionDigits:n>=100?0:2})+' WAX'; }
 /* the chain only accepts a new top bid that is more than 10% above the current one (in 0.00000001 WAX units) */
+/* ---- Bid in Anchor: builds an EOSIO Signing Request (ESR / EEP-7). Nothing is signed or sent here; Anchor shows the details and asks for approval. ---- */
+const ESR_WAX_CHAIN='1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4';
+function esrName(str){
+  const map='.12345abcdefghijklmnopqrstuvwxyz'; let v=0n;
+  for(let i=0;i<13;i++){ let c=0n; if(i<str.length){ const k=map.indexOf(str[i]); c=BigInt(k<0?0:k); } if(i<12){ c&=0x1fn; c<<=BigInt(64-5*(i+1)); } else c&=0x0fn; v|=c; }
+  return v;
+}
+function esrU64(v){ const b=[]; for(let i=0;i<8;i++){ b.push(Number((v>>BigInt(8*i))&0xffn)); } return b; }
+function esrVar(n){ const b=[]; do{ let x=n&0x7f; n>>>=7; if(n) x|=0x80; b.push(x); }while(n); return b; }
+function waBidActs(newname,units){ return [{account:'eosio',name:'bidname',fields:[['bidder','name',WA_SIGNER],['newname','name',newname],['bid','asset',{u:BigInt(units),prec:8,sym:'WAX'}]]}]; }
+function anchorUnits(txt){ const m=String(txt||'').trim().replace(/,/g,'').match(/^(\d+)(?:\.(\d{0,8}))?$/); if(!m) return null; return BigInt(m[1])*100000000n+BigInt((m[2]||'').padEnd(8,'0')); }
+/* ---- Bid with a browser wallet (Yellowstone or any wallet that answers Anchor sign-in). WharfKit loads only when you tap the button. The wallet is connected for this one bid and forgotten right after: no session is kept. ---- */
+/* ---- QR of the signing link, for scanning with Anchor on another device. The QR library loads only when you tap Show QR. ---- */
+let QR_LIB=null;
+async function qrLib(){
+  if(QR_LIB) return QR_LIB;
+  let m; try{ m=await import('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/+esm'); }catch(e){ m=await import('https://esm.sh/qrcode-generator@1.4.4'); }
+  const f=m.default||m.qrcode||m; if(typeof f!=='function') throw new Error('QR library did not load');
+  return QR_LIB=f;
+}
+function qrDraw(canvas,qrcode,text){
+  const q=qrcode(0,'M'); q.addData(text); q.make();
+  const n=q.getModuleCount(), quiet=4, size=n+quiet*2, px=Math.max(4,Math.floor(560/size));
+  canvas.width=canvas.height=size*px;
+  const c=canvas.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,canvas.width,canvas.height); c.fillStyle='#000';
+  for(let r=0;r<n;r++) for(let k=0;k<n;k++) if(q.isDark(r,k)) c.fillRect((k+quiet)*px,(r+quiet)*px,px,px);
+}
+let WALLET_KIT=null;
+async function walletKit(){
+  if(WALLET_KIT) return WALLET_KIT;
+  const [S,W,A]=await Promise.all([
+    import('https://esm.sh/@wharfkit/session@1'),
+    import('https://esm.sh/@wharfkit/web-renderer@1'),
+    import('https://esm.sh/@wharfkit/wallet-plugin-anchor@1')]);
+  WALLET_KIT=new S.SessionKit({appName:'waxtracker',chains:[{id:ESR_WAX_CHAIN,url:'https://wax.greymass.com'}],ui:new W.WebRenderer(),walletPlugins:[new A.WalletPluginAnchor()]},{storage:{write:async()=>{},read:async()=>null,remove:async()=>{}}});
+  return WALLET_KIT;
+}
+function anchorBidOpen(name){
+  const x=BID.rows.find(y=>y.name===name)||(BID.watch.info[name]&&BID.watch.info[name].row&&{bid:BID.watch.info[name].row.bid});
+  if(!x||!(x.bid>0)){ toast(name+' has no open auction to bid on.'); return; }
+  const minTxt=bidNextMin(x.bid).replace(' WAX',''), minU=anchorUnits(minTxt);
+  const old=$('anchorBackdrop'); if(old) old.remove();
+  const bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='anchorBackdrop';
+  bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="anchorTitle"><h3 id="anchorTitle">Bid on '+esc(name)+'</h3>'
+    +'<p class="muted" style="margin:0 0 10px">Top bid now '+esc(bidFmtWax(x.bid))+'. The minimum to outbid it is '+esc(minTxt)+' WAX.</p>'
+    +'<label class="anc-l" for="ancAmt">Your bid (WAX)</label><input id="ancAmt" type="text" inputmode="decimal" autocomplete="off" value="'+esc(minTxt)+'"><div id="ancErr" class="anc-err" role="alert"></div>'
+    +'<table class="anc-t"><tr><td>Network</td><td>WAX mainnet</td></tr><tr><td>Contract</td><td>eosio</td></tr><tr><td>Action</td><td>bidname</td></tr><tr><td>bidder</td><td>the account you pick in Anchor</td></tr><tr><td>newname</td><td>'+esc(name)+'</td></tr><tr><td>bid</td><td id="ancBid"></td></tr></table>'
+    +'<p class="muted" style="margin:8px 0"><b>Bid with wallet</b> asks your browser wallet (such as Yellowstone) to pick an account and sign; the connection is forgotten after this bid. <b>Open in Anchor app</b> hands the request to the Anchor desktop or phone app. Nothing is signed or sent from this page. Your wallet shows these same details and asks you to approve. Check them there before you sign.</p>'
+    +'<div class="modal-actions"><button type="button" class="secondary" id="ancCancel">Cancel</button><button type="button" class="secondary" id="ancCopy">Copy link</button><button type="button" class="secondary" id="ancOpen">Open in Anchor app</button><button type="button" class="secondary" id="ancQr">Show QR</button><button type="button" id="ancWallet">Bid with wallet</button></div>'
+    +'<div id="ancQrBox" hidden style="margin-top:12px;text-align:center"><canvas id="ancQrC" style="width:100%;max-width:280px;height:auto;border-radius:8px;image-rendering:pixelated" role="img" aria-label="QR code of the signing request"></canvas><p class="muted" style="margin:6px 0 0;font-size:.8rem">Scan with Anchor on another device, then check the details there and approve. Changing the amount updates the code.</p></div></div>';
+  document.body.appendChild(bd);
+  const inp=bd.querySelector('#ancAmt'), err=bd.querySelector('#ancErr'), open=bd.querySelector('#ancOpen'), cp=bd.querySelector('#ancCopy'), wb=bd.querySelector('#ancWallet'), qb=bd.querySelector('#ancQr'), qbox=bd.querySelector('#ancQrBox'), qc=bd.querySelector('#ancQrC');
+  const close=()=>{ bd.classList.remove('open'); setTimeout(()=>bd.remove(),150); document.removeEventListener('keydown',esc2); };
+  const esc2=e=>{ if(e.key==='Escape') close(); };
+  let link='';
+  const check=()=>{ const u=anchorUnits(inp.value); let m='';
+    if(u===null) m='Enter an amount like 276 or 276.5 (up to 8 decimals).';
+    else if(u<minU) m='Too low. The minimum is '+minTxt+' WAX.';
+    else if(u>=1000000000n*100000000n) m='That amount is too large.';
+    err.textContent=m; open.setAttribute('aria-disabled',m?'true':'false'); cp.setAttribute('aria-disabled',m?'true':'false'); wb.setAttribute('aria-disabled',m?'true':'false'); qb.setAttribute('aria-disabled',m?'true':'false');
+    link=m?'':waEsr(waBidActs(name,u)); bd.querySelector('#ancBid').textContent=m?'—':(Number(u)/1e8).toFixed(8).replace(/\.?0+$/,'')+' WAX'; };
+  const qrRefresh=()=>{ if(qbox.hidden||!QR_LIB) return; if(!link){ qc.style.visibility='hidden'; return; } qc.style.visibility=''; qrDraw(qc,QR_LIB,link); };
+  inp.addEventListener('input',check); inp.addEventListener('input',qrRefresh); check();
+  open.onclick=()=>{ check(); if(!link) { inp.focus(); return; } window.location.href=link; };
+  cp.onclick=()=>{ check(); if(!link){ inp.focus(); return; } copyText(link,'Signing request link copied.'); };
+  qb.onclick=async()=>{ if(!qbox.hidden){ qbox.hidden=true; qb.textContent='Show QR'; return; } check(); if(!link){ inp.focus(); return; }
+    qb.textContent='Loading…';
+    try{ await qrLib(); qbox.hidden=false; qrRefresh(); qb.textContent='Hide QR'; qbox.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+    catch(e){ qb.textContent='Show QR'; err.textContent='Could not load the QR maker. Check your internet connection, or use Copy link.'; } };
+  wb.onclick=async()=>{ check(); if(!link){ inp.focus(); return; } if(wb.dataset.busy) return;
+    const u=anchorUnits(inp.value); wb.dataset.busy='1'; const lbl=wb.textContent; wb.textContent='Waiting for wallet…'; err.textContent='';
+    try{ const r=await waWalletSign(waBidActs(name,u)); r.bid=waFmt(u,8,'WAX'); close(); toast(r.actor+' bid '+r.bid.replace(/\.?0+ WAX$/,' WAX')+' on '+name+'.'+(r.id?' Transaction '+r.id.slice(0,10)+'…':'')); }
+    catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. Nothing was sent.':/import|fetch|module|network/i.test(msg)&&!WALLET_KIT?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,200); }
+    finally{ delete wb.dataset.busy; wb.textContent=lbl; } };
+  bd.querySelector('#ancCancel').onclick=close; bd.addEventListener('click',e=>{ if(e.target===bd) close(); }); document.addEventListener('keydown',esc2);
+  requestAnimationFrame(()=>{ bd.classList.add('open'); });
+  setTimeout(()=>{ inp.focus(); inp.select(); },60);
+}
+/* ===== Wallet actions core: builds signing requests for any action. Nothing is signed here. ===== */
+const WA_SIGNER='$signer';
+const B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+function waB58(s){ let n=0n; for(const c of s){ const i=B58.indexOf(c); if(i<0) return null; n=n*58n+BigInt(i); } const out=[]; while(n>0n){ out.unshift(Number(n&255n)); n>>=8n; } for(const c of s){ if(c==='1') out.unshift(0); else break; } return out; }
+function waRipemd160(msg){
+  const zl=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,7,4,13,1,10,6,15,3,12,0,9,5,2,14,11,8,3,10,14,4,9,15,8,1,2,7,0,6,13,11,5,12,1,9,11,10,0,8,12,4,13,3,7,15,14,5,6,2,4,0,5,9,7,12,2,10,14,1,3,8,11,6,15,13];
+  const zr=[5,14,7,0,9,2,11,4,13,6,15,8,1,10,3,12,6,11,3,7,0,13,5,10,14,15,8,12,4,9,1,2,15,5,1,3,7,14,6,9,11,8,12,2,10,0,4,13,8,6,4,1,3,11,15,0,5,12,2,13,9,7,10,14,12,15,10,4,1,5,8,7,6,2,13,14,0,3,9,11];
+  const sl=[11,14,15,12,5,8,7,9,11,13,14,15,6,7,9,8,7,6,8,13,11,9,7,15,7,12,15,9,11,7,13,12,11,13,6,7,14,9,13,15,14,8,13,6,5,12,7,5,11,12,14,15,14,15,9,8,9,14,5,6,8,6,5,12,9,15,5,11,6,8,13,12,5,12,13,14,11,8,5,6];
+  const sr=[8,9,9,11,13,15,15,5,7,7,8,11,14,14,12,6,9,13,15,7,12,8,9,11,7,7,12,7,6,15,13,11,9,7,15,11,8,6,6,14,12,13,5,14,13,13,7,5,15,5,8,11,14,14,6,14,6,9,12,9,12,5,15,8,8,5,12,9,12,5,14,6,8,13,6,5,15,13,11,11];
+  const kl=[0,0x5a827999,0x6ed9eba1,0x8f1bbcdc,0xa953fd4e], kr=[0x50a28be6,0x5c4dd124,0x6d703ef3,0x7a6d76e9,0];
+  const f=(j,x,y,z)=>j<16?(x^y^z):j<32?((x&y)|(~x&z)):j<48?((x|~y)^z):j<64?((x&z)|(y&~z)):(x^(y|~z));
+  const rol=(x,n)=>(x<<n)|(x>>>(32-n));
+  const m=msg.slice(), bits=m.length*8; m.push(0x80); while(m.length%64!==56) m.push(0);
+  for(let i=0;i<8;i++) m.push(i<4?(bits>>>(8*i))&255:0);
+  let h=[0x67452301,0xefcdab89,0x98badcfe,0x10325476,0xc3d2e1f0];
+  for(let o=0;o<m.length;o+=64){
+    const X=[]; for(let i=0;i<16;i++) X.push(m[o+4*i]|(m[o+4*i+1]<<8)|(m[o+4*i+2]<<16)|(m[o+4*i+3]<<24));
+    let [al,bl,cl,dl,el]=h, [ar,br,cr,dr,er]=h;
+    for(let j=0;j<80;j++){
+      let t=(rol((al+f(j,bl,cl,dl)+X[zl[j]]+kl[j>>4])|0,sl[j])+el)|0; al=el; el=dl; dl=rol(cl,10); cl=bl; bl=t;
+      t=(rol((ar+f(79-j,br,cr,dr)+X[zr[j]]+kr[j>>4])|0,sr[j])+er)|0; ar=er; er=dr; dr=rol(cr,10); cr=br; br=t;
+    }
+    const t=(h[1]+cl+dr)|0; h[1]=(h[2]+dl+er)|0; h[2]=(h[3]+el+ar)|0; h[3]=(h[4]+al+br)|0; h[4]=(h[0]+bl+cr)|0; h[0]=t;
+  }
+  const out=[]; h.forEach(w=>{ for(let i=0;i<4;i++) out.push((w>>>(8*i))&255); }); return out;
+}
+/* public key: EOS… (legacy) or PUB_K1_…, checksum verified so a typo is caught before anything is signed */
+function waKey(str){
+  str=String(str||'').trim(); let body, suffix=[];
+  if(/^PUB_K1_/.test(str)){ body=str.slice(7); suffix=[75,49]; } else if(/^EOS/.test(str)){ body=str.slice(3); } else return null;
+  const b=waB58(body); if(!b||b.length!==37) return null;
+  const k=b.slice(0,33), h=waRipemd160(k.concat(suffix));
+  if(b.slice(33).some((x,i)=>x!==h[i])||(k[0]!==2&&k[0]!==3)) return null;
+  return {bytes:k,str};
+}
+function waNameOk(n){ return /^[a-z1-5.]{1,12}$/.test(n)&&!n.endsWith('.'); }
+function waUnits(txt,prec){ const m=String(txt==null?'':txt).trim().replace(/,/g,'').match(/^(\d*)(?:\.(\d*))?$/); if(!m||(m[1]===''&&!m[2])) return null; const fr=m[2]||''; if(fr.length>prec) return null; return BigInt(m[1]||'0')*10n**BigInt(prec)+BigInt(fr.padEnd(prec,'0')||'0'); }
+function waFmt(u,prec,sym){ let s=BigInt(u).toString(); if(prec>0){ s=s.padStart(prec+1,'0'); s=s.slice(0,-prec)+'.'+s.slice(-prec); } return s+' '+sym; }
+function waU32(n){ n=Number(n)>>>0; return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]; }
+function waU16(n){ return [n&255,(n>>8)&255]; }
+function waStrBin(s){ const b=[...new TextEncoder().encode(String(s))]; return esrVar(b.length).concat(b); }
+function waNameBin(n){ return esrU64(esrName(n===WA_SIGNER?'............1':n)); }
+function waBin(type,v){
+  switch(type){
+    case 'name': return waNameBin(v);
+    case 'asset': return esrU64(BigInt.asUintN(64,v.u)).concat([v.prec],[...v.sym].map(c=>c.charCodeAt(0)),new Array(7-v.sym.length).fill(0));
+    case 'string': return waStrBin(v);
+    case 'bool': return [v?1:0];
+    case 'uint32': return waU32(v);
+    case 'int64': return esrU64(BigInt.asUintN(64,BigInt(v)));
+    case 'uint64': return esrU64(BigInt.asUintN(64,BigInt(v)));
+    case 'uint64[]': return esrVar(v.length).concat(...v.map(x=>esrU64(BigInt.asUintN(64,BigInt(x)))));
+    case 'name[]': return esrVar(v.length).concat(...v.map(waNameBin));
+    case 'symbol': return [v.prec].concat([...v.sym].map(c=>c.charCodeAt(0)),new Array(7-v.sym.length).fill(0));
+    case 'authority': return v.key
+      ? waU32(1).concat(esrVar(1),[0],v.key.bytes,waU16(1),esrVar(0),esrVar(0))
+      : waU32(1).concat(esrVar(0),esrVar(1),waNameBin(v.acct),waNameBin('active'),waU16(1),esrVar(0));
+  }
+  throw new Error('Unknown type '+type);
+}
+function waJson(type,v,actor){
+  switch(type){
+    case 'name': return v===WA_SIGNER?actor:v;
+    case 'asset': return waFmt(v.u,v.prec,v.sym);
+    case 'int64': case 'uint64': return String(v);
+    case 'uint64[]': return v.map(String);
+    case 'name[]': return v.map(x=>x===WA_SIGNER?actor:x);
+    case 'symbol': return v.prec+','+v.sym;
+    case 'authority': return v.key
+      ? {threshold:1,keys:[{key:v.key.str,weight:1}],accounts:[],waits:[]}
+      : {threshold:1,keys:[],accounts:[{permission:{actor:v.acct===WA_SIGNER?actor:v.acct,permission:'active'},weight:1}],waits:[]};
+  }
+  return v;
+}
+/* one action = {account, name, fields:[[field, type, value]]}; WA_SIGNER stands for the account you pick in the wallet */
+function waEsr(actions){
+  const enc=a=>{ const data=a.raw?Array.from(a.raw.bin):[].concat(...a.fields.map(f=>waBin(f[1],f[2]))); return [].concat(esrU64(esrName(a.account)),esrU64(esrName(a.name)),esrVar(1),esrU64(esrName('............1')),esrU64(esrName('............2')),esrVar(data.length),data); };
+  const chain=ESR_WAX_CHAIN.match(/../g).map(h=>parseInt(h,16));
+  const req=actions.length===1?[0].concat(enc(actions[0])):[1].concat(esrVar(actions.length),...actions.map(enc));
+  const bytes=[2,1].concat(chain,req,[1,0,0]);
+  let bin=''; bytes.forEach(b=>{ bin+=String.fromCharCode(b); });
+  return 'esr://'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+async function waWalletSign(actions){
+  const kit=await walletKit();
+  const {session}=await kit.login();
+  try{
+    const actor=String(session.actor);
+    const r=await session.transact({actions:actions.map(a=>({account:a.account,name:a.name,authorization:[session.permissionLevel],data:a.raw?a.raw.json:Object.fromEntries(a.fields.map(f=>[f[0],waJson(f[1],f[2],actor)]))}))});
+    return {actor,id:r&&r.resolved&&r.resolved.transaction?String(r.resolved.transaction.id):''};
+  }finally{ try{ await kit.logout(session); }catch(e){} }
+}
+/* ---- Small ABI encoder for Custom action: turns a contract's ABI + your field values into action bytes, so the QR and Anchor app links work without extra libraries ---- */
+function waAbiEnc(abi,type,value){
+  const out=[], structs=new Map((abi.structs||[]).map(s=>[s.name,s])), alias=new Map((abi.types||[]).map(t=>[t.new_type_name,t.type])), variants=new Map((abi.variants||[]).map(v=>[v.name,v]));
+  const le=(v,n)=>{ let x=BigInt.asUintN(n*8,BigInt(v)); for(let i=0;i<n;i++){ out.push(Number(x&255n)); x>>=8n; } };
+  const int=(v,n,signed,label)=>{ const s=String(v).trim(); if(!/^-?\d+$/.test(s)) throw new Error(label+': whole number needed'); const b=BigInt(s), bits=BigInt(n*8);
+    const lo=signed?-(1n<<(bits-1n)):0n, hi=signed?(1n<<(bits-1n))-1n:(1n<<bits)-1n; if(b<lo||b>hi) throw new Error(label+': out of range'); le(b,n); };
+  const vu=n=>{ n=Number(n); do{ let b=n&0x7f; n=Math.floor(n/128); if(n) b|=0x80; out.push(b); }while(n); };
+  const hex=(s,len,label)=>{ s=String(s).trim(); if(!/^([0-9a-fA-F]{2})*$/.test(s)||(len&&s.length!==len*2)) throw new Error(label+': hex '+(len?len+' bytes':'')+' needed'); return s.match(/../g)||[]; };
+  const symParse=(s,label)=>{ const m=String(s).trim().match(/^(\d{1,2}),([A-Z]{1,7})$/); if(!m) throw new Error(label+': symbol like 4,TLM needed'); return {prec:+m[1],sym:m[2]}; };
+  const symBytes=(sym)=>{ [...sym].forEach(c=>out.push(c.charCodeAt(0))); for(let i=sym.length;i<7;i++) out.push(0); };
+  const assetParse=(s,label)=>{ const m=String(s).trim().match(/^(-?\d+)(?:\.(\d+))?\s+([A-Z]{1,7})$/); if(!m) throw new Error(label+': amount like 1.0000 TLM needed'); const fr=m[2]||''; return {u:BigInt(m[1]+fr)*(m[1].startsWith('-')&&BigInt(m[1]+fr)>0n?-1n:1n),prec:fr.length,sym:m[3]}; };
+  const resolve=t=>{ let n=0; while(alias.has(t)&&n++<32) t=alias.get(t); return t; };
+  const enc=(t,v,label)=>{
+    if(t.endsWith('$')) t=t.slice(0,-1);
+    if(t.endsWith('?')){ if(v==null||v===''){ out.push(0); return; } out.push(1); return enc(t.slice(0,-1),v,label); }
+    if(t.endsWith('[]')){ if(!Array.isArray(v)) throw new Error(label+': list needed (JSON array)'); vu(v.length); v.forEach((x,i)=>enc(t.slice(0,-2),x,label+'['+i+']')); return; }
+    const rt=resolve(t);
+    if(rt!==t) return enc(rt,v,label);
+    switch(t){
+      case 'bool': if(v!==true&&v!==false&&v!=='true'&&v!=='false') throw new Error(label+': true or false'); out.push(v===true||v==='true'?1:0); return;
+      case 'int8': return int(v,1,true,label); case 'uint8': return int(v,1,false,label);
+      case 'int16': return int(v,2,true,label); case 'uint16': return int(v,2,false,label);
+      case 'int32': return int(v,4,true,label); case 'uint32': return int(v,4,false,label);
+      case 'int64': return int(v,8,true,label); case 'uint64': return int(v,8,false,label);
+      case 'int128': return int(v,16,true,label); case 'uint128': return int(v,16,false,label);
+      case 'varuint32': { const s=String(v).trim(); if(!/^\d+$/.test(s)||+s>4294967295) throw new Error(label+': whole number needed'); return vu(+s); }
+      case 'varint32': { const s=String(v).trim(); if(!/^-?\d+$/.test(s)) throw new Error(label+': whole number needed'); const n=+s; return vu(((n<<1)^(n>>31))>>>0); }
+      case 'float32': case 'float64': { const n=Number(v); if(String(v).trim()===''||!isFinite(n)) throw new Error(label+': number needed'); const b=new DataView(new ArrayBuffer(t==='float32'?4:8)); t==='float32'?b.setFloat32(0,n,true):b.setFloat64(0,n,true); for(let i=0;i<b.byteLength;i++) out.push(b.getUint8(i)); return; }
+      case 'name': { const s=String(v).trim(); if(s!==''&&!waNameOk(s)) throw new Error(label+': not a valid account name'); return esrU64(esrName(s)).forEach(b=>out.push(b)); }
+      case 'string': { const b=[...new TextEncoder().encode(String(v))]; vu(b.length); b.forEach(x=>out.push(x)); return; }
+      case 'bytes': { const h=hex(v,0,label); vu(h.length); h.forEach(x=>out.push(parseInt(x,16))); return; }
+      case 'checksum160': case 'checksum256': case 'checksum512': hex(v,{checksum160:20,checksum256:32,checksum512:64}[t],label).forEach(x=>out.push(parseInt(x,16))); return;
+      case 'symbol_code': { const s=String(v).trim(); if(!/^[A-Z]{1,7}$/.test(s)) throw new Error(label+': code like TLM'); symBytes(s); out.push(0); return; }
+      case 'symbol': { const y=symParse(v,label); out.push(y.prec); symBytes(y.sym); return; }
+      case 'asset': { const a=assetParse(v,label); le(a.u,8); out.push(a.prec); symBytes(a.sym); return; }
+      case 'extended_asset': { if(!v||typeof v!=='object') throw new Error(label+': {"quantity":"1.0000 TLM","contract":"…"} needed'); enc('asset',v.quantity,label+'.quantity'); enc('name',v.contract,label+'.contract'); return; }
+      case 'time_point_sec': case 'time_point': case 'block_timestamp_type': { const s=String(v).trim(); const ms=Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z'); if(!isFinite(ms)) throw new Error(label+': date like 2026-12-31T00:00:00'); if(t==='time_point') return le(BigInt(ms)*1000n,8); if(t==='time_point_sec') return le(Math.floor(ms/1000),4); return le(Math.floor((ms-946684800000)/500),4); }
+      case 'public_key': { const k=waKey(v); if(!k) throw new Error(label+': not a valid public key'); out.push(0); k.bytes.forEach(b=>out.push(b)); return; }
+    }
+    if(variants.has(t)){ const vt=variants.get(t).types; if(!Array.isArray(v)||v.length!==2||!vt.includes(v[0])) throw new Error(label+': ["type", value] needed, type one of '+vt.join(', ')); vu(vt.indexOf(v[0])); return enc(v[0],v[1],label); }
+    if(structs.has(t)){ if(!v||typeof v!=='object'||Array.isArray(v)) throw new Error(label+': object needed'); waAbiFields(abi,t).forEach(f=>enc(f.type,v[f.name],label?label+'.'+f.name:f.name)); return; }
+    throw new Error(label+': type '+t+' is not supported here');
+  };
+  enc(type,value,'');
+  return out;
+}
+function waAbiFields(abi,t){ const structs=new Map((abi.structs||[]).map(s=>[s.name,s])); const res=[]; let n=0; const walk=s=>{ if(!s||n++>32) return; if(s.base) walk(structs.get(s.base)); res.push(...(s.fields||[])); }; walk(structs.get(t)); return res; }
+function waAbiActType(abi,act){ const a=(abi.actions||[]).find(x=>x.name===act); return a?a.type:null; }
+/* how a field is typed in the form: 'bool' checkbox, 'json' box for lists/objects, else a text line */
+function waAbiKind(abi,t){ const alias=new Map((abi.types||[]).map(x=>[x.new_type_name,x.type])); let n=0; t=t.replace(/\$$/,''); const opt=t.endsWith('?'); if(opt) t=t.slice(0,-1); while(alias.has(t)&&n++<32) t=alias.get(t);
+  if(t.endsWith('[]')||t==='extended_asset'||(abi.structs||[]).some(s=>s.name===t)||(abi.variants||[]).some(v=>v.name===t)) return 'json'; return t==='bool'?'bool':'text'; }
+/* ===== Wallet actions card (More → Wallet actions): send, stake, refund, RAM, vote rewards, claim a won name ===== */
+const WAKEY='wax-wallet-actions-v1';
+const WA={act:'send',v:{},info:null,infoErr:'',infoFor:'',ram:null,claim:null,claimFor:'',tim:0,ctim:0};
+try{ const o=JSON.parse(localStorage.getItem(WAKEY)||'{}'); if(o.act) WA.act=o.act; if(o.for) WA.v['wa-for']=o.for; }catch(e){}
+const WA_GROUPS=[['Tokens',[['send','Send tokens'],['tokbal','Open / close balance']]],['Resources',[['stake','Stake / unstake'],['refund','Claim refund'],['ram','Buy / sell RAM']]],['Voting',[['voteprod','Vote'],['vote','Claim vote rewards']]],['Names',[['claim','Claim a won name'],['bidref','Bid refund']]],['NFTs',[['nftsend','Send NFTs'],['nftburn','Burn NFTs'],['offers','Trade offers']]],['Advanced',[['custom','Custom action']]]];
+const WA_NOINFO=['claim','bidref','custom'];
+function waSave(){ try{ localStorage.setItem(WAKEY,JSON.stringify({act:WA.act,for:WA.v['wa-for']||''})); }catch(e){} }
+function waVal(id,def){ return WA.v[id]!=null?WA.v[id]:(def==null?'':def); }
+function waField(id,label,ph,hint,mode){ return '<div class="wa-f"><label class="anc-l" for="'+id+'">'+label+'</label><input type="text" id="'+id+'" class="wa-in" autocomplete="off" autocapitalize="off" spellcheck="false"'+(mode?' inputmode="'+mode+'"':'')+' placeholder="'+esc(ph||'')+'" value="'+esc(waVal(id))+'">'+(hint?'<div class="wa-hint">'+hint+'</div>':'')+'</div>'; }
+function waMode(id,opts){ const cur=waVal(id,opts[0][0]); return '<div class="bid-acts wa-mode" role="group">'+opts.map(o=>'<button type="button" class="bid-flt'+(o[0]===cur?' on':'')+'" data-wa-mode="'+id+'" data-v="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'">'+o[1]+'</button>').join('')+'</div>'; }
+function waCheck(id,label){ return '<label class="toggle-row wa-chk"><input type="checkbox" id="'+id+'"'+(waVal(id)==='1'?' checked':'')+'> '+label+'</label>'; }
+function waWax(x){ const n=parseFloat(String(x||'0')); return isFinite(n)?n:0; }
+function waNum(n,d){ return Number(n).toLocaleString(undefined,{maximumFractionDigits:d==null?4:d}); }
+function waTokensFor(n){ const d=(typeof dataCache!=='undefined'&&dataCache[n])||null; return ((d&&Array.isArray(d.tokens))?d.tokens:[]).filter(t=>t&&t.contract&&t.symbol&&Number(t.amount)>0&&!(t.contract==='eosio.token'&&t.symbol==='WAX')); }
+
+function waFormHtml(){
+  const a=WA.act, me=WA.infoFor;
+  const r2=waFormHtml2(a); if(r2!=null) return r2;
+  if(a==='send'){
+    const toks=waTokensFor(me), tsel=waVal('wa-tok','eosio.token:WAX');
+    return waField('wa-to','Send to','account name','Check the name. Transfers can\'t be undone.')
+      +'<label class="anc-l" for="wa-tok">Token</label><select id="wa-tok" class="wa-in"><option value="eosio.token:WAX"'+(tsel==='eosio.token:WAX'?' selected':'')+'>WAX</option>'
+      +toks.map(t=>{ const v=t.contract+':'+t.symbol; return '<option value="'+esc(v)+'"'+(v===tsel?' selected':'')+'>'+esc(t.symbol)+' · '+esc(t.contract)+'</option>'; }).join('')
+      +'<option value="other"'+(tsel==='other'?' selected':'')+'>Other token…</option></select>'
+      +(tsel==='other'?'<div class="wa-two">'+waField('wa-tc','Token contract','contract account name')+waField('wa-ts','Symbol','e.g. TLM')+'</div>':'')
+      +waField('wa-amt','Amount','0.0','', 'decimal')
+      +waField('wa-memo','Memo (optional)','','Exchanges usually need a memo. Copy it exactly.');
+  }
+  if(a==='stake'){
+    const m=waVal('wa-smode','stake');
+    return waMode('wa-smode',[['stake','Stake'],['unstake','Unstake']])
+      +waField('wa-rcv',m==='stake'?'Stake to':'Unstake from','blank = yourself',m==='stake'?'Leave blank to stake to your own account.':'Leave blank for your own stake. For another account, it must be stake you gave it.')
+      +'<div class="wa-two">'+waField('wa-cpu','CPU (WAX)','0','','decimal')+waField('wa-net','NET (WAX)','0','','decimal')+'</div>'
+      +(m==='stake'?waCheck('wa-xfer','Give the staked WAX to that account (transfer). You can\'t unstake it back.'):'<div class="wa-hint">Unstaked WAX waits 3 days, then you claim it under Claim refund.</div>');
+  }
+  if(a==='ram'){
+    const m=waVal('wa-rmode','buywax');
+    return waMode('wa-rmode',[['buywax','Buy (WAX)'],['buybytes','Buy (bytes)'],['sell','Sell']])
+      +(m!=='sell'?waField('wa-rrcv','RAM for','blank = yourself','Leave blank to buy RAM for your own account.'):'')
+      +waField('wa-ramt',m==='buywax'?'WAX to spend':'Bytes',m==='buywax'?'0.0':'e.g. 4096','',m==='buywax'?'decimal':'numeric')
+      +'<div class="wa-hint" id="waRamEst">'+waRamEst()+'</div>';
+  }
+  if(a==='refund') return '<p class="wa-hint">Claims WAX you unstaked once the 3-day wait is over. The info above shows whether a refund is ready for that account.</p>';
+  if(a==='vote') return '<p class="wa-hint">Claims WAX voting rewards. The account must vote for at least 16 producers or use a proxy, and can claim once every 24 hours.</p>';
+  if(a==='claim'){
+    [['wa-cram','4096'],['wa-ccpu','1'],['wa-cnet','0.5']].forEach(d=>{ if(WA.v[d[0]]==null) WA.v[d[0]]=d[1]; });
+    const m=waVal('wa-cmode','acct');
+    if(WA.v['wa-cfind']==null&&waNameOk(String(waVal('wa-for')))) WA.v['wa-cfind']=waVal('wa-for');
+    return '<div class="wa-two" style="align-items:end">'+waField('wa-cfind','Find names won by','account name')+'<div class="wa-f"><button type="button" class="secondary" data-won-find style="width:100%">Find</button></div></div>'
+      +'<div id="waWon">'+waWonHtml()+'</div>'
+      +waField('wa-cname','Name you won','e.g. yolo','You must sign with the account that won the auction.')
+      +'<label class="anc-l">Who controls the new account</label>'+waMode('wa-cmode',[['acct','The winning account'],['key','A public key']])
+      +(m==='key'?waField('wa-okey','Owner public key','PUB_K1_… or EOS…','Must be a key you hold the private key for. A wrong key means losing the name.')+waField('wa-akey','Active public key (optional)','blank = same as owner')
+        :'<div class="wa-hint">The winning account (its active permission) will control the new name. No new keys needed. You can change this later in a full wallet.</div>')
+      +'<div class="wa-two">'+waField('wa-cram','RAM (bytes)','4096','','numeric')+waField('wa-ccpu','CPU stake (WAX)','1','','decimal')+'</div>'
+      +'<div class="wa-two">'+waField('wa-cnet','NET stake (WAX)','0.5','','decimal')+'<div></div></div>'
+      +waCheck('wa-cxfer','Give the staked WAX to the new account (transfer)');
+  }
+  return '';
+}
+function waRamEst(){
+  const r=WA.ram; if(!r) return 'Loading RAM price…';
+  const perKB=r.quote/r.base*1024, m=waVal('wa-rmode','buywax'), v=parseFloat(waVal('wa-ramt'))||0;
+  let s='About '+waNum(perKB,4)+' WAX per KB right now (0.5% fee on buys and sells).';
+  if(v>0&&m==='buywax') s+=' '+waNum(v*0.995/perKB*1024,0)+' bytes for '+waNum(v,8)+' WAX.';
+  if(v>0&&m==='buybytes') s+=' About '+waNum(v/1024*perKB/0.995,4)+' WAX for '+waNum(v,0)+' bytes.';
+  if(v>0&&m==='sell') s+=' About '+waNum(v/1024*perKB*0.995,4)+' WAX back for '+waNum(v,0)+' bytes.';
+  return esc(s);
+}
+function waInfoHtml(){
+  const a=WA.act, n=WA.infoFor;
+  if(a==='claim') return waClaimHtml();
+  if(a==='bidref') return waBrefHtml();
+  if(a==='custom') return '';
+  if(!n) return '<div class="wa-hint">Pick an account above to see its balances here. The account that signs is the one you choose in your wallet.</div>';
+  if(WA.infoErr) return '<div class="wa-hint">'+esc(WA.infoErr)+'</div>';
+  const i=WA.info; if(!i) return '<div class="wa-hint">Loading '+esc(n)+'…</div>';
+  const rows=[];
+  const sb=i.self_delegated_bandwidth||{}, tr=i.total_resources||{};
+  if(a==='send'||a==='stake') rows.push(['Available',esc(i.core_liquid_balance||'0 WAX')]);
+  if(a==='stake'){ rows.push(['Own stake','CPU '+esc(sb.cpu_weight||'0 WAX')+' · NET '+esc(sb.net_weight||'0 WAX')]); rows.push(['Total (incl. from others)','CPU '+esc(tr.cpu_weight||'0 WAX')+' · NET '+esc(tr.net_weight||'0 WAX')]); }
+  if(a==='refund'){
+    const r=i.refund_request;
+    if(!r) rows.push(['Refund','Nothing waiting']);
+    else { const amt=waWax(r.cpu_amount)+waWax(r.net_amount), ready=bidTime(r.request_time)+3*DAYMS;
+      rows.push(['Waiting',waNum(amt,8)+' WAX']); rows.push(['Ready',ready<=Date.now()?'<b>Now. You can claim it.</b>':esc(bidFmtDate(ready))+' ('+esc(bidLeft(ready))+')']); }
+  }
+  if(a==='ram') rows.push(['RAM',waNum(i.ram_usage,0)+' of '+waNum(i.ram_quota,0)+' bytes used']);
+  if(a==='vote'||a==='voteprod'){
+    const v=i.voter_info;
+    if(!v) rows.push(['Voting','Not voting. Vote for 16 producers or set a proxy first.']);
+    else { rows.push(['Voting',v.proxy?'Through proxy '+esc(v.proxy):((v.producers||[]).length+' producers'+((v.producers||[]).length<16?' (needs 16 for rewards)':''))]);
+      if(v.last_claim_time){ const t=bidTime(v.last_claim_time), nx=t+DAYMS; rows.push(['Last claim',esc(bidFmtDate(t))]); rows.push(['Next claim',nx<=Date.now()?'<b>Now</b>':esc(bidFmtDate(nx))]); } }
+  }
+  return '<table class="anc-t wa-info"><tr><td colspan="2" class="wa-for">'+esc(n)+'</td></tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table>';
+}
+/* pending won names for one account: its bidname history, then each name's auction row. A closed row still on chain = not created yet (creating it removes the row). */
+async function waFindWon(){
+  const who=String(waVal('wa-cfind')).trim().toLowerCase();
+  if(!waNameOk(who)){ WA.won={who,err:'Enter a valid account name.'}; waRefreshWon(); return; }
+  const run=WA.wonRun=(WA.wonRun||0)+1; WA.won={who,busy:1,step:'Reading '+who+'\'s bid history…'}; waRefreshWon();
+  const names=new Set(); let histErr='';
+  (BID.won||[]).forEach(w=>{ if(w.winner===who) names.add(w.name); });
+  try{ (await bidnameActs(who,5,getFullHistoryList())).forEach(a=>{ const x=(a.act&&a.act.data)||{}; if(x.bidder===who&&x.newname) names.add(String(x.newname)); }); }
+  catch(e){ histErr='Bid history could not be read'+(names.size?', so only names from the Name bids page were checked.':'.'); }
+  if(run!==WA.wonRun) return;
+  const list=[...names], found=[]; let i=0;
+  WA.won.step='Checking '+list.length+' name'+(list.length===1?'':'s')+' '+who+' bid on…'; waRefreshWon();
+  const work=async()=>{ while(i<list.length){ const n=list[i++]; try{ const row=await nameBidRow(n); if(row&&row.high_bidder===who&&bidWax(row.high_bid)<0) found.push({name:n,price:-bidWax(row.high_bid),last:bidTime(row.last_bid_time)}); }catch(e){} } };
+  await Promise.all([work(),work(),work(),work()]);
+  if(run!==WA.wonRun) return;
+  found.sort((a,b)=>b.last-a.last);
+  WA.won={who,list:found,checked:list.length,histErr};
+  if(found.length===1&&!String(waVal('wa-cname')).trim()){ WA.v['wa-cname']=found[0].name; const c=$('wa-cname'); if(c) c.value=found[0].name; WA.claim=null; waLoadClaim(); }
+  waRefreshWon();
+}
+function waWonHtml(){
+  const w=WA.won; if(!w) return '<div class="wa-hint">Or type the name below.</div>';
+  if(w.err) return '<div class="wa-hint">'+esc(w.err)+'</div>';
+  if(w.busy) return '<div class="wa-hint">'+esc(w.step||'Searching…')+'</div>';
+  const note=w.histErr?'<div class="wa-hint">'+esc(w.histErr)+'</div>':'';
+  if(!w.list.length) return '<div class="wa-hint">No won names waiting for '+esc(w.who)+' (checked '+w.checked+' name'+(w.checked===1?'':'s')+' it bid on).</div>'+note;
+  const cur=String(waVal('wa-cname')).trim().toLowerCase(), n=w.list.length;
+  return '<details class="wa-won"'+(WA.wonOpen?' open':'')+'><summary><b>'+n+' name'+(n===1?'':'s')+' waiting</b> <span class="bid-dim">for '+esc(w.who)+(n>1?' · '+esc(w.list.slice(0,3).map(x=>x.name).join(', '))+(n>3?'…':''):' · '+esc(w.list[0].name))+'</span></summary>'
+    +'<div class="wa-won-l">'+w.list.map(x=>'<div class="wa-won-r'+(x.name===cur?' on':'')+'"><div><b>'+esc(x.name)+'</b><span class="wa-nd">Won for '+esc(bidFmtWax(x.price))+(x.last?' · last bid '+esc(bidFmtDate(x.last)):'')+'</span></div><button type="button" class="bid-flt'+(x.name===cur?' on':'')+'" data-won-use="'+esc(x.name)+'">'+(x.name===cur?'Selected':'Use')+'</button></div>').join('')+'</div></details>'+note;
+}
+function waRefreshWon(){ const b=$('waWon'); if(b) b.innerHTML=waWonHtml(); }
+function waClaimHtml(){
+  const c=WA.claim, n=String(waVal('wa-cname')).trim().toLowerCase();
+  if(!n) return '<div class="wa-hint">Search an account below for its waiting names, or type a name you won. Finished auctions in Name bids also have a Create account button.</div>';
+  if(!c||c.name!==n) return '<div class="wa-hint">Checking '+esc(n)+'…</div>';
+  const rows=[['Name','<b>'+esc(n)+'</b>']];
+  if(c.err) rows.push(['Status',esc(c.err)]);
+  else if(c.exists) rows.push(['Status','Already created. Nothing to claim.']);
+  else if(c.free) rows.push(['Status','No auction needed (12 characters). Anyone can create it.']);
+  else if(!c.bid) rows.push(['Status','No auction found for this name.']);
+  else if(c.bid.high_bid>=0) rows.push(['Status','Auction still open. Top bidder '+esc(c.bid.high_bidder)+'.']);
+  else { rows.push(['Status','<b>Won, ready to create</b>']); rows.push(['Winner',esc(c.bid.high_bidder)+' (sign with this account)']); }
+  return '<table class="anc-t wa-info">'+rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'</table>';
+}
+function waSyncGo(){ const g=$('waGo'); if(!g) return; const a=WA.act;
+  g.textContent={refund:'Claim refund…',vote:'Claim rewards…',claim:'Create account…',bidref:'Claim bid refund…',nftburn:'Burn…',voteprod:'Vote…'}[a]||'Review and sign…';
+  g.parentElement.hidden=a==='offers'&&waVal('wa-omode','list')==='list'; }
+function waRender(){
+  const p=$('panel-actions'); if(!p) return;
+  $('waChips').innerHTML=WA_GROUPS.map(g=>'<div class="wa-grp"><div class="wa-gl">'+g[0]+'</div><div class="bid-acts">'+g[1].map(x=>'<button type="button" class="bid-flt'+(x[0]===WA.act?' on':'')+'" data-wa-act="'+x[0]+'" aria-pressed="'+(x[0]===WA.act)+'">'+x[1]+'</button>').join('')+'</div></div>').join('');
+  $('waForWrap').hidden=WA_NOINFO.includes(WA.act);
+  const dl=$('waForList'); if(dl) dl.innerHTML=(state.wallets||[]).map(n=>'<option value="'+esc(n)+'">').join('');
+  $('waForm').innerHTML=waFormHtml(); $('waInfo').innerHTML=waInfoHtml(); $('waErr').textContent='';
+  waSyncGo();
+}
+async function waLoadInfo(){
+  const n=String(waVal('wa-for')).trim().toLowerCase(); WA.infoFor=waNameOk(n)?n:''; WA.info=null; WA.infoErr='';
+  if(['nftsend','nftburn','offers'].includes(WA.act)){ $('waForm').innerHTML=waFormHtml(); waSyncGo(); }
+  if(!WA.infoFor){ $('waInfo').innerHTML=waInfoHtml(); return; }
+  $('waInfo').innerHTML=waInfoHtml();
+  const want=WA.infoFor, acc=await accountOrNull(want); if(want!==WA.infoFor) return;
+  if(acc) WA.info=acc; else WA.infoErr='Could not load '+want+'. Check the name.';
+  if(WA.act==='send'&&waTokensFor(want).length){ $('waForm').innerHTML=waFormHtml(); }
+  $('waInfo').innerHTML=waInfoHtml(); waProdInit();
+}
+async function waLoadRam(){ try{ const r=await tableRows({code:'eosio',scope:'eosio',table:'rammarket',limit:1}); const row=r.rows&&r.rows[0]; if(row){ WA.ram={base:waWax(row.base.balance),quote:waWax(row.quote.balance)}; const e=$('waRamEst'); if(e) e.innerHTML=waRamEst(); } }catch(e){} }
+async function waLoadClaim(){
+  const n=String(waVal('wa-cname')).trim().toLowerCase();
+  if(!n){ WA.claim=null; $('waInfo').innerHTML=waInfoHtml(); return; }
+  if(!waNameOk(n)){ WA.claim={name:n,err:'Not a valid account name (a-z, 1-5, dots, up to 12).'}; $('waInfo').innerHTML=waInfoHtml(); return; }
+  if(WA.claim&&WA.claim.name===n&&!WA.claim.err) return;
+  WA.claim=null; $('waInfo').innerHTML=waInfoHtml();
+  const c={name:n};
+  try{
+    const [acc,row]=await Promise.all([accountOrNull(n),nameBidRow(n)]);
+    c.exists=!!acc; c.bid=row; if(c.bid) c.bid.high_bid=Number(c.bid.high_bid);
+    c.free=n.length===12&&!n.includes('.');
+  }catch(e){ c.err='Could not check this name right now. Try again.'; }
+  if(String(waVal('wa-cname')).trim().toLowerCase()!==n) return;
+  WA.claim=c; $('waInfo').innerHTML=waInfoHtml();
+}
+function waNeedName(id,label){ const v=String(waVal(id)).trim().toLowerCase(); if(!v) return WA_SIGNER; if(!waNameOk(v)) throw new Error(label+' is not a valid account name.'); return v; }
+function waWaxAmt(id,label,allowZero){ const raw=String(waVal(id)).trim(); const u=waUnits(raw===''&&allowZero?'0':raw,8); if(u===null) throw new Error(label+': enter an amount like 1 or 0.5 (up to 8 decimals).'); if(!allowZero&&u<=0n) throw new Error(label+' must be more than 0.'); return {u,prec:8,sym:'WAX'}; }
+function waBytes(id,label){ const v=String(waVal(id)).trim(); if(!/^\d+$/.test(v)||Number(v)<=0||Number(v)>4294967295) throw new Error(label+': enter a whole number of bytes.'); return Number(v); }
+const waWho=n=>n===WA_SIGNER?'your account':n;
+/* builds what will be signed: {title, rows, actions} */
+async function waBuild(){
+  const a=WA.act;
+  const r2=await waBuild2(a); if(r2) return r2;
+  if(a==='send'){
+    const to=String(waVal('wa-to')).trim().toLowerCase(); if(!waNameOk(to)) throw new Error('Enter the account to send to.');
+    let contract='eosio.token', sym='WAX';
+    const ts=waVal('wa-tok','eosio.token:WAX');
+    if(ts==='other'){ contract=String(waVal('wa-tc')).trim().toLowerCase(); sym=String(waVal('wa-ts')).trim().toUpperCase(); if(!waNameOk(contract)) throw new Error('Enter the token contract.'); if(!/^[A-Z]{1,7}$/.test(sym)) throw new Error('Enter the token symbol (1-7 capital letters).'); }
+    else { const k=ts.indexOf(':'); contract=ts.slice(0,k); sym=ts.slice(k+1); }
+    let prec=8;
+    if(!(contract==='eosio.token'&&sym==='WAX')){
+      const pr=await tokenPrecision(contract,sym); if(pr==null) throw new Error('Could not find '+sym+' on '+contract+'. Check the contract and symbol.');
+      prec=pr;
+    }
+    const u=waUnits(waVal('wa-amt'),prec); if(u===null||u<=0n) throw new Error('Enter an amount (up to '+prec+' decimals).');
+    if(!(await accountOrNull(to))) throw new Error(to+' does not exist on WAX. Check the name.');
+    const q={u,prec,sym}, memo=String(waVal('wa-memo'));
+    if(new TextEncoder().encode(memo).length>256) throw new Error('Memo is too long (256 bytes max).');
+    return {title:'Send '+sym, rows:[['Contract',contract+' · transfer'],['To','<b>'+esc(to)+'</b>'],['Amount','<b>'+esc(waFmt(u,prec,sym))+'</b>'],['Memo',memo?esc(memo):'<span class="muted">none</span>']],
+      actions:[{account:contract,name:'transfer',fields:[['from','name',WA_SIGNER],['to','name',to],['quantity','asset',q],['memo','string',memo]]}]};
+  }
+  if(a==='stake'){
+    const m=waVal('wa-smode','stake'), rcv=waNeedName('wa-rcv','The account'), cpu=waWaxAmt('wa-cpu','CPU',true), net=waWaxAmt('wa-net','NET',true);
+    if(cpu.u+net.u<=0n) throw new Error('Enter a CPU or NET amount.');
+    if(m==='stake'){ const x=rcv!==WA_SIGNER&&waVal('wa-xfer')==='1';
+      if(rcv!==WA_SIGNER&&!(await accountOrNull(rcv))) throw new Error(rcv+' does not exist on WAX.');
+      return {title:'Stake WAX',rows:[['Action','eosio · delegatebw'],['Stake to',esc(waWho(rcv))],['CPU',esc(waFmt(cpu.u,8,'WAX'))],['NET',esc(waFmt(net.u,8,'WAX'))],['Transfer',x?'<b>Yes, the WAX becomes theirs</b>':'No, you can unstake it later']],
+        actions:[{account:'eosio',name:'delegatebw',fields:[['from','name',WA_SIGNER],['receiver','name',rcv],['stake_net_quantity','asset',net],['stake_cpu_quantity','asset',cpu],['transfer','bool',x]]}]}; }
+    return {title:'Unstake WAX',rows:[['Action','eosio · undelegatebw'],['Unstake from',esc(waWho(rcv))],['CPU',esc(waFmt(cpu.u,8,'WAX'))],['NET',esc(waFmt(net.u,8,'WAX'))],['Then','Wait 3 days, then Claim refund']],
+      actions:[{account:'eosio',name:'undelegatebw',fields:[['from','name',WA_SIGNER],['receiver','name',rcv],['unstake_net_quantity','asset',net],['unstake_cpu_quantity','asset',cpu]]}]};
+  }
+  if(a==='refund') return {title:'Claim refund',rows:[['Action','eosio · refund'],['Account','the one you pick in your wallet']],actions:[{account:'eosio',name:'refund',fields:[['owner','name',WA_SIGNER]]}]};
+  if(a==='vote') return {title:'Claim vote rewards',rows:[['Action','eosio · claimgbmvote'],['Account','the one you pick in your wallet']],actions:[{account:'eosio',name:'claimgbmvote',fields:[['owner','name',WA_SIGNER]]}]};
+  if(a==='ram'){
+    const m=waVal('wa-rmode','buywax');
+    if(m==='sell'){ const b=waBytes('wa-ramt','Bytes'); return {title:'Sell RAM',rows:[['Action','eosio · sellram'],['Bytes',waNum(b,0)]],actions:[{account:'eosio',name:'sellram',fields:[['account','name',WA_SIGNER],['bytes','int64',b]]}]}; }
+    const rcv=waNeedName('wa-rrcv','RAM for'); if(rcv!==WA_SIGNER&&!(await accountOrNull(rcv))) throw new Error(rcv+' does not exist on WAX.');
+    if(m==='buybytes'){ const b=waBytes('wa-ramt','Bytes'); return {title:'Buy RAM',rows:[['Action','eosio · buyrambytes'],['RAM for',esc(waWho(rcv))],['Bytes',waNum(b,0)]],actions:[{account:'eosio',name:'buyrambytes',fields:[['payer','name',WA_SIGNER],['receiver','name',rcv],['bytes','uint32',b]]}]}; }
+    const q=waWaxAmt('wa-ramt','WAX to spend'); return {title:'Buy RAM',rows:[['Action','eosio · buyram'],['RAM for',esc(waWho(rcv))],['Spend',esc(waFmt(q.u,8,'WAX'))]],actions:[{account:'eosio',name:'buyram',fields:[['payer','name',WA_SIGNER],['receiver','name',rcv],['quant','asset',q]]}]};
+  }
+  if(a==='claim'){
+    const n=String(waVal('wa-cname')).trim().toLowerCase(); if(!waNameOk(n)) throw new Error('Enter the name you won.');
+    await waLoadClaim(); const c=WA.claim;
+    if(!c||c.err) throw new Error((c&&c.err)||'Could not check the name.');
+    if(c.exists) throw new Error(n+' already exists.');
+    if(!c.free){ if(!c.bid) throw new Error('No auction found for '+n+'.'); if(c.bid.high_bid>=0) throw new Error('The auction for '+n+' is still open.'); }
+    const winner=c.bid?c.bid.high_bidder:WA_SIGNER;
+    let owner, active, ctl;
+    if(waVal('wa-cmode','acct')==='key'){
+      const ok=waKey(waVal('wa-okey')); if(!ok) throw new Error('Owner key is not a valid public key. Check every character.');
+      const ak=String(waVal('wa-akey')).trim(); const ac=ak?waKey(ak):ok; if(!ac) throw new Error('Active key is not a valid public key.');
+      owner={key:ok}; active={key:ac}; ctl='Owner key '+esc(ok.str)+(ak?'<br>Active key '+esc(ac.str):' (also active)');
+    } else { owner={acct:winner}; active={acct:winner}; ctl='Account '+esc(waWho(winner))+' (active)'; }
+    const ram=waBytes('wa-cram','RAM'), cpu=waWaxAmt('wa-ccpu','CPU stake',true), net=waWaxAmt('wa-cnet','NET stake',true), x=waVal('wa-cxfer')==='1';
+    if(ram<3000) throw new Error('Use at least 3000 bytes of RAM. A new account needs about 2996.');
+    const acts=[{account:'eosio',name:'newaccount',fields:[['creator','name',WA_SIGNER],['name','name',n],['owner','authority',owner],['active','authority',active]]},
+      {account:'eosio',name:'buyrambytes',fields:[['payer','name',WA_SIGNER],['receiver','name',n],['bytes','uint32',ram]]}];
+    if(cpu.u+net.u>0n) acts.push({account:'eosio',name:'delegatebw',fields:[['from','name',WA_SIGNER],['receiver','name',n],['stake_net_quantity','asset',net],['stake_cpu_quantity','asset',cpu],['transfer','bool',x]]});
+    return {title:'Create '+n,rows:[['New account','<b>'+esc(n)+'</b>'],['Sign with','<b>'+esc(waWho(winner))+'</b>'+(c.bid?' (the winner)':'')],['Controlled by',ctl],['RAM',waNum(ram,0)+' bytes'],['Stake','CPU '+esc(waFmt(cpu.u,8,'WAX'))+' · NET '+esc(waFmt(net.u,8,'WAX'))+(x?' (transferred)':'')],['Actions',acts.map(z=>z.name).join(', ')]],actions:acts};
+  }
+  throw new Error('Pick an action.');
+}
+/* review and sign dialog: wallet, QR, Anchor app, copy link */
+function waSignOpen(plan){
+  const link=waEsr(plan.actions), old=$('waBackdrop'); if(old) old.remove();
+  const bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='waBackdrop';
+  bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="waTitle"><h3 id="waTitle">'+esc(plan.title)+'</h3>'
+    +'<table class="anc-t">'+plan.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'<tr><td>Network</td><td>WAX mainnet</td></tr></table>'
+    +'<p class="muted" style="margin:8px 0">Nothing is signed or sent from this page. Your wallet shows these same details and asks you to approve. Check them there before you sign.</p>'
+    +'<div id="waDlgErr" class="anc-err" role="alert"></div>'
+    +'<div class="modal-actions"><button type="button" class="secondary" id="waX">Cancel</button><button type="button" class="secondary" id="waCopy">Copy link</button><button type="button" class="secondary" id="waApp">Open in Anchor app</button><button type="button" class="secondary" id="waQrB">Show QR</button><button type="button" id="waSign">Sign with wallet</button></div>'
+    +'<div id="waQrBox" hidden style="margin-top:12px;text-align:center"><canvas id="waQrC" style="width:100%;max-width:280px;height:auto;border-radius:8px;image-rendering:pixelated" role="img" aria-label="QR code of the signing request"></canvas><p class="muted" style="margin:6px 0 0;font-size:.8rem">Scan with Anchor on another device, then check the details there and approve.</p></div></div>';
+  document.body.appendChild(bd);
+  const err=bd.querySelector('#waDlgErr'), sb=bd.querySelector('#waSign'), qb=bd.querySelector('#waQrB'), qbox=bd.querySelector('#waQrBox');
+  const close=()=>{ bd.classList.remove('open'); setTimeout(()=>bd.remove(),150); document.removeEventListener('keydown',k); };
+  const k=e=>{ if(e.key==='Escape') close(); };
+  bd.querySelector('#waX').onclick=close; bd.addEventListener('click',e=>{ if(e.target===bd) close(); }); document.addEventListener('keydown',k);
+  bd.querySelector('#waCopy').onclick=()=>copyText(link,'Signing request link copied.');
+  bd.querySelector('#waApp').onclick=()=>{ window.location.href=link; };
+  qb.onclick=async()=>{ if(!qbox.hidden){ qbox.hidden=true; qb.textContent='Show QR'; return; } qb.textContent='Loading…';
+    try{ const q=await qrLib(); qrDraw(bd.querySelector('#waQrC'),q,link); qbox.hidden=false; qb.textContent='Hide QR'; qbox.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+    catch(e){ qb.textContent='Show QR'; err.textContent='Could not load the QR maker. Check your internet connection, or use Copy link.'; } };
+  sb.onclick=async()=>{ if(sb.dataset.busy) return; sb.dataset.busy='1'; const l=sb.textContent; sb.textContent='Waiting for wallet…'; err.textContent='';
+    try{ const r=await waWalletSign(plan.actions); close(); toast(plan.title+' sent from '+r.actor+'.'+(r.id?' Transaction '+r.id.slice(0,10)+'…':'')); setTimeout(()=>{ WA.nfts={}; if(WA.infoFor) waLoadInfo(); WA.claim=null; if(WA.act==='claim'){ waLoadClaim(); if(WA.won&&WA.won.list) waFindWon(); } if(WA.act==='bidref') waLoadBref(); if(WA.act==='offers'&&WA.infoFor) waLoadOffers(WA.infoFor); if(['nftsend','nftburn','offers'].includes(WA.act)) waRefreshPickers(); },2500); }
+    catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. Nothing was sent.':(/import|fetch|module|network/i.test(msg)&&!WALLET_KIT)?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,240); }
+    finally{ delete sb.dataset.busy; sb.textContent=l; } };
+  requestAnimationFrame(()=>bd.classList.add('open'));
+}
+function waShow(){ if(WA.act==='bidref') waLoadBref(); if(!WA.v['wa-for']&&(state.wallets||[]).length) WA.v['wa-for']=state.wallets[0]; const f=$('wa-for'); if(f) f.value=waVal('wa-for'); waRender(); waLoadInfo(); if(WA.act==='ram') waLoadRam(); if(WA.act==='claim') waLoadClaim(); }
+function waOpen(act,vals){ WA.act=act; Object.assign(WA.v,vals||{}); waSave(); activateTab('actions'); }
+(function waInit(){
+  const p=$('panel-actions'); if(!p) return;
+  p.addEventListener('click',e=>{
+    const c=e.target.closest('[data-wa-act]'); if(c){ WA.act=c.getAttribute('data-wa-act'); waSave(); waRender(); if(WA.act==='ram'&&!WA.ram) waLoadRam(); if(WA.act==='claim') waLoadClaim(); if(WA.act==='bidref') waLoadBref(); waProdInit(); return; }
+    const m=e.target.closest('[data-wa-mode]'); if(m){ WA.v[m.getAttribute('data-wa-mode')]=m.getAttribute('data-v'); $('waForm').innerHTML=waFormHtml(); waSyncGo(); return; }
+    const cfb=e.target.closest('[data-coll-filter]'); if(cfb){ e.preventDefault(); const f=cfb.getAttribute('data-coll-filter'); WA.v[f+'-c']=cfb.getAttribute('data-coll'); waPickRefresh(f); const l=$(f+'-list'); if(l) l.scrollTop=0; return; }
+    const cfc=e.target.closest('[data-coll-clear]'); if(cfc){ const f=cfc.getAttribute('data-coll-clear'); WA.v[f+'-c']=''; waPickRefresh(f); return; }
+    const ex=e.target.closest('[data-nft-exp]'); if(ex){ const id=ex.getAttribute('data-nft-exp'), r=ex.parentElement, m=r.querySelector('.wa-pick-more'), open=m.hidden; m.hidden=!open; ex.setAttribute('aria-expanded',String(open)); ex.textContent=open?'▴':'▾'; if(open) WA.exp.add(id); else WA.exp.delete(id); return; }
+    if(e.target.closest('[data-won-find]')){ waFindWon(); return; }
+    const wu=e.target.closest('[data-won-use]'); if(wu){ const n=wu.getAttribute('data-won-use'); WA.v['wa-cname']=n; const c=$('wa-cname'); if(c) c.value=n; WA.claim=null; waLoadClaim(); waRefreshWon(); return; }
+    const oa=e.target.closest('[data-offer-act]'); if(oa){ waSignOpen(waOfferPlan(oa.getAttribute('data-offer-act'),oa.getAttribute('data-offer-id'))); return; }
+    if(e.target.closest('[data-offers-reload]')){ if(WA.infoFor) waLoadOffers(WA.infoFor); return; }
+    if(e.target.closest('[data-wa-loadabi]')){ waLoadAbi(); return; }
+    if(e.target.closest('[data-prod-top]')){ const L=(WA.prods&&WA.prods.list)||[]; WA.v['wa-prods']=L.filter(x=>x.active).slice(0,16).map(x=>x.owner).join(','); waRefreshProds(); return; }
+    if(e.target.closest('[data-prod-clear]')){ WA.v['wa-prods']=''; waRefreshProds(); }
+  });
+  p.addEventListener('toggle',e=>{ if(e.target.classList&&e.target.classList.contains('wa-won')) WA.wonOpen=e.target.open; },true);
+  p.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='wa-cfind'){ e.preventDefault(); waFindWon(); } });
+  p.addEventListener('input',e=>{ const t=e.target; if(!t.id||!t.id.startsWith('wa-')) return;
+    WA.v[t.id]=t.type==='checkbox'?(t.checked?'1':''):t.value;
+    if(t.id==='wa-for'){ waSave(); clearTimeout(WA.tim); WA.tim=setTimeout(waLoadInfo,450); }
+    if(t.id==='wa-cname'){ clearTimeout(WA.ctim); WA.ctim=setTimeout(()=>{ waLoadClaim(); waRefreshWon(); },450); }
+    if(t.id==='wa-ramt'){ const el=$('waRamEst'); if(el) el.innerHTML=waRamEst(); }
+    if(t.id==='wa-prods-q'){ waRefreshProds(); return; }
+    if(/-q$/.test(t.id)){ const f=t.id.slice(0,-2), box=document.querySelector('#panel-actions [data-pick-box="'+f+'"]'), l=$(f+'-list'); if(box&&l) l.innerHTML=waPickList(box.getAttribute('data-owner'),f); return; }
+    if(['wa-nids','wa-bids','wa-oids','wa-rids'].includes(t.id)){ const box=document.querySelector('#panel-actions [data-pick-box="'+t.id+'"]'), l=$(t.id+'-list'); if(box&&l) l.innerHTML=waPickList(box.getAttribute('data-owner'),t.id); }
+    if(t.id==='wa-oto'){ clearTimeout(WA.ptim); WA.ptim=setTimeout(()=>{ const to=String(waVal('wa-oto')).trim().toLowerCase(), rp=$('waRPick'); if(rp) rp.innerHTML=waNameOk(to)?waPicker(to,'wa-rids','Their NFTs'):'<div class="wa-hint">Enter their account to pick from their NFTs.</div>'; },500); }
+    if(t.id==='wa-brname'){ clearTimeout(WA.btim); WA.btim=setTimeout(waLoadBref,450); } });
+  p.addEventListener('change',e=>{ const t=e.target; if(t.id==='wa-tok'){ WA.v['wa-tok']=t.value; $('waForm').innerHTML=waFormHtml(); }
+    if(t.id==='wa-xa'){ WA.v['wa-xa']=t.value; $('waForm').innerHTML=waFormHtml(); return; }
+    if(t.hasAttribute&&t.hasAttribute('data-nft-pick')){ const f=t.getAttribute('data-nft-pick'), ids=waIds(f).filter(x=>x!==t.value); if(t.checked) ids.push(t.value); WA.v[f]=ids.join(', '); const inp=$(f); if(inp) inp.value=WA.v[f]; return; }
+    if(t.hasAttribute&&t.hasAttribute('data-prod-pick')){ const ps=waProdSel().filter(x=>x!==t.value); if(t.checked) ps.push(t.value); WA.v['wa-prods']=ps.join(','); const c=$('waProdCount'); if(c) c.textContent=waProdCount(); return; }
+    if(t.type==='checkbox'&&t.id.startsWith('wa-')) WA.v[t.id]=t.checked?'1':''; });
+  $('waGo').addEventListener('click',async()=>{ const b=$('waGo'), er=$('waErr'); if(b.dataset.busy) return; b.dataset.busy='1'; const l=b.textContent; b.textContent='Checking…'; er.textContent='';
+    try{ waSignOpen(await waBuild()); }catch(e){ er.textContent=String((e&&e.message)||e); } finally{ delete b.dataset.busy; b.textContent=l; } });
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-wa-bref]'); if(!b) return; e.stopPropagation(); WA.bref=null; waOpen('bidref',{'wa-brname':b.getAttribute('data-wa-bref')}); },true);
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-claim-name]'); if(!b) return; e.stopPropagation(); WA.claim=null; waOpen('claim',{'wa-cname':b.getAttribute('data-claim-name')}); },true);
+})();
+/* ---- Wallet actions, part 2: NFTs, offers, voting, bid refunds, token balances, custom action ---- */
+Object.assign(WA,{exp:new Set(),nfts:{},offers:{},prods:null,bref:null,abi:null,ptim:0,btim:0,prodInitFor:''});
+const WA_NFT_SKIP=/^(img|image|video|backimg|back_img|imgback|icon|thumbnail|audio|ipfs|cover|banner|media|animation|model|glb|gif|url|external_url)$/i;
+function waNftMap(a){ const t=a.template||{}, d=Object.assign({},a.immutable_data||{},t.immutable_data||{},a.mutable_data||{}), attrs=[];
+  Object.keys(d).forEach(k=>{ if(k==='name'||WA_NFT_SKIP.test(k)) return; let v=d[k]; if(v==null||v==='') return; if(typeof v==='object') v=JSON.stringify(v); v=String(v); if(/^(Qm[1-9A-Za-z]{44}|bafy[0-9a-z]{20,})/.test(v)||/^https?:\/\//.test(v)) return; attrs.push([k,v]); });
+  return {id:String(a.asset_id),name:String(a.name||d.name||('#'+a.asset_id)),coll:a.collection?String(a.collection.collection_name||''):'',collName:a.collection&&a.collection.name?String(a.collection.name):'',
+    schema:a.schema?String(a.schema.schema_name||''):'',tpl:t.template_id?String(t.template_id):'',mint:a.template_mint&&String(a.template_mint)!=='0'?String(a.template_mint):'',
+    max:t.max_supply&&String(t.max_supply)!=='0'?String(t.max_supply):'',issued:t.issued_supply?String(t.issued_supply):'',attrs,transferable:a.is_transferable!==false,burnable:a.is_burnable!==false}; }
+function waNftHead(a,field){ const mint=a.mint?'Mint #'+a.mint+(a.max?' of '+a.max:a.issued?' of '+a.issued+' minted':''):''; const coll=a.coll||''; return (coll?(field?'<button type="button" class="wa-coll wa-collbtn" data-coll-filter="'+field+'" data-coll="'+esc(coll)+'" title="Show only '+esc(coll)+'">'+esc(coll)+'</button>':'<span class="wa-coll">'+esc(coll)+'</span>'):'')+'<b>'+esc(a.name)+'</b>'+(mint?' <span class="wa-mint">'+esc(mint)+'</span>':''); }
+function waNftMore(a){ return '<span class="wa-nd">'+[a.schema?'schema '+esc(a.schema):'',a.tpl?'template '+esc(a.tpl):'','ID '+esc(a.id)].filter(Boolean).join(' · ')+'</span>'
+    +(a.attrs&&a.attrs.length?a.attrs.map(x=>'<span class="wa-nd"><span class="wa-nk">'+esc(x[0])+':</span> '+esc(x[1])+'</span>').join(''):'')
+    +(a.transferable===false?'<span class="wa-nd wa-bad">Not transferable</span>':'')+(a.burnable===false?'<span class="wa-nd wa-bad">Not burnable</span>':''); }
+/* signing summary: everything shown, nothing to tap */
+function waNftFull(a){ return waNftHead(a)+'<div class="wa-nft-more">'+waNftMore(a)+'</div>'; }
+/* one line (name + mint); tap to expand the rest */
+function waNftDesc(a){ return '<details class="wa-nft"><summary>'+waNftHead(a)+'</summary><div class="wa-nft-more">'+waNftMore(a)+'</div></details>'; }
+function waIds(id){ return [...new Set(String(waVal(id)).split(/[\s,]+/).filter(x=>/^\d{1,20}$/.test(x)))]; }
+function waPickList(owner,field){
+  const st=WA.nfts[owner]; if(!st||st.busy||st.err||!st.list) return '';
+  const sel=new Set(waIds(field)), q=String(waVal(field+'-q')).trim().toLowerCase(), cf=waVal(field+'-c');
+  const rows=st.list.filter(a=>(!cf||a.coll===cf)&&(!q||(a.name+' '+a.coll+' '+a.collName+' '+a.schema+' '+a.tpl+' '+a.id+' '+a.mint+' '+a.attrs.map(x=>x.join(' ')).join(' ')).toLowerCase().includes(q))).slice(0,100);
+  return rows.map(a=>{ const open=WA.exp.has(a.id); return '<div class="wa-pick-r"><label class="wa-pick-main"><input type="checkbox" data-nft-pick="'+field+'" value="'+a.id+'"'+(sel.has(a.id)?' checked':'')+'><span>'+waNftHead(a,field)+(a.transferable===false||a.burnable===false?' <span class="wa-bad">⚠</span>':'')+'</span></label>'
+    +'<button type="button" class="wa-exp" data-nft-exp="'+a.id+'" aria-expanded="'+open+'" aria-label="Show details of '+esc(a.name)+'">'+(open?'▴':'▾')+'</button>'
+    +'<div class="wa-pick-more"'+(open?'':' hidden')+'>'+waNftMore(a)+'</div></div>'; }).join('')||'<div class="wa-hint">No NFTs match.</div>';
+}
+function waPickInner(owner,field,label){
+  if(!owner) return '<div class="wa-hint">Enter an account above to pick from its NFTs, or type asset IDs.</div>';
+  const st=WA.nfts[owner];
+  if(!st||st.busy) return '<div class="wa-hint">Loading NFTs of '+esc(owner)+'…</div>';
+  if(st.err) return '<div class="wa-hint">'+esc(st.err)+'</div>';
+  if(!st.list.length) return '<div class="wa-hint">'+esc(owner)+' has no NFTs.</div>';
+  return '<div class="wa-pick-h">'+esc(label)+' · '+esc(owner)+' · '+st.list.length+(st.more?'+ (newest shown)':'')+'</div><input type="text" id="'+field+'-q" class="wa-in" placeholder="Filter by name, collection, mint, attribute or ID" autocomplete="off" value="'+esc(waVal(field+'-q'))+'"><div id="'+field+'-cf">'+waCollChip(owner,field)+'</div><div class="wa-pick-l" id="'+field+'-list">'+waPickList(owner,field)+'</div>';
+}
+function waCollChip(owner,field){ const c=waVal(field+'-c'); if(!c) return '<div class="wa-hint" style="margin:0 0 4px">Tap a collection name to show only that collection.</div>'; const st=WA.nfts[owner], n=st&&st.list?st.list.filter(a=>a.coll===c).length:0;
+  return '<div class="bid-acts" style="margin:0 0 4px"><button type="button" class="bid-flt on" data-coll-clear="'+field+'" aria-label="Clear collection filter '+esc(c)+'">'+esc(c)+' · '+n+' ✕</button></div>'; }
+function waPickRefresh(field){ const box=document.querySelector('#panel-actions [data-pick-box="'+field+'"]'); if(!box) return; const o=box.getAttribute('data-owner'), l=$(field+'-list'), c=$(field+'-cf'); if(l) l.innerHTML=waPickList(o,field); if(c) c.innerHTML=waCollChip(o,field); }
+function waPicker(owner,field,label){ if(owner) waLoadNfts(owner); return '<div class="wa-pick" data-pick-box="'+field+'" data-owner="'+esc(owner||'')+'" data-label="'+esc(label)+'">'+waPickInner(owner,field,label)+'</div>'; }
+function waRefreshPickers(){ document.querySelectorAll('#panel-actions [data-pick-box]').forEach(b=>{ b.innerHTML=waPickInner(b.getAttribute('data-owner'),b.getAttribute('data-pick-box'),b.getAttribute('data-label')); }); }
+async function waLoadNfts(owner){
+  if(!owner||(WA.nfts[owner]&&!WA.nfts[owner].err)) return; WA.nfts[owner]={busy:1};
+  try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?owner='+encodeURIComponent(owner)+'&page=1&limit=200&order=desc&sort=asset_id',null,15000);
+    const list=((j&&j.data)||[]).map(waNftMap);
+    WA.nfts[owner]={list,more:list.length>=200}; }
+  catch(e){ WA.nfts[owner]={err:'Could not load NFTs of '+owner+'. You can still type asset IDs.'}; }
+  waRefreshPickers();
+}
+function waNftInfo(ids){ const m=new Map(); Object.values(WA.nfts).forEach(st=>(st&&st.list||[]).forEach(a=>m.set(a.id,a))); return ids.map(id=>m.get(id)||{id,name:'Asset '+id,coll:'',attrs:[],transferable:true,burnable:true}); }
+function waNftRows(ids){ return '<div class="wa-nlist">'+waNftInfo(ids).map(a=>'<div>'+waNftFull(a)+'</div>').join('')+'</div>'; }
+async function waLoadOffers(n){
+  if(!n) return; WA.offers[n]={busy:1}; waRefreshOffers();
+  try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/offers?account='+encodeURIComponent(n)+'&state=0&page=1&limit=50&order=desc&sort=created',null,15000);
+    WA.offers[n]={list:((j&&j.data)||[]).map(o=>({id:String(o.offer_id),sender:o.sender_name,recipient:o.recipient_name,memo:o.memo||'',sa:(o.sender_assets||[]).map(waNftMap),ra:(o.recipient_assets||[]).map(waNftMap)}))}; }
+  catch(e){ WA.offers[n]={err:'Could not load offers right now.'}; }
+  waRefreshOffers();
+}
+function waOffersHtml(){
+  const n=WA.infoFor; if(!n) return '<div class="wa-hint">Enter an account above to see its open offers.</div>';
+  const st=WA.offers[n]; if(!st||st.busy) return '<div class="wa-hint">Loading offers…</div>'; if(st.err) return '<div class="wa-hint">'+esc(st.err)+'</div>';
+  if(!st.list.length) return '<div class="wa-hint">No open offers for '+esc(n)+'.</div>';
+  const nm=a=>a.length?'<div class="wa-nlist">'+a.map(x=>'<div>'+waNftDesc(x)+'</div>').join('')+'</div>':'<span class="bid-dim">nothing</span>';
+  return st.list.map(o=>{ const inc=o.recipient===n;
+    return '<div class="wa-offer"><div><b>Offer '+o.id+'</b> <span class="bid-dim">'+(inc?'from '+esc(o.sender):'to '+esc(o.recipient))+'</span></div>'
+      +'<div class="wa-ol">'+(inc?'You get</div>'+nm(o.sa)+'<div class="wa-ol">You give</div>'+nm(o.ra):'You give</div>'+nm(o.sa)+'<div class="wa-ol">You get</div>'+nm(o.ra))+(o.memo?'<div class="wa-hint">Memo: '+esc(o.memo)+'</div>':'')
+      +'<div class="bid-acts">'+(inc?'<button type="button" class="bid-flt bid-go" data-offer-act="acceptoffer" data-offer-id="'+o.id+'">Accept…</button><button type="button" class="bid-flt" data-offer-act="declineoffer" data-offer-id="'+o.id+'">Decline…</button>':'<button type="button" class="bid-flt" data-offer-act="canceloffer" data-offer-id="'+o.id+'">Cancel offer…</button>')+'</div></div>'; }).join('');
+}
+function waRefreshOffers(){ const b=$('waOffers'); if(b) b.innerHTML=waOffersHtml(); }
+function waOfferPlan(act,id){ const n=WA.infoFor, o=((WA.offers[n]&&WA.offers[n].list)||[]).find(x=>x.id===id)||{};
+  const T={acceptoffer:'Accept offer '+id,declineoffer:'Decline offer '+id,canceloffer:'Cancel offer '+id};
+  const rows=[['Action','atomicassets · '+act],['Offer','#'+esc(id)+(o.sender?' from '+esc(o.sender)+' to '+esc(o.recipient):'')]];
+  const L=a=>a&&a.length?'<div class="wa-nlist">'+a.map(x=>'<div>'+waNftFull(x)+'</div>').join('')+'</div>':'nothing';
+  if(act==='acceptoffer'){ rows.push(['You get',L(o.sa)]); rows.push(['You give',L(o.ra)]); }
+  rows.push(['Sign with',esc(act==='canceloffer'?(o.sender||'the sender'):(o.recipient||'the recipient'))]);
+  return {title:T[act],rows,actions:[{account:'atomicassets',name:act,fields:[['offer_id','uint64',id]]}]};
+}
+async function waLoadProds(){ if(WA.prods&&!WA.prods.err) return; WA.prods={busy:1};
+  try{ const r=await rpcPost('/v1/chain/get_producers',{json:true,limit:150}); WA.prods={list:(r.rows||[]).map((p,i)=>({owner:p.owner,rank:i+1,active:Number(p.is_active)!==0,votes:Number(p.total_votes)||0}))}; }
+  catch(e){ WA.prods={err:'Could not load the producer list.'}; }
+  waRefreshProds(); }
+function waProdSel(){ return [...new Set(String(waVal('wa-prods')).split(/[\s,]+/).filter(waNameOk))]; }
+function waProdsHtml(){
+  const st=WA.prods; if(!st||st.busy) return '<div class="wa-hint">Loading producers…</div>'; if(st.err) return '<div class="wa-hint">'+esc(st.err)+'</div>';
+  const sel=new Set(waProdSel()), q=String(waVal('wa-prods-q')).trim().toLowerCase();
+  return st.list.filter(p=>p.active&&(!q||p.owner.includes(q))).map(p=>'<label class="wa-pick-r"><input type="checkbox" data-prod-pick value="'+esc(p.owner)+'"'+(sel.has(p.owner)?' checked':'')+'><span><b>'+esc(p.owner)+'</b><span class="bid-dim"> · rank '+p.rank+'</span></span></label>').join('')||'<div class="wa-hint">No producers match.</div>';
+}
+function waProdCount(){ const n=waProdSel().length; return n+' selected'+(n>30?' (30 is the most)':n<16?' (16 needed for vote rewards)':''); }
+function waRefreshProds(){ const b=$('waProdList'); if(b) b.innerHTML=waProdsHtml(); const c=$('waProdCount'); if(c) c.textContent=waProdCount(); }
+function waProdInit(){ const i=WA.info; if(WA.act!=='voteprod'||!i||WA.prodInitFor===WA.infoFor) return; WA.prodInitFor=WA.infoFor; const v=i.voter_info; if(v&&!v.proxy&&(v.producers||[]).length){ WA.v['wa-prods']=v.producers.join(','); waRefreshProds(); } else if(v&&v.proxy&&WA.v['wa-vproxy']==null){ WA.v['wa-vproxy']=v.proxy; } }
+async function waLoadBref(){
+  const n=String(waVal('wa-brname')).trim().toLowerCase();
+  if(!n){ WA.bref=null; waRefreshInfo(); return; }
+  if(!waNameOk(n)){ WA.bref={name:n,err:'Not a valid account name.'}; waRefreshInfo(); return; }
+  WA.bref={name:n,busy:1}; waRefreshInfo();
+  let b; try{ const r=await tableRows({code:'eosio',scope:n,table:'bidrefunds',limit:100}); b={name:n,rows:r.rows||[]}; }catch(e){ b={name:n,err:'Could not check refunds right now.'}; }
+  if(String(waVal('wa-brname')).trim().toLowerCase()===n){ WA.bref=b; waRefreshInfo(); }
+}
+function waBrefHtml(){
+  const b=WA.bref, n=String(waVal('wa-brname')).trim().toLowerCase();
+  if(!n) return '<div class="wa-hint">Type the name you bid on. Name bid cards also have a Bid refund button when one of your wallets was outbid.</div>';
+  if(!b||b.name!==n||b.busy) return '<div class="wa-hint">Checking refunds for '+esc(n)+'…</div>';
+  if(b.err) return '<div class="wa-hint">'+esc(b.err)+'</div>';
+  if(!b.rows.length) return '<table class="anc-t wa-info"><tr><td>'+esc(n)+'</td><td>No bid refunds waiting</td></tr></table>';
+  return '<table class="anc-t wa-info"><tr><td colspan="2" class="wa-for">Refunds waiting for '+esc(n)+'</td></tr>'+b.rows.map(r=>'<tr><td>'+(state.wallets.includes(r.bidder)?'★ ':'')+esc(r.bidder)+'</td><td>'+esc(r.amount)+'</td></tr>').join('')+'</table>';
+}
+function waRefreshInfo(){ const e=$('waInfo'); if(e) e.innerHTML=waInfoHtml(); }
+async function waLoadAbi(){
+  const c=String(waVal('wa-xc')).trim().toLowerCase(); if(!waNameOk(c)){ WA.abi={contract:c,err:'Enter a contract account name.'}; $('waForm').innerHTML=waFormHtml(); return; }
+  WA.abi={contract:c,busy:1}; $('waForm').innerHTML=waFormHtml();
+  let a; try{ const r=await rpcPost('/v1/chain/get_abi',{account_name:c}); a=r&&r.abi&&(r.abi.actions||[]).length?{contract:c,abi:r.abi}:{contract:c,err:c+' has no actions (no contract on this account).'}; }
+  catch(e){ a={contract:c,err:'Could not load the contract. Check the name.'}; }
+  WA.abi=a; if(a.abi&&!a.abi.actions.some(x=>x.name===waVal('wa-xa'))) WA.v['wa-xa']=a.abi.actions[0].name;
+  $('waForm').innerHTML=waFormHtml();
+}
+function waCustomFields(){ const A=WA.abi; if(!A||!A.abi) return []; const t=waAbiActType(A.abi,waVal('wa-xa')); return t?waAbiFields(A.abi,t):[]; }
+function waFormHtml2(a){
+  const me=WA.infoFor;
+  if(a==='tokbal'){ const m=waVal('wa-tbmode','close');
+    return waMode('wa-tbmode',[['close','Close a balance'],['open','Open a balance']])
+      +'<div class="wa-hint">'+(m==='close'?'Removes a token balance that is exactly 0, which frees a little RAM.':'Creates an empty balance row for a token, paid with your RAM. Some contracts need this before you can receive.')+'</div>'
+      +'<div class="wa-two">'+waField('wa-tbc','Token contract','contract account name')+waField('wa-tbs','Symbol','e.g. TLM')+'</div>'
+      +(m==='open'?waField('wa-tbown','Balance for','blank = yourself'):'');
+  }
+  if(a==='voteprod'){ const m=waVal('wa-vmode','prods'); waLoadProds();
+    return waMode('wa-vmode',[['prods','Pick producers'],['proxy','Use a proxy']])
+      +(m==='proxy'?waField('wa-vproxy','Proxy account','account name','Your votes follow this proxy. It must be registered as a proxy.')
+        :'<div class="wa-pick-h"><span id="waProdCount">'+esc(waProdCount())+'</span></div><input type="text" id="wa-prods-q" class="wa-in" placeholder="Filter producers" autocomplete="off" value="'+esc(waVal('wa-prods-q'))+'"><div class="wa-pick-l" id="waProdList">'+waProdsHtml()+'</div><div class="bid-acts"><button type="button" class="bid-flt" data-prod-top>Pick top 16</button><button type="button" class="bid-flt" data-prod-clear>Clear</button></div>')
+      +'<div class="wa-hint">Voting needs staked WAX. A new vote replaces the old one.</div>';
+  }
+  if(a==='bidref') return waField('wa-brname','Name you bid on','e.g. yolo','The refund goes to the account you sign with. It must be one of the bidders listed above.');
+  if(a==='nftsend') return waField('wa-nto','Send to','account name','Check the name. NFT transfers can\'t be undone.')
+      +waField('wa-nids','Asset IDs','tick below or type IDs, comma separated')+waPicker(me,'wa-nids','Pick NFTs')
+      +waField('wa-nmemo','Memo (optional)','');
+  if(a==='nftburn') return '<div class="wa-warn">Burning destroys the NFT for good. There is no undo.</div>'
+      +waField('wa-bids','Asset IDs to burn','tick below or type IDs')+waPicker(me,'wa-bids','Pick NFTs to burn')
+      +waCheck('wa-burnok','I understand these NFTs will be destroyed and can\'t be recovered.');
+  if(a==='offers'){ const m=waVal('wa-omode','list');
+    if(m==='list'){ if(me&&!WA.offers[me]) waLoadOffers(me);
+      return waMode('wa-omode',[['list','Open offers'],['new','New offer']])+'<div class="bid-acts" style="margin:0 0 8px"><button type="button" class="bid-flt" data-offers-reload>Reload offers</button></div><div id="waOffers">'+waOffersHtml()+'</div>'; }
+    const to=String(waVal('wa-oto')).trim().toLowerCase();
+    return waMode('wa-omode',[['list','Open offers'],['new','New offer']])
+      +waField('wa-oto','Offer to','account name')
+      +waField('wa-oids','NFTs you give','tick below or type IDs')+waPicker(me,'wa-oids','Your NFTs')
+      +waField('wa-rids','NFTs you want from them','tick below or type IDs')+'<div id="waRPick">'+(waNameOk(to)?waPicker(to,'wa-rids','Their NFTs'):'<div class="wa-hint">Enter their account to pick from their NFTs.</div>')+'</div>'
+      +waField('wa-omemo','Memo (optional)','');
+  }
+  if(a==='custom'){ const A=WA.abi;
+    let h='<div class="wa-warn">Only use contracts you trust. Check every value in your wallet before signing.</div>'
+      +'<div class="wa-two" style="align-items:end">'+waField('wa-xc','Contract','contract account name')+'<div class="wa-f"><button type="button" class="secondary" data-wa-loadabi style="width:100%">Load actions</button></div></div>';
+    if(!A||A.contract!==String(waVal('wa-xc')).trim().toLowerCase()) return h+'<div class="wa-hint">Enter a contract and tap Load actions.</div>';
+    if(A.busy) return h+'<div class="wa-hint">Loading '+esc(A.contract)+'…</div>';
+    if(A.err) return h+'<div class="wa-hint">'+esc(A.err)+'</div>';
+    const cur=waVal('wa-xa');
+    h+='<label class="anc-l" for="wa-xa">Action</label><select id="wa-xa" class="wa-in">'+A.abi.actions.map(x=>'<option value="'+esc(x.name)+'"'+(x.name===cur?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>';
+    const fs=waCustomFields(); if(!fs.length) return h+'<div class="wa-hint">This action has no fields.</div>';
+    return h+fs.map(f=>{ const id='wa-xf-'+cur+'-'+f.name, k=waAbiKind(A.abi,f.type), lab=esc(f.name)+' <span class="bid-dim">('+esc(f.type)+')</span>';
+      if(k==='bool') return '<label class="toggle-row wa-chk"><input type="checkbox" id="'+id+'"'+(waVal(id)==='1'?' checked':'')+'> '+lab+'</label>';
+      if(k==='json') return '<div class="wa-f"><label class="anc-l" for="'+id+'">'+lab+'</label><textarea id="'+id+'" class="wa-in" rows="3" spellcheck="false" placeholder="JSON, e.g. '+(f.type.endsWith('[]')?'[&quot;1&quot;,&quot;2&quot;]':'{&quot;key&quot;:&quot;value&quot;}')+'">'+esc(waVal(id))+'</textarea></div>';
+      return '<div class="wa-f"><label class="anc-l" for="'+id+'">'+lab+'</label><input type="text" id="'+id+'" class="wa-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(waAbiHint(f.type))+'" value="'+esc(waVal(id))+'"></div>'; }).join('');
+  }
+  return null;
+}
+function waAbiHint(t){ t=t.replace(/[?$]$/,''); return {name:'account name',asset:'e.g. 1.0000 TLM',symbol:'e.g. 4,TLM',symbol_code:'e.g. TLM',string:'text',time_point_sec:'e.g. 2026-12-31T00:00:00',time_point:'e.g. 2026-12-31T00:00:00',public_key:'PUB_K1_…',bool:''}[t]||(/int|float/.test(t)?'number':''); }
+async function waBuild2(a){
+  if(a==='tokbal'){ const m=waVal('wa-tbmode','close'), c=String(waVal('wa-tbc')).trim().toLowerCase(), sym=String(waVal('wa-tbs')).trim().toUpperCase();
+    if(!waNameOk(c)) throw new Error('Enter the token contract.'); if(!/^[A-Z]{1,7}$/.test(sym)) throw new Error('Enter the token symbol (1-7 capital letters).');
+    const prec=await tokenPrecision(c,sym); if(prec==null) throw new Error('Could not find '+sym+' on '+c+'. Check the contract and symbol.');
+    const y={prec,sym};
+    if(m==='open'){ const own=waNeedName('wa-tbown','Balance for'); if(own!==WA_SIGNER&&!(await accountOrNull(own))) throw new Error(own+' does not exist on WAX.');
+      return {title:'Open '+sym+' balance',rows:[['Action',esc(c)+' · open'],['Balance for',esc(waWho(own))],['Token',prec+','+esc(sym)],['RAM paid by','your account']],actions:[{account:c,name:'open',fields:[['owner','name',own],['symbol','symbol',y],['ram_payer','name',WA_SIGNER]]}]}; }
+    const rows=[['Action',esc(c)+' · close'],['Token',prec+','+esc(sym)]];
+    if(WA.infoFor){ try{ const b=await rpcPost('/v1/chain/get_currency_balance',{code:c,account:WA.infoFor,symbol:sym}); rows.push([esc(WA.infoFor)+' balance',b&&b.length?esc(b[0]):'no balance row (nothing to close)']); }catch(e){} }
+    rows.push(['Note','Only works when the balance is exactly 0.']);
+    return {title:'Close '+sym+' balance',rows,actions:[{account:c,name:'close',fields:[['owner','name',WA_SIGNER],['symbol','symbol',y]]}]};
+  }
+  if(a==='voteprod'){
+    if(waVal('wa-vmode','prods')==='proxy'){ const p=String(waVal('wa-vproxy')).trim().toLowerCase(); if(!waNameOk(p)) throw new Error('Enter the proxy account.');
+      const acc=await accountOrNull(p); if(!acc) throw new Error(p+' does not exist on WAX.'); if(!(acc.voter_info&&Number(acc.voter_info.is_proxy))) throw new Error(p+' is not registered as a voting proxy.');
+      return {title:'Vote through a proxy',rows:[['Action','eosio · voteproducer'],['Proxy','<b>'+esc(p)+'</b>'],['Voter','the account you pick in your wallet']],actions:[{account:'eosio',name:'voteproducer',fields:[['voter','name',WA_SIGNER],['proxy','name',p],['producers','name[]',[]]]}]}; }
+    const ps=waProdSel().sort((x,y)=>{ const a1=esrName(x), b1=esrName(y); return a1<b1?-1:a1>b1?1:0; });
+    if(!ps.length) throw new Error('Pick at least one producer.'); if(ps.length>30) throw new Error('Pick 30 producers or fewer.');
+    return {title:'Vote for '+ps.length+' producer'+(ps.length>1?'s':''),rows:[['Action','eosio · voteproducer'],['Producers',ps.map(esc).join(', ')],['Rewards',ps.length>=16?'Eligible (16 or more)':'<b>Not eligible: vote rewards need 16</b>'],['Voter','the account you pick in your wallet']],actions:[{account:'eosio',name:'voteproducer',fields:[['voter','name',WA_SIGNER],['proxy','name',''],['producers','name[]',ps]]}]};
+  }
+  if(a==='bidref'){ const n=String(waVal('wa-brname')).trim().toLowerCase(); if(!waNameOk(n)) throw new Error('Enter the name you bid on.');
+    if(!WA.bref||WA.bref.name!==n||WA.bref.busy) await waLoadBref(); const b=WA.bref;
+    if(b&&b.rows&&!b.rows.length) throw new Error('No bid refunds are waiting for '+n+'.');
+    return {title:'Claim bid refund',rows:[['Action','eosio · bidrefund'],['Name',esc(n)],['Waiting',b&&b.rows?b.rows.map(r=>esc(r.bidder)+': '+esc(r.amount)).join('<br>'):'unknown'],['Sign with','the bidder whose refund it is']],actions:[{account:'eosio',name:'bidrefund',fields:[['bidder','name',WA_SIGNER],['newname','name',n]]}]};
+  }
+  if(a==='nftsend'||a==='nftburn'){ const burn=a==='nftburn', ids=waIds(burn?'wa-bids':'wa-nids');
+    if(!ids.length) throw new Error('Pick or type at least one asset ID.'); if(ids.length>(burn?20:100)) throw new Error(burn?'Burn 20 or fewer at a time.':'Send 100 or fewer at a time.');
+    const info=waNftInfo(ids), bad=info.filter(x=>burn?!x.burnable:!x.transferable); if(bad.length) throw new Error(bad.map(x=>x.name+' #'+x.id).join(', ')+(burn?' can\'t be burned.':' can\'t be transferred.'));
+    if(burn){ if(waVal('wa-burnok')!=='1') throw new Error('Tick the box to confirm burning.');
+      return {title:'Burn '+ids.length+' NFT'+(ids.length>1?'s':''),rows:[['Action','atomicassets · burnasset'],['NFTs',waNftRows(ids)],['Warning','<b>Destroyed for good. No undo.</b>']],actions:ids.map(id=>({account:'atomicassets',name:'burnasset',fields:[['asset_owner','name',WA_SIGNER],['asset_id','uint64',id]]}))}; }
+    const to=String(waVal('wa-nto')).trim().toLowerCase(); if(!waNameOk(to)) throw new Error('Enter the account to send to.'); if(!(await accountOrNull(to))) throw new Error(to+' does not exist on WAX. Check the name.');
+    const memo=String(waVal('wa-nmemo')); if(new TextEncoder().encode(memo).length>256) throw new Error('Memo is too long (256 bytes max).');
+    return {title:'Send '+ids.length+' NFT'+(ids.length>1?'s':''),rows:[['Action','atomicassets · transfer'],['To','<b>'+esc(to)+'</b>'],['NFTs',waNftRows(ids)],['Memo',memo?esc(memo):'<span class="muted">none</span>']],actions:[{account:'atomicassets',name:'transfer',fields:[['from','name',WA_SIGNER],['to','name',to],['asset_ids','uint64[]',ids],['memo','string',memo]]}]};
+  }
+  if(a==='offers'){ const to=String(waVal('wa-oto')).trim().toLowerCase(); if(!waNameOk(to)) throw new Error('Enter the account to make the offer to.');
+    const give=waIds('wa-oids'), want=waIds('wa-rids'); if(!give.length&&!want.length) throw new Error('Pick NFTs to give, NFTs to get, or both.');
+    if(!(await accountOrNull(to))) throw new Error(to+' does not exist on WAX.');
+    const memo=String(waVal('wa-omemo')); if(new TextEncoder().encode(memo).length>256) throw new Error('Memo is too long (256 bytes max).');
+    return {title:'Offer to '+to,rows:[['Action','atomicassets · createoffer'],['To','<b>'+esc(to)+'</b>'],['You give',give.length?waNftRows(give):'nothing'],['You get',want.length?waNftRows(want):'nothing'],['Memo',memo?esc(memo):'<span class="muted">none</span>']],
+      actions:[{account:'atomicassets',name:'createoffer',fields:[['sender','name',WA_SIGNER],['recipient','name',to],['sender_asset_ids','uint64[]',give],['recipient_asset_ids','uint64[]',want],['memo','string',memo]]}]};
+  }
+  if(a==='custom'){ const A=WA.abi, c=String(waVal('wa-xc')).trim().toLowerCase();
+    if(!A||!A.abi||A.contract!==c) throw new Error('Load the contract\'s actions first.');
+    const act=waVal('wa-xa'), t=waAbiActType(A.abi,act); if(!t) throw new Error('Pick an action.');
+    const obj={}, rows=[['Contract',esc(c)],['Action',esc(act)]];
+    for(const f of waAbiFields(A.abi,t)){ const id='wa-xf-'+act+'-'+f.name, k=waAbiKind(A.abi,f.type), raw=String(waVal(id)); let v;
+      if(k==='bool') v=raw==='1';
+      else if(k==='json'){ if(raw.trim()===''&&f.type.endsWith('?')) v=null; else { try{ v=JSON.parse(raw); }catch(e){ throw new Error(f.name+': not valid JSON.'); } } }
+      else v=raw.trim()===''&&f.type.endsWith('?')?null:raw.trim();
+      obj[f.name]=v; rows.push([esc(f.name),'<code>'+esc(typeof v==='string'?v:JSON.stringify(v))+'</code>']); }
+    let bin; try{ bin=waAbiEnc(A.abi,t,obj); }catch(e){ throw new Error(String(e.message||e).replace(/^\./,'')); }
+    rows.push(['Authorized by','the account you pick in your wallet']);
+    return {title:c+' · '+act,rows,actions:[{account:c,name:act,raw:{bin,json:obj}}]};
+  }
+  return null;
+}
 function bidNextMin(wax){ const u=Math.round(Math.abs(wax)*1e8), n=u+Math.floor(u/10)+1; return (n/1e8).toFixed(8).replace(/(\.\d*?[1-9])0+$/,'$1').replace(/\.0+$/,'.0')+' WAX'; }
 function bidFmtShort(ts){ if(!ts) return '—'; const d=new Date(ts); return d.toLocaleDateString([], {month:'short',day:'numeric'})+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); }
 function bidFmtDate(ts){ return ts?new Date(ts).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'; }
@@ -6671,7 +7445,7 @@ function bidCol(n){ n=String(n||''); if(!(n in BID_COLMAP)){ BID_COLMAP[n]=BID_C
 function bidChip(n){ return '<span class="acct" style="--c:'+bidCol(n)+'">'+(state.wallets.includes(n)?'★ ':'')+esc(n)+'</span>'; }
 function bidFolderMap(){ const m=new Map(); (state.folders||[]).forEach(f=>{ (f.wallets||[]).forEach(n=>{ if(!m.has(n)) m.set(n,[]); m.get(n).push(f); }); }); return m; }
 function bidFolderChip(f){ return '<span class="folder-chip" title="Your folder: '+esc(f.name)+'" style="--fc:'+folderColor(f)+'">'+'📁 '+esc(f.name)+'</span>'; }
-async function bidsPost(base,body,ms){ return fetchJSON(base+'/v1/chain/get_table_rows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({json:true,code:'eosio',scope:'eosio',table:'namebids'},body))},ms||10000); }
+function bidsPost(base,body,ms){ return tableRowsAt(base,Object.assign({code:'eosio',scope:'eosio',table:'namebids'},body),ms); }
 /* way 1: secondary index, highest bid first; way 2: plain paging of the whole table */
 /* Fast path: the second index is keyed by -high_bid (biggest bids first). Nodes disagree on signed vs unsigned sorting, so find where the active bids start. Many bids share one key (e.g. all the 1 WAX ones), which this index cannot page through, so this only gives the top of the list. */
 async function bidsFetchIndex(){
@@ -6706,7 +7480,7 @@ async function bidsScan(map,run){
   });
 }
 async function bidsFetchClose(){
-  try{ const r=await withFallback(getRpcList(),base=>fetchJSON(base+'/v1/chain/get_table_rows',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({json:true,code:'eosio',scope:'eosio',table:'global',limit:1})},10000)); const g=(r.rows||[])[0]; return g?bidTime(g.last_name_close):0; }catch(e){ return 0; }
+  try{ const r=await tableRows({code:'eosio',scope:'eosio',table:'global',limit:1}); const g=(r.rows||[])[0]; return g?bidTime(g.last_name_close):0; }catch(e){ return 0; }
 }
 /* The chain closes ONE name per day: the highest bid, once it is 24h past its last bid and 24h past the previous close. So the close order is the bid ranking. */
 function bidsQueue(rows,lastClose){
@@ -6717,24 +7491,15 @@ function bidsQueue(rows,lastClose){
 async function bidsFromHistory(h){
   const names=Object.keys(h); const out=[]; let fail=0;
   await runPool(names,4,async n=>{
-    try{ const r=await withFallback(getRpcList(),base=>bidsPost(base,{lower_bound:n,upper_bound:n,limit:1},10000)); const x=(r.rows||[])[0]; if(x&&x.newname===n) out.push(x); }
+    try{ const x=await nameBidRow(n); if(x) out.push(x); }
     catch(e){ fail++; throw e; }
   });
   if(names.length&&fail===names.length) throw new Error('every lookup failed');
   return out;
 }
 async function bidsFetchHist(){
-  const h={}; let n=0;
-  await withFallback(getHyperionList(),async base=>{
-    for(const k in h) delete h[k]; n=0;
-    for(let p=0;p<3;p++){
-      const d=await fetchJSON(base+'/v2/history/get_actions?account=eosio&filter=eosio:bidname&limit=1000&sort=desc&skip='+(p*1000),null,20000);
-      const acts=Array.isArray(d.actions)?d.actions:[]; n+=acts.length;
-      for(const a of acts){ const x=(a.act&&a.act.data)||{}; if(!x.newname||!x.bidder) continue; (h[x.newname]=h[x.newname]||[]).push({bidder:x.bidder,bid:bidWax(x.bid),ts:bidTime(a['@timestamp']||a.timestamp)}); }
-      if(acts.length<1000) break;
-    }
-    return true;
-  });
+  const acts=await bidnameActs('eosio',3), h={}, n=acts.length;
+  for(const a of acts){ const x=(a.act&&a.act.data)||{}; if(!x.newname||!x.bidder) continue; (h[x.newname]=h[x.newname]||[]).push({bidder:x.bidder,bid:bidWax(x.bid),ts:bidTime(a['@timestamp']||a.timestamp)}); }
   return {h,n};
 }
 function bidsApply(map){
@@ -6770,7 +7535,7 @@ BID.byWho={};
 async function bidsLoadWho(who){
   if(BID.byWho[who]) return; const e=BID.byWho[who]={busy:true,names:new Set()}; bidsRender();
   try{
-    await withFallback(getHyperionList(),async base=>{ e.names.clear(); for(let p=0;p<4;p++){ const d=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter=eosio:bidname&limit=1000&sort=desc&skip='+(p*1000),null,20000); const acts=d.actions||[]; acts.forEach(a=>{ const x=(a.act&&a.act.data)||{}; if(x.bidder===who&&x.newname) e.names.add(x.newname); }); if(acts.length<1000) break; } return true; });
+    const acts=await bidnameActs(who,4); e.names.clear(); acts.forEach(a=>{ const x=(a.act&&a.act.data)||{}; if(x.bidder===who&&x.newname) e.names.add(x.newname); });
   }catch(err){ e.err=String(err&&err.message||err); }
   e.busy=false; bidsRender();
 }
@@ -6792,7 +7557,7 @@ async function bidsOutbidCheck(){
     const gone=Object.keys(prev).filter(n=>!seen.has(n)&&mine.has(prev[n]));
     delete now.__x;
     for(const n of gone){
-      try{ const r=await withFallback(getRpcList(),base=>bidsPost(base,{lower_bound:n,upper_bound:n,limit:1},10000)); const x=(r.rows||[])[0];
+      try{ const x=await nameBidRow(n);
         if(x&&x.newname===n&&bidWax(x.high_bid)<0){ delete now[n]; if(al.won&&mine.has(x.high_bidder)) alertOnce('won:'+n,'Won '+n,x.high_bidder+' won the name for '+bidFmtWax(-bidWax(x.high_bid))+'. Create the account to claim it.'); else if(al.won) alertOnce('lost:'+n,'Lost '+n,'The auction closed and '+x.high_bidder+' won it.'); }
         else if(x&&bidWax(x.high_bid)>0) now[n]=prev[n];
       }catch(e){}
@@ -6825,7 +7590,7 @@ async function bidsFetchNameHist(r){
   (BID.hist[r.name]||[]).forEach(x=>out.push({bidder:x.bidder,bid:x.bid,ts:x.ts,tx:''}));
   if(!direct){
     await runPool([...known],3,async who=>{
-      await withFallback(getHyperionList(),async base=>{ for(let p=0;p<3;p++){ const d=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter=eosio:bidname&limit=1000&sort=desc&skip='+(p*1000),null,20000); const acts=d.actions||[]; acts.forEach(add); if(acts.length<1000) break; } return true; });
+      (await bidnameActs(who,3)).forEach(add);
     });
   }
   out.push({bidder:r.bidder,bid:r.bid,ts:r.last,tx:'top'});
@@ -6877,7 +7642,7 @@ function bidAllHtml(r){
   if(!f||f.busy) return '<div class="bid-dim">Loading every bid on this name…</div>';
   if(f.err) return '<div class="bid-dim">Could not load the full bid list: '+esc(f.err)+'</div>';
   const asc=f.list.slice().reverse(), step=new Map(); let prev=0; asc.forEach(x=>{ step.set(x,prev?x.bid-prev:0); prev=x.bid; });
-  return '<div class="bid-lbl">All bids on this name ('+f.list.length+')</div><table class="bid-all"><tr><th>When</th><th>Bidder</th><th class="bid-r">Bid</th><th class="bid-r">Raise</th></tr>'+f.list.map(x=>'<tr><td>'+esc(bidFmtDate(x.ts))+'<div class="bid-dim">'+bidAgoHtml(x.ts)+'</div></td><td><button type="button" class="bid-who" style="--c:'+bidCol(x.bidder)+'" data-bid-web="'+esc(x.bidder)+'">'+(state.wallets.includes(x.bidder)?'★ ':'')+esc(x.bidder)+'</button></td><td class="bid-r"><b>'+esc(bidFmtWax(x.bid))+'</b></td><td class="bid-r bid-dim">'+(step.get(x)>0?'+'+esc(bidFmtWax(step.get(x))):'—')+'</td></tr>').join('')+'</table>'+(f.direct?'':'<div class="bid-dim" style="margin-top:4px">Built from each bidder’s own history, so a bid by an account not listed above could be missing.</div>');
+  return '<div class="bid-lbl">All bids on this name ('+f.list.length+')</div><table class="bid-all"><tr><th>When</th><th>Bidder</th><th class="bid-r">Bid</th><th class="bid-r">Raise</th></tr>'+f.list.map(x=>'<tr><td>'+esc(bidFmtDate(x.ts))+'<div class="bid-dim">'+bidAgoHtml(x.ts)+'</div></td><td><button type="button" class="bid-who" style="--c:'+bidCol(x.bidder)+'" data-bid-web="'+esc(x.bidder)+'">'+(state.wallets.includes(x.bidder)?'★ ':'')+esc(x.bidder)+'</button></td><td class="bid-r"><b>'+esc(bidFmtWax(x.bid))+'</b></td><td class="bid-r bid-dim">'+(step.get(x)>0?'+'+esc(bidFmtWax(step.get(x))):'—')+'</td></tr>').join('')+'</table>'+(()=>{ const top=f.list[0]&&f.list[0].bidder, mine=[...new Set(f.list.map(x=>x.bidder))].filter(b=>b!==top&&state.wallets.includes(b)); return mine.length?'<div class="bid-acts"><button type="button" class="bid-flt bid-go" data-wa-bref="'+esc(r.name)+'">Bid refund…</button></div><span class="bid-dim bid-sub">'+mine.map(esc).join(', ')+' was outbid. Check for WAX waiting to be claimed back.</span>':''; })()+(f.direct?'':'<div class="bid-dim" style="margin-top:4px">Built from each bidder’s own history, so a bid by an account not listed above could be missing.</div>');
 }
 function bidRowHtml(r,fm){
   const open=BID.open.has(r.name), fl=(fm.get(r.name)||[]), eleft=r.est-Date.now();
@@ -6885,8 +7650,8 @@ function bidRowHtml(r,fm){
   const who=n=>'<button type="button" class="bid-who" style="--c:'+bidCol(n)+'" data-bid-web="'+esc(n)+'" title="Open the web of '+esc(n)+' in Deep dive">'+(state.wallets.includes(n)?'★ ':'')+esc(n)+'</button>';
   const head='<button type="button" class="bid-toggle" data-bid-toggle="'+esc(r.name)+'" aria-expanded="'+open+'"><span class="bid-top"><span class="bid-pos">#'+r.pos+'</span><b class="bid-name">'+esc(r.name)+'</b><span class="bid-dim">'+r.name.length+' chars</span>'+(fl.length?fl.map(bidFolderChip).join(' '):'')+'<b class="bid-amt">'+esc(bidFmtWax(r.bid))+'</b></span>'+
     '<span class="bid-eta"><span class="bid-dim">Bidder </span>'+bidChip(r.bidder)+(BID.outbidOf&&String(r.bidder).toLowerCase()!==BID.outbidOf?' <span class="bid-dim">· '+esc(BID.outbidOf)+' was outbid</span>':'')+'</span>'+(r.pos<=2?'<span class="bid-eta bid-eta1"><span class="bid-dim">Closes </span><b>'+esc(bidFmtShort(r.est))+'</b> <span class="bid-cd" data-due="'+r.est+'">'+esc(bidLeft(r.est))+'</span></span>':'')+'<span class="bid-chev" aria-hidden="true">▾</span></button>';
-  const body=open?'<div class="bid-body"><div class="bid-c"><span class="bid-lbl">Last bid by</span>'+who(r.bidder)+'<span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+bidAgoHtml(r.last)+'</span> <button type="button" class="bid-flt" data-bid-filter="'+esc(r.bidder)+'" data-bid-in="a">show only this bidder</button> <button type="button" class="bid-flt" data-watch-add="'+esc(r.name)+'">add name to my list</button></div>'+
-    '<div class="bid-c"><span class="bid-lbl">Next bid minimum</span><b>'+esc(bidNextMin(r.bid))+'</b> <button type="button" class="bid-flt" data-copy-amt="'+esc(bidNextMin(r.bid).replace(' WAX',''))+'">copy</button> <button type="button" class="bid-flt" data-copy-bid="'+esc(r.name)+'">copy bid details</button><span class="bid-dim bid-sub">To outbid '+esc(bidFmtWax(r.bid))+' (more than 10% higher).</span></div>'+
+  const body=open?'<div class="bid-body"><div class="bid-c"><span class="bid-lbl">Last bid by</span>'+who(r.bidder)+'<span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+bidAgoHtml(r.last)+'</span><div class="bid-acts"><button type="button" class="bid-flt" data-bid-filter="'+esc(r.bidder)+'" data-bid-in="a">Show only this bidder</button><button type="button" class="bid-flt" data-watch-add="'+esc(r.name)+'">+ Add to my list</button></div></div>'+
+    '<div class="bid-c"><span class="bid-lbl">Next bid minimum</span><b>'+esc(bidNextMin(r.bid))+'</b><div class="bid-acts"><button type="button" class="bid-flt bid-go" data-anchor-bid="'+esc(r.name)+'">Place bid…</button><button type="button" class="bid-flt" data-copy-amt="'+esc(bidNextMin(r.bid).replace(' WAX',''))+'">Copy amount</button><button type="button" class="bid-flt" data-copy-bid="'+esc(r.name)+'">Copy bid details</button></div><span class="bid-dim bid-sub">To outbid '+esc(bidFmtWax(r.bid))+' (more than 10% higher).</span></div>'+
     (r.pos>2?'<div class="bid-c"><span class="bid-lbl">Est. close</span><b>'+esc(bidFmtDate(r.est))+'</b> <span class="bid-cd" data-due="'+r.est+'">'+esc(bidLeft(r.est))+'</span></div>':'')+
             '<div class="bid-c bid-wide">'+bidAllHtml(r)+'</div></div>':'';
   return '<div class="'+cls+'" data-bid-name="'+esc(r.name)+'">'+head+'<button type="button" class="bid-cam" data-pic="active" data-pic-name="'+esc(r.name)+'" title="Copy a picture of this card" aria-label="Picture of this card">📷</button>'+body+'</div>';
@@ -7039,7 +7804,7 @@ function bidWonRow(w,mine){
   const day=ts=>ts?new Date(ts).toLocaleString([], {weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
   const body=open?'<div class="bid-body"><div class="bid-c"><span class="bid-lbl">Winning bid</span><b>'+esc(bidFmtWax(w.price))+'</b></div><div class="bid-c"><span class="bid-lbl">Closed (est.)</span>'+esc(day(w.close||w.last))+'<span class="bid-dim"> · '+bidAgoHtml(w.close||w.last)+'</span></div><div class="bid-c"><span class="bid-lbl">Last bid</span>'+esc(day(w.last))+'<span class="bid-dim"> · '+bidAgoHtml(w.last)+'</span></div>'+
     '<div class="bid-c"><span class="bid-lbl">Account created</span>'+(c&&c.s==='taken'?(c.cr?'<b>'+esc(day(c.cr))+'</b><span class="bid-dim"> · '+bidAgoHtml(c.cr)+'</span>':'<span class="bid-dim">Created (date loading…)</span>'):c&&c.s==='free'?'<span class="bid-dim">Not yet</span>':'<span class="bid-dim">Checking…</span>')+'</div>'+
-    '<div class="bid-c bid-wide"><span class="bid-lbl">Winner</span><button type="button" class="bid-who" style="--c:'+bidCol(w.winner)+'" data-bid-web="'+esc(w.winner)+'" title="Open the web of '+esc(w.winner)+' in Deep dive">'+esc(w.winner)+'</button> <button type="button" class="bid-flt" data-bid-filter="'+esc(w.winner)+'" data-bid-in="w">show only this winner</button> <button type="button" class="bid-flt" data-watch-add="'+esc(w.name)+'">add name to my list</button>'+(c&&c.s==='free'?'<span class="bid-dim bid-sub">Only the winner can create this account.</span>':'')+'</div>'+
+    '<div class="bid-c bid-wide"><span class="bid-lbl">Winner</span><button type="button" class="bid-who" style="--c:'+bidCol(w.winner)+'" data-bid-web="'+esc(w.winner)+'" title="Open the web of '+esc(w.winner)+' in Deep dive">'+esc(w.winner)+'</button><div class="bid-acts"><button type="button" class="bid-flt" data-bid-filter="'+esc(w.winner)+'" data-bid-in="w">Show only this winner</button><button type="button" class="bid-flt" data-watch-add="'+esc(w.name)+'">+ Add to my list</button></div>'+(c&&c.s==='free'?'<div class="bid-acts"><button type="button" class="bid-flt bid-go" data-claim-name="'+esc(w.name)+'">Create account…</button></div><span class="bid-dim bid-sub">Only the winner '+esc(w.winner)+' can create this account. Sign with that account.</span>':'')+'</div>'+
     '<div class="bid-c bid-wide">'+bidAllHtml({name:w.name})+'</div></div>':'';
   return '<div class="bid-row bid-card'+(open?' open':'')+(tr?' bid-mine':'')+'" data-won="'+esc(w.name)+'">'+head+'<button type="button" class="bid-cam" data-pic="won" data-pic-name="'+esc(w.name)+'" title="Copy a picture of this card" aria-label="Picture of this card">📷</button>'+body+'</div>';
 }
@@ -7093,7 +7858,7 @@ function watchAdd(text){
 }
 async function watchLookup(n){
   const out={name:n,row:null,exists:false,created:0,err:''};
-  try{ const r=await withFallback(getRpcList(),base=>bidsPost(base,{lower_bound:n,upper_bound:n,limit:1},10000)); const x=(r.rows||[])[0]; if(x&&x.newname===n) out.row={bidder:x.high_bidder,bid:bidWax(x.high_bid),last:bidTime(x.last_bid_time)}; }catch(e){ out.err='auction table: '+String(e&&e.message||e); }
+  try{ const x=await nameBidRow(n); if(x) out.row={bidder:x.high_bidder,bid:bidWax(x.high_bid),last:bidTime(x.last_bid_time)}; }catch(e){ out.err='auction table: '+String(e&&e.message||e); }
   try{ const a=await getAccount(n); out.exists=true; out.created=bidTime(a&&a.created); BID.claim[n]={s:'taken',t:Date.now(),cr:out.created}; }catch(e){ if(!(e&&e.definitive)) out.err+=(out.err?' · ':'')+'account check: '+String(e&&e.message||e); else BID.claim[n]={s:'free',t:Date.now()}; }
   return out;
 }
@@ -7120,7 +7885,7 @@ function watchRow(n){
   let body='';
   if(open&&i){
     const r=i.row, q=BID.rows.find(x=>x.name===n);
-    body='<div class="bid-body">'+(r?'<div class="bid-c"><span class="bid-lbl">'+(r.bid>0?'Top bid':'Winning bid')+'</span><b>'+esc(bidFmtWax(Math.abs(r.bid)))+'</b></div>'+(r.bid>0?'<div class="bid-c"><span class="bid-lbl">Next bid minimum</span><b>'+esc(bidNextMin(r.bid))+'</b> <button type="button" class="bid-flt" data-copy-amt="'+esc(bidNextMin(r.bid).replace(' WAX',''))+'">copy</button> <button type="button" class="bid-flt" data-copy-bid="'+esc(n)+'">copy bid details</button></div>':'')+'<div class="bid-c"><span class="bid-lbl">'+(r.bid>0?'Last bid by':'Won by')+'</span><button type="button" class="bid-who" style="--c:'+bidCol(r.bidder)+'" data-bid-web="'+esc(r.bidder)+'">'+esc(r.bidder)+'</button><span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+bidAgoHtml(r.last)+'</span></div>':'<div class="bid-c bid-wide"><span class="bid-dim">No auction on this name yet. '+esc(bidHow(n))+'</span></div>')+
+    body='<div class="bid-body">'+(r?'<div class="bid-c"><span class="bid-lbl">'+(r.bid>0?'Top bid':'Winning bid')+'</span><b>'+esc(bidFmtWax(Math.abs(r.bid)))+'</b></div>'+(r.bid>0?'<div class="bid-c"><span class="bid-lbl">Next bid minimum</span><b>'+esc(bidNextMin(r.bid))+'</b><div class="bid-acts"><button type="button" class="bid-flt bid-go" data-anchor-bid="'+esc(n)+'">Place bid…</button><button type="button" class="bid-flt" data-copy-amt="'+esc(bidNextMin(r.bid).replace(' WAX',''))+'">Copy amount</button><button type="button" class="bid-flt" data-copy-bid="'+esc(n)+'">Copy bid details</button></div></div>':'')+'<div class="bid-c"><span class="bid-lbl">'+(r.bid>0?'Last bid by':'Won by')+'</span><button type="button" class="bid-who" style="--c:'+bidCol(r.bidder)+'" data-bid-web="'+esc(r.bidder)+'">'+esc(r.bidder)+'</button><span class="bid-dim"> '+esc(bidFmtDate(r.last))+' · '+bidAgoHtml(r.last)+'</span></div>':'<div class="bid-c bid-wide"><span class="bid-dim">No auction on this name yet. '+esc(bidHow(n))+'</span></div>')+
       (q?'<div class="bid-c"><span class="bid-lbl">Queue position</span><b>#'+q.pos+'</b></div><div class="bid-c"><span class="bid-lbl">Est. close</span><b>'+esc(bidFmtDate(q.est))+'</b> <span class="bid-dim">'+esc(bidLeft(q.est))+'</span></div>':'')+
       (i.exists?'<div class="bid-c"><span class="bid-lbl">Account created</span>'+(i.created?'<b>'+esc(new Date(i.created).toLocaleString([], {weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}))+'</b>':'<span class="bid-dim">date unavailable</span>')+'</div>':'')+
       (r?'<div class="bid-c bid-wide">'+bidAllHtml({name:n})+'</div>':'')+
@@ -7180,7 +7945,7 @@ function initBids(){
   document.querySelectorAll('.bid-fold').forEach(d=>{ const k=d.getAttribute('data-fold'); d.open=!!(ui.bidFold&&ui.bidFold[k]); d.addEventListener('toggle',()=>{ ui.bidFold=Object.assign({},ui.bidFold||{}); ui.bidFold[k]=d.open; saveUi(); }); });
   P.addEventListener('input',bidFoldSum); P.addEventListener('change',bidFoldSum); bidFoldSum();
   $('bidsSwitch').addEventListener('click',e=>{ const b=e.target.closest('button[data-bview]'); if(!b) return; ui.bidView=b.dataset.bview; BID.limit=100; BID.flimit=100; bidsShow(); });
-  P.addEventListener('click',e=>{ const gt=e.target.closest('[data-bid-goto]'); if(gt){ bidsGoto(gt.getAttribute('data-bid-goto')); return; } const g2=e.target.closest('[data-card-goto]'); if(g2){ cardGoto(g2.getAttribute('data-card-goto'),g2.getAttribute('data-card-name')); return; } const cb=e.target.closest('[data-copy-bid]'); if(cb){ const n=cb.getAttribute('data-copy-bid'), x=BID.rows.find(y=>y.name===n)||(BID.watch.info[n]&&BID.watch.info[n].row&&{bid:BID.watch.info[n].row.bid}); if(x&&x.bid>0){ const amt=bidNextMin(x.bid); copyText('Name bid\nContract: eosio\nAction: bidname\nbidder: (your account)\nnewname: '+n+'\nbid: '+amt,'Bid details copied.'); } return; } const w=e.target.closest('[data-bid-web]'); if(w){ bidsOpenWeb(w.getAttribute('data-bid-web')); return; } const ca=e.target.closest('[data-copy-amt]'); if(ca){ const v=ca.getAttribute('data-copy-amt'); copyText(v,'Copied '+v+' WAX'); return; } const wd=e.target.closest('[data-watch-del]'); if(wd){ const n=wd.getAttribute('data-watch-del'); BID.watch.list=BID.watch.list.filter(x=>x!==n); delete BID.watch.snap[n]; BID.watch.open.delete(n); watchSave(); bidsRender(); return; } const wt=e.target.closest('[data-watch-toggle]'); if(wt){ const n=wt.getAttribute('data-watch-toggle'), W=BID.watch; if(W.open.has(n)){ W.open.delete(n); bidsRender(); return; } W.open.add(n); bidsRender(); const i=W.info[n]; if(i&&i.row&&!BID.full[n]){ BID.full[n]={busy:true}; bidsRender(); bidsFetchNameHist({name:n,bidder:i.row.bidder,bid:Math.abs(i.row.bid),last:i.row.last}).then(h=>{ BID.full[n]={list:h.list,direct:h.direct}; }).catch(er=>{ BID.full[n]={err:String(er&&er.message||er)}; }).then(()=>bidsRender()); } return; } const wa=e.target.closest('[data-watch-add]'); if(wa){ watchAdd(wa.getAttribute('data-watch-add')); wa.textContent='added to my list ✓'; return; } const fb=e.target.closest('[data-bid-filter]'); if(fb){ const inp=$(fb.dataset.bidIn==='w'?'bidsWhoW':'bidsWho'); inp.value=fb.getAttribute('data-bid-filter'); BID.limit=100; BID.flimit=100; bidsRender(); inp.scrollIntoView({block:'center',behavior:'smooth'}); return; } const tg=e.target.closest('[data-bid-toggle]'); if(tg){ bidsOpenCard(tg.getAttribute('data-bid-toggle')); return; } const tw=e.target.closest('[data-won-toggle]'); if(tw){ bidsOpenWon(tw.getAttribute('data-won-toggle')); return; } if(e.target.id==='bidsRetry') bidsLoad(true); if(e.target.id==='bidsRetryWon') bidsLoadWon(true); if(e.target.id==='bidsMore'){ BID.limit=(BID.limit||100)+100; bidsRender(); } if(e.target.id==='bidsFreeMore'){ BID.flimit+=100; bidsRender(); } });
+  P.addEventListener('click',e=>{ const gt=e.target.closest('[data-bid-goto]'); if(gt){ bidsGoto(gt.getAttribute('data-bid-goto')); return; } const g2=e.target.closest('[data-card-goto]'); if(g2){ cardGoto(g2.getAttribute('data-card-goto'),g2.getAttribute('data-card-name')); return; } const ab=e.target.closest('[data-anchor-bid]'); if(ab){ anchorBidOpen(ab.getAttribute('data-anchor-bid')); return; } const cb=e.target.closest('[data-copy-bid]'); if(cb){ const n=cb.getAttribute('data-copy-bid'), x=BID.rows.find(y=>y.name===n)||(BID.watch.info[n]&&BID.watch.info[n].row&&{bid:BID.watch.info[n].row.bid}); if(x&&x.bid>0){ const amt=bidNextMin(x.bid); copyText('Name bid\nContract: eosio\nAction: bidname\nbidder: (your account)\nnewname: '+n+'\nbid: '+amt,'Bid details copied.'); } return; } const w=e.target.closest('[data-bid-web]'); if(w){ bidsOpenWeb(w.getAttribute('data-bid-web')); return; } const ca=e.target.closest('[data-copy-amt]'); if(ca){ const v=ca.getAttribute('data-copy-amt'); copyText(v,'Copied '+v+' WAX'); return; } const wd=e.target.closest('[data-watch-del]'); if(wd){ const n=wd.getAttribute('data-watch-del'); BID.watch.list=BID.watch.list.filter(x=>x!==n); delete BID.watch.snap[n]; BID.watch.open.delete(n); watchSave(); bidsRender(); return; } const wt=e.target.closest('[data-watch-toggle]'); if(wt){ const n=wt.getAttribute('data-watch-toggle'), W=BID.watch; if(W.open.has(n)){ W.open.delete(n); bidsRender(); return; } W.open.add(n); bidsRender(); const i=W.info[n]; if(i&&i.row&&!BID.full[n]){ BID.full[n]={busy:true}; bidsRender(); bidsFetchNameHist({name:n,bidder:i.row.bidder,bid:Math.abs(i.row.bid),last:i.row.last}).then(h=>{ BID.full[n]={list:h.list,direct:h.direct}; }).catch(er=>{ BID.full[n]={err:String(er&&er.message||er)}; }).then(()=>bidsRender()); } return; } const wa=e.target.closest('[data-watch-add]'); if(wa){ watchAdd(wa.getAttribute('data-watch-add')); wa.textContent='added to my list ✓'; return; } const fb=e.target.closest('[data-bid-filter]'); if(fb){ const inp=$(fb.dataset.bidIn==='w'?'bidsWhoW':'bidsWho'); inp.value=fb.getAttribute('data-bid-filter'); BID.limit=100; BID.flimit=100; bidsRender(); inp.scrollIntoView({block:'center',behavior:'smooth'}); return; } const tg=e.target.closest('[data-bid-toggle]'); if(tg){ bidsOpenCard(tg.getAttribute('data-bid-toggle')); return; } const tw=e.target.closest('[data-won-toggle]'); if(tw){ bidsOpenWon(tw.getAttribute('data-won-toggle')); return; } if(e.target.id==='bidsRetry') bidsLoad(true); if(e.target.id==='bidsRetryWon') bidsLoadWon(true); if(e.target.id==='bidsMore'){ BID.limit=(BID.limit||100)+100; bidsRender(); } if(e.target.id==='bidsFreeMore'){ BID.flimit+=100; bidsRender(); } });
   BID.tick=setInterval(bidsTick,1000);
   window.__bids=BID;
 }
