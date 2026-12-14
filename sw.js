@@ -1,5 +1,5 @@
 /* WAX Tracker service worker: opens the app instantly and offline. Balances come from the app's own saved cache. */
-const CACHE='wax-tracker-shell-2026.12.14b.1';
+const CACHE='wax-tracker-shell-2026.12.14c.1';
 const SHELL=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });

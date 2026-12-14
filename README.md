@@ -2,7 +2,7 @@
 
 A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions.
 
-**Version 2026.12.14b**
+**Version 2026.12.14c**
 
 ## Privacy and safety
 
@@ -11,7 +11,7 @@ A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs
 - Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.
 - **This page never signs anything and never sees private keys.** Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.
 - Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.
-- The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (session 1.7.0, web-renderer 1.4.3, wallet-plugin-anchor 1.7.3, wallet-plugin-cloudwallet 1.6.5). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.
+- The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.
 
 ## Install on your phone
 
@@ -25,6 +25,10 @@ Open the site in Safari (iPhone) or Chrome (Android), then Share → **Add to Ho
 | `sw.js` | Offline support and updates |
 | `manifest.webmanifest`, `icon-*.png` | Home-screen app name and icons |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+
+## Backups
+
+Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's **Save to Files**). Import → **Choose backup file…** restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.
 
 ## Updating
 

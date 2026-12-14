@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xO/fJ+3dGxmmSTuiNh0bUreWomfap6dkukaOE32vYoM=' https://esm.sh 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-roeSKmDbYMuTApr9DRV6bUKDqocyD4yDKWXOrxBkDjg=' https://esm.sh 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -2260,7 +2260,7 @@ body:not([data-tab="main"]) header .controls{display:none}
 <div class="modal-backdrop" id="importModal"><div class="modal"><h3>Import wallets</h3><p>TXT (one per line) or CSV with <code>account</code> and optional <code>label</code>.</p><textarea id="importText"></textarea><div class="modal-actions"><button class="secondary" id="importCancel">Cancel</button><button id="importConfirm">Import</button></div></div></div>
 <div class="modal-backdrop" id="labelModal"><div class="modal"><h3>Label wallet</h3><p id="labelTarget" class="mono"></p><input type="text" id="labelInput" placeholder="Label" maxlength="40" style="width:100%" /><div class="modal-actions"><button class="secondary" id="labelCancel">Cancel</button><button id="labelSave">Save</button></div></div></div>
 <div class="modal-backdrop" id="noteModal"><div class="modal"><h3>Note</h3><p id="noteTarget" class="mono"></p><textarea id="noteInput" placeholder="Private note stored only in this browser"></textarea><div class="modal-actions"><button class="secondary" id="noteCancel">Cancel</button><button id="noteSave">Save</button></div></div></div>
-<div class="modal-backdrop" id="jsonImportModal"><div class="modal"><h3>Import JSON backup</h3><p>Paste a previously exported tracker backup.</p><textarea id="jsonImportText" placeholder='{"wallets":["name"],"labels":{}}'></textarea><div class="modal-actions"><button class="secondary" id="jsonImportCancel">Cancel</button><button id="jsonImportConfirm">Import</button></div></div></div>
+<div class="modal-backdrop" id="jsonImportModal"><div class="modal"><h3>Import backup</h3><p>Choose a backup file you exported from this tracker, or paste its contents. Wallets are added to the ones you have; settings are replaced with the backup's.</p><input type="file" id="jsonImportFile" accept=".json,application/json,text/json,text/plain" hidden><button type="button" class="secondary" id="jsonImportPick" style="width:100%;margin-bottom:8px">Choose backup file…</button><div id="jsonImportInfo" class="wa-hint" role="status"></div><textarea id="jsonImportText" placeholder='Or paste the backup here'></textarea><div class="modal-actions"><button class="secondary" id="jsonImportCancel">Cancel</button><button id="jsonImportConfirm">Import</button></div></div></div>
 
 <script>
 (function(){
@@ -4299,7 +4299,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.14b';
+const APP_VERSION='2026.12.14c';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -4961,9 +4961,35 @@ function ddRestore(d){ if(!d||typeof d!=='object') return; const plain=o=>o&&typ
   try{ if(window.__ddReload) window.__ddReload(); }catch(e){} }
 function exportJson(){
   const st=JSON.parse(JSON.stringify(state)); delete st.sessionBase;
-  const blob=new Blob([JSON.stringify({version:10,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,cardSecs:ui.cardSecs||{},nav:ui.nav||{},navOrder:Array.isArray(ui.navOrder)?ui.navOrder:[],dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound},deepDive:ddBackup(),nameBids:bidsBackup()},null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='wax-tracker-backup.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); try{ markBackup(); }catch(e){}
+  const json=JSON.stringify({version:11,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,cardSecs:ui.cardSecs||{},nav:ui.nav||{},navOrder:Array.isArray(ui.navOrder)?ui.navOrder:[],dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null,bidAuto:ui.bidAuto,bidFold:ui.bidFold||null,dailyOpen:ui.dailyOpen,picMode:ui.picMode,storeCap:ui.storeCap,tourDone:ui.tourDone===true},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound},deepDive:ddBackup(),nameBids:bidsBackup(),market:mkBackup(),returned:waRetBackup(),accounts:signBackup()},null,2);
+  const d=new Date(), fname='wax-tracker-backup-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
+  const download=()=>{ const blob=new Blob([json],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); try{ markBackup(); }catch(e){} };
+  /* phones: the share sheet has "Save to Files", which a plain download does not reliably offer in a home-screen app */
+  try{ const file=new File([json],fname,{type:'application/json'});
+    if(window.matchMedia&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:'WAX Tracker backup'}).then(()=>{ try{ markBackup(); }catch(e){} }).catch(e=>{ if(!e||e.name!=='AbortError') download(); }); return; } }catch(e){}
+  download();
 }
+/* settings from a backup: only keys this version knows, only values of the expected type */
+function importSettings(st){
+  const SKIP=new Set(['wallets','labels','notes','txNotes','pins','snapshots','tags','reviewed','folders','sessionBase','alertSent']);
+  const prim=v=>(typeof v==='string'&&v.length<=300)||(typeof v==='number'&&Number.isFinite(v))||typeof v==='boolean';
+  const plain=v=>v&&typeof v==='object'&&!Array.isArray(v);
+  const prims=o=>{ const r={}; Object.keys(o).slice(0,40).forEach(k=>{ if(prim(o[k])) r[k]=o[k]; }); return r; };
+  let n=0;
+  for(const k of Object.keys(_defState)){
+    if(SKIP.has(k)||!(k in st)) continue; const d=_defState[k], v=st[k];
+    if(k==='rpcNodes'||k==='hyperionNodes'||k==='lightNodes'){
+      if(v===null){ state[k]=null; n++; }
+      else if(Array.isArray(v)){ const L=v.filter(x=>plain(x)&&typeof x.url==='string'&&/^https:\/\/[^\s"'<>]+$/i.test(x.url)).slice(0,40).map(prims); if(L.length){ state[k]=L; n++; } }
+      continue; }
+    if(typeof d==='boolean'){ if(typeof v==='boolean'){ state[k]=v; n++; } }
+    else if(typeof d==='number'){ if(typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<1e10){ state[k]=v; n++; } }
+    else if(typeof d==='string'){ if(typeof v==='string'&&v.length<=60&&/^[\w#.:-]*$/.test(v)){ state[k]=v; n++; } }
+    else if(Array.isArray(d)){ if(Array.isArray(v)){ state[k]=v.slice(0,500).filter(x=>prim(x)||plain(x)).map(x=>plain(x)?prims(x):x); n++; } }
+    else if(plain(d)){ if(plain(v)){ const o={}; Object.keys(v).slice(0,5000).forEach(x=>{ if(prim(v[x])) o[x]=v[x]; }); state[k]=o; n++; } }
+  }
+  return n; }
 function parseImport(text){
   const lines=String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean); const names=[]; const labelsMap={};
   if(!lines.length) return {names,labelsMap};
@@ -6381,12 +6407,26 @@ $('labelModal').addEventListener('click',e=>{ if(e.target===$('labelModal')) $('
 $('noteCancel').addEventListener('click',()=>{ $('noteModal').classList.remove('open'); noteEditName=null; });
 $('noteSave').addEventListener('click',()=>{ if(!noteEditName) return; const val=($('noteInput').value||'').trim(); if(val) state.notes[noteEditName]=val; else delete state.notes[noteEditName]; saveState(); $('noteModal').classList.remove('open'); noteEditName=null; render(); });
 $('noteModal').addEventListener('click',e=>{ if(e.target===$('noteModal')) $('noteModal').classList.remove('open'); });
-$('importJsonBtn').addEventListener('click',()=>{ $('jsonImportText').value=''; $('jsonImportModal').classList.add('open'); $('jsonImportText').focus(); });
-$('jsonImportCancel').addEventListener('click',()=>$('jsonImportModal').classList.remove('open'));
+let JSON_IMPORT_FILE='';
+function jsonImportReset(){ JSON_IMPORT_FILE=''; $('jsonImportText').value=''; $('jsonImportText').hidden=false; $('jsonImportInfo').textContent=''; $('jsonImportFile').value=''; }
+function jsonImportSummary(text){ try{ const d=JSON.parse(text); if(!d||typeof d!=='object') throw 0; const ws=Array.isArray(d.wallets)?d.wallets.length:0; const at=Number(d.exportedAt)?new Date(Number(d.exportedAt)).toLocaleString():'unknown date';
+    return {ok:true,msg:ws+' wallet'+(ws===1?'':'s')+(Array.isArray(d.snapshots)&&d.snapshots.length?', '+d.snapshots.length+' snapshots':'')+(d.accounts&&Array.isArray(d.accounts.list)&&d.accounts.list.length?', '+d.accounts.list.length+' saved accounts':'')+' · exported '+at}; }catch(e){ return {ok:false,msg:'This file is not a tracker backup.'}; } }
+$('importJsonBtn').addEventListener('click',()=>{ jsonImportReset(); $('jsonImportModal').classList.add('open'); $('jsonImportPick').focus(); });
+$('jsonImportPick').addEventListener('click',()=>$('jsonImportFile').click());
+$('jsonImportFile').addEventListener('change',async()=>{ const f=$('jsonImportFile').files&&$('jsonImportFile').files[0]; if(!f) return; const info=$('jsonImportInfo');
+  if(f.size>60*1024*1024){ info.textContent='That file is too big to be a tracker backup.'; return; }
+  info.textContent='Reading '+f.name+'…';
+  try{ const t=await f.text(); const s=jsonImportSummary(t); if(!s.ok){ JSON_IMPORT_FILE=''; info.textContent=f.name+': '+s.msg; return; }
+    JSON_IMPORT_FILE=t; $('jsonImportText').value=''; $('jsonImportText').hidden=true; info.textContent=f.name+' ('+Math.max(1,Math.round(f.size/1024)).toLocaleString()+' KB): '+s.msg+'. Tap Import to apply it.'; }
+  catch(e){ info.textContent='Could not read that file.'; } });
+$('jsonImportCancel').addEventListener('click',()=>{ jsonImportReset(); $('jsonImportModal').classList.remove('open'); });
 $('jsonImportConfirm').addEventListener('click',()=>{
   try{
-    const data=JSON.parse($('jsonImportText').value||'{}');
-    const names=Array.isArray(data.wallets)?data.wallets:[];
+    const raw=JSON_IMPORT_FILE||$('jsonImportText').value||'';
+    if(!raw.trim()){ $('jsonImportInfo').textContent='Choose a backup file, or paste a backup, first.'; return; }
+    const data=JSON.parse(raw);
+    if(!data||typeof data!=='object'||Array.isArray(data)) throw new Error('not an object');
+    const names=(Array.isArray(data.wallets)?data.wallets:[]).filter(x=>typeof x==='string');
     const labelsMap=data.labels||{};
     const st=(data.state&&typeof data.state==='object')?data.state:{};
     const obj=(o)=>(o&&typeof o==='object'&&!Array.isArray(o))?o:{};
@@ -6402,6 +6442,12 @@ $('jsonImportConfirm').addEventListener('click',()=>{
       if(u.web&&typeof u.web==='object'&&!Array.isArray(u.web)) ui.web=u.web;
       if(Array.isArray(u.actTypes)) ui.actTypes=u.actTypes.filter(x=>typeof x==='string').slice(0,60);
       if(u.actMode==='show'||u.actMode==='hide'||u.actMode==='only') ui.actMode=u.actMode;
+      if(typeof u.bidAuto==='number'&&Number.isFinite(u.bidAuto)&&u.bidAuto>=0) ui.bidAuto=u.bidAuto;
+      if(u.bidFold&&typeof u.bidFold==='object'&&!Array.isArray(u.bidFold)){ const f={}; Object.keys(u.bidFold).slice(0,50).forEach(k=>{ if(typeof u.bidFold[k]==='boolean') f[k]=u.bidFold[k]; }); ui.bidFold=f; }
+      if(typeof u.dailyOpen==='boolean') ui.dailyOpen=u.dailyOpen;
+      if(typeof u.picMode==='string'&&/^\w{1,20}$/.test(u.picMode)) ui.picMode=u.picMode;
+      if(typeof u.storeCap==='number'&&Number.isFinite(u.storeCap)&&u.storeCap>0) ui.storeCap=u.storeCap;
+      if(u.tourDone===true) ui.tourDone=true;
       saveUi(); try{ applyDensity(); applyAccent(); }catch(e){} }
     if(data.prefs&&typeof data.prefs==='object'){ const p=data.prefs;
       if(typeof p.explorerUrl==='string'&&/^https:\/\/\S+$/i.test(p.explorerUrl)&&p.explorerUrl.indexOf('{id}')>=0){ try{ localStorage.setItem(EXPKEY,p.explorerUrl); }catch(e){} const ei=$('explorerInput'); if(ei) ei.value=p.explorerUrl; }
@@ -6424,12 +6470,22 @@ $('jsonImportConfirm').addEventListener('click',()=>{
     saveKeyCache(); saveChildCache();
     if(data.deepDive) ddRestore(data.deepDive);
     if(data.nameBids) try{ bidsRestore(data.nameBids); }catch(e){}
+    let nset=0; try{ nset=importSettings(st); }catch(e){}
+    try{ if(data.market) mkRestore(data.market); }catch(e){}
+    try{ if(data.returned) waRetRestore(data.returned); }catch(e){}
+    let nacc=0; try{ if(data.accounts) nacc=signImport(data.accounts); }catch(e){}
     const added=addNames(names,labelsMap);
-    $('jsonImportModal').classList.remove('open');
-    showError(added.length?('Imported '+added.length+' wallet(s).'):'Backup applied (no new wallets).');
-    saveState(); render();
-  }catch(e){ showError('Invalid JSON backup.'); }
+    /* labels for wallets that were already here too */
+    for(const [k,v] of Object.entries(obj(labelsMap))) if(state.wallets.includes(k)&&typeof v==='string'&&v.trim()) state.labels[k]=v.trim().slice(0,60);
+    jsonImportReset(); $('jsonImportModal').classList.remove('open');
+    saveState(); saveUi();
+    const msg=(added.length?'Imported '+added.length+' wallet'+(added.length===1?'':'s'):'Backup applied (no new wallets)')+(nset?', settings restored':'')+(nacc?', '+nacc+' saved account'+(nacc===1?'':'s'):'')+'.';
+    /* reload so every screen and setting shows the restored values */
+    try{ sessionStorage.setItem('wax-import-msg',msg); }catch(e){}
+    showError(msg+' Reloading…'); setTimeout(()=>location.reload(),900);
+  }catch(e){ showError('That file is not a tracker backup (it could not be read as JSON).'); }
 });
+try{ const m=sessionStorage.getItem('wax-import-msg'); if(m){ sessionStorage.removeItem('wax-import-msg'); setTimeout(()=>toast(m),600); } }catch(e){}
 $('jsonImportModal').addEventListener('click',e=>{ if(e.target===$('jsonImportModal')) $('jsonImportModal').classList.remove('open'); });
 
 document.addEventListener('keydown',e=>{
@@ -6785,10 +6841,10 @@ let WALLET_KIT=null, WALLET_MODS=null;
 async function walletMods(){
   if(WALLET_MODS) return WALLET_MODS;
   const [S,W,A,C]=await Promise.all([
-    import('https://esm.sh/@wharfkit/session@1.7.0'),
-    import('https://esm.sh/@wharfkit/web-renderer@1.4.3'),
-    import('https://esm.sh/@wharfkit/wallet-plugin-anchor@1.7.3'),
-    import('https://esm.sh/@wharfkit/wallet-plugin-cloudwallet@1.6.5')]);
+    import('https://esm.sh/@wharfkit/session@4.0.2'),
+    import('https://esm.sh/@wharfkit/web-renderer@4.0.2'),
+    import('https://esm.sh/@wharfkit/wallet-plugin-anchor@4.0.2'),
+    import('https://esm.sh/@wharfkit/wallet-plugin-cloudwallet@4.0.2')]);
   return WALLET_MODS={S,W,A,C,opts:()=>({appName:'waxtracker',chains:[{id:ESR_WAX_CHAIN,url:'https://wax.greymass.com'}],ui:new W.WebRenderer(),walletPlugins:[new A.WalletPluginAnchor(),new C.WalletPluginCloudWallet({supportedChains:[ESR_WAX_CHAIN]})]})};
 }
 /* one-off connection: nothing is stored, it is forgotten after each request */
@@ -6924,6 +6980,9 @@ function waEsr(actions){
   return 'esr://'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 /* signs with the saved wallet session when you signed in with your wallet; otherwise connects for this one request and forgets it */
+/* the transaction ID from a WharfKit result, wherever this version keeps it */
+function waTxId(r){ try{ const c=[r&&r.resolved&&r.resolved.transaction&&r.resolved.transaction.id, r&&r.transaction&&r.transaction.id, r&&r.response&&r.response.transaction_id, r&&r.response&&r.response.processed&&r.response.processed.id];
+  for(const v of c){ const t=v==null?'':String(v); if(/^[0-9a-f]{64}$/i.test(t)) return t.toLowerCase(); } }catch(e){} return ''; }
 async function waWalletSign(actions){
   /* My Cloud Wallet signs in a pop-up. Open it now, while this is still the tap, so the browser does not block it; the wallet reuses this window */
   const pop=SIGN&&SIGN.via==='wallet'&&SIGN.wallet==='cloudwallet'?signPopupOpen():null;
@@ -6932,7 +6991,7 @@ async function waWalletSign(actions){
 async function waWalletSignRun(actions){
   const send=async session=>{ const actor=String(session.actor);
     const r=await session.transact({actions:actions.map(a=>({account:a.account,name:a.name,authorization:[session.permissionLevel],data:a.raw?a.raw.json:Object.fromEntries(a.fields.map(f=>[f[0],waJson(f[1],f[2],actor)]))}))});
-    return {actor,id:r&&r.resolved&&r.resolved.transaction?String(r.resolved.transaction.id):''}; };
+    return {actor,id:waTxId(r)}; };
   if(SIGN&&SIGN.via==='wallet'){ const session=await signSession(); return send(session); }
   const kit=await walletKit();
   const {session}=await kit.login();
@@ -7003,6 +7062,11 @@ try{ const o=JSON.parse(localStorage.getItem(SIGNKEY)||'null');
   if(o&&Array.isArray(o.list)){ const seen=new Set(); SIGNS=o.list.map(signClean).filter(e=>e&&!seen.has(signKey(e))&&seen.add(signKey(e))).slice(0,SIGN_MAX); SIGN=SIGNS.find(e=>signKey(e)===o.active)||null; }
   else { const e=signClean(o); if(e){ SIGNS=[e]; SIGN=e; } } }catch(e){}
 function signSave(){ try{ if(SIGNS.length) localStorage.setItem(SIGNKEY,JSON.stringify({v:2,active:SIGN?signKey(SIGN):null,list:SIGNS})); else localStorage.removeItem(SIGNKEY); }catch(e){} }
+/* backups list saved accounts by name only; wallet sessions never leave this device, so wallet accounts ask the wallet once after a restore */
+function signBackup(){ return {list:SIGNS.map(e=>{ const o={actor:e.actor,perm:e.perm,via:e.via}; if(e.wallet) o.wallet=e.wallet; return o; })}; }
+function signImport(d){ if(!d||!Array.isArray(d.list)) return 0; let n=0;
+  d.list.slice(0,SIGN_MAX).forEach(x=>{ const e=signClean(x); if(!e||SIGNS.some(y=>signKey(y)===signKey(e))||SIGNS.length>=SIGN_MAX) return; SIGNS.push(e); n++; });
+  if(n){ signSave(); signRenderHdr(); } return n; }
 /* wallet sessions (Anchor link channels) are kept under their own prefix: never in backups, exports or the storage list */
 const signStore={write:async(k,v)=>{ try{ localStorage.setItem(WHARF_PREFIX+k,v); }catch(e){} },read:async k=>{ try{ return localStorage.getItem(WHARF_PREFIX+k); }catch(e){ return null; } },remove:async k=>{ try{ localStorage.removeItem(WHARF_PREFIX+k); }catch(e){} }};
 function signWipeStore(){ try{ const ks=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith(WHARF_PREFIX)) ks.push(k); } ks.forEach(k=>localStorage.removeItem(k)); }catch(e){} }
@@ -7723,6 +7787,9 @@ function waSugMove(d){ const b=$('waSug'); if(!b) return false; const r=[...b.qu
 /* ---- Return received: send back tokens or NFTs a wallet received, limited to what it still holds ---- */
 /* returned marks, saved in this browser: one per incoming transfer (its transaction + receiving wallet, or its row details when there is no ID) */
 const RETKEY='wax-returned-v1'; let RETMARKS={}; try{ const o=JSON.parse(localStorage.getItem(RETKEY)||'{}'); if(o&&typeof o==='object') RETMARKS=o; }catch(e){}
+/* backups keep the marks, not the pictures (they can be large) */
+function waRetBackup(){ const o={}; Object.keys(RETMARKS).slice(0,5000).forEach(k=>{ const m=RETMARKS[k]; if(m&&typeof m==='object') o[k]={t:Number(m.t)||0,tx:typeof m.tx==='string'?m.tx:''}; }); return o; }
+function waRetRestore(o){ if(!o||typeof o!=='object'||Array.isArray(o)) return; let n=0; Object.keys(o).slice(0,5000).forEach(k=>{ const m=o[k]; if(typeof k==='string'&&k.length<=400&&m&&typeof m==='object'&&!RETMARKS[k]){ RETMARKS[k]={t:Number(m.t)||Date.now(),tx:typeof m.tx==='string'&&/^[0-9a-f]{0,64}$/i.test(m.tx)?m.tx:''}; n++; } }); if(n) try{ localStorage.setItem(RETKEY,JSON.stringify(RETMARKS)); }catch(e){} }
 function retKey(r){ return r.trx?'tx:'+String(r.trx).toLowerCase()+'|'+r.to:'r:'+[r.ts,r.from,r.to,r.quantity].join('|'); }
 function retMarked(r){ return RETMARKS[retKey(r)]||null; }
 function retMark(keys,tx,pic){ const t=Date.now(); keys.forEach(k=>{ RETMARKS[k]={t,tx:tx||''}; if(pic) RETMARKS[k].pic=pic; }); try{ localStorage.setItem(RETKEY,JSON.stringify(RETMARKS)); }catch(e){} waRetRefresh(); try{ if(typeof curTabName==='function'&&curTabName()==='activity') renderActivity(); }catch(e){} }
@@ -7914,6 +7981,11 @@ const MK_RAR_ORDER=['common','uncommon','rare','epic','legendary','mythic','myth
 const MK={view:'list',v:{},flt:{schema:'',tpl:'',rar:''},osort:'price',meta:new Map(),coll:'',sort:'price_asc',rows:[],page:0,done:false,busy:false,err:'',show:MK_STEP,known:null,newIds:new Set(),floor:null,count:null,refresh:0,timer:0,lastAt:0,backoff:1,cart:[],recent:[],sales:new Map(),info:new Map(),infoQ:[],infoN:0,run:0};
 try{ const o=JSON.parse(localStorage.getItem(MKKEY)||'{}'); if(typeof o.coll==='string') MK.coll=o.coll; if(MK_SORTS[o.sort]) MK.sort=o.sort; if(MK_VIEWS[o.view]) MK.view=o.view; if(MK_OSORTS[o.osort]) MK.osort=o.osort; if(o.flt&&typeof o.flt==='object') ['schema','tpl','rar'].forEach(k=>{ if(typeof o.flt[k]==='string') MK.flt[k]=o.flt[k]; }); if(Array.isArray(o.cart)) MK.cart=o.cart.filter(c=>c&&c.id).slice(0,MK_MAXCART); if(Array.isArray(o.recent)) MK.recent=o.recent.filter(waNameOk).slice(0,12); }catch(e){}
 function mkSave(){ try{ localStorage.setItem(MKKEY,JSON.stringify({view:MK.view,osort:MK.osort,flt:MK.flt,coll:MK.coll,sort:MK.sort,cart:MK.cart,recent:MK.recent.slice(0,12)})); }catch(e){} }
+/* backups carry the Market's choices, not its cart (prices go stale) */
+function mkBackup(){ return {coll:MK.coll,sort:MK.sort,view:MK.view,osort:MK.osort,flt:Object.assign({},MK.flt),recent:MK.recent.slice(0,12)}; }
+function mkRestore(o){ if(!o||typeof o!=='object') return; if(typeof o.coll==='string'&&(o.coll===''||waNameOk(o.coll))) MK.coll=o.coll; if(MK_SORTS[o.sort]) MK.sort=o.sort; if(MK_VIEWS[o.view]) MK.view=o.view; if(MK_OSORTS[o.osort]) MK.osort=o.osort;
+  if(o.flt&&typeof o.flt==='object') ['schema','tpl','rar'].forEach(k=>{ if(typeof o.flt[k]==='string'&&o.flt[k].length<=60) MK.flt[k]=o.flt[k]; });
+  if(Array.isArray(o.recent)){ const r=o.recent.filter(x=>typeof x==='string'&&waNameOk(x)); MK.recent=r.concat(MK.recent.filter(x=>!r.includes(x))).slice(0,12); } mkSave(); }
 const mkHub=id=>'https://wax.atomichub.io/market/sale/wax-mainnet/'+encodeURIComponent(id);
 function mkTrim(s){ return String(s).replace(/(\.\d*?)0+(\s)/,'$1$2').replace(/\.(\s)/,'$1'); }
 function mkFmt(p){ return mkTrim(waFmt(BigInt(p.u),p.prec,p.sym)); }
