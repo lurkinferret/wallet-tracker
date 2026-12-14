@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dMWbpWCFYGuCrHWg3LHfqmgJzzY61B5cbJ5i0pO4Nb4=' https://esm.sh 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
 <meta name="theme-color" content="#080a18" />
@@ -1165,7 +1167,18 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
 .bid-who{color:var(--c,var(--accent))!important}
 .bid-top .bid-pill{padding:0 9px}
 .bid-ec{display:flex;gap:8px;margin:0 0 8px}.bid-ec button{flex:1;min-height:36px;font-size:.82rem}
-body:has(.modal-backdrop.open) #toTop{display:none!important}#panel-actions [hidden]{display:none!important}.mobile-nav button[hidden],.tabs .tab[hidden]{display:none!important}.nav-mv{display:inline-flex;flex:0 0 auto;gap:2px}.nav-mv-b{width:27px!important;min-height:34px!important;padding:0!important;background:transparent!important;border:1px solid var(--border-soft)!important;border-radius:8px!important;color:var(--muted)!important;box-shadow:none!important;font-size:.85rem}.nav-mv-b:disabled{opacity:.25}.nav-cfg-h{margin-top:10px;display:flex;justify-content:space-between;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 0 6px}.nav-cfg-r{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 0;border-top:1px solid var(--border-soft)}.nav-cfg-n{flex:1 1 auto;font-size:.88rem;min-width:0;line-height:1.2;overflow-wrap:anywhere}.nav-cfg-n .ico{display:inline-block;width:1.4em;text-align:center}.nav-seg{display:inline-flex;flex:0 0 auto;border:1px solid var(--border);border-radius:999px;overflow:hidden}.nav-seg-b{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:6px 8px!important;min-height:34px!important;width:auto!important;font-size:.76rem!important;color:var(--muted)!important;font-weight:600}.nav-seg-b+.nav-seg-b{border-left:1px solid var(--border)!important}.nav-seg-b.on{background:var(--accent-dim)!important;color:#fff!important}.nav-seg-b:disabled{opacity:.35;cursor:not-allowed}.wa-wrap{max-width:640px}.wa-cmp{border:1px solid var(--border-soft);border-radius:12px;margin:0 0 10px;overflow:hidden}.wa-cmp-h{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;padding:8px 10px;background:var(--surface2);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.wa-cmp-r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;padding:9px 10px;border-top:1px solid var(--border-soft);font-size:.86rem;align-items:start}.wa-cmp-got{min-width:0;overflow-wrap:anywhere}.wa-cmp-back{min-width:0;overflow-wrap:anywhere;font-weight:600}.wa-cmp-back.ok{color:var(--accent)}.wa-cmp-back.no{color:var(--muted)}.wa-cmp-sum{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--border-soft);font-size:.8rem;color:var(--muted)}.wa-retd-btn{background:transparent!important;border:none!important;box-shadow:none!important;padding:2px 0!important;min-height:0!important;width:auto!important;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.wa-retd{display:inline-block;font-size:.74rem;font-weight:700;color:var(--success,#2dd4bf);white-space:nowrap}.wa-ret-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}.act-side{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.act-ret{min-height:34px!important;padding:4px 12px!important;font-size:.8rem!important;white-space:nowrap}.wa-sug{border:1px solid var(--border);border-radius:10px;background:var(--surface2);margin:4px 0 6px;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.3)}.wa-sug-h{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 8px 4px}.wa-sug-r{display:block!important;width:100%!important;text-align:left;background:transparent!important;border:none!important;box-shadow:none!important;border-radius:8px!important;padding:8px 10px!important;min-height:44px!important;color:var(--text)!important;transform:none!important}.wa-sug-r:hover,.wa-sug-r.on{background:var(--surface3)!important}.wa-sug-f{position:sticky;bottom:-4px;background:var(--surface2);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border-soft);margin-top:4px;padding:8px 8px 4px}.wa-sug-f .wa-nd{margin:0}.wa-sug-more{flex:0 0 auto}.wa-sug-n{text-transform:none;letter-spacing:0}.wa-sug-v{display:block;font-weight:650;overflow-wrap:anywhere}.wa-collbtn{background:transparent!important;border:none!important;box-shadow:none!important;padding:2px 0!important;min-height:0!important;width:auto!important;text-align:left;cursor:pointer;color:var(--accent)!important;text-decoration:underline dotted;text-underline-offset:3px;max-width:100%}.wa-coll{display:block;font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.01em;margin-bottom:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wa-won{border:1px solid var(--border-soft);border-radius:10px;padding:8px 10px;margin:2px 0 12px}.wa-won>summary{cursor:pointer;font-size:.86rem;line-height:1.4;list-style:none}.wa-won>summary::-webkit-details-marker{display:none}.wa-won>summary::after{content:" ▾";color:var(--muted)}.wa-won[open]>summary::after{content:" ▴"}.wa-won-l{margin-top:6px;max-height:300px;overflow-y:auto}.wa-won-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--border-soft)}.wa-won-r>div{min-width:0;overflow-wrap:anywhere}.wa-won-r .bid-flt{flex:0 0 auto}.wa-grp{margin-bottom:4px}.wa-gl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:8px 0 0}.wa-pick{margin:2px 0 10px}.wa-pick-h{font-size:.78rem;color:var(--muted);margin:2px 0 4px}.wa-pick-l{max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border-soft);border-radius:10px;padding:2px 10px;margin:4px 0 8px}.wa-pick-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 6px;padding:4px 0;border-bottom:1px solid var(--border-soft);font-size:.86rem;line-height:1.35}.wa-pick-r:last-child{border-bottom:none}.wa-pick-main{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer;min-width:0}.wa-pick-main input{flex:0 0 auto}.wa-pick-main>span{min-width:0;overflow-wrap:anywhere}.wa-exp{width:40px!important;min-height:40px!important;padding:0!important;background:transparent!important;border:1px solid var(--border-soft)!important;border-radius:10px!important;color:var(--muted)!important;font-size:.9rem}.wa-pick-more{grid-column:1/-1;padding:2px 0 8px 32px}.wa-nk{color:var(--text-secondary,var(--text));font-weight:600}.wa-nft>summary{cursor:pointer;list-style:none}.wa-nft>summary::-webkit-details-marker{display:none}.wa-nft>summary::after{content:" ▾";color:var(--muted);font-size:.8em}.wa-nft[open]>summary::after{content:" ▴"}.wa-nft-more{padding:4px 0 2px}.wa-nd{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}.wa-mint{color:var(--accent);font-weight:700;white-space:nowrap}.wa-bad{color:var(--bad,#ef6a5b)!important}.wa-nlist{text-align:left;font-weight:400}.wa-nlist>div{padding:6px 0;border-bottom:1px solid var(--border-soft);overflow-wrap:anywhere}.wa-nlist>div:last-child{border-bottom:none}.wa-ol{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:8px}.wa-warn{background:rgba(239,106,91,.12);border:1px solid rgba(239,106,91,.45);border-radius:10px;padding:8px 10px;font-size:.84rem;margin:4px 0 10px}.wa-offer{border:1px solid var(--border-soft);border-radius:10px;padding:10px;margin-bottom:8px}textarea.wa-in{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;width:100%}.wa-pad{padding:12px 14px}.wa-in{width:100%;margin-bottom:4px}select.wa-in{appearance:auto}.wa-hint{font-size:.78rem;color:var(--muted);margin:2px 0 10px;line-height:1.4}.wa-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wa-two>div{min-width:0}.wa-f{margin-bottom:6px}.wa-mode{margin:4px 0 10px}.wa-info{margin:8px 0 12px}.wa-info td:last-child{overflow-wrap:anywhere}.anc-t td.wa-for{text-align:left;font-weight:700;color:var(--accent)}.wa-chk{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:6px 0 10px}#waBackdrop .modal{overflow-y:auto;-webkit-overflow-scrolling:touch}#waBackdrop .anc-t td:last-child{overflow-wrap:anywhere;max-width:60vw}.bid-flt.on{background:var(--accent-dim)!important;border-color:var(--accent)!important;color:#fff!important}.bid-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}.bid-flt{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-height:36px!important;padding:6px 14px!important;background:var(--surface2)!important;border:1px solid var(--border)!important;border-radius:999px!important;box-shadow:0 1px 0 rgba(0,0,0,.25)!important;color:var(--text)!important;font-size:.82rem;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}.bid-flt:hover{border-color:var(--accent)!important}.bid-flt:active{transform:scale(.97)}.bid-flt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.bid-flt.bid-go{background:var(--accent-dim)!important;border-color:var(--accent)!important;color:#fff!important}.bid-new{color:var(--warning);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+body:has(.modal-backdrop.open) #toTop{display:none!important}#panel-actions [hidden]{display:none!important}.mobile-nav button[hidden],.tabs .tab[hidden]{display:none!important}.nav-mv{display:inline-flex;flex:0 0 auto;gap:2px}.nav-mv-b{width:27px!important;min-height:34px!important;padding:0!important;background:transparent!important;border:1px solid var(--border-soft)!important;border-radius:8px!important;color:var(--muted)!important;box-shadow:none!important;font-size:.85rem}.nav-mv-b:disabled{opacity:.25}.nav-cfg-h{margin-top:10px;display:flex;justify-content:space-between;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 0 6px}.nav-cfg-r{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 0;border-top:1px solid var(--border-soft)}.nav-cfg-n{flex:1 1 auto;font-size:.88rem;min-width:0;line-height:1.2;overflow-wrap:anywhere}.nav-cfg-n .ico{display:inline-block;width:1.4em;text-align:center}.nav-seg{display:inline-flex;flex:0 0 auto;border:1px solid var(--border);border-radius:999px;overflow:hidden}.nav-seg-b{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:6px 8px!important;min-height:34px!important;width:auto!important;font-size:.76rem!important;color:var(--muted)!important;font-weight:600}.nav-seg-b+.nav-seg-b{border-left:1px solid var(--border)!important}.nav-seg-b.on{background:var(--accent-dim)!important;color:#fff!important}.nav-seg-b:disabled{opacity:.35;cursor:not-allowed}.wa-wrap{max-width:640px}.mk-colls{margin:2px 0 10px}.mk-own{display:inline-block;margin-left:4px;font-size:.7rem;opacity:.75}.mk-ctl{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:8px}@media(min-width:640px){.mk-ctl{grid-template-columns:1fr 1.4fr}}.mk-step{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mk-step b{min-width:52px;text-align:center}.mk-step button{min-height:36px!important;padding:4px 10px!important;width:auto!important}.mk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid var(--border-soft);border-radius:12px;padding:10px;margin:4px 0 0}.mk-stats>div{min-width:0;overflow-wrap:anywhere}.mk-stats .wa-nd{display:block;margin:0 0 2px}#mkList{margin-top:10px}.mk-r{border:1px solid var(--border-soft);border-radius:12px;padding:10px;margin-bottom:8px}.mk-r.mk-new{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}.mk-main{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.mk-l{min-width:0;overflow-wrap:anywhere}.mk-price{flex:0 0 auto;font-weight:800;text-align:right;white-space:nowrap}.mk-badge{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 6px;font-size:.66rem;font-weight:800;vertical-align:middle}.mk-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mk-act a.bid-flt{text-decoration:none}.mk-more{margin-top:8px;border-top:1px solid var(--border-soft);padding-top:6px}.mk-asset+.mk-asset{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-soft)}.mk-info{display:block;font-size:.78rem;margin-top:6px;line-height:1.45;color:var(--text)}.mk-info a{color:var(--accent)}.mk-cartbar[hidden],#panel-market [hidden]{display:none!important}
+.mk-fbox{margin:10px 0;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
+.mk-fbox>summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none}
+.mk-fbox>summary::-webkit-details-marker{display:none}
+.mk-fbox>summary::before{content:'▸ ';color:var(--muted)}.mk-fbox[open]>summary::before{content:'▾ '}
+.mk-fon{font-weight:500;color:var(--accent)}
+.mk-flt{padding:0 12px 10px}.mk-fg{margin-top:8px}.mk-fg .wa-in{margin:4px 0 6px}
+.mk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
+.mk-chip{border:1px solid var(--border);background:var(--surface);color:inherit;border-radius:999px;padding:6px 11px;font:inherit;font-size:.82rem;cursor:pointer;min-height:32px}
+.mk-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mk-own{color:#f5c84c;font-size:.75rem}.mk-chip.on .mk-own{color:#fff}
+.mk-cartbar{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--accent);border-radius:14px;padding:10px 12px;margin:10px auto 0;max-width:640px;box-shadow:0 8px 24px rgba(0,0,0,.35)}@media(min-width:761px){.mk-cartbar{bottom:16px}}.mk-cart-r{display:flex;justify-content:space-between;gap:10px}.mk-cart-p{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}.mk-total{margin:10px 0 6px;font-size:.95rem}.mk-hr{border:none;border-top:1px dashed var(--border-soft);margin:6px 0}#mkCartBd .modal{overflow-y:auto;-webkit-overflow-scrolling:touch}.wa-cmp{border:1px solid var(--border-soft);border-radius:12px;margin:0 0 10px;overflow:hidden}.wa-cmp-h{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;padding:8px 10px;background:var(--surface2);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.wa-cmp-r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;padding:9px 10px;border-top:1px solid var(--border-soft);font-size:.86rem;align-items:start}.wa-cmp-got{min-width:0;overflow-wrap:anywhere}.wa-cmp-back{min-width:0;overflow-wrap:anywhere;font-weight:600}.wa-cmp-back.ok{color:var(--accent)}.wa-cmp-back.no{color:var(--muted)}.wa-cmp-sum{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--border-soft);font-size:.8rem;color:var(--muted)}.wa-retd-btn{background:transparent!important;border:none!important;box-shadow:none!important;padding:2px 0!important;min-height:0!important;width:auto!important;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.wa-retd{display:inline-block;font-size:.74rem;font-weight:700;color:var(--success,#2dd4bf);white-space:nowrap}.wa-ret-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}.act-side{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.act-ret{min-height:34px!important;padding:4px 12px!important;font-size:.8rem!important;white-space:nowrap}.wa-sug{border:1px solid var(--border);border-radius:10px;background:var(--surface2);margin:4px 0 6px;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.3)}.wa-sug-h{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 8px 4px}.wa-sug-r{display:block!important;width:100%!important;text-align:left;background:transparent!important;border:none!important;box-shadow:none!important;border-radius:8px!important;padding:8px 10px!important;min-height:44px!important;color:var(--text)!important;transform:none!important}.wa-sug-r:hover,.wa-sug-r.on{background:var(--surface3)!important}.wa-sug-f{position:sticky;bottom:-4px;background:var(--surface2);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border-soft);margin-top:4px;padding:8px 8px 4px}.wa-sug-f .wa-nd{margin:0}.wa-sug-more{flex:0 0 auto}.wa-sug-n{text-transform:none;letter-spacing:0}.wa-sug-v{display:block;font-weight:650;overflow-wrap:anywhere}.wa-collbtn{background:transparent!important;border:none!important;box-shadow:none!important;padding:2px 0!important;min-height:0!important;width:auto!important;text-align:left;cursor:pointer;color:var(--accent)!important;text-decoration:underline dotted;text-underline-offset:3px;max-width:100%}.wa-coll{display:block;font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.01em;margin-bottom:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wa-won{border:1px solid var(--border-soft);border-radius:10px;padding:8px 10px;margin:2px 0 12px}.wa-won>summary{cursor:pointer;font-size:.86rem;line-height:1.4;list-style:none}.wa-won>summary::-webkit-details-marker{display:none}.wa-won>summary::after{content:" ▾";color:var(--muted)}.wa-won[open]>summary::after{content:" ▴"}.wa-won-l{margin-top:6px;max-height:300px;overflow-y:auto}.wa-won-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--border-soft)}.wa-won-r>div{min-width:0;overflow-wrap:anywhere}.wa-won-r .bid-flt{flex:0 0 auto}.wa-grp{margin-bottom:4px}.wa-gl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:8px 0 0}.wa-pick{margin:2px 0 10px}.wa-pick-h{font-size:.78rem;color:var(--muted);margin:2px 0 4px}.wa-pick-l{max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border-soft);border-radius:10px;padding:2px 10px;margin:4px 0 8px}.wa-pick-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 6px;padding:4px 0;border-bottom:1px solid var(--border-soft);font-size:.86rem;line-height:1.35}.wa-pick-r:last-child{border-bottom:none}.wa-pick-main{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer;min-width:0}.wa-pick-main input{flex:0 0 auto}.wa-pick-main>span{min-width:0;overflow-wrap:anywhere}.wa-exp{width:40px!important;min-height:40px!important;padding:0!important;background:transparent!important;border:1px solid var(--border-soft)!important;border-radius:10px!important;color:var(--muted)!important;font-size:.9rem}.wa-pick-more{grid-column:1/-1;padding:2px 0 8px 32px}.wa-nk{color:var(--text-secondary,var(--text));font-weight:600}.wa-nft>summary{cursor:pointer;list-style:none}.wa-nft>summary::-webkit-details-marker{display:none}.wa-nft>summary::after{content:" ▾";color:var(--muted);font-size:.8em}.wa-nft[open]>summary::after{content:" ▴"}.wa-nft-more{padding:4px 0 2px}.wa-nd{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}.wa-mint{color:var(--accent);font-weight:700;white-space:nowrap}.wa-bad{color:var(--bad,#ef6a5b)!important}.wa-nlist{text-align:left;font-weight:400}.wa-nlist>div{padding:6px 0;border-bottom:1px solid var(--border-soft);overflow-wrap:anywhere}.wa-nlist>div:last-child{border-bottom:none}.wa-ol{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:8px}.wa-warn{background:rgba(239,106,91,.12);border:1px solid rgba(239,106,91,.45);border-radius:10px;padding:8px 10px;font-size:.84rem;margin:4px 0 10px}.wa-offer{border:1px solid var(--border-soft);border-radius:10px;padding:10px;margin-bottom:8px}textarea.wa-in{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;width:100%}.wa-pad{padding:12px 14px}.wa-in{width:100%;margin-bottom:4px}select.wa-in{appearance:auto}.wa-hint{font-size:.78rem;color:var(--muted);margin:2px 0 10px;line-height:1.4}.wa-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wa-two>div{min-width:0}.wa-f{margin-bottom:6px}.wa-mode{margin:4px 0 10px}.wa-info{margin:8px 0 12px}.wa-info td:last-child{overflow-wrap:anywhere}.anc-t td.wa-for{text-align:left;font-weight:700;color:var(--accent)}.wa-chk{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:6px 0 10px}#waBackdrop .modal{overflow-y:auto;-webkit-overflow-scrolling:touch}#waBackdrop .anc-t td:last-child{overflow-wrap:anywhere;max-width:60vw}.bid-flt.on{background:var(--accent-dim)!important;border-color:var(--accent)!important;color:#fff!important}.bid-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}.bid-flt{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-height:36px!important;padding:6px 14px!important;background:var(--surface2)!important;border:1px solid var(--border)!important;border-radius:999px!important;box-shadow:0 1px 0 rgba(0,0,0,.25)!important;color:var(--text)!important;font-size:.82rem;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}.bid-flt:hover{border-color:var(--accent)!important}.bid-flt:active{transform:scale(.97)}.bid-flt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.bid-flt.bid-go{background:var(--accent-dim)!important;border-color:var(--accent)!important;color:#fff!important}.bid-new{color:var(--warning);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
 .bid-pos{color:var(--muted);font-size:.78rem;font-weight:700;margin-right:4px}.bid-sub{display:block;margin-top:2px}
 
 /* header: the four quick buttons sit in a column under the settings icon */
@@ -1173,7 +1186,27 @@ header{display:grid!important;grid-template-columns:minmax(0,1fr) 140px;gap:12px
 header .hdr-main{grid-column:1;grid-row:1;min-width:0;width:auto!important}
 header .hdr-side{grid-column:2;grid-row:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
 header .hdr-side button{width:100%;min-height:40px;padding:6px 4px;font-size:.85rem;display:flex;align-items:center;justify-content:center}
-header .hdr-side .hdr-settings{position:relative;top:auto;right:auto;grid-column:1/-1;width:100%;height:44px;font-size:1.35rem}
+header .hdr-side .hdr-top{grid-column:1/-1;display:flex;gap:8px;align-items:stretch;min-width:0}
+header .hdr-side .hdr-settings{position:relative;top:auto;right:auto;flex:0 0 44px;width:44px;height:44px;min-height:44px;font-size:1.2rem}
+header .hdr-side .hdr-acct{flex:1 1 auto;min-width:0;height:44px;min-height:44px;padding:0 8px;gap:6px;border-radius:12px;border:1px dashed var(--border);background:transparent;color:var(--text-secondary);font-size:.82rem;font-weight:600;cursor:pointer}
+header .hdr-side .hdr-acct.on{border-style:solid;border-color:var(--accent);background:var(--card,rgba(255,255,255,.06));color:var(--text)}
+.hdr-acct-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.upd-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:14px;background:var(--surface2,#1b1f3a);border:1px solid var(--accent);box-shadow:0 8px 30px rgba(0,0,0,.45);font-size:.9rem;max-width:calc(100% - 24px)}
+.upd-bar{width:max-content}.upd-bar span{white-space:nowrap;flex:1 1 auto}.upd-bar button{min-height:36px;padding:0 12px;flex:0 0 auto}
+@media (min-width:900px){.upd-bar{bottom:20px}}
+header .hdr-side .hdr-acct.long{padding:0 4px;font-size:.7rem;letter-spacing:-.01em}.hdr-acct.long .hdr-acct-dot{display:none}
+.hdr-acct-dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 2px rgba(61,220,151,.25)}
+.sign-opt{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.sign-list{display:flex;flex-direction:column;gap:6px}
+.sign-row{display:flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:12px;padding:2px 8px 2px 2px}
+.sign-row.on{border-color:var(--accent);background:var(--surface2,rgba(255,255,255,.04))}
+.sign-use{flex:1 1 auto;min-width:0;display:grid;grid-template-columns:14px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;text-align:left;background:transparent;border:0;color:inherit;font:inherit;padding:8px;cursor:pointer;min-height:48px}
+.sign-dot{grid-row:1/3;align-self:center;width:12px;height:12px;border-radius:50%;border:2px solid var(--muted)}
+.sign-row.on .sign-dot{border-color:#3ddc97;background:#3ddc97}
+.sign-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sign-via{font-size:.76rem;color:var(--muted)}
+.sign-forget{flex:0 0 auto;font-size:.8rem}.sign-opt p{margin:4px 0 8px;font-size:.84rem}
+.wa-signas{margin:8px 0 0;font-size:.85rem;padding:6px 10px;border-radius:10px;background:var(--surface2,rgba(255,255,255,.04));border:1px solid var(--border)}
+@media print{header .hdr-acct{display:none}}
 header .controls{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%}
 header .controls #walletInput{grid-column:1;min-width:0}
 header .controls #addBtn{grid-column:2}
@@ -1226,7 +1259,7 @@ body:not([data-tab="main"]) header .controls{display:none}
 <div class="backup-banner" id="backupBanner" hidden><span id="backupText"></span> <button class="secondary icon" id="backupNowBtn">Back up now</button> <button class="secondary icon" id="backupSnoozeBtn">Remind me in a week</button></div>
 <header>
   <div class="hdr-side">
-    <button type="button" class="hdr-settings" id="hdrSettings" aria-label="Settings" title="Settings">⚙&#xFE0E;</button>
+    <div class="hdr-top"><button type="button" class="hdr-acct" id="hdrAcct" aria-label="Sign in (optional)"><span class="hdr-acct-n">Sign in</span></button><button type="button" class="hdr-settings" id="hdrSettings" aria-label="Settings" title="Settings">⚙&#xFE0E;</button></div>
     <button class="secondary" id="refreshBtn">Refresh</button>
     <button class="secondary" id="acctBtn" title="Look up any account without saving it">Look up</button>
     <button class="secondary" id="guideBtn" title="How everything works">Guide</button>
@@ -1234,7 +1267,7 @@ body:not([data-tab="main"]) header .controls{display:none}
   </div>
   <div class="hdr-main">
     <div class="brand"><img class="brand-logo" src="data:image/png;base64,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" width="46" height="46" alt="" /><h1>WAX <span>Multi-Wallet</span> Tracker</h1></div>
-    <div class="badge">No login · Public data · Wallet only when you bid</div>
+    <div class="badge">Login optional · Public data · Wallet only when you sign</div>
     <div class="node-status good" id="nodeStatus" role="button" tabindex="0" title="Node status"></div>
     <div class="price-pill" id="pricePill">WAX price: …</div>
   </div>
@@ -1280,6 +1313,7 @@ body:not([data-tab="main"]) header .controls{display:none}
   <button type="button" class="tab" data-tab="bids">Name bids</button>
   <button type="button" class="tab" data-tab="dive">Deep dive</button>
   <button type="button" class="tab" data-tab="actions">Wallet actions</button>
+  <button type="button" class="tab" data-tab="market">Market</button>
 </div>
 
 <div class="tab-panel active" id="panel-main">
@@ -1722,11 +1756,32 @@ body:not([data-tab="main"]) header .controls{display:none}
   </div>
 </div>
 </div>
+<div class="tab-panel" id="panel-market">
+  <div class="panel-card wa-wrap">
+    <div class="panel-card-header"><strong>Market</strong></div>
+    <div class="wa-pad">
+      <p class="wa-hint" style="font-size:.84rem">AtomicMarket listings, one collection at a time. Prices are shown in the token each listing uses.</p>
+      <div class="wa-two" style="align-items:end"><div class="wa-f"><label class="anc-l" for="mk-coll">Collection</label><input type="text" id="mk-coll" class="wa-in" placeholder="collection name" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="wa-f"><button type="button" id="mkLoad" style="width:100%">Load</button></div></div>
+      <div id="mkColls" class="mk-colls"></div>
+      <div class="mk-ctl">
+        <div class="wa-f"><span class="anc-l">Show</span><div class="bid-acts" id="mkViews" role="group" aria-label="What to show"></div></div>
+        <div class="wa-f" id="mkSortWrap"><label class="anc-l" for="mkSort">Sort</label><select id="mkSort" class="wa-in"><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="newest">Newest listings</option></select></div>
+        <div class="wa-f" id="mkOSortWrap" hidden><label class="anc-l" for="mkOSort">Sort offers</label><select id="mkOSort" class="wa-in"><option value="price">Highest offer first</option><option value="created">Newest offers</option></select></div>
+        <div class="wa-f"><span class="anc-l">Auto-refresh</span><div class="mk-step"><button type="button" class="secondary" id="mkRefDown" aria-label="30 seconds less">−30 s</button><b id="mkRef" aria-live="polite">Off</b><button type="button" class="secondary" id="mkRefUp" aria-label="30 seconds more">+30 s</button><button type="button" class="secondary" id="mkRefNow">Refresh now</button></div></div>
+        <div class="wa-f"><button type="button" class="linkbtn" id="mkClear">Clear market cache</button></div>
+      </div>
+      <details class="mk-fbox" id="mkFltBox"><summary>Filters<span id="mkFltOn" class="mk-fon"></span></summary><div id="mkFlt" class="mk-flt"></div></details>
+      <div id="mkHead"></div>
+      <div id="mkList"></div>
+    </div>
+  </div>
+  <div id="mkCartBar" class="mk-cartbar" hidden></div>
+</div>
 <div class="tab-panel" id="panel-actions">
   <div class="panel-card wa-wrap">
     <div class="panel-card-header"><strong>Wallet actions</strong></div>
     <div class="wa-pad">
-      <p class="wa-hint" style="font-size:.84rem">No login. Each action opens a review, then your wallet signs it: Yellowstone or another browser wallet, the Anchor app, or a QR code for Anchor on another device. Nothing is signed on this page and no session is kept.</p>
+      <p class="wa-hint" style="font-size:.84rem">Login is optional: tap Sign in at the top to have actions filled in for one account. Each action opens a review, then your wallet signs it: Yellowstone or another browser wallet, the Anchor app, or a QR code for Anchor on another device. Nothing is signed on this page and no session is kept.</p>
       <div class="bid-acts" id="waChips" role="group" aria-label="Action"></div>
       <div id="waForWrap" style="margin-top:10px"><label class="anc-l" for="wa-for">Show info for</label><input type="text" id="wa-for" class="wa-in" list="waForList" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="account name"><datalist id="waForList"></datalist></div>
       <div id="waInfo"></div>
@@ -1879,8 +1934,9 @@ body:not([data-tab="main"]) header .controls{display:none}
       <div class="toolbar" style="margin:0">
         <button class="secondary icon" id="clearKeyCacheBtn">Clear key lookups</button>
         <button class="secondary icon" id="clearChildCacheBtn">Clear child lists</button>
+        <button class="secondary icon" id="clearMarketCacheBtn">Clear market cache</button>
       </div>
-      <div class="empty" style="padding:6px 0 0">Balances, key lookups and child lists are kept in this browser so the page shows something instantly and offline. Anything from the cache is badged <strong>Cached</strong> with its date.</div>
+      <div class="empty" style="padding:6px 0 0">Balances, key lookups, child lists and market data are kept in this browser so the page shows something instantly and offline. Anything from the cache is badged <strong>Cached</strong> with its date.</div>
   </div></details>
 
   <details class="settings-group"><summary>Storage</summary><div class="panel-card-body">
@@ -1907,6 +1963,13 @@ body:not([data-tab="main"]) header .controls{display:none}
       <div class="toolbar" style="margin:0"><button class="secondary icon" id="selfTestBtn">Run self-test</button></div>
       <div class="empty" style="padding:6px 0 0">Calls each kind of endpoint the tracker uses and shows what works, so an empty tab can be traced to its cause.</div>
       <div id="selfTestOut"></div>
+  </div></details>
+
+  <details class="settings-group"><summary>About</summary><div class="panel-card-body">
+      <div class="empty" style="padding:0">WAX Multi-Wallet Tracker · version <b id="appVer"></b></div>
+      <p class="empty" style="padding:8px 0 0;text-align:left">Everything runs in your browser. There is no server, no account and no tracking: your wallets, settings and saved accounts stay on this device. Data comes straight from public WAX nodes, AtomicAssets and the price feeds you pick in Endpoints. This page never signs anything; your wallet does, after you approve.</p>
+      <div class="toolbar" style="margin:8px 0 0"><button class="secondary icon" id="checkUpdBtn" type="button">Check for update</button></div>
+      <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
@@ -1947,6 +2010,7 @@ body:not([data-tab="main"]) header .controls{display:none}
     <button type="button" data-tab="bids"><span class="ico">🔨</span>Name bids</button>
     <button type="button" data-tab="dive"><span class="ico">🔎</span>Deep dive</button>
     <button type="button" data-tab="actions"><span class="ico">✍</span>Wallet actions</button>
+    <button type="button" data-tab="market"><span class="ico">🏷</span>Market</button>
   </div>
 </nav>
 
@@ -2596,7 +2660,6 @@ function applyTheme(){
   if(_t==='light') document.body.classList.add('theme-light');
   else if(_t==='contrast') document.body.classList.add('theme-contrast');
   const sel=$('themeSelect'); if(sel) sel.value=state.theme||'dark';
-  const di=$('defaultIntervalSelect'); if(di) di.value=String(state.defaultInterval||0);
 }
 function walletInterval(name){
   const v=state.intervals&&state.intervals[name];
@@ -2651,6 +2714,7 @@ function cmdItems(q){
     {id:'tab-activity', label:'Go to Activity', run:()=>activateTab('activity')},
     {id:'tab-keys', label:'Go to Keys & Permissions', run:()=>activateTab('keys')},
     {id:'tab-bids', label:'Go to Name bids', run:()=>activateTab('bids')},
+    {id:'tab-market', label:'Go to Market (listings, cart)', run:()=>activateTab('market')},
     {id:'act-density', label:'Toggle compact density', run:()=>{ setDensity(ui.density==='compact'?'comfortable':'compact'); }},
     {id:'act-select', label:'Select all shown wallets', run:()=>{ activateTab('main'); orderedWallets().forEach(n=>selected[n]=true); render(); }},
     {id:'act-lookup', label:'Look up an account…', run:()=>openAcct('')},
@@ -3019,11 +3083,11 @@ function printReport(){
     table+
     '</tbody></table>'+
     '<p class="meta" style="margin-top:24px">WAX value = (liquid+staked)×WAX price. Other tokens are listed without USD values.</p>'+
-    '<button onclick="window.print()" style="margin-top:12px;padding:8px 14px">Print / Save as PDF</button>'+
+    '<button type="button" data-print style="margin-top:12px;padding:8px 14px">Print / Save as PDF</button>'+
     '</body></html>';
   const w=window.open('','_blank');
   if(!w){ showError('Pop-up blocked — allow pop-ups to print.'); return; }
-  w.document.open(); w.document.write(doc); w.document.close();
+  w.document.open(); w.document.write(doc); w.document.close(); try{ const pb=w.document.querySelector('[data-print]'); if(pb) pb.addEventListener('click',()=>w.print()); }catch(e){}
   setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} }, 250);
 }
 
@@ -3148,7 +3212,7 @@ function renderWallet(name){
   const pinHtml=pin?'<span class="pin-badge">📌</span>':'';
 
   if(d===null||d===undefined){
-    return '<div class="wallet-card collapsed'+(pin?' pinned':'')+(sel?' selected':'')+(walletFolders(name).length?' has-folder':'')+'"'+(walletFolders(name).length?' style="--fc:'+folderColor(walletFolders(name)[0])+'"':'')+'><div class="wallet-header"><div style="display:flex;gap:8px;align-items:flex-start;flex:1;min-width:160px"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' onclick="event.stopPropagation()" /><div data-toggle="'+name+'" style="cursor:pointer;display:flex;gap:8px;flex:1"><span class="chev">▶</span><div><div class="wallet-name">'+pinHtml+name+' '+labelHtml+'</div><div class="wallet-meta">Loading…</div></div></div></div><div class="wallet-actions"><button class="danger" data-remove="'+name+'">Remove</button></div></div><div class="wallet-body"><div class="loading"><div class="spinner"></div>Loading…</div></div></div>';
+    return '<div class="wallet-card collapsed'+(pin?' pinned':'')+(sel?' selected':'')+(walletFolders(name).length?' has-folder':'')+'"'+(walletFolders(name).length?' style="--fc:'+folderColor(walletFolders(name)[0])+'"':'')+'><div class="wallet-header"><div style="display:flex;gap:8px;align-items:flex-start;flex:1;min-width:160px"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' /><div data-toggle="'+name+'" style="cursor:pointer;display:flex;gap:8px;flex:1"><span class="chev">▶</span><div><div class="wallet-name">'+pinHtml+name+' '+labelHtml+'</div><div class="wallet-meta">Loading…</div></div></div></div><div class="wallet-actions"><button class="danger" data-remove="'+name+'">Remove</button></div></div><div class="wallet-body"><div class="loading"><div class="spinner"></div>Loading…</div></div></div>';
   }
   if(d.error){
     return '<div class="wallet-card'+(pin?' pinned':'')+(sel?' selected':'')+(walletFolders(name).length?' has-folder':'')+'"'+(walletFolders(name).length?' style="--fc:'+folderColor(walletFolders(name)[0])+'"':'')+'><div class="wallet-header"><div style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' /><div class="wallet-name">'+pinHtml+name+' '+labelHtml+'</div></div><div class="wallet-actions"><button class="secondary icon" data-refresh="'+name+'">Retry</button><button class="danger" data-remove="'+name+'">Remove</button></div></div><div class="wallet-body"><div class="error" style="margin:0">Failed: '+esc(friendlyError(d.error))+'</div></div></div>';
@@ -3240,7 +3304,7 @@ function renderWallet(name){
 
   return '<div class="wallet-card'+(isCollapsed?' collapsed':'')+(pin?' pinned':'')+(sel?' selected':'')+(state.reviewed[name]?' reviewed':'')+(walletFolders(name).length?' has-folder':'')+'"'+(walletFolders(name).length?' style="--fc:'+folderColor(walletFolders(name)[0])+'"':'')+'>'+
     '<div class="wallet-header"><div style="display:flex;gap:8px;align-items:flex-start;flex:1;min-width:180px">'+
-      '<input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' onclick="event.stopPropagation()" />'+
+      '<input type="checkbox" data-select="'+name+'" '+(sel?'checked':'')+' />'+
       '<div data-toggle="'+name+'" style="cursor:pointer;display:flex;gap:8px;flex:1"><span class="chev">▶</span><div>'+
         '<div class="wallet-name">'+pinHtml+name+'<button type="button" class="cp" data-cp="'+name+'" aria-label="Copy '+name+'" title="Copy name">⧉</button> '+walletFolders(name).map(function(f){return '<span class="folder-chip" style="--fc:'+folderColor(f)+'"><i class="fdot"></i>'+esc(f.name)+'</span>';}).join(' ')+' '+labelHtml+' '+walletTags(name).map(function(t){return '<span class="tag-chip">'+esc(t)+'</span>';}).join(' ')+' '+health+' '+stale+' '+srcBadge+statusPills(d)+changePill(name)+(state.reviewed[name]?' <span class="reviewed-badge">Reviewed</span>':'')+(d.hasNewActivity?' <span class="activity-pill">New activity</span>':'')+'</div>'+
         (note?'<div class="note">'+esc(note)+'</div>':'')+
@@ -3393,6 +3457,7 @@ function bindCardButtons(){
     saveState(); render();
   });
   document.querySelectorAll('[data-expand-one]').forEach(btn=>btn.onclick=e=>{ e.stopPropagation(); const name=btn.getAttribute('data-expand-one'); state.compact=false; state.collapsed[name]=false; saveState(); render(); });
+  document.querySelectorAll('[data-select]').forEach(chk=>chk.onclick=e=>e.stopPropagation());
   document.querySelectorAll('[data-select]').forEach(chk=>chk.onchange=e=>{ e.stopPropagation(); const name=chk.getAttribute('data-select'); if(chk.checked) selected[name]=true; else delete selected[name]; updateBulkBar(); const card=chk.closest('.wallet-card,.compact-row'); if(card) card.classList.toggle('selected',!!selected[name]); });
   document.querySelectorAll('[data-token-filter]').forEach(inp=>inp.oninput=()=>{ const name=inp.getAttribute('data-token-filter'); tokenFilters[name]=inp.value||''; const pos=inp.selectionStart; render(); const again=document.querySelector('[data-token-filter="'+name+'"]'); if(again){ again.focus(); try{ again.setSelectionRange(pos,pos);}catch(e){} } });
   document.querySelectorAll('[data-nft-filter]').forEach(inp=>inp.oninput=()=>{ const name=inp.getAttribute('data-nft-filter'); nftFilters[name]=inp.value||''; const pos=inp.selectionStart; render(); const again=document.querySelector('[data-nft-filter="'+name+'"]'); if(again){ again.focus(); try{ again.setSelectionRange(pos,pos);}catch(e){} } });
@@ -3505,12 +3570,10 @@ function renderAgg(){
       html+='<div class="section-label">'+esc(g.title)+' · '+g.names.length+' wallet'+(g.names.length===1?'':'s')+' · '+rows.length+' token type'+(rows.length===1?'':'s')+'</div>'+(rows.length?rows.slice(0,200).map(aggRowHtml).join(''):'<div class="empty">No token data yet.</div>');
     }
     el.innerHTML=html||'<div class="empty">No token data yet.</div>';
-    if($('aggSymCount')) $('aggSymCount').textContent=String(types.size);
     if($('aggStatus')) $('aggStatus').textContent=any?types.size+' token types':'';
     return;
   }
   const rows=aggRows(aggWallets(),q);
-  if($('aggSymCount')) $('aggSymCount').textContent=String(rows.length);
   if(!rows.length){ el.innerHTML='<div class="empty">No token data yet.</div>'; if($('aggStatus')) $('aggStatus').textContent=''; return; }
   el.innerHTML=rows.slice(0,200).map(aggRowHtml).join('');
   $('aggStatus').textContent=rows.length+' token types';
@@ -4225,8 +4288,26 @@ function updateOnline(){ const p=$('offlinePill'); if(p) p.hidden=navigator.onLi
 function initOffline(){
   updateOnline(); window.addEventListener('online',()=>{ updateOnline(); toast('Back online.'); }); window.addEventListener('offline',updateOnline);
   try{ const hs=document.getElementById('hdrSettings'); if(hs) hs.addEventListener('click',()=>{ if(curTabName()==='settings'&&settingsBack()) return; activateTab('settings'); window.scrollTo({top:0,behavior:'smooth'}); }); }catch(e){}
-  try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(()=>{}); }catch(e){}
+  try{ if($('appVer')) $('appVer').textContent=APP_VERSION; if($('checkUpdBtn')) $('checkUpdBtn').addEventListener('click',checkForUpdate); }catch(e){}
+  try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+    const had=!!navigator.serviceWorker.controller; let shown=false;
+    navigator.serviceWorker.register('sw.js').then(reg=>{ SW_REG=reg;
+      /* home-screen apps can stay open for days: look for a new version whenever the app comes back to the front */
+      document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') reg.update().catch(()=>{}); }); }).catch(()=>{});
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{ if(!had||shown) return; shown=true; showUpdateBar(); });
+  } }catch(e){}
 }
+
+/* ---- version and updates ---- */
+const APP_VERSION='2026.12.14';
+let SW_REG=null;
+function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
+  b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
+  document.body.appendChild(b); $('updReload').addEventListener('click',()=>location.reload()); $('updLater').addEventListener('click',()=>b.remove()); }
+async function checkForUpdate(){ const st=$('updStatus'); const say=t=>{ if(st) st.textContent=t; };
+  if(!SW_REG){ say('Updates arrive when you reload the page.'); return; }
+  say('Checking…'); try{ await SW_REG.update(); }catch(e){ say('Could not check right now. Are you online?'); return; }
+  say(SW_REG.installing||SW_REG.waiting?'A new version is downloading. You will be asked to reload.':'You have the latest version.'); }
 
 /* ---- look & feel: help, nav sheet, sparklines, chips, skeletons, accents, tour ---- */
 const FRIENDLY_KEYS={from:'From',to:'To',quantity:'Amount',memo:'Memo',receiver:'Receiver',payer:'Payer',voter:'Voter',proxy:'Proxy',producers:'Producers',owner:'Owner',creator:'Creator',name:'Name',bytes:'Bytes',quant:'Amount',
@@ -4269,7 +4350,7 @@ function initTotalsFade(){
   }
 }
 /* bottom navigation: tabs on the bar, a More sheet for the rest, hidden tabs nowhere. Set in Settings → Tabs. */
-const NAV_TABS=[['main','◈','Wallets'],['portfolio','◎','Tokens'],['health','▤','Health'],['compare','⇄','Compare'],['nfts','▣','NFTs'],['activity','⇅','Activity'],['keys','⚿','Keys'],['children','⑂','Children'],['snapshots','±','Changes'],['bids','🔨','Name bids'],['dive','🔎','Deep dive'],['actions','✍','Wallet actions']];
+const NAV_TABS=[['main','◈','Wallets'],['portfolio','◎','Tokens'],['health','▤','Health'],['compare','⇄','Compare'],['nfts','▣','NFTs'],['activity','⇅','Activity'],['keys','⚿','Keys'],['children','⑂','Children'],['snapshots','±','Changes'],['bids','🔨','Name bids'],['dive','🔎','Deep dive'],['actions','✍','Wallet actions'],['market','🏷','Market']];
 const NAV_DEFAULT={main:'bar',portfolio:'bar',activity:'bar',snapshots:'bar'}, NAV_MAX=5;   /* anything not listed starts in More */
 function navPlace(id){ if(id==='main') return 'bar'; const v=ui.nav&&ui.nav[id]; return v==='bar'||v==='more'||v==='hidden'?v:(NAV_DEFAULT[id]||'more'); }
 /* tab order (Settings → Tabs ↑↓): saved ids first, any tab not in the saved list keeps its default place after them */
@@ -4328,7 +4409,7 @@ function initAppearance(){
 }
 /* first-run tour */
 const TOUR=[
-  ['Welcome','Track as many WAX accounts as you like. No login, no keys: only public data. Everything is saved in this browser. Tap Add, or open the menu and choose Bulk to paste a whole list.'],
+  ['Welcome','Track as many WAX accounts as you like. Login optional, no keys: only public data. Everything is saved in this browser. Tap Add, or open the menu and choose Bulk to paste a whole list.'],
   ['Find your way','The bar at the bottom holds your main tabs, and More has the rest. Press Ctrl+K or / to search wallets, tokens and collections. On a phone, swipe a wallet card right to pin, left to refresh.'],
   ['Stay on top of it','The Needs attention strip flags refunds, low resources and stale data. Activity merges every transfer and action across wallets, and Changes shows what moved since last time.'],
   ['Keep it safe','Export a backup now and then, because clearing browser data erases everything saved here. Host the folder over https and it also opens offline from your home screen.']
@@ -4913,7 +4994,7 @@ function activateTab(name,keepScroll){
     b.classList.toggle('active', b.getAttribute('data-tab')===name);
   });
   if(name==='dive'&&window.__ddShow) window.__ddShow();
-  if(name==='bids') bidsShow();   if(name==='actions') waShow();
+  if(name==='bids') bidsShow();   if(name==='actions') waShow();   if(name==='market') mkShow();
   if(name==='portfolio') renderAgg();
   if(name==='health') renderHealth();
   if(name==='compare') renderCompare();
@@ -5086,6 +5167,7 @@ function wireListClicks(){
   if($('childList')) $('childList').addEventListener('click',handler);
   if($('keysList')) $('keysList').addEventListener('click',handler);
   if($('clearKeyCacheBtn')) $('clearKeyCacheBtn').addEventListener('click',()=>{ confirmBox('Clear key lookups?','Saved shared-key results are deleted and can be looked up again later.','Clear',()=>{ keyCache={}; saveKeyCache(); updateCacheInfo(); renderKeys(); },true); });
+  if($('clearMarketCacheBtn')) $('clearMarketCacheBtn').addEventListener('click',()=>mkClearCache());
   if($('clearChildCacheBtn')) $('clearChildCacheBtn').addEventListener('click',()=>{ confirmBox('Clear child lists?','Saved child-account lists are deleted and can be scanned again later.','Clear',()=>{ childCache={}; saveChildCache(); updateCacheInfo(); renderChildren(); },true); });
 }
 function updateCacheInfo(){
@@ -6210,7 +6292,6 @@ if($('activityFolder')) $('activityFolder').addEventListener('click',()=>fpOpen(
 if($('tokenSort')) $('tokenSort').addEventListener('change',e=>{ state.tokenSort=e.target.value; saveState(); renderAgg(); });
 if($('activitySort')) $('activitySort').addEventListener('change',e=>{ state.activitySort=e.target.value; saveState(); actLimit=100; renderActivity(); });
 if($('childSort')) $('childSort').addEventListener('change',e=>{ state.childSort=e.target.value; saveState(); renderChildren(); });
-if($('activityDir')) $('activityDir').addEventListener('change',()=>{ actLimit=100; renderActivity(); });
 if($('activityFilter')) $('activityFilter').addEventListener('input',()=>{ actLimit=100; renderActivity(); });
 if($('activityRefreshBtn')) $('activityRefreshBtn').addEventListener('click',async()=>{ await refreshAll(); renderActivity(); await ensureActs(true); });
 $('filterInput').addEventListener('input',e=>{ filterText=e.target.value||''; render(); });
@@ -6470,19 +6551,7 @@ if($('themeSelect')){
   $('themeSelect').value=state.theme||'dark';
   $('themeSelect').addEventListener('change', e=>{ state.theme=e.target.value; saveState(); applyTheme(); });
 }
-if($('defaultIntervalSelect')){
-  $('defaultIntervalSelect').value=String(state.defaultInterval||0);
-  $('defaultIntervalSelect').addEventListener('change', e=>{ state.defaultInterval=Number(e.target.value)||0; saveState(); });
-}
 
-if($('clearActivityBtn')) $('clearActivityBtn').addEventListener('click', ()=>{
-  for(const name of state.wallets){
-    const d=dataCache[name];
-    if(d&&d.newestIn) state.seenActivity[name]=d.newestIn;
-    if(d) d.hasNewActivity=false;
-  }
-  saveState(); render();
-});
 if($('exportSelectedBtn')) $('exportSelectedBtn').addEventListener('click', ()=>{
   const names=Object.keys(selected).filter(n=>selected[n]);
   const list=names.length?names:state.wallets;
@@ -6711,14 +6780,21 @@ function qrDraw(canvas,qrcode,text){
   const c=canvas.getContext('2d'); c.fillStyle='#fff'; c.fillRect(0,0,canvas.width,canvas.height); c.fillStyle='#000';
   for(let r=0;r<n;r++) for(let k=0;k<n;k++) if(q.isDark(r,k)) c.fillRect((k+quiet)*px,(r+quiet)*px,px,px);
 }
-let WALLET_KIT=null;
+let WALLET_KIT=null, WALLET_MODS=null;
+/* WharfKit, loaded only when a wallet is used */
+async function walletMods(){
+  if(WALLET_MODS) return WALLET_MODS;
+  const [S,W,A]=await Promise.all([
+    import('https://esm.sh/@wharfkit/session@1.7.0'),
+    import('https://esm.sh/@wharfkit/web-renderer@1.4.3'),
+    import('https://esm.sh/@wharfkit/wallet-plugin-anchor@1.7.3')]);
+  return WALLET_MODS={S,W,A,opts:()=>({appName:'waxtracker',chains:[{id:ESR_WAX_CHAIN,url:'https://wax.greymass.com'}],ui:new W.WebRenderer(),walletPlugins:[new A.WalletPluginAnchor()]})};
+}
+/* one-off connection: nothing is stored, it is forgotten after each request */
 async function walletKit(){
   if(WALLET_KIT) return WALLET_KIT;
-  const [S,W,A]=await Promise.all([
-    import('https://esm.sh/@wharfkit/session@1'),
-    import('https://esm.sh/@wharfkit/web-renderer@1'),
-    import('https://esm.sh/@wharfkit/wallet-plugin-anchor@1')]);
-  WALLET_KIT=new S.SessionKit({appName:'waxtracker',chains:[{id:ESR_WAX_CHAIN,url:'https://wax.greymass.com'}],ui:new W.WebRenderer(),walletPlugins:[new A.WalletPluginAnchor()]},{storage:{write:async()=>{},read:async()=>null,remove:async()=>{}}});
+  const M=await walletMods();
+  WALLET_KIT=new M.S.SessionKit(M.opts(),{storage:{write:async()=>{},read:async()=>null,remove:async()=>{}}});
   return WALLET_KIT;
 }
 function anchorBidOpen(name){
@@ -6730,9 +6806,9 @@ function anchorBidOpen(name){
   bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="anchorTitle"><h3 id="anchorTitle">Bid on '+esc(name)+'</h3>'
     +'<p class="muted" style="margin:0 0 10px">Top bid now '+esc(bidFmtWax(x.bid))+'. The minimum to outbid it is '+esc(minTxt)+' WAX.</p>'
     +'<label class="anc-l" for="ancAmt">Your bid (WAX)</label><input id="ancAmt" type="text" inputmode="decimal" autocomplete="off" value="'+esc(minTxt)+'"><div id="ancErr" class="anc-err" role="alert"></div>'
-    +'<table class="anc-t"><tr><td>Network</td><td>WAX mainnet</td></tr><tr><td>Contract</td><td>eosio</td></tr><tr><td>Action</td><td>bidname</td></tr><tr><td>bidder</td><td>the account you pick in Anchor</td></tr><tr><td>newname</td><td>'+esc(name)+'</td></tr><tr><td>bid</td><td id="ancBid"></td></tr></table>'
-    +'<p class="muted" style="margin:8px 0"><b>Bid with wallet</b> asks your browser wallet (such as Yellowstone) to pick an account and sign; the connection is forgotten after this bid. <b>Open in Anchor app</b> hands the request to the Anchor desktop or phone app. Nothing is signed or sent from this page. Your wallet shows these same details and asks you to approve. Check them there before you sign.</p>'
-    +'<div class="modal-actions"><button type="button" class="secondary" id="ancCancel">Cancel</button><button type="button" class="secondary" id="ancCopy">Copy link</button><button type="button" class="secondary" id="ancOpen">Open in Anchor app</button><button type="button" class="secondary" id="ancQr">Show QR</button><button type="button" id="ancWallet">Bid with wallet</button></div>'
+    +'<table class="anc-t"><tr><td>Network</td><td>WAX mainnet</td></tr><tr><td>Contract</td><td>eosio</td></tr><tr><td>Action</td><td>bidname</td></tr><tr><td>bidder</td><td>'+signWho()+'</td></tr><tr><td>newname</td><td>'+esc(name)+'</td></tr><tr><td>bid</td><td id="ancBid"></td></tr></table>'
+    +'<p class="muted" style="margin:8px 0">'+(SIGN&&SIGN.via==='wallet'?'<b>Bid as '+esc(SIGN.actor)+'</b> sends the request to your signed-in wallet session.':'<b>Bid with wallet</b> asks your browser wallet (such as Yellowstone) to pick an account and sign; the connection is forgotten after this bid.')+' <b>Open in Anchor app</b> hands the request to the Anchor desktop or phone app. Nothing is signed or sent from this page. Your wallet shows these same details and asks you to approve. Check them there before you sign.</p>'
+    +'<div class="modal-actions"><button type="button" class="secondary" id="ancCancel">Cancel</button><button type="button" class="secondary" id="ancCopy">Copy link</button><button type="button" class="secondary" id="ancOpen">Open in Anchor app</button><button type="button" class="secondary" id="ancQr">Show QR</button><button type="button" id="ancWallet">'+(SIGN&&SIGN.via==='wallet'?'Bid as '+esc(SIGN.actor):'Bid with wallet')+'</button></div>'
     +'<div id="ancQrBox" hidden style="margin-top:12px;text-align:center"><canvas id="ancQrC" style="width:100%;max-width:280px;height:auto;border-radius:8px;image-rendering:pixelated" role="img" aria-label="QR code of the signing request"></canvas><p class="muted" style="margin:6px 0 0;font-size:.8rem">Scan with Anchor on another device, then check the details there and approve. Changing the amount updates the code.</p></div></div>';
   document.body.appendChild(bd);
   const inp=bd.querySelector('#ancAmt'), err=bd.querySelector('#ancErr'), open=bd.querySelector('#ancOpen'), cp=bd.querySelector('#ancCopy'), wb=bd.querySelector('#ancWallet'), qb=bd.querySelector('#ancQr'), qbox=bd.querySelector('#ancQrBox'), qc=bd.querySelector('#ancQrC');
@@ -6756,7 +6832,7 @@ function anchorBidOpen(name){
   wb.onclick=async()=>{ check(); if(!link){ inp.focus(); return; } if(wb.dataset.busy) return;
     const u=anchorUnits(inp.value); wb.dataset.busy='1'; const lbl=wb.textContent; wb.textContent='Waiting for wallet…'; err.textContent='';
     try{ const r=await waWalletSign(waBidActs(name,u)); r.bid=waFmt(u,8,'WAX'); close(); toast(r.actor+' bid '+r.bid.replace(/\.?0+ WAX$/,' WAX')+' on '+name+'.'+(r.id?' Transaction '+r.id.slice(0,10)+'…':'')); }
-    catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. Nothing was sent.':/import|fetch|module|network/i.test(msg)&&!WALLET_KIT?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,200); }
+    catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=signMismatch(msg)||(/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. Nothing was sent.':/import|fetch|module|network/i.test(msg)&&!WALLET_KIT?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,200)); }
     finally{ delete wb.dataset.busy; wb.textContent=lbl; } };
   bd.querySelector('#ancCancel').onclick=close; bd.addEventListener('click',e=>{ if(e.target===bd) close(); }); document.addEventListener('keydown',esc2);
   requestAnimationFrame(()=>{ bd.classList.add('open'); });
@@ -6803,7 +6879,7 @@ function waFmt(u,prec,sym){ let s=BigInt(u).toString(); if(prec>0){ s=s.padStart
 function waU32(n){ n=Number(n)>>>0; return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]; }
 function waU16(n){ return [n&255,(n>>8)&255]; }
 function waStrBin(s){ const b=[...new TextEncoder().encode(String(s))]; return esrVar(b.length).concat(b); }
-function waNameBin(n){ return esrU64(esrName(n===WA_SIGNER?'............1':n)); }
+function waNameBin(n){ return esrU64(esrName(n===WA_SIGNER?(SIGN?SIGN.actor:'............1'):n)); }
 function waBin(type,v){
   switch(type){
     case 'name': return waNameBin(v);
@@ -6838,20 +6914,24 @@ function waJson(type,v,actor){
 }
 /* one action = {account, name, fields:[[field, type, value]]}; WA_SIGNER stands for the account you pick in the wallet */
 function waEsr(actions){
-  const enc=a=>{ const data=a.raw?Array.from(a.raw.bin):[].concat(...a.fields.map(f=>waBin(f[1],f[2]))); return [].concat(esrU64(esrName(a.account)),esrU64(esrName(a.name)),esrVar(1),esrU64(esrName('............1')),esrU64(esrName('............2')),esrVar(data.length),data); };
+  const enc=a=>{ const data=a.raw?Array.from(a.raw.bin):[].concat(...a.fields.map(f=>waBin(f[1],f[2]))); return [].concat(esrU64(esrName(a.account)),esrU64(esrName(a.name)),esrVar(1),esrU64(esrName(SIGN?SIGN.actor:'............1')),esrU64(esrName(SIGN?SIGN.perm:'............2')),esrVar(data.length),data); };
   const chain=ESR_WAX_CHAIN.match(/../g).map(h=>parseInt(h,16));
   const req=actions.length===1?[0].concat(enc(actions[0])):[1].concat(esrVar(actions.length),...actions.map(enc));
   const bytes=[2,1].concat(chain,req,[1,0,0]);
   let bin=''; bytes.forEach(b=>{ bin+=String.fromCharCode(b); });
   return 'esr://'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
+/* signs with the saved wallet session when you signed in with your wallet; otherwise connects for this one request and forgets it */
 async function waWalletSign(actions){
+  const send=async session=>{ const actor=String(session.actor);
+    const r=await session.transact({actions:actions.map(a=>({account:a.account,name:a.name,authorization:[session.permissionLevel],data:a.raw?a.raw.json:Object.fromEntries(a.fields.map(f=>[f[0],waJson(f[1],f[2],actor)]))}))});
+    return {actor,id:r&&r.resolved&&r.resolved.transaction?String(r.resolved.transaction.id):''}; };
+  if(SIGN&&SIGN.via==='wallet'){ const session=await signSession(); return send(session); }
   const kit=await walletKit();
   const {session}=await kit.login();
   try{
-    const actor=String(session.actor);
-    const r=await session.transact({actions:actions.map(a=>({account:a.account,name:a.name,authorization:[session.permissionLevel],data:a.raw?a.raw.json:Object.fromEntries(a.fields.map(f=>[f[0],waJson(f[1],f[2],actor)]))}))});
-    return {actor,id:r&&r.resolved&&r.resolved.transaction?String(r.resolved.transaction.id):''};
+    if(SIGN&&String(session.actor)!==SIGN.actor) throw new Error('MISMATCH:'+String(session.actor));
+    return await send(session);
   }finally{ try{ await kit.logout(session); }catch(e){} }
 }
 /* ---- Small ABI encoder for Custom action: turns a contract's ABI + your field values into action bytes, so the QR and Anchor app links work without extra libraries ---- */
@@ -6905,6 +6985,104 @@ function waAbiActType(abi,act){ const a=(abi.actions||[]).find(x=>x.name===act);
 /* how a field is typed in the form: 'bool' checkbox, 'json' box for lists/objects, else a text line */
 function waAbiKind(abi,t){ const alias=new Map((abi.types||[]).map(x=>[x.new_type_name,x.type])); let n=0; t=t.replace(/\$$/,''); const opt=t.endsWith('?'); if(opt) t=t.slice(0,-1); while(alias.has(t)&&n++<32) t=alias.get(t);
   if(t.endsWith('[]')||t==='extended_asset'||(abi.structs||[]).some(s=>s.name===t)||(abi.variants||[]).some(v=>v.name===t)) return 'json'; return t==='bool'?'bool':'text'; }
+/* ===== Optional sign-in: tells the page which account signs. Several accounts can be saved; one is in use at a time, or none. Nothing needs it ===== */
+const SIGNKEY='wax-signin-v1', WHARF_PREFIX='wharf-', SIGN_MAX=10;
+let SIGN=null, SIGNS=[];
+const SIGN_SESS=new Map();
+const signKey=e=>e.actor+'@'+e.perm;
+function signClean(o){ if(!o||!waNameOk(String(o.actor||''))||(o.via!=='wallet'&&o.via!=='qr')) return null; return {actor:String(o.actor),perm:waNameOk(String(o.perm||''))?String(o.perm):'active',via:o.via}; }
+try{ const o=JSON.parse(localStorage.getItem(SIGNKEY)||'null');
+  if(o&&Array.isArray(o.list)){ const seen=new Set(); SIGNS=o.list.map(signClean).filter(e=>e&&!seen.has(signKey(e))&&seen.add(signKey(e))).slice(0,SIGN_MAX); SIGN=SIGNS.find(e=>signKey(e)===o.active)||null; }
+  else { const e=signClean(o); if(e){ SIGNS=[e]; SIGN=e; } } }catch(e){}
+function signSave(){ try{ if(SIGNS.length) localStorage.setItem(SIGNKEY,JSON.stringify({v:2,active:SIGN?signKey(SIGN):null,list:SIGNS})); else localStorage.removeItem(SIGNKEY); }catch(e){} }
+/* wallet sessions (Anchor link channels) are kept under their own prefix: never in backups, exports or the storage list */
+const signStore={write:async(k,v)=>{ try{ localStorage.setItem(WHARF_PREFIX+k,v); }catch(e){} },read:async k=>{ try{ return localStorage.getItem(WHARF_PREFIX+k); }catch(e){ return null; } },remove:async k=>{ try{ localStorage.removeItem(WHARF_PREFIX+k); }catch(e){} }};
+function signWipeStore(){ try{ const ks=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith(WHARF_PREFIX)) ks.push(k); } ks.forEach(k=>localStorage.removeItem(k)); }catch(e){} }
+let SIGN_KIT=null;
+async function signKit(){ if(SIGN_KIT) return SIGN_KIT; const M=await walletMods(); SIGN_KIT=new M.S.SessionKit(M.opts(),{storage:signStore}); return SIGN_KIT; }
+async function signRestore(e){ const kit=await signKit(); try{ return (await kit.restore({chain:ESR_WAX_CHAIN,actor:e.actor,permission:e.perm}))||null; }catch(x){ return null; } }
+/* the saved session for the account in use, restored after a reload; if the wallet forgot it, asks the wallet again and keeps the same account */
+async function signSession(){
+  const e=SIGN, k=signKey(e); if(SIGN_SESS.has(k)) return SIGN_SESS.get(k);
+  let s=await signRestore(e);
+  if(!s){ const kit=await signKit(), r=await kit.login(); s=r.session;
+    if(String(s.actor)!==e.actor||String(s.permission||e.perm)!==e.perm){ try{ await kit.logout(s); }catch(x){} throw new Error('MISMATCH:'+String(s.actor)); } }
+  SIGN_SESS.set(k,s); return s; }
+function signUpsert(e){ const i=SIGNS.findIndex(x=>signKey(x)===signKey(e)); if(i>=0) SIGNS[i]=e; else { SIGNS.unshift(e); if(SIGNS.length>SIGN_MAX) SIGNS.length=SIGN_MAX; } SIGN=e; signSave(); signChanged(); return e; }
+async function signInWallet(){ const kit=await signKit(); const {session}=await kit.login(); const e={actor:String(session.actor),perm:String(session.permission||'active'),via:'wallet'}; SIGN_SESS.set(signKey(e),session); return signUpsert(e); }
+function signInName(n,perm){ n=String(n||'').trim().toLowerCase(); perm=String(perm||'active').trim().toLowerCase()||'active';
+  if(!waNameOk(n)) throw new Error('Enter a valid WAX account name (a-z, 1-5, dots, up to 12).'); if(!waNameOk(perm)) throw new Error('Enter a valid permission, such as active.');
+  const old=SIGNS.find(x=>x.actor===n&&x.perm===perm); if(old&&old.via==='wallet') signDropSession(old);
+  return signUpsert({actor:n,perm,via:'qr'}); }
+function signUse(key){ const e=SIGNS.find(x=>signKey(x)===key); if(!e) return; SIGN=e; signSave(); signChanged(); toast('Now using '+e.actor+'.'); }
+/* signing out keeps your saved accounts (and their wallet sessions) for next time */
+function signOut(){ const was=SIGN; SIGN=null; signSave(); signChanged(); if(was) toast('Signed out of '+was.actor+'. Saved accounts are kept.'); }
+/* forgetting an account removes it, and ends its wallet session if it had one */
+async function signDropSession(e){ const k=signKey(e); let s=SIGN_SESS.get(k); SIGN_SESS.delete(k);
+  try{ if(!s) s=await signRestore(e); if(s){ const kit=await signKit(); await kit.logout(s); } }catch(x){}
+  if(!SIGNS.some(x=>x.via==='wallet'&&signKey(x)!==k)) signWipeStore(); }
+async function signForget(key){ const e=SIGNS.find(x=>signKey(x)===key); if(!e) return; SIGNS=SIGNS.filter(x=>x!==e); if(SIGN===e) SIGN=null; signSave(); signChanged();
+  if(e.via==='wallet') await signDropSession(e); toast('Forgot '+e.actor+'.'); }
+async function signForgetAll(){ const ws=SIGNS.some(x=>x.via==='wallet'); SIGNS=[]; SIGN=null; SIGN_SESS.clear(); signSave(); signChanged();
+  if(ws){ try{ const kit=await signKit(); await kit.logout(); }catch(x){} } signWipeStore(); toast('All saved accounts forgotten.'); }
+/* words used in summaries for "the account that signs" */
+function signWho(){ return SIGN?'<b>'+esc(SIGN.actor)+'</b> (signed in)':'the account you pick in your wallet'; }
+function signMismatch(msg){ const m=/^MISMATCH:(.+)$/.exec(String(msg||'')); return m?'Your wallet picked '+m[1]+', but you are signed in as '+(SIGN?SIGN.actor:'another account')+'. Nothing was sent. Pick '+(SIGN?SIGN.actor:'that account')+' in the wallet, switch accounts, or sign out first.':''; }
+function signRenderHdr(){ const b=$('hdrAcct'); if(!b) return;
+  b.classList.toggle('on',!!SIGN); b.classList.toggle('long',!!SIGN&&SIGN.actor.length>8);
+  b.innerHTML=SIGN?'<span class="hdr-acct-dot" aria-hidden="true"></span><span class="hdr-acct-n">'+esc(SIGN.actor)+'</span>':'<span class="hdr-acct-n">'+(SIGNS.length?'Accounts':'Sign in')+'</span>';
+  b.title=SIGN?'Signed in as '+SIGN.actor+(SIGN.via==='wallet'?' with your wallet':' for QR signing')+'. Tap to switch accounts or sign out.':SIGNS.length?'Signed out. Tap to pick one of your saved accounts.':'Optional: sign in so wallet actions and the market know which account signs';
+  b.setAttribute('aria-label',SIGN?'Signed in as '+SIGN.actor+'. Accounts menu':SIGNS.length?'Signed out. Accounts menu':'Sign in (optional)');
+  const bd=document.querySelector('header .badge'); if(bd) bd.textContent=SIGN?'Signed in as '+SIGN.actor+' · Public data':'Login optional · Public data · Wallet only when you sign'; }
+function signChanged(){ signRenderHdr();
+  if(SIGN&&typeof WA!=='undefined'){ const cur=String(WA.v['wa-for']||'').trim(); if(!cur||SIGNS.some(x=>x.actor===cur)){ WA.v['wa-for']=SIGN.actor; try{ waSave(); }catch(e){} } }
+  try{ if($('panel-actions')&&$('panel-actions').classList.contains('active')) waShow(); }catch(e){}
+  try{ if(typeof mkRenderCartBar==='function') mkRenderCartBar(); }catch(e){}
+  const bd=$('signBackdrop'); if(bd&&bd.classList.contains('open')&&bd.querySelector('#signList')) bd.querySelector('#signList').innerHTML=signListHtml(); }
+function signDlg(html,onReady){ const old=$('signBackdrop'); if(old) old.remove();
+  const bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='signBackdrop'; bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="signTitle">'+html+'</div>'; document.body.appendChild(bd);
+  const close=()=>{ bd.classList.remove('open'); setTimeout(()=>bd.remove(),150); document.removeEventListener('keydown',k); };
+  const k=e=>{ if(e.key==='Escape') close(); };
+  bd.addEventListener('click',e=>{ if(e.target===bd||e.target.closest('[data-sign-x]')) close(); }); document.addEventListener('keydown',k);
+  onReady(bd,close); requestAnimationFrame(()=>bd.classList.add('open')); return bd; }
+function signListHtml(){ if(!SIGNS.length) return '<div class="wa-hint">No saved accounts.</div>';
+  return SIGNS.map(e=>{ const k=signKey(e), on=SIGN&&signKey(SIGN)===k;
+    return '<div class="sign-row'+(on?' on':'')+'"><button type="button" class="sign-use" data-sign-pick="'+esc(k)+'" aria-pressed="'+!!on+'"><span class="sign-dot" aria-hidden="true"></span><span class="sign-nm"><b>'+esc(e.actor)+'</b><span class="bid-dim">@'+esc(e.perm)+'</span></span><span class="sign-via">'+(e.via==='wallet'?'Wallet session':'QR signing')+(on?' · in use':'')+'</span></button>'
+      +'<button type="button" class="linkbtn sign-forget" data-sign-forget="'+esc(k)+'" aria-label="Forget '+esc(e.actor)+'">Forget</button></div>'; }).join(''); }
+function signOpen(){ if(!SIGNS.length){ signPick(); return; }
+  signDlg('<h3 id="signTitle">Accounts</h3>'
+    +'<p class="muted" style="margin:0 0 10px;font-size:.84rem">Tap an account to use it. Wallet actions, the Market and bids sign as the account in use. Every request still opens a review, and your wallet still asks you to approve.</p>'
+    +'<div id="signList" class="sign-list">'+signListHtml()+'</div>'
+    +'<p class="muted" style="margin:8px 0 0;font-size:.78rem"><b>Wallet session</b>: Sign goes straight to your wallet for that account. <b>QR signing</b>: QR codes and Anchor links are made for that account, and the wallet must sign with it. <b>Sign out</b> keeps this list; <b>Forget</b> removes an account and ends its wallet session.</p>'
+    +'<div class="modal-actions"><button type="button" class="secondary" data-sign-x>Close</button><button type="button" class="secondary" id="signAdd">Add account</button>'+(SIGN?'<button type="button" class="secondary" id="signLook">Look up '+esc(SIGN.actor)+'</button><button type="button" class="secondary" id="signOutBtn">Sign out</button>':'')+'<button type="button" class="danger" id="signForgetAll">Forget all</button></div>',
+  (bd,close)=>{
+    bd.addEventListener('click',async e=>{ const u=e.target.closest('[data-sign-pick]'); if(u){ signUse(u.getAttribute('data-sign-pick')); close(); return; }
+      const f=e.target.closest('[data-sign-forget]'); if(f){ await signForget(f.getAttribute('data-sign-forget')); if(!SIGNS.length) close(); else { const l=bd.querySelector('#signList'); if(l) l.innerHTML=signListHtml(); } } });
+    bd.querySelector('#signAdd').onclick=()=>{ close(); setTimeout(()=>signPick(),160); };
+    bd.querySelector('#signForgetAll').onclick=async()=>{ close(); await signForgetAll(); };
+    const so=bd.querySelector('#signOutBtn'); if(so) so.onclick=()=>{ close(); signOut(); };
+    const lk=bd.querySelector('#signLook'); if(lk) lk.onclick=()=>{ close(); const a=SIGN&&SIGN.actor; if(!a) return; if((state.wallets||[]).includes(a)){ activateTab('wallets'); setTimeout(()=>{ const c=document.querySelector('[data-wallet="'+a+'"]'); if(c&&c.scrollIntoView) c.scrollIntoView({block:'start',behavior:'smooth'}); },120); } else { const ab=$('acctBtn'); if(ab) ab.click(); setTimeout(()=>{ const i=document.querySelector('#acctBackdrop input,#acctInput'); if(i){ i.value=a; i.dispatchEvent(new Event('input',{bubbles:true})); } },120); } }; });
+}
+function signPick(){
+  const saved=new Set(SIGNS.map(x=>x.actor)), ws=(state.wallets||[]).filter(w=>!saved.has(w)).slice(0,12);
+  signDlg('<h3 id="signTitle">'+(SIGNS.length?'Add an account':'Sign in (optional)')+'</h3>'
+    +'<p class="muted" style="margin:0 0 10px">Signing in only tells this page which account will sign, so Wallet actions and the Market can fill it in for you. Everything works without it, and nothing is ever signed from this page.'+(SIGNS.length?' Your other saved accounts stay saved; switch between them from the header.':'')+'</p>'
+    +'<div class="sign-opt"><b>With your wallet</b><p class="muted">Uses WharfKit: Yellowstone or another Anchor-compatible wallet, or a QR to scan with Anchor on your phone. The session is kept in this browser until you forget the account, so signing skips the account picker.</p><button type="button" id="signWal" style="width:100%">Connect wallet</button></div>'
+    +'<div class="sign-opt"><b>By account name, for QR signing</b><p class="muted">No connection. QR codes and Anchor links are made for this account, and the wallet must sign with it.</p>'
+    +(ws.length?'<div class="mk-chips" style="margin:0 0 8px">'+ws.map(w=>'<button type="button" class="mk-chip" data-sign-use="'+esc(w)+'">'+esc(w)+'</button>').join('')+'</div>':'')
+    +'<div class="wa-two" style="align-items:end"><div class="wa-f"><label class="anc-l" for="signName">Account</label><input type="text" id="signName" class="wa-in" maxlength="12" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="yolo"></div><div class="wa-f"><label class="anc-l" for="signPerm">Permission</label><input type="text" id="signPerm" class="wa-in" maxlength="12" autocomplete="off" autocapitalize="none" spellcheck="false" value="active"></div></div>'
+    +'<button type="button" class="secondary" id="signQr" style="width:100%;margin-top:8px">Use this account</button></div>'
+    +'<div id="signErr" class="anc-err" role="alert"></div><div class="modal-actions"><button type="button" class="secondary" data-sign-x>Cancel</button></div>',
+  (bd,close)=>{ const err=bd.querySelector('#signErr'), nm=bd.querySelector('#signName');
+    bd.addEventListener('click',e=>{ const u=e.target.closest('[data-sign-use]'); if(u){ nm.value=u.getAttribute('data-sign-use'); nm.focus(); } });
+    const useName=()=>{ try{ const s=signInName(nm.value,bd.querySelector('#signPerm').value); close(); toast('Signed in as '+s.actor+' for QR signing.'); }catch(e){ err.textContent=String(e.message||e); } };
+    bd.querySelector('#signQr').onclick=useName; nm.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); useName(); } });
+    const wb=bd.querySelector('#signWal'); wb.onclick=async()=>{ if(wb.dataset.busy) return; wb.dataset.busy='1'; const l=wb.textContent; wb.textContent='Waiting for wallet…'; err.textContent='';
+      try{ const s=await signInWallet(); close(); toast('Signed in as '+s.actor+' with your wallet.'); }
+      catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. You are not signed in.':/import|fetch|module|network/i.test(msg)&&!WALLET_MODS?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,200); }
+      finally{ delete wb.dataset.busy; wb.textContent=l; } }; });
+}
+(function signInit(){ const b=$('hdrAcct'); if(b) b.addEventListener('click',signOpen); signRenderHdr(); })();
 /* ===== Wallet actions card (More → Wallet actions): send, stake, refund, RAM, vote rewards, claim a won name ===== */
 const WAKEY='wax-wallet-actions-v1';
 const WA={act:'send',v:{},info:null,infoErr:'',infoFor:'',ram:null,claim:null,claimFor:'',tim:0,ctim:0};
@@ -7085,7 +7263,7 @@ async function waLoadClaim(){
 function waNeedName(id,label){ const v=String(waVal(id)).trim().toLowerCase(); if(!v) return WA_SIGNER; if(!waNameOk(v)) throw new Error(label+' is not a valid account name.'); return v; }
 function waWaxAmt(id,label,allowZero){ const raw=String(waVal(id)).trim(); const u=waUnits(raw===''&&allowZero?'0':raw,8); if(u===null) throw new Error(label+': enter an amount like 1 or 0.5 (up to 8 decimals).'); if(!allowZero&&u<=0n) throw new Error(label+' must be more than 0.'); return {u,prec:8,sym:'WAX'}; }
 function waBytes(id,label){ const v=String(waVal(id)).trim(); if(!/^\d+$/.test(v)||Number(v)<=0||Number(v)>4294967295) throw new Error(label+': enter a whole number of bytes.'); return Number(v); }
-const waWho=n=>n===WA_SIGNER?'your account':n;
+const waWho=n=>n===WA_SIGNER?(SIGN?SIGN.actor:'your account'):n;
 /* builds what will be signed: {title, rows, actions} */
 async function waBuild(){
   const a=WA.act;
@@ -7118,8 +7296,8 @@ async function waBuild(){
     return {title:'Unstake WAX',rows:[['Action','eosio · undelegatebw'],['Unstake from',esc(waWho(rcv))],['CPU',esc(waFmt(cpu.u,8,'WAX'))],['NET',esc(waFmt(net.u,8,'WAX'))],['Then','Wait 3 days, then Claim refund']],
       actions:[{account:'eosio',name:'undelegatebw',fields:[['from','name',WA_SIGNER],['receiver','name',rcv],['unstake_net_quantity','asset',net],['unstake_cpu_quantity','asset',cpu]]}]};
   }
-  if(a==='refund') return {title:'Claim refund',rows:[['Action','eosio · refund'],['Account','the one you pick in your wallet']],actions:[{account:'eosio',name:'refund',fields:[['owner','name',WA_SIGNER]]}]};
-  if(a==='vote') return {title:'Claim vote rewards',rows:[['Action','eosio · claimgbmvote'],['Account','the one you pick in your wallet']],actions:[{account:'eosio',name:'claimgbmvote',fields:[['owner','name',WA_SIGNER]]}]};
+  if(a==='refund') return {title:'Claim refund',rows:[['Action','eosio · refund'],['Account',signWho()]],actions:[{account:'eosio',name:'refund',fields:[['owner','name',WA_SIGNER]]}]};
+  if(a==='vote') return {title:'Claim vote rewards',rows:[['Action','eosio · claimgbmvote'],['Account',signWho()]],actions:[{account:'eosio',name:'claimgbmvote',fields:[['owner','name',WA_SIGNER]]}]};
   if(a==='ram'){
     const m=waVal('wa-rmode','buywax');
     if(m==='sell'){ const b=waBytes('wa-ramt','Bytes'); return {title:'Sell RAM',rows:[['Action','eosio · sellram'],['Bytes',waNum(b,0)]],actions:[{account:'eosio',name:'sellram',fields:[['account','name',WA_SIGNER],['bytes','int64',b]]}]}; }
@@ -7155,9 +7333,9 @@ function waSignOpen(plan){
   const bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='waBackdrop';
   bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="waTitle"><h3 id="waTitle">'+esc(plan.title)+'</h3>'
     +(plan.compare||'')+'<table class="anc-t">'+plan.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'<tr><td>Network</td><td>WAX mainnet</td></tr></table>'
-    +'<p class="muted" style="margin:8px 0">Nothing is signed or sent from this page. Your wallet shows these same details and asks you to approve. Check them there before you sign.</p>'
+    +(SIGN?'<p class="wa-signas">Signing as <b>'+esc(SIGN.actor)+'@'+esc(SIGN.perm)+'</b> · '+(SIGN.via==='wallet'?'wallet session':'QR / link signing')+'</p>':'')+'<p class="muted" style="margin:8px 0">Nothing is signed or sent from this page. Your wallet shows these same details and asks you to approve. Check them there before you sign.</p>'
     +'<div id="waDlgErr" class="anc-err" role="alert"></div>'+(plan.onMark?'<p class="muted" style="margin:0 0 6px;font-size:.8rem">Signed in the Anchor app or by QR? <button type="button" class="linkbtn" id="waMarkBtn">Mark as returned</button></p>':'')
-    +'<div class="modal-actions"><button type="button" class="secondary" id="waX">Cancel</button><button type="button" class="secondary" id="waCopy">Copy link</button><button type="button" class="secondary" id="waApp">Open in Anchor app</button><button type="button" class="secondary" id="waQrB">Show QR</button><button type="button" id="waSign">Sign with wallet</button></div>'
+    +'<div class="modal-actions"><button type="button" class="secondary" id="waX">Cancel</button><button type="button" class="secondary" id="waCopy">Copy link</button><button type="button" class="secondary" id="waApp">Open in Anchor app</button><button type="button" class="secondary" id="waQrB">Show QR</button><button type="button" id="waSign">'+(SIGN&&SIGN.via==='wallet'?'Sign as '+esc(SIGN.actor):'Sign with wallet')+'</button></div>'
     +'<div id="waQrBox" hidden style="margin-top:12px;text-align:center"><canvas id="waQrC" style="width:100%;max-width:280px;height:auto;border-radius:8px;image-rendering:pixelated" role="img" aria-label="QR code of the signing request"></canvas><p class="muted" style="margin:6px 0 0;font-size:.8rem">Scan with Anchor on another device, then check the details there and approve.</p></div></div>';
   document.body.appendChild(bd);
   const err=bd.querySelector('#waDlgErr'), sb=bd.querySelector('#waSign'), qb=bd.querySelector('#waQrB'), qbox=bd.querySelector('#waQrBox');
@@ -7173,11 +7351,11 @@ function waSignOpen(plan){
     catch(e){ qb.textContent='Show QR'; err.textContent='Could not load the QR maker. Check your internet connection, or use Copy link.'; } };
   sb.onclick=async()=>{ if(sb.dataset.busy) return; sb.dataset.busy='1'; const l=sb.textContent; sb.textContent='Waiting for wallet…'; err.textContent='';
     try{ const r=await waWalletSign(plan.actions); close(); let t=null; if(plan.onDone) try{ t=plan.onDone(r); }catch(e){} if(t&&t.msg) toast(t.msg,t.label,t.fn); else toast(plan.title+' sent from '+r.actor+'.'+(r.id?' Transaction '+r.id.slice(0,10)+'…':'')); setTimeout(()=>{ WA.nfts={}; if(WA.infoFor) waLoadInfo(); WA.claim=null; if(WA.act==='claim'){ waLoadClaim(); if(WA.won&&WA.won.list) waFindWon(); } if(WA.act==='bidref') waLoadBref(); if(WA.act==='offers'&&WA.infoFor) waLoadOffers(WA.infoFor); if(['nftsend','nftburn','offers'].includes(WA.act)) waRefreshPickers(); },2500); }
-    catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. Nothing was sent.':(/import|fetch|module|network/i.test(msg)&&!WALLET_KIT)?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,240); }
+    catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=signMismatch(msg)||(/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. Nothing was sent.':(/import|fetch|module|network/i.test(msg)&&!WALLET_KIT)?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,240)); }
     finally{ delete sb.dataset.busy; sb.textContent=l; } };
-  requestAnimationFrame(()=>bd.classList.add('open'));
+  requestAnimationFrame(()=>{ bd.classList.add('open'); requestAnimationFrame(()=>mkFill(bd)); });
 }
-function waShow(){ if(WA.act==='bidref') waLoadBref(); if(!WA.v['wa-for']&&(state.wallets||[]).length) WA.v['wa-for']=state.wallets[0]; const f=$('wa-for'); if(f) f.value=waVal('wa-for'); waRender(); waLoadInfo(); if(WA.act==='ram') waLoadRam(); if(WA.act==='claim') waLoadClaim(); }
+function waShow(){ if(WA.act==='bidref') waLoadBref(); if(!WA.v['wa-for']&&SIGN) WA.v['wa-for']=SIGN.actor; if(!WA.v['wa-for']&&(state.wallets||[]).length) WA.v['wa-for']=state.wallets[0]; const f=$('wa-for'); if(f) f.value=waVal('wa-for'); waRender(); waLoadInfo(); if(WA.act==='ram') waLoadRam(); if(WA.act==='claim') waLoadClaim(); }
 function waOpen(act,vals){ WA.act=act; Object.assign(WA.v,vals||{}); waSave(); activateTab('actions'); }
 (function waInit(){
   const p=$('panel-actions'); if(!p) return;
@@ -7186,7 +7364,7 @@ function waOpen(act,vals){ WA.act=act; Object.assign(WA.v,vals||{}); waSave(); a
     const m=e.target.closest('[data-wa-mode]'); if(m){ WA.v[m.getAttribute('data-wa-mode')]=m.getAttribute('data-v'); $('waForm').innerHTML=waFormHtml(); waSyncGo(); return; }
     const cfb=e.target.closest('[data-coll-filter]'); if(cfb){ e.preventDefault(); const f=cfb.getAttribute('data-coll-filter'); WA.v[f+'-c']=cfb.getAttribute('data-coll'); waPickRefresh(f); const l=$(f+'-list'); if(l) l.scrollTop=0; return; }
     const cfc=e.target.closest('[data-coll-clear]'); if(cfc){ const f=cfc.getAttribute('data-coll-clear'); WA.v[f+'-c']=''; waPickRefresh(f); return; }
-    const ex=e.target.closest('[data-nft-exp]'); if(ex){ const id=ex.getAttribute('data-nft-exp'), r=ex.parentElement, m=r.querySelector('.wa-pick-more'), open=m.hidden; m.hidden=!open; ex.setAttribute('aria-expanded',String(open)); ex.textContent=open?'▴':'▾'; if(open) WA.exp.add(id); else WA.exp.delete(id); return; }
+    const ex=e.target.closest('[data-nft-exp]'); if(ex){ const id=ex.getAttribute('data-nft-exp'), r=ex.parentElement, m=r.querySelector('.wa-pick-more'), open=m.hidden; m.hidden=!open; ex.setAttribute('aria-expanded',String(open)); ex.textContent=open?'▴':'▾'; if(open){ WA.exp.add(id); mkFill(r); } else WA.exp.delete(id); return; }
     if(e.target.closest('[data-won-find]')){ waFindWon(); return; }
     const wu=e.target.closest('[data-won-use]'); if(wu){ const n=wu.getAttribute('data-won-use'); WA.v['wa-cname']=n; const c=$('wa-cname'); if(c) c.value=n; WA.claim=null; waLoadClaim(); waRefreshWon(); return; }
     const oa=e.target.closest('[data-offer-act]'); if(oa){ waSignOpen(waOfferPlan(oa.getAttribute('data-offer-act'),oa.getAttribute('data-offer-id'))); return; }
@@ -7226,9 +7404,9 @@ function waNftMap(a){ const t=a.template||{}, d=Object.assign({},a.immutable_dat
     schema:a.schema?String(a.schema.schema_name||''):'',tpl:t.template_id?String(t.template_id):'',mint:a.template_mint&&String(a.template_mint)!=='0'?String(a.template_mint):'',
     max:t.max_supply&&String(t.max_supply)!=='0'?String(t.max_supply):'',issued:t.issued_supply?String(t.issued_supply):'',attrs,transferable:a.is_transferable!==false,burnable:a.is_burnable!==false}; }
 function waNftHead(a,field){ const mint=a.mint?'Mint #'+a.mint+(a.max?' of '+a.max:a.issued?' of '+a.issued+' minted':''):''; const coll=a.coll||''; return (coll?(field?'<button type="button" class="wa-coll wa-collbtn" data-coll-filter="'+field+'" data-coll="'+esc(coll)+'" title="Show only '+esc(coll)+'">'+esc(coll)+'</button>':'<span class="wa-coll">'+esc(coll)+'</span>'):'')+'<b>'+esc(a.name)+'</b>'+(mint?' <span class="wa-mint">'+esc(mint)+'</span>':''); }
-function waNftMore(a){ return '<span class="wa-nd">'+[a.schema?'schema '+esc(a.schema):'',a.tpl?'template '+esc(a.tpl):'','ID '+esc(a.id)].filter(Boolean).join(' · ')+'</span>'
+function waNftMore(a){ return '<span class="wa-nd">'+[a.schema?'schema '+esc(a.schema):'',a.tpl?'template '+esc(a.tpl):'',a.id?'ID '+esc(a.id):(a.tplOnly?'any NFT of this template'+(a.issued?' · '+esc(a.issued)+(a.max?' of '+esc(a.max):'')+' minted':''):'')].filter(Boolean).join(' · ')+'</span>'
     +(a.attrs&&a.attrs.length?a.attrs.map(x=>'<span class="wa-nd"><span class="wa-nk">'+esc(x[0])+':</span> '+esc(x[1])+'</span>').join(''):'')
-    +(a.transferable===false?'<span class="wa-nd wa-bad">Not transferable</span>':'')+(a.burnable===false?'<span class="wa-nd wa-bad">Not burnable</span>':''); }
+    +(a.transferable===false?'<span class="wa-nd wa-bad">Not transferable</span>':'')+(a.burnable===false?'<span class="wa-nd wa-bad">Not burnable</span>':'')+(/^\d{1,20}$/.test(String(a.id||''))?'<span class="wa-mkt" data-mkt="'+esc(a.id)+'"></span>':''); }
 /* signing summary: everything shown, nothing to tap */
 function waNftFull(a){ return waNftHead(a)+'<div class="wa-nft-more">'+waNftMore(a)+'</div>'; }
 /* one line (name + mint); tap to expand the rest */
@@ -7394,10 +7572,10 @@ async function waBuild2(a){
   if(a==='voteprod'){
     if(waVal('wa-vmode','prods')==='proxy'){ const p=String(waVal('wa-vproxy')).trim().toLowerCase(); if(!waNameOk(p)) throw new Error('Enter the proxy account.');
       const acc=await accountOrNull(p); if(!acc) throw new Error(p+' does not exist on WAX.'); if(!(acc.voter_info&&Number(acc.voter_info.is_proxy))) throw new Error(p+' is not registered as a voting proxy.');
-      return {title:'Vote through a proxy',rows:[['Action','eosio · voteproducer'],['Proxy','<b>'+esc(p)+'</b>'],['Voter','the account you pick in your wallet']],actions:[{account:'eosio',name:'voteproducer',fields:[['voter','name',WA_SIGNER],['proxy','name',p],['producers','name[]',[]]]}]}; }
+      return {title:'Vote through a proxy',rows:[['Action','eosio · voteproducer'],['Proxy','<b>'+esc(p)+'</b>'],['Voter',signWho()]],actions:[{account:'eosio',name:'voteproducer',fields:[['voter','name',WA_SIGNER],['proxy','name',p],['producers','name[]',[]]]}]}; }
     const ps=waProdSel().sort((x,y)=>{ const a1=esrName(x), b1=esrName(y); return a1<b1?-1:a1>b1?1:0; });
     if(!ps.length) throw new Error('Pick at least one producer.'); if(ps.length>30) throw new Error('Pick 30 producers or fewer.');
-    return {title:'Vote for '+ps.length+' producer'+(ps.length>1?'s':''),rows:[['Action','eosio · voteproducer'],['Producers',ps.map(esc).join(', ')],['Rewards',ps.length>=16?'Eligible (16 or more)':'<b>Not eligible: vote rewards need 16</b>'],['Voter','the account you pick in your wallet']],actions:[{account:'eosio',name:'voteproducer',fields:[['voter','name',WA_SIGNER],['proxy','name',''],['producers','name[]',ps]]}]};
+    return {title:'Vote for '+ps.length+' producer'+(ps.length>1?'s':''),rows:[['Action','eosio · voteproducer'],['Producers',ps.map(esc).join(', ')],['Rewards',ps.length>=16?'Eligible (16 or more)':'<b>Not eligible: vote rewards need 16</b>'],['Voter',signWho()]],actions:[{account:'eosio',name:'voteproducer',fields:[['voter','name',WA_SIGNER],['proxy','name',''],['producers','name[]',ps]]}]};
   }
   if(a==='bidref'){ const n=String(waVal('wa-brname')).trim().toLowerCase(); if(!waNameOk(n)) throw new Error('Enter the name you bid on.');
     if(!WA.bref||WA.bref.name!==n||WA.bref.busy) await waLoadBref(); const b=WA.bref;
@@ -7430,7 +7608,7 @@ async function waBuild2(a){
       else v=raw.trim()===''&&f.type.endsWith('?')?null:raw.trim();
       obj[f.name]=v; rows.push([esc(f.name),'<code>'+esc(typeof v==='string'?v:JSON.stringify(v))+'</code>']); }
     let bin; try{ bin=waAbiEnc(A.abi,t,obj); }catch(e){ throw new Error(String(e.message||e).replace(/^\./,'')); }
-    rows.push(['Authorized by','the account you pick in your wallet']);
+    rows.push(['Authorized by',signWho()]);
     return {title:c+' · '+act,rows,actions:[{account:c,name:act,raw:{bin,json:obj}}]};
   }
   return null;
@@ -7705,6 +7883,344 @@ async function waRetGo(btn,row,trx){
   });
   p.addEventListener('input',e=>{ if(e.target.id==='wa-retq'||e.target.id==='wa-retfrom'){ WA.retShow=WA_RET_STEP; waRetRefresh(); }
     if(e.target.id==='wa-retfrom'){ clearTimeout(WA.rtim); WA.rtim=setTimeout(()=>{ const f=String(waVal('wa-retfrom')).trim().toLowerCase(); if(WA.infoFor&&waNameOk(f)&&f!==WA.infoFor) waRetFetch(WA.infoFor,{sender:f}); },500); } });
+})();
+/* ===== Market: AtomicMarket listings for one collection at a time, a cart for bulk purchase, and market info in expanded NFT details ===== */
+const MKKEY='wax-market-v1', MK_PAGE=100, MK_STEP=50, MK_MAXCART=20, MK_REFRESH_MAX=600;
+const MK_SORTS={price_asc:['price','asc','Price: low to high'],price_desc:['price','desc','Price: high to low'],newest:['created','desc','Newest listings']};
+const MK_VIEWS={list:'Listings',sales:'Recent sales',xfers:'Transfers',offers:'Buy offers',toffers:'Template offers'};
+const MK_NOUN={sales:'sales',xfers:'transfers',offers:'buy offers',toffers:'template offers'};
+const MK_OSORTS={price:'Highest offer first',created:'Newest offers'};
+const MK_RAR_ORDER=['common','uncommon','rare','epic','legendary','mythic','mythical','exotic','ultra rare','secret','unique'];
+const MK={view:'list',v:{},flt:{schema:'',tpl:'',rar:''},osort:'price',meta:new Map(),coll:'',sort:'price_asc',rows:[],page:0,done:false,busy:false,err:'',show:MK_STEP,known:null,newIds:new Set(),floor:null,count:null,refresh:0,timer:0,lastAt:0,backoff:1,cart:[],recent:[],sales:new Map(),info:new Map(),infoQ:[],infoN:0,run:0};
+try{ const o=JSON.parse(localStorage.getItem(MKKEY)||'{}'); if(typeof o.coll==='string') MK.coll=o.coll; if(MK_SORTS[o.sort]) MK.sort=o.sort; if(MK_VIEWS[o.view]) MK.view=o.view; if(MK_OSORTS[o.osort]) MK.osort=o.osort; if(o.flt&&typeof o.flt==='object') ['schema','tpl','rar'].forEach(k=>{ if(typeof o.flt[k]==='string') MK.flt[k]=o.flt[k]; }); if(Array.isArray(o.cart)) MK.cart=o.cart.filter(c=>c&&c.id).slice(0,MK_MAXCART); if(Array.isArray(o.recent)) MK.recent=o.recent.filter(waNameOk).slice(0,12); }catch(e){}
+function mkSave(){ try{ localStorage.setItem(MKKEY,JSON.stringify({view:MK.view,osort:MK.osort,flt:MK.flt,coll:MK.coll,sort:MK.sort,cart:MK.cart,recent:MK.recent.slice(0,12)})); }catch(e){} }
+const mkHub=id=>'https://wax.atomichub.io/market/sale/wax-mainnet/'+encodeURIComponent(id);
+function mkTrim(s){ return String(s).replace(/(\.\d*?)0+(\s)/,'$1$2').replace(/\.(\s)/,'$1'); }
+function mkFmt(p){ return mkTrim(waFmt(BigInt(p.u),p.prec,p.sym)); }
+/* a listing's price exactly as listed, in its own token: no conversion */
+function mkList(r){ return mkFmt({u:r.listing.u,prec:r.listing.prec,sym:r.listing.sym}); }
+function mkAgo(ms){ if(!ms) return ''; const s=Math.max(0,(Date.now()-ms)/1000); if(s<60) return 'just now'; if(s<3600) return Math.floor(s/60)+'m ago'; if(s<86400) return Math.floor(s/3600)+'h ago'; return Math.floor(s/86400)+'d ago'; }
+/* one sale from the API -> what the page keeps (also what the cart stores) */
+function mkSale(s){ const p=s.price||{}, prec=Number(p.token_precision)||0;
+  const assets=(Array.isArray(s.assets)?s.assets:[]).map(waNftMap);
+  return {id:String(s.sale_id),seller:String(s.seller||''),coll:String(s.collection_name||''),created:Number(s.created_at_time)||0,state:Number(s.state),
+    assets:assets.map(a=>({id:a.id,name:a.name,mint:a.mint,max:a.max,issued:a.issued,coll:a.coll,schema:a.schema,tpl:a.tpl,attrs:a.attrs,transferable:a.transferable,burnable:a.burnable})),
+    price:{u:String(p.amount||'0'),prec,sym:String(p.token_symbol||''),contract:String(p.token_contract||'')},
+    listing:{u:String(s.listing_price||'0'),sym:String(s.listing_symbol||''),prec:String(s.listing_symbol||'')===String(p.token_symbol||'')?prec:(String(s.listing_symbol||'')==='USD'?2:prec)},
+    delphi:p.median!=null||String(s.listing_symbol||'')!==String(p.token_symbol||'')}; }
+function mkResetViews(){ Object.keys(MK_NOUN).forEach(k=>{ MK.v[k]={rows:[],page:0,done:false,known:null,newIds:new Set(),show:MK_STEP,busy:false,err:'',lastAt:0}; }); }
+mkResetViews();
+/* ---- filters: rarity, category (schema) and template; suggestions come from the collection's templates and what your wallets hold ---- */
+function mkMetaOf(){ return MK.meta.get(MK.coll)||null; }
+function mkRarOf(m,data){ if(!m||!m.rarKey||!data) return ''; const v=data[m.rarKey]; return v==null?'':String(v); }
+async function mkMeta(coll){ if(!coll||MK.meta.has(coll)) return; const m={busy:true,err:'',templates:[],schemas:[],rarKey:'',rarType:'text',rars:[],own:{tpl:new Map(),schema:new Map(),wallets:0}}; MK.meta.set(coll,m); mkRenderFlt();
+  const C=encodeURIComponent(coll);
+  try{ let j; try{ j=await mkGet(ATOMIC+'/atomicassets/v1/templates?collection_name='+C+'&limit=1000&page=1&order=desc&sort=created'); }catch(e){ j=await mkGet(ATOMIC+'/atomicassets/v1/templates?collection_name='+C+'&limit=100&page=1&order=desc&sort=created'); }
+    const T=(j&&Array.isArray(j.data))?j.data:[];
+    const keys=new Map(); T.forEach(t=>{ Object.keys(t.immutable_data||{}).forEach(k=>{ if(/^(rarity|tier|quality|grade|variant|level)$/i.test(k)) keys.set(k,(keys.get(k)||0)+1); }); });
+    const rk=[...keys.entries()].sort((a,b)=>(/^rarity$/i.test(b[0])-/^rarity$/i.test(a[0]))||b[1]-a[1])[0]; m.rarKey=rk?rk[0]:'';
+    m.templates=T.map(t=>{ const d=t.immutable_data||{}; if(m.rarKey&&typeof d[m.rarKey]==='number') m.rarType='number';
+      return {id:String(t.template_id),name:String(d.name||('Template '+t.template_id)),schema:String((t.schema&&t.schema.schema_name)||t.schema_name||''),rar:mkRarOf(m,d),max:String(t.max_supply||''),issued:String(t.issued_supply||'')}; });
+    try{ const sj=await mkGet(ATOMIC+'/atomicassets/v1/schemas?collection_name='+C+'&limit=100'); m._extra=((sj&&Array.isArray(sj.data))?sj.data:[]).map(x=>String(x.schema_name||'')).filter(Boolean); }catch(e){}
+  }catch(e){ m.err='Could not load this collection’s templates. You can still type a template ID.'; }
+  /* what your tracked wallets hold in this collection */
+  const owners=mkCollections().filter(c=>c.name===coll&&c.owned>0).length?(state.wallets||[]).filter(w=>{ const d=dataCache[w]; return ((d&&d.nfts&&Array.isArray(d.nfts.collections))?d.nfts.collections:[]).some(c=>String((c.collection&&c.collection.collection_name)||c.collection_name||'')===coll); }).slice(0,6):[];
+  for(const w of owners){ try{ const j=await mkGet(ATOMIC+'/atomicassets/v1/accounts/'+encodeURIComponent(w)+'/'+C); const d=j&&j.data; if(!d) continue; m.own.wallets++;
+      (d.templates||[]).forEach(t=>{ const id=String(t.template_id||''); if(id) m.own.tpl.set(id,(m.own.tpl.get(id)||0)+(Number(t.assets)||0)); });
+      (d.schemas||[]).forEach(x=>{ const n=String(x.schema_name||''); if(n) m.own.schema.set(n,(m.own.schema.get(n)||0)+(Number(x.assets)||0)); }); }catch(e){} }
+  const sc=new Map(); m.templates.forEach(t=>{ if(t.schema) sc.set(t.schema,(sc.get(t.schema)||0)+1); }); (m._extra||[]).forEach(n=>{ if(!sc.has(n)) sc.set(n,0); }); delete m._extra;
+  m.schemas=[...sc.entries()].map(([name,n])=>({name,n,owned:m.own.schema.get(name)||0})).sort((a,b)=>b.owned-a.owned||b.n-a.n||a.name.localeCompare(b.name));
+  const rv=new Map(); m.templates.forEach(t=>{ if(!t.rar) return; const e=rv.get(t.rar)||{v:t.rar,n:0,owned:0}; e.n++; e.owned+=m.own.tpl.get(t.id)||0; rv.set(t.rar,e); });
+  const ri=v=>{ const i=MK_RAR_ORDER.indexOf(v.toLowerCase()); return i<0?99:i; };
+  m.rars=[...rv.values()].sort((a,b)=>ri(a.v)-ri(b.v)||(Number(a.v)-Number(b.v))||a.v.localeCompare(b.v));
+  m.busy=false; if(coll===MK.coll) mkRenderFlt(); }
+function mkFltOn(){ return !!(MK.flt.schema||MK.flt.tpl||MK.flt.rar); }
+/* query string for the market and asset endpoints that filter on the server */
+function mkFq(kind){ const f=MK.flt, m=mkMetaOf(); let q='';
+  if(f.schema&&kind!=='tbo') q+='&schema_name='+encodeURIComponent(f.schema);
+  if(f.tpl) q+='&template_id='+encodeURIComponent(f.tpl);
+  if(f.rar&&m&&m.rarKey&&kind==='sale') q+='&data:'+(m.rarType==='number'?'number':'text')+'.'+encodeURIComponent(m.rarKey)+'='+encodeURIComponent(f.rar);
+  return q; }
+/* the same filters checked on loaded rows (for endpoints that cannot filter everything) */
+function mkMatch(assets){ const f=MK.flt; if(!mkFltOn()) return true; const m=mkMetaOf();
+  return (assets||[]).some(a=>{ const t=m&&a.tpl?m.templates.find(x=>x.id===a.tpl):null, sch=a.schema||(t?t.schema:''), rar=t?t.rar:(m&&m.rarKey?String(((a.attrs||[]).find(x=>x[0]===m.rarKey)||[])[1]||''):'');
+    return (!f.schema||sch===f.schema)&&(!f.tpl||a.tpl===f.tpl)&&(!f.rar||rar===f.rar); }); }
+function mkFltLabel(){ const f=MK.flt, m=mkMetaOf(), L=[]; if(f.rar) L.push(f.rar); if(f.schema) L.push(f.schema);
+  if(f.tpl){ const t=m&&m.templates.find(x=>x.id===f.tpl); L.push((t?t.name+' ':'')+'#'+f.tpl); } return L; }
+function mkFltSet(k,v){ v=String(v||''); if(MK.flt[k]===v) v=''; MK.flt[k]=v; const m=mkMetaOf();
+  if(k!=='tpl'&&MK.flt.tpl&&m){ const t=m.templates.find(x=>x.id===MK.flt.tpl); if(t&&((MK.flt.schema&&t.schema!==MK.flt.schema)||(MK.flt.rar&&t.rar!==MK.flt.rar))) MK.flt.tpl=''; }
+  if(k==='tpl'&&v&&m){ const t=m.templates.find(x=>x.id===v); if(t){ if(MK.flt.schema&&t.schema!==MK.flt.schema) MK.flt.schema=''; if(MK.flt.rar&&t.rar!==MK.flt.rar) MK.flt.rar=''; } }
+  mkSave(); mkRenderFlt(); if(MK.coll) mkLoad(MK.coll,{reset:true}); }
+function mkFltClear(){ MK.flt={schema:'',tpl:'',rar:''}; mkSave(); mkRenderFlt(); if(MK.coll) mkLoad(MK.coll,{reset:true}); }
+function mkChip(attr,val,label,on,owned){ return '<button type="button" class="mk-chip'+(on?' on':'')+'" '+attr+'="'+esc(val)+'" aria-pressed="'+!!on+'">'+label+(owned?' <span class="mk-own" title="Your wallets hold '+owned+'">★'+owned.toLocaleString()+'</span>':'')+'</button>'; }
+function mkRenderFlt(){ const box=$('mkFlt'), sum=$('mkFltOn'); if(!box) return; const m=mkMetaOf(), f=MK.flt, L=mkFltLabel();
+  if(sum) sum.textContent=L.length?' · '+L.join(' · '):'';
+  if(!MK.coll){ box.innerHTML='<div class="wa-hint">Pick a collection first.</div>'; return; }
+  let h='';
+  if(!m||m.busy) h+='<div class="wa-hint">Loading rarities, categories and templates…</div>';
+  if(m&&m.err) h+='<div class="anc-err">'+esc(m.err)+'</div>';
+  if(m&&!m.busy){
+    if(m.rars.length) h+='<div class="mk-fg"><span class="anc-l">'+esc(/^rarity$/i.test(m.rarKey)?'Rarity':m.rarKey.charAt(0).toUpperCase()+m.rarKey.slice(1))+'</span><div class="mk-chips">'+mkChip('data-mk-rar','','All',!f.rar)+m.rars.map(r=>mkChip('data-mk-rar',r.v,esc(r.v),f.rar===r.v,r.owned)).join('')+'</div></div>';
+    if(m.schemas.length) h+='<div class="mk-fg"><span class="anc-l">Category</span><div class="mk-chips">'+mkChip('data-mk-sch','','All',!f.schema)+m.schemas.map(x=>mkChip('data-mk-sch',x.name,esc(x.name),f.schema===x.name,x.owned)).join('')+'</div></div>';
+    const pool=m.templates.filter(t=>(!f.schema||t.schema===f.schema)&&(!f.rar||t.rar===f.rar));
+    const own=pool.filter(t=>m.own.tpl.has(t.id)).sort((a,b)=>m.own.tpl.get(b.id)-m.own.tpl.get(a.id));
+    const sug=own.concat(pool.filter(t=>!m.own.tpl.has(t.id))).slice(0,10);
+    const cur=f.tpl&&!sug.some(t=>t.id===f.tpl)?[m.templates.find(t=>t.id===f.tpl)||{id:f.tpl,name:'Template',rar:''}]:[];
+    h+='<div class="mk-fg"><label class="anc-l" for="mkTpl">Template</label><input type="text" id="mkTpl" class="wa-in" list="mkTplDl" inputmode="search" autocomplete="off" placeholder="Search a template name or ID" value=""><datalist id="mkTplDl">'
+      +pool.slice(0,400).map(t=>'<option value="'+esc(t.id+' — '+t.name+(t.rar?' · '+t.rar:''))+'"></option>').join('')+'</datalist>'
+      +'<div class="mk-chips">'+(f.tpl?'':'<span class="wa-hint" style="margin:0 4px 0 0">'+(own.length?'Yours first:':'Newest:')+'</span>')+cur.concat(sug).map(t=>mkChip('data-mk-tpl',t.id,esc(t.name)+(t.rar&&!f.rar?' <span class="bid-dim">· '+esc(t.rar)+'</span>':'')+' <span class="bid-dim">#'+esc(t.id)+'</span>',f.tpl===t.id,m.own.tpl.get(t.id)||0)).join('')+'</div>'
+      +'<div class="wa-hint">'+pool.length.toLocaleString()+' template'+(pool.length===1?'':'s')+(f.schema||f.rar?' match':' in this collection')+(m.own.wallets?' · ★ = how many your wallets hold':'')+'</div></div>';
+  }
+  h+='<div class="mk-fg"><button type="button" class="linkbtn" data-mk-fclr'+(mkFltOn()?'':' disabled')+'>Clear filters</button></div>';
+  box.innerHTML=h; }
+/* recent sales (sold listings, newest first) and NFT transfers in the collection */
+function mkHistUrl(view,page){ const C=encodeURIComponent(MK.coll), P='&page='+page+'&limit='+MK_PAGE, O='&sort='+(MK.osort==='created'?'created':'price')+'&order=desc';
+  if(view==='sales') return ATOMIC+'/atomicmarket/v2/sales?state=3&collection_name='+C+'&sort=updated&order=desc'+P+mkFq('sale');
+  if(view==='offers') return ATOMIC+'/atomicmarket/v1/buyoffers?state=0&collection_name='+C+O+P+mkFq('sale');
+  if(view==='toffers') return ATOMIC+'/atomicmarket/v1/template_buyoffers?state=0&collection_name='+C+O+P+mkFq('tbo');
+  return ATOMIC+'/atomicassets/v1/transfers?collection_name='+C+P+'&order=desc&sort=created'+mkFq('xfer'); }
+function mkPrice(p){ p=p||{}; return {u:String(p.amount||'0'),prec:Number(p.token_precision)||0,sym:String(p.token_symbol||'')}; }
+/* a template offer is for any NFT of that template: shown as the template itself */
+function mkTplAsset(t,coll){ t=t||{}; const d=t.immutable_data||{}, m=MK.meta.get(coll), mt=m&&m.templates.find(x=>x.id===String(t.template_id||''));
+  const a=waNftMap({asset_id:'',name:d.name,template:t,schema:t.schema||(mt?{schema_name:mt.schema}:null),collection:{collection_name:coll},is_transferable:true,is_burnable:true}); a.tplOnly=true; return a; }
+function mkHistRow(view,x){
+  if(view==='offers') return {id:String(x.buyoffer_id||''),buyer:String(x.buyer||''),recipient:String(x.recipient||''),memo:String(x.memo||''),at:Number(x.created_at_time)||0,price:mkPrice(x.price),assets:(Array.isArray(x.assets)?x.assets:[]).map(waNftMap)};
+  if(view==='toffers') return {id:String(x.buyoffer_id||''),buyer:String(x.buyer||''),at:Number(x.created_at_time)||0,price:mkPrice(x.price),assets:[mkTplAsset(x.template,String(x.collection_name||MK.coll))]};
+  if(view==='sales'){ const s=mkSale(x); s.buyer=String(x.buyer||''); s.at=Number(x.updated_at_time)||0; return s; }
+  return {id:String(x.transfer_id||x.txid||''),from:String(x.sender_name||''),to:String(x.recipient_name||''),memo:String(x.memo||''),txid:/^[0-9a-f]{64}$/.test(String(x.txid||''))?String(x.txid):'',at:Number(x.created_at_time)||0,assets:(Array.isArray(x.assets)?x.assets:[]).map(waNftMap)}; }
+async function mkHistLoad(view,more){ const H=MK.v[view], coll=MK.coll; if(!coll||H.busy) return; H.busy=true; H.err=''; mkRender();
+  try{ const j=await mkGet(mkHistUrl(view,more?H.page+1:1)); if(coll!==MK.coll||MK.v[view]!==H) return;
+    const L=((j&&Array.isArray(j.data))?j.data:[]).map(x=>mkHistRow(view,x)).filter(r=>r.id);
+    if(more){ const have=new Set(H.rows.map(r=>r.id)); H.rows=H.rows.concat(L.filter(r=>!have.has(r.id))); H.page++; if(L.length<MK_PAGE) H.done=true; }
+    else { H.newIds=H.known?new Set(L.filter(r=>!H.known.has(r.id)).map(r=>r.id)):new Set(); const first=new Set(L.map(r=>r.id));
+      H.rows=L.concat(H.rows.slice(Math.min(H.rows.length,MK_PAGE)).filter(r=>!first.has(r.id))); if(!H.page){ H.page=1; if(L.length<MK_PAGE) H.done=true; } }
+    H.known=H.known||new Set(); L.forEach(r=>H.known.add(r.id)); H.lastAt=Date.now(); MK.backoff=1;
+  }catch(e){ if(MK.v[view]===H) H.err='Could not load '+(view==='sales'?'recent sales':MK_NOUN[view])+' right now'+(MK.backoff>1?' (the market service is busy; refreshes are slowed down)':'')+'.'; }
+  H.busy=false; if(MK.v[view]===H){ mkRender(); mkSchedule(); } }
+function mkSetView(v){ if(!MK_VIEWS[v]) return; MK.view=v; mkSave(); mkRender(); mkShowView(); }
+function mkSetOSort(v){ if(!MK_OSORTS[v]||MK.osort===v) return; MK.osort=v; ['offers','toffers'].forEach(k=>{ MK.v[k]={rows:[],page:0,done:false,known:null,newIds:new Set(),show:MK_STEP,busy:false,err:'',lastAt:0}; }); mkSave(); mkRender(); mkShowView(); }
+function mkShowView(){ if(!MK.coll) return; if(MK.view==='list'){ if(!MK.rows.length&&!MK.busy) mkLoad(MK.coll); else mkSchedule(); } else { const H=MK.v[MK.view]; if(!H.page&&!H.busy) mkHistLoad(MK.view,false); else mkSchedule(); } }
+/* clears only market data: listings, sales, transfers, per-asset market info, recent collections. The cart stays. */
+function mkClearCache(){ MK.run++; clearTimeout(MK.timer); MK.sales.clear(); MK.info.clear(); MK.meta.clear(); MK.infoQ=[]; MK.recent=[]; mkResetViews();
+  MK.rows=[]; MK.page=0; MK.done=false; MK.known=null; MK.newIds=new Set(); MK.floor=null; MK.count=null; MK.busy=false; MK.err=''; MK.lastAt=0; MK.show=MK_STEP;
+  document.querySelectorAll('[data-mkt][data-mkd]').forEach(el=>{ el.removeAttribute('data-mkd'); el.innerHTML=''; });
+  mkSave(); mkRender(); toast('Market cache cleared. Your cart and filters were kept.'); if(MK.coll) mkMeta(MK.coll); mkRenderFlt(); if(mkActive()) mkShowView(); }
+function mkUrl(page,sort,coll,limit){ const S=MK_SORTS[sort]; return ATOMIC+'/atomicmarket/v2/sales?state=1&collection_name='+encodeURIComponent(coll)+'&sort='+S[0]+'&order='+S[1]+'&page='+page+'&limit='+(limit||MK_PAGE)+mkFq('sale'); }
+async function mkGet(url){ try{ return await fetchJSON(url,null,15000); }catch(e){ if(/429|Too Many/i.test(String(e&&e.message))){ MK.backoff=Math.min(8,MK.backoff*2); } throw e; } }
+
+/* collections to pick from: everything your tracked wallets hold, most owned first, then ones you typed before */
+function mkCollections(){ const m=new Map();
+  (state.wallets||[]).forEach(w=>{ const d=dataCache[w]; ((d&&d.nfts&&Array.isArray(d.nfts.collections))?d.nfts.collections:[]).forEach(c=>{ const n=String((c.collection&&c.collection.collection_name)||c.collection_name||''); if(!waNameOk(n)) return; const e=m.get(n)||{name:n,title:String((c.collection&&c.collection.name)||''),owned:0}; e.owned+=Number(c.assets)||0; m.set(n,e); }); });
+  const L=[...m.values()].sort((a,b)=>b.owned-a.owned||a.name.localeCompare(b.name));
+  MK.recent.forEach(n=>{ if(!m.has(n)) L.push({name:n,title:'',owned:0,recent:true}); });
+  return L; }
+function mkCollHtml(){ const L=mkCollections(), q=String($('mk-coll')?$('mk-coll').value:'').trim().toLowerCase();
+  const F=L.filter(c=>!q||c.name.includes(q)||c.title.toLowerCase().includes(q)).slice(0,24);
+  if(!L.length) return '<div class="wa-hint">No collections found in your tracked wallets yet. Type a collection name above.</div>';
+  if(!F.length) return '<div class="wa-hint">No match among your collections. Tap Load to open “'+esc(q)+'” anyway.</div>';
+  return '<div class="bid-acts">'+F.map(c=>'<button type="button" class="bid-flt'+(c.name===MK.coll?' on':'')+'" data-mk-coll="'+esc(c.name)+'">'+esc(c.name)+(c.owned?' <span class="mk-own">'+c.owned.toLocaleString()+'</span>':'')+'</button>').join('')+'</div>'; }
+
+/* listings */
+async function mkLoad(coll,opts){ opts=opts||{}; coll=String(coll||'').trim().toLowerCase();
+  if(!waNameOk(coll)){ MK.err='Enter a collection name (a-z, 1-5, dots).'; mkRender(); return; }
+  const fresh=coll!==MK.coll||opts.reset;
+  if(coll!==MK.coll){ MK.flt={schema:'',tpl:'',rar:''}; }
+  if(fresh){ MK.coll=coll; MK.rows=[]; MK.page=0; MK.done=false; MK.show=MK_STEP; MK.known=null; MK.newIds=new Set(); MK.floor=null; MK.count=null;
+    MK.recent=[coll].concat(MK.recent.filter(x=>x!==coll)).slice(0,12); mkResetViews(); mkSave(); }
+  const run=++MK.run; MK.busy=true; MK.err=''; mkMeta(coll); mkRenderFlt(); mkRender();
+  try{
+    const j=await mkGet(mkUrl(MK.page+1,MK.sort,coll)); if(run!==MK.run) return;
+    const L=((j&&Array.isArray(j.data))?j.data:[]).map(mkSale); L.forEach(s=>MK.sales.set(s.id,s));
+    const have=new Set(MK.rows.map(r=>r.id)); MK.rows=MK.rows.concat(L.filter(r=>!have.has(r.id))); MK.page++; if(L.length<MK_PAGE) MK.done=true;
+    if(MK.known===null) MK.known=new Set(MK.rows.map(r=>r.id)); else L.forEach(r=>MK.known.add(r.id));
+    MK.lastAt=Date.now(); MK.backoff=1;
+    if(MK.page===1) mkStats(coll,run);
+  }catch(e){ if(run===MK.run) MK.err='Could not load listings right now'+(MK.backoff>1?' (the market service is busy; refreshes are slowed down)':'')+'. Try again in a moment.'; }
+  if(run===MK.run){ MK.busy=false; mkRender(); mkSchedule(); if(fresh&&MK.view!=='list') mkShowView(); } }
+/* floor (cheapest listing) and number of listings, shown in the header */
+async function mkStats(coll,run){
+  try{ const j=MK.sort==='price_asc'&&MK.rows.length?null:await mkGet(mkUrl(1,'price_asc',coll,1)); if(run!==MK.run) return;
+    const f=j?((j.data||[]).map(mkSale)[0]||null):MK.rows[0]; MK.floor=f||null; }catch(e){}
+  try{ const c=await mkGet(ATOMIC+'/atomicmarket/v1/sales/_count?state=1&collection_name='+encodeURIComponent(coll)+mkFq('sale')); if(run!==MK.run) return; const n=Number(c&&c.data); MK.count=Number.isFinite(n)?n:null; }catch(e){}
+  mkRenderHead(); }
+/* auto-refresh: re-reads the first page, marks listings that were not there before, keeps everything already loaded */
+async function mkRefresh(){ if(MK.view!=='list'){ mkHistLoad(MK.view,false); mkStats(MK.coll,MK.run); return; } if(!MK.coll||MK.busy) return; const run=++MK.run; MK.busy=true; mkRenderHead();
+  try{ const j=await mkGet(mkUrl(1,MK.sort,MK.coll)); if(run!==MK.run) return;
+    const L=((j&&Array.isArray(j.data))?j.data:[]).map(mkSale); L.forEach(s=>MK.sales.set(s.id,s));
+    MK.newIds=new Set(L.filter(r=>MK.known&&!MK.known.has(r.id)).map(r=>r.id)); L.forEach(r=>MK.known.add(r.id));
+    const first=new Set(L.map(r=>r.id)), cut=L.length?L[L.length-1]:null;
+    /* keep older loaded rows that sort after this page; drop rows from the old first page that are gone (sold or cancelled) */
+    const keepOld=MK.rows.slice(Math.min(MK.rows.length,MK_PAGE)).filter(r=>!first.has(r.id));
+    MK.rows=L.concat(keepOld); if(!cut) MK.rows=[]; MK.lastAt=Date.now(); MK.backoff=1; MK.err='';
+    mkStats(MK.coll,run);
+  }catch(e){ if(run===MK.run) MK.err='Refresh failed'+(MK.backoff>1?'; the market service is busy, so refreshes are slowed down':'')+'.'; }
+  if(run===MK.run){ MK.busy=false; mkRender(); mkSchedule(); } }
+function mkActive(){ return !document.hidden&&typeof curTab==='function'&&curTab()==='market'; }
+function mkSchedule(){ clearTimeout(MK.timer); if(!MK.refresh||!MK.coll) return; MK.timer=setTimeout(()=>{ if(mkActive()) mkRefresh(); else mkSchedule(); },MK.refresh*1000*MK.backoff); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&MK.refresh&&mkActive()&&Date.now()-MK.lastAt>MK.refresh*1000) mkRefresh(); });
+
+function mkRowHtml(r){
+  const a=r.assets[0]||{name:'?'}, more=r.assets.length-1, inCart=MK.cart.some(c=>c.id===r.id), isNew=MK.newIds.has(r.id);
+  return '<div class="mk-r'+(isNew?' mk-new':'')+'" data-mk-row="'+esc(r.id)+'">'
+    +'<div class="mk-main"><div class="mk-l">'+(isNew?'<span class="mk-badge">NEW</span> ':'')+waNftHead(a)+(more>0?' <span class="bid-dim">+ '+more+' more in this listing</span>':'')+'</div>'
+    +'<div class="mk-price">'+esc(mkList(r))+'</div></div>'
+    +'<div class="wa-nd">'+esc(r.seller)+' · listed '+esc(mkAgo(r.created))+' · sale '+esc(r.id)+'</div>'
+    +'<div class="mk-act"><button type="button" class="bid-flt" data-mk-exp aria-expanded="false">▾ Details</button>'
+    +(r.delphi?'<a class="bid-flt" href="'+mkHub(r.id)+'" target="_blank" rel="noopener">Buy on AtomicHub ↗</a>':'<button type="button" class="bid-flt'+(inCart?' on':'')+'" data-mk-cart="'+esc(r.id)+'">'+(inCart?'✓ In cart':'+ Cart')+'</button>')
+    +'<a class="bid-flt" href="'+mkHub(r.id)+'" target="_blank" rel="noopener">AtomicHub ↗</a></div>'
+    +'<div class="mk-more" hidden>'+r.assets.map(x=>'<div class="mk-asset">'+(r.assets.length>1?waNftHead(x):'')+waNftMore(x)+'</div>').join('')+'</div></div>'; }
+function mkHistRowHtml(view,r,H){ const a=r.assets[0]||{name:'?'}, more=r.assets.length-1, isNew=H.newIds.has(r.id);
+  const isOff=view==='offers'||view==='toffers', m=mkMetaOf(), mine=w=>(state.wallets||[]).includes(w);
+  const right=view==='sales'?esc(mkList(r)):isOff?esc(mkFmt(r.price))+(view==='toffers'?'<span class="wa-nd">each</span>':''):r.assets.length+' NFT'+(r.assets.length===1?'':'s');
+  const held=view==='toffers'&&m&&a.tpl?(m.own.tpl.get(a.tpl)||0):0;
+  const meta=isOff?'by '+esc(r.buyer)+(mine(r.buyer)?' (your wallet)':'')+(r.recipient?' → '+esc(r.recipient)+(mine(r.recipient)?' <b>(your wallet)</b>':''):'')+' · offered '+esc(mkAgo(r.at))+' · offer '+esc(r.id)
+      +(view==='toffers'?' · for any NFT of template '+esc(a.tpl):'')+(r.memo?' · memo: '+esc(r.memo.slice(0,80)):'')+(held?' · <b>★ your wallets hold '+held.toLocaleString()+'</b>':'')
+    :view==='sales'?esc(r.seller)+' → '+esc(r.buyer||'?')+' · sold '+esc(mkAgo(r.at))+' · sale '+esc(r.id):esc(r.from)+' → '+esc(r.to)+' · '+esc(mkAgo(r.at))+(r.memo?' · memo: '+esc(r.memo.slice(0,80)):'');
+  return '<div class="mk-r'+(isNew?' mk-new':'')+'"><div class="mk-main"><div class="mk-l">'+(isNew?'<span class="mk-badge">NEW</span> ':'')+waNftHead(a)+(more>0?' <span class="bid-dim">+ '+more+' more</span>':'')+'</div><div class="mk-price">'+right+'</div></div>'
+    +'<div class="wa-nd">'+meta+'</div><div class="mk-act"><button type="button" class="bid-flt" data-mk-exp aria-expanded="false">▾ Details</button>'
+    +(view==='sales'?'<a class="bid-flt" href="'+mkHub(r.id)+'" target="_blank" rel="noopener">AtomicHub ↗</a>':(r.txid?'<button type="button" class="bid-flt" data-mk-tx="'+esc(r.txid)+'">Transaction</button>':''))+'</div>'
+    +'<div class="mk-more" hidden>'+r.assets.map(x=>'<div class="mk-asset">'+(r.assets.length>1?waNftHead(x):'')+waNftMore(x)+'</div>').join('')+'</div></div>'; }
+function mkRenderHead(){ const h=$('mkHead'); if(!h) return;
+  const f=MK.floor, cnt=MK.count;
+  h.innerHTML=MK.coll?'<div class="mk-stats"><div><span class="wa-nd">Collection</span><b>'+esc(MK.coll)+'</b></div><div><span class="wa-nd">Floor</span><b>'+(f?esc(mkList(f)):'…')+'</b></div><div><span class="wa-nd">Listed</span><b>'+(cnt==null?'…':cnt.toLocaleString())+'</b></div></div>'
+    +'<div class="wa-nd" style="margin-top:4px">'+(MK.busy?'Updating…':MK.lastAt?'Updated '+esc(new Date(MK.lastAt).toLocaleTimeString())+(MK.refresh?' · refreshes every '+MK.refresh+' s'+(MK.backoff>1?' (slowed down ×'+MK.backoff+')':''):''):'')+(MK.view==='list'?(MK.newIds.size?' · <b>'+MK.newIds.size+' new</b>':''):(MK.v[MK.view].newIds.size?' · <b>'+MK.v[MK.view].newIds.size+' new '+MK_NOUN[MK.view]+'</b>':''))+'</div>':''; }
+function mkRender(){ const p=$('panel-market'); if(!p) return;
+  const c=$('mkColls'); if(c&&document.activeElement!==$('mk-coll')) c.innerHTML=mkCollHtml();
+  $('mkSort').value=MK.sort; $('mkRef').textContent=MK.refresh?MK.refresh+' s':'Off'; $('mkRefDown').disabled=!MK.refresh; $('mkRefUp').disabled=MK.refresh>=MK_REFRESH_MAX;
+  mkRenderHead(); mkRenderCartBar();
+  const vb=$('mkViews'); if(vb) vb.innerHTML=Object.keys(MK_VIEWS).map(k=>'<button type="button" class="bid-flt'+(k===MK.view?' on':'')+'" data-mk-view="'+k+'" aria-pressed="'+(k===MK.view)+'">'+MK_VIEWS[k]+'</button>').join('');
+  const sw=$('mkSortWrap'); if(sw) sw.hidden=MK.view!=='list'; const ow=$('mkOSortWrap'); if(ow){ ow.hidden=!/offers/.test(MK.view); $('mkOSort').value=MK.osort; }
+  const box=$('mkList'), y=box.scrollTop;
+  if(!MK.coll){ box.innerHTML='<div class="wa-hint">Pick a collection to see its listings, sales, transfers and offers.</div>'; return; }
+  if(MK.view!=='list'){ const H=MK.v[MK.view], nm=MK_NOUN[MK.view], ad=/offers/.test(MK.view)?'open ':'recent ', fl=mkFltOn()?' matching '+esc(mkFltLabel().join(' · ')):'';
+    /* transfers and template offers cannot be filtered by everything on the server, so loaded rows are filtered here too */
+    const R=MK.view==='xfers'||MK.view==='toffers'?H.rows.filter(r=>mkMatch(r.assets)):H.rows;
+    let h=H.err?'<div class="anc-err">'+esc(H.err)+'</div>':'';
+    if(!R.length) h+=H.busy?'<div class="wa-hint">Loading '+ad+nm+' for '+esc(MK.coll)+'…</div>':(H.page?'<div class="wa-hint">No '+ad+nm+fl+' '+(H.rows.length?'in the '+H.rows.length.toLocaleString()+' loaded':'for '+esc(MK.coll))+'.</div>'+(!H.done&&H.rows.length?'<button type="button" class="secondary" data-mk-hmore style="width:100%;margin-top:8px"'+(H.busy?' disabled':'')+'>Load older '+nm+'</button>':''):'');
+    else { const left=R.length-H.show; h+=R.slice(0,H.show).map(r=>mkHistRowHtml(MK.view,r,H)).join('');
+      if(left>0) h+='<button type="button" class="secondary" data-mk-hshow style="width:100%;margin-top:8px">Show more · '+Math.min(MK_STEP,left)+' of '+left.toLocaleString()+' more</button>';
+      else if(!H.done) h+='<button type="button" class="secondary" data-mk-hmore style="width:100%;margin-top:8px"'+(H.busy?' disabled':'')+'>'+(H.busy?'Loading…':'Load older '+nm)+'</button>';
+      h+='<div class="wa-hint" style="text-align:center;margin-top:6px">Showing '+Math.min(H.show,R.length).toLocaleString()+' of '+R.length.toLocaleString()+(R.length!==H.rows.length?' matching ('+H.rows.length.toLocaleString()+' loaded)':' loaded')+(H.done?' (all '+nm+')':'')+'</div>'; }
+    box.innerHTML=h; box.scrollTop=y; return; }
+  let h=MK.err?'<div class="anc-err">'+esc(MK.err)+'</div>':'';
+  if(!MK.rows.length) h+=MK.busy?'<div class="wa-hint">Loading listings for '+esc(MK.coll)+'…</div>':'<div class="wa-hint">No listings for '+esc(MK.coll)+'. Check the collection name, or nothing is for sale right now.</div>';
+  else { const left=MK.rows.length-MK.show;
+    h+=MK.rows.slice(0,MK.show).map(mkRowHtml).join('');
+    if(left>0) h+='<button type="button" class="secondary" data-mk-show style="width:100%;margin-top:8px">Show more · '+Math.min(MK_STEP,left)+' of '+left.toLocaleString()+' more</button>';
+    else if(!MK.done) h+='<button type="button" class="secondary" data-mk-more style="width:100%;margin-top:8px"'+(MK.busy?' disabled':'')+'>'+(MK.busy?'Loading…':'Load more listings')+'</button>';
+    h+='<div class="wa-hint" style="text-align:center;margin-top:6px">Showing '+Math.min(MK.show,MK.rows.length).toLocaleString()+' of '+MK.rows.length.toLocaleString()+' loaded'+(MK.done?' (all listings)':'')+'</div>'; }
+  box.innerHTML=h; box.scrollTop=y; }
+
+/* cart: up to MK_MAXCART listings bought in one transaction */
+function mkCartTotals(items){ const t=new Map(); items.forEach(c=>{ const k=c.price.contract+':'+c.price.sym; const e=t.get(k)||{contract:c.price.contract,sym:c.price.sym,prec:c.price.prec,u:0n}; e.u+=BigInt(c.price.u); t.set(k,e); }); return [...t.values()]; }
+function mkRenderCartBar(){ const b=$('mkCartBar'); if(!b) return; const n=MK.cart.length; b.hidden=!n;
+  if(n) b.innerHTML='<span>🛒 <b>'+n+'</b> in cart · '+mkCartTotals(MK.cart).map(t=>esc(mkFmt(t))).join(' + ')+'</span><button type="button" class="bid-flt bid-go" data-mk-open-cart>View cart</button>'; }
+function mkCartToggle(id){ const i=MK.cart.findIndex(c=>c.id===id);
+  if(i>=0) MK.cart.splice(i,1);
+  else { const s=MK.sales.get(id); if(!s){ toast('That listing is no longer loaded. Reload the list and try again.'); return; }
+    if(s.delphi){ toast('Listings priced in '+s.listing.sym+' are bought on AtomicHub.'); return; }
+    if(MK.cart.length>=MK_MAXCART){ toast('The cart holds up to '+MK_MAXCART+' listings per purchase.'); return; }
+    MK.cart.push(Object.assign({},s,{added:Date.now()})); }
+  mkSave(); mkRender(); mkRenderCart(); document.querySelectorAll('[data-mk-cart="'+id+'"]').forEach(b=>{ const on=MK.cart.some(c=>c.id===id); b.classList.toggle('on',on); b.textContent=on?'✓ In cart':'+ Cart'; }); }
+function mkRenderCart(){ const bd=$('mkCartBd'); if(!bd||!bd.classList.contains('open')) return; const box=bd.querySelector('#mkCartBody');
+  if(!MK.cart.length){ box.innerHTML='<div class="wa-hint">Your cart is empty. Add listings with + Cart.</div>'; return; }
+  box.innerHTML='<div class="wa-nlist">'+MK.cart.map(c=>'<div class="mk-cart-r"><div>'+waNftHead(c.assets[0]||{name:'?'})+(c.assets.length>1?' <span class="bid-dim">+ '+(c.assets.length-1)+' more</span>':'')+'<span class="wa-nd">'+esc(c.seller)+' · sale '+esc(c.id)+'</span></div><div class="mk-cart-p"><b>'+esc(mkList(c))+'</b><button type="button" class="linkbtn" data-mk-cart="'+esc(c.id)+'" aria-label="Remove from cart">Remove</button></div></div>').join('')+'</div>'
+    +'<div class="mk-total">Total '+mkCartTotals(MK.cart).map(t=>'<b>'+esc(mkFmt(t))+'</b>').join(' + ')+'</div>'
+    +'<div class="wa-hint">Before you sign, each listing is checked again. Anything sold or changed is left out. The purchase itself also confirms every listing on chain, so nothing different can be bought.</div>'; }
+function mkOpenCart(){ let bd=$('mkCartBd');
+  if(!bd){ bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='mkCartBd';
+    bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="mkCartT"><h3 id="mkCartT">Cart</h3><div id="mkCartBody"></div><div id="mkCartErr" class="anc-err" role="alert"></div><div class="modal-actions"><button type="button" class="secondary" data-mk-cart-close>Close</button><button type="button" class="secondary" data-mk-cart-clear>Empty cart</button><button type="button" id="mkBuy">Check and buy…</button></div></div>';
+    document.body.appendChild(bd);
+    bd.addEventListener('click',e=>{ if(e.target===bd||e.target.closest('[data-mk-cart-close]')){ bd.classList.remove('open'); return; }
+      if(e.target.closest('[data-mk-cart-clear]')){ MK.cart=[]; mkSave(); mkRender(); mkRenderCart(); return; }
+      const r=e.target.closest('[data-mk-cart]'); if(r){ mkCartToggle(r.getAttribute('data-mk-cart')); return; }
+      if(e.target.closest('#mkBuy')) mkBuy(); }); }
+  bd.querySelector('#mkCartErr').textContent=''; bd.classList.add('open'); mkRenderCart(); }
+/* re-check each listing, then one transaction: a deposit per token, then for each listing assertsale (exact IDs, price and token) + purchasesale */
+async function mkBuy(){ const btn=$('mkBuy'), er=$('mkCartErr'); if(!MK.cart.length||btn.dataset.busy) return; btn.dataset.busy='1'; const l=btn.textContent; btn.textContent='Checking listings…'; er.textContent='';
+  try{
+    const ok=[], gone=[];
+    await runPool(MK.cart.slice(),3,async c=>{ try{ const j=await mkGet(ATOMIC+'/atomicmarket/v1/sales/'+encodeURIComponent(c.id)); const s=j&&j.data?mkSale(j.data):null;
+      if(!s||s.state!==1) gone.push([c,'sold or no longer listed']); else if(s.price.u!==c.price.u||s.price.sym!==c.price.sym) gone.push([c,'price changed to '+mkList(s)+' (cart updated, check and buy again to include it)',s]);
+      else if(s.assets.map(a=>a.id).sort().join()!==c.assets.map(a=>a.id).sort().join()) gone.push([c,'assets changed (cart updated)',s]); else if(s.delphi) gone.push([c,'priced in '+s.listing.sym]); else ok.push(s); }catch(e){ gone.push([c,'could not be checked']); } });
+    /* keep the cart honest: drop sold listings, update repriced ones so the next check shows the new price */
+    let touched=false; gone.forEach(([c,why,fresh])=>{ const i=MK.cart.findIndex(x=>x.id===c.id); if(i<0) return; if(/sold|no longer/.test(why)){ MK.cart.splice(i,1); touched=true; } else if(fresh){ MK.cart[i]=Object.assign({},fresh,{added:c.added}); touched=true; } });
+    if(touched){ mkSave(); mkRender(); mkRenderCart(); }
+    if(!ok.length) throw new Error('Nothing left to buy: '+gone.map(g=>(g[0].assets[0]||{}).name+' ('+g[1]+')').join('; ')+'.');
+    ok.sort((a,b)=>MK.cart.findIndex(c=>c.id===a.id)-MK.cart.findIndex(c=>c.id===b.id));
+    const totals=mkCartTotals(ok), actions=[];
+    totals.forEach(t=>actions.push({account:t.contract,name:'transfer',fields:[['from','name',WA_SIGNER],['to','name','atomicmarket'],['quantity','asset',{u:t.u,prec:t.prec,sym:t.sym}],['memo','string','deposit']]}));
+    ok.forEach(s=>{ actions.push({account:'atomicmarket',name:'assertsale',fields:[['sale_id','uint64',s.id],['asset_ids_to_assert','uint64[]',s.assets.map(a=>a.id)],['listing_price_to_assert','asset',{u:BigInt(s.listing.u),prec:s.price.prec,sym:s.listing.sym}],['settlement_symbol_to_assert','symbol',{prec:s.price.prec,sym:s.price.sym}]]});
+      actions.push({account:'atomicmarket',name:'purchasesale',fields:[['buyer','name',WA_SIGNER],['sale_id','uint64',s.id],['intended_delphi_median','uint64','0'],['taker_marketplace','name','']]}); });
+    const rows=[['Buying','<b>'+ok.length+' listing'+(ok.length===1?'':'s')+'</b>'],['Total','<b>'+totals.map(t=>esc(mkFmt(t))).join(' + ')+'</b> (paid to atomicmarket as a deposit, then spent on these listings)'],['Buyer',signWho()]];
+    if(gone.length) rows.push(['Left out',gone.map(g=>esc((g[0].assets[0]||{}).name||g[0].id)+' — '+esc(g[1])).join('<br>')]);
+    const compare='<div class="wa-cmp"><div class="wa-cmp-h"><span>Listing</span><span>Price</span></div>'+ok.map(s=>'<div class="wa-cmp-r"><div class="wa-cmp-got">'+s.assets.map(a=>waNftFull(a)).join('<hr class="mk-hr">')+'<span class="wa-nd">seller '+esc(s.seller)+' · sale '+esc(s.id)+'</span></div><div class="wa-cmp-back ok">'+esc(mkList(s))+'</div></div>').join('')+'<div class="wa-cmp-sum"><span>'+ok.length+' listing'+(ok.length===1?'':'s')+' · '+totals.map(t=>esc(mkFmt(t))).join(' + ')+'</span></div></div>';
+    const plan={title:'Buy '+ok.length+' listing'+(ok.length===1?'':'s'),rows,actions,compare,
+      onDone:r=>{ const bought=new Set(ok.map(s=>s.id)); MK.cart=MK.cart.filter(c=>!bought.has(c.id)); mkSave(); setTimeout(()=>{ if(MK.coll) mkRefresh(); },2500); mkRender(); return {msg:'Bought '+ok.length+' listing'+(ok.length===1?'':'s')+(r&&r.id?' · '+String(r.id).slice(0,10)+'…':''),label:'',fn:null}; }};
+    $('mkCartBd').classList.remove('open'); waSignOpen(plan);
+  }catch(e){ er.textContent=String((e&&e.message)||e); }
+  finally{ delete btn.dataset.busy; btn.textContent=l; } }
+
+/* market info inside expanded NFT details anywhere on the page: listed or not, price and seller, recent sale prices for its template */
+async function mkAssetInfo(id){ if(MK.info.has(id)) return MK.info.get(id);
+  const p=(async()=>{ const j=await mkGet(ATOMIC+'/atomicmarket/v1/assets?ids='+encodeURIComponent(id)+'&limit=1'); const a=j&&j.data&&j.data[0]; if(!a) return {missing:true};
+    const out={owner:String(a.owner||''),auction:Array.isArray(a.auctions)&&a.auctions.length>0,stats:null,sale:null,offer:null,toffer:null};
+    const tid=a.template&&a.template.template_id?String(a.template.template_id):'';
+    const best=async u=>{ try{ const r=await mkGet(u); const o=r&&Array.isArray(r.data)&&r.data[0]; return o?{id:String(o.buyoffer_id||''),buyer:String(o.buyer||''),price:mkPrice(o.price)}:null; }catch(e){ return null; } };
+    [out.offer,out.toffer]=await Promise.all([best(ATOMIC+'/atomicmarket/v1/buyoffers?state=0&asset_id='+encodeURIComponent(id)+'&sort=price&order=desc&limit=1'),
+      tid?best(ATOMIC+'/atomicmarket/v1/template_buyoffers?state=0&template_id='+encodeURIComponent(tid)+'&sort=price&order=desc&limit=1'):Promise.resolve(null)]);
+    out.stats=(Array.isArray(a.prices)?a.prices:[]).filter(x=>x&&x.token).map(pr=>({sym:pr.token.token_symbol,prec:Number(pr.token.token_precision)||0,median:pr.median,suggested:pr.suggested_median,min:pr.min,max:pr.max,sales:Number(pr.sales)||0}));
+    const sl=Array.isArray(a.sales)&&a.sales[0]; if(sl&&sl.sale_id){ try{ const s=await mkGet(ATOMIC+'/atomicmarket/v1/sales/'+encodeURIComponent(sl.sale_id)); if(s&&s.data){ const m=mkSale(s.data); if(m.state===1){ out.sale=m; MK.sales.set(m.id,m); } } }catch(e){} }
+    return out; })();
+  MK.info.set(id,p); p.catch(()=>MK.info.delete(id)); return p; }
+function mkInfoHtml(id,x){
+  if(!x||x.missing) return '<span class="wa-nd mk-info">Market: no data for this asset.</span>';
+  const f=(st,v)=>v!=null&&v!==''?mkFmt({u:String(v),prec:st.prec,sym:st.sym}):'—';
+  let h='<span class="mk-info"><span class="wa-nk">Market:</span> ';
+  if(x.sale){ const inCart=MK.cart.some(c=>c.id===x.sale.id); h+='<b>Listed for '+esc(mkList(x.sale))+'</b> by '+esc(x.sale.seller)+' · sale '+esc(x.sale.id)
+    +' <a href="'+mkHub(x.sale.id)+'" target="_blank" rel="noopener">AtomicHub ↗</a>'+(x.sale.delphi?'':' <button type="button" class="linkbtn" data-mk-cart="'+esc(x.sale.id)+'">'+(inCart?'✓ In cart':'+ Cart')+'</button>'); }
+  else h+=x.auction?'In an auction right now':'Not listed for sale';
+  h+='<br><span class="wa-nk">Best buy offer for this NFT:</span> '+(x.offer?esc(mkFmt(x.offer.price))+' by '+esc(x.offer.buyer)+' · offer '+esc(x.offer.id):'none');
+  h+='<br><span class="wa-nk">Best template offer:</span> '+(x.toffer?esc(mkFmt(x.toffer.price))+' each by '+esc(x.toffer.buyer)+' · offer '+esc(x.toffer.id):'none');
+  (x.stats||[]).forEach(st=>{ h+='<br><span class="wa-nk">Recent sales of this template ('+esc(st.sym)+'):</span> median '+esc(f(st,st.median))+' · suggested '+esc(f(st,st.suggested))+' · '+st.sales.toLocaleString()+' sold'; });
+  return h+'</span>'; }
+/* fills market info for expanded details that are on screen; a few lookups at a time, each asset only once per visit */
+function mkFill(root){ (root||document).querySelectorAll('[data-mkt]:not([data-mkd])').forEach(el=>{ if(!el.offsetParent) return; el.setAttribute('data-mkd','1'); el.innerHTML='<span class="wa-nd">Market: loading…</span>'; MK.infoQ.push(el); }); mkPump(); }
+function mkPump(){ while(MK.infoN<3&&MK.infoQ.length){ const el=MK.infoQ.shift(), id=el.getAttribute('data-mkt'); MK.infoN++;
+  mkAssetInfo(id).then(x=>{ el.innerHTML=mkInfoHtml(id,x); },()=>{ el.removeAttribute('data-mkd'); el.innerHTML='<span class="wa-nd">Market info unavailable right now. Close and reopen to retry.</span>'; }).finally(()=>{ MK.infoN--; mkPump(); }); } }
+document.addEventListener('toggle',e=>{ const d=e.target; if(d&&d.open&&d.classList&&d.classList.contains('wa-nft')) mkFill(d); },true);
+
+function mkShow(){ mkRender(); if(MK.coll) mkMeta(MK.coll); mkRenderFlt(); if(MK.coll&&!MK.rows.length&&!MK.busy&&MK.view==='list') mkLoad(MK.coll); else if(MK.coll&&!MK.lastAt&&!MK.busy) mkLoad(MK.coll); else mkShowView(); }
+(function mkInit(){ const p=$('panel-market'); if(!p) return;
+  const ci=$('mk-coll'); if(ci) ci.value=MK.coll;
+  p.addEventListener('click',e=>{
+    const c=e.target.closest('[data-mk-coll]'); if(c){ const n=c.getAttribute('data-mk-coll'); $('mk-coll').value=n; mkLoad(n,{reset:true}); return; }
+    if(e.target.closest('#mkLoad')){ mkLoad($('mk-coll').value,{reset:true}); return; }
+    if(e.target.closest('#mkRefDown')){ MK.refresh=Math.max(0,MK.refresh-30); mkRender(); mkSchedule(); return; }
+    if(e.target.closest('#mkRefUp')){ MK.refresh=Math.min(MK_REFRESH_MAX,MK.refresh+30); mkRender(); mkSchedule(); return; }
+    if(e.target.closest('#mkRefNow')){ if(MK.coll) mkRefresh(); return; }
+    const fr=e.target.closest('[data-mk-rar]'); if(fr){ mkFltSet('rar',fr.getAttribute('data-mk-rar')); return; }
+    const fs=e.target.closest('[data-mk-sch]'); if(fs){ mkFltSet('schema',fs.getAttribute('data-mk-sch')); return; }
+    const ft=e.target.closest('[data-mk-tpl]'); if(ft){ mkFltSet('tpl',ft.getAttribute('data-mk-tpl')); return; }
+    if(e.target.closest('[data-mk-fclr]')){ mkFltClear(); return; }
+    const vv=e.target.closest('[data-mk-view]'); if(vv){ mkSetView(vv.getAttribute('data-mk-view')); return; }
+    if(e.target.closest('[data-mk-hshow]')){ MK.v[MK.view].show+=MK_STEP; mkRender(); return; }
+    if(e.target.closest('[data-mk-hmore]')){ mkHistLoad(MK.view,true); return; }
+    const tx=e.target.closest('[data-mk-tx]'); if(tx){ openTx(tx.getAttribute('data-mk-tx')); return; }
+    if(e.target.closest('#mkClear')){ mkClearCache(); return; }
+    if(e.target.closest('[data-mk-show]')){ MK.show+=MK_STEP; mkRender(); return; }
+    if(e.target.closest('[data-mk-more]')){ mkLoad(MK.coll); return; }
+    if(e.target.closest('[data-mk-open-cart]')){ mkOpenCart(); return; }
+    const x=e.target.closest('[data-mk-exp]'); if(x){ const row=x.closest('.mk-r'), m=row.querySelector('.mk-more'), open=m.hidden; m.hidden=!open; x.setAttribute('aria-expanded',String(open)); x.textContent=open?'▴ Details':'▾ Details'; if(open) mkFill(m); }
+  });
+  document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-mk-cart]'); if(!b||b.closest('#mkCartBd')) return; e.preventDefault(); mkCartToggle(b.getAttribute('data-mk-cart')); const info=b.closest('[data-mkt]'); if(info) MK.info.get(info.getAttribute('data-mkt')).then(x=>{ info.innerHTML=mkInfoHtml(info.getAttribute('data-mkt'),x); }); });
+  p.addEventListener('change',e=>{
+    if(e.target.id==='mkOSort'){ mkSetOSort(e.target.value); return; }
+    if(e.target.id==='mkTpl'){ const id=(String(e.target.value).match(/\d{1,12}/)||[''])[0]; if(id&&id!==MK.flt.tpl) mkFltSet('tpl',id); return; }
+    if(e.target.id==='mkSort'){ MK.sort=MK_SORTS[e.target.value]?e.target.value:'price_asc'; mkSave(); if(MK.coll) mkLoad(MK.coll,{reset:true}); } });
+  p.addEventListener('input',e=>{ if(e.target.id==='mk-coll'){ const c=$('mkColls'); if(c) c.innerHTML=mkCollHtml(); } });
+  p.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='mk-coll'){ e.preventDefault(); mkLoad(e.target.value,{reset:true}); } });
+  mkRender();
 })();
 function bidNextMin(wax){ const u=Math.round(Math.abs(wax)*1e8), n=u+Math.floor(u/10)+1; return (n/1e8).toFixed(8).replace(/(\.\d*?[1-9])0+$/,'$1').replace(/\.0+$/,'.0')+' WAX'; }
 function bidFmtShort(ts){ if(!ts) return '—'; const d=new Date(ts); return d.toLocaleDateString([], {month:'short',day:'numeric'})+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); }
