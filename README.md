@@ -2,16 +2,16 @@
 
 A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions.
 
-**Version 2026.12.14**
+**Version 2026.12.14b**
 
 ## Privacy and safety
 
 - Runs entirely in your browser. No server, no account, no analytics or tracking.
 - Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.
 - Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.
-- **This page never signs anything and never sees private keys.** Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet) shows the transaction and asks you to approve.
+- **This page never signs anything and never sees private keys.** Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.
 - Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.
-- The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (session 1.7.0, web-renderer 1.4.3, wallet-plugin-anchor 1.7.3). A Content Security Policy only allows the page's own script and that library to run.
+- The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (session 1.7.0, web-renderer 1.4.3, wallet-plugin-anchor 1.7.3, wallet-plugin-cloudwallet 1.6.5). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.
 
 ## Install on your phone
 

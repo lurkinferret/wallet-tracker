@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dMWbpWCFYGuCrHWg3LHfqmgJzzY61B5cbJ5i0pO4Nb4=' https://esm.sh 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xO/fJ+3dGxmmSTuiNh0bUreWomfap6dkukaOE32vYoM=' https://esm.sh 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -4299,7 +4299,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.14';
+const APP_VERSION='2026.12.14b';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -6784,11 +6784,12 @@ let WALLET_KIT=null, WALLET_MODS=null;
 /* WharfKit, loaded only when a wallet is used */
 async function walletMods(){
   if(WALLET_MODS) return WALLET_MODS;
-  const [S,W,A]=await Promise.all([
+  const [S,W,A,C]=await Promise.all([
     import('https://esm.sh/@wharfkit/session@1.7.0'),
     import('https://esm.sh/@wharfkit/web-renderer@1.4.3'),
-    import('https://esm.sh/@wharfkit/wallet-plugin-anchor@1.7.3')]);
-  return WALLET_MODS={S,W,A,opts:()=>({appName:'waxtracker',chains:[{id:ESR_WAX_CHAIN,url:'https://wax.greymass.com'}],ui:new W.WebRenderer(),walletPlugins:[new A.WalletPluginAnchor()]})};
+    import('https://esm.sh/@wharfkit/wallet-plugin-anchor@1.7.3'),
+    import('https://esm.sh/@wharfkit/wallet-plugin-cloudwallet@1.6.5')]);
+  return WALLET_MODS={S,W,A,C,opts:()=>({appName:'waxtracker',chains:[{id:ESR_WAX_CHAIN,url:'https://wax.greymass.com'}],ui:new W.WebRenderer(),walletPlugins:[new A.WalletPluginAnchor(),new C.WalletPluginCloudWallet({supportedChains:[ESR_WAX_CHAIN]})]})};
 }
 /* one-off connection: nothing is stored, it is forgotten after each request */
 async function walletKit(){
@@ -6832,8 +6833,9 @@ function anchorBidOpen(name){
   wb.onclick=async()=>{ check(); if(!link){ inp.focus(); return; } if(wb.dataset.busy) return;
     const u=anchorUnits(inp.value); wb.dataset.busy='1'; const lbl=wb.textContent; wb.textContent='Waiting for wallet…'; err.textContent='';
     try{ const r=await waWalletSign(waBidActs(name,u)); r.bid=waFmt(u,8,'WAX'); close(); toast(r.actor+' bid '+r.bid.replace(/\.?0+ WAX$/,' WAX')+' on '+name+'.'+(r.id?' Transaction '+r.id.slice(0,10)+'…':'')); }
-    catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=signMismatch(msg)||(/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. Nothing was sent.':/import|fetch|module|network/i.test(msg)&&!WALLET_KIT?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,200)); }
+    catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=signMismatch(msg)||signPopupMsg(msg)||(/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. Nothing was sent.':/import|fetch|module|network/i.test(msg)&&!WALLET_KIT?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,200)); }
     finally{ delete wb.dataset.busy; wb.textContent=lbl; } };
+  signPrewarm();
   bd.querySelector('#ancCancel').onclick=close; bd.addEventListener('click',e=>{ if(e.target===bd) close(); }); document.addEventListener('keydown',esc2);
   requestAnimationFrame(()=>{ bd.classList.add('open'); });
   setTimeout(()=>{ inp.focus(); inp.select(); },60);
@@ -6923,6 +6925,11 @@ function waEsr(actions){
 }
 /* signs with the saved wallet session when you signed in with your wallet; otherwise connects for this one request and forgets it */
 async function waWalletSign(actions){
+  /* My Cloud Wallet signs in a pop-up. Open it now, while this is still the tap, so the browser does not block it; the wallet reuses this window */
+  const pop=SIGN&&SIGN.via==='wallet'&&SIGN.wallet==='cloudwallet'?signPopupOpen():null;
+  try{ return await waWalletSignRun(actions); }finally{ signPopupDone(pop); }
+}
+async function waWalletSignRun(actions){
   const send=async session=>{ const actor=String(session.actor);
     const r=await session.transact({actions:actions.map(a=>({account:a.account,name:a.name,authorization:[session.permissionLevel],data:a.raw?a.raw.json:Object.fromEntries(a.fields.map(f=>[f[0],waJson(f[1],f[2],actor)]))}))});
     return {actor,id:r&&r.resolved&&r.resolved.transaction?String(r.resolved.transaction.id):''}; };
@@ -6990,7 +6997,8 @@ const SIGNKEY='wax-signin-v1', WHARF_PREFIX='wharf-', SIGN_MAX=10;
 let SIGN=null, SIGNS=[];
 const SIGN_SESS=new Map();
 const signKey=e=>e.actor+'@'+e.perm;
-function signClean(o){ if(!o||!waNameOk(String(o.actor||''))||(o.via!=='wallet'&&o.via!=='qr')) return null; return {actor:String(o.actor),perm:waNameOk(String(o.perm||''))?String(o.perm):'active',via:o.via}; }
+const SIGN_WALLETS={anchor:'Anchor / Yellowstone',cloudwallet:'My Cloud Wallet'};
+function signClean(o){ if(!o||!waNameOk(String(o.actor||''))||(o.via!=='wallet'&&o.via!=='qr')) return null; const e={actor:String(o.actor),perm:waNameOk(String(o.perm||''))?String(o.perm):'active',via:o.via}; if(e.via==='wallet') e.wallet=SIGN_WALLETS[o.wallet]?o.wallet:'anchor'; return e; }
 try{ const o=JSON.parse(localStorage.getItem(SIGNKEY)||'null');
   if(o&&Array.isArray(o.list)){ const seen=new Set(); SIGNS=o.list.map(signClean).filter(e=>e&&!seen.has(signKey(e))&&seen.add(signKey(e))).slice(0,SIGN_MAX); SIGN=SIGNS.find(e=>signKey(e)===o.active)||null; }
   else { const e=signClean(o); if(e){ SIGNS=[e]; SIGN=e; } } }catch(e){}
@@ -7005,11 +7013,18 @@ async function signRestore(e){ const kit=await signKit(); try{ return (await kit
 async function signSession(){
   const e=SIGN, k=signKey(e); if(SIGN_SESS.has(k)) return SIGN_SESS.get(k);
   let s=await signRestore(e);
-  if(!s){ const kit=await signKit(), r=await kit.login(); s=r.session;
+  if(!s){ const kit=await signKit(), r=await kit.login({walletPlugin:e.wallet||'anchor'}); s=r.session;
     if(String(s.actor)!==e.actor||String(s.permission||e.perm)!==e.perm){ try{ await kit.logout(s); }catch(x){} throw new Error('MISMATCH:'+String(s.actor)); } }
   SIGN_SESS.set(k,s); return s; }
 function signUpsert(e){ const i=SIGNS.findIndex(x=>signKey(x)===signKey(e)); if(i>=0) SIGNS[i]=e; else { SIGNS.unshift(e); if(SIGNS.length>SIGN_MAX) SIGNS.length=SIGN_MAX; } SIGN=e; signSave(); signChanged(); return e; }
-async function signInWallet(){ const kit=await signKit(); const {session}=await kit.login(); const e={actor:String(session.actor),perm:String(session.permission||'active'),via:'wallet'}; SIGN_SESS.set(signKey(e),session); return signUpsert(e); }
+/* a blank pop-up opened during the tap; My Cloud Wallet loads into it. Closed again if nothing used it */
+const SIGN_POP='WalletPluginCloudWalletPopup';
+function signPopupOpen(){ try{ const w=window.open('',SIGN_POP,'height=800,width=600'); if(w){ try{ if(w.location.href==='about:blank'){ w.document.title='My Cloud Wallet'; w.document.body.style.cssText='font:16px system-ui,sans-serif;padding:24px;background:#080a18;color:#e8e8f0'; w.document.body.textContent='Opening My Cloud Wallet…'; } }catch(x){} } return w; }catch(x){ return null; } }
+function signPopupDone(w){ if(!w) return; try{ if(!w.closed&&w.location.href==='about:blank') w.close(); }catch(x){} }
+/* load WharfKit and the saved session before Sign is tapped, so the wallet opens straight away */
+function signPrewarm(){ walletMods().then(()=>{ const e=SIGN; if(!e||e.via!=='wallet'||SIGN_SESS.has(signKey(e))) return; return signRestore(e).then(s=>{ if(s&&SIGN===e&&String(s.actor)===e.actor) SIGN_SESS.set(signKey(e),s); }); }).catch(()=>{}); }
+function signWalletName(e){ return e&&e.via==='wallet'?(SIGN_WALLETS[e.wallet]||'Wallet'):'QR signing'; }
+async function signInWallet(plugin){ const kit=await signKit(); const {session}=await kit.login(plugin?{walletPlugin:plugin}:undefined); const wid=String((session.walletPlugin&&session.walletPlugin.id)||plugin||'anchor'); const e={actor:String(session.actor),perm:String(session.permission||'active'),via:'wallet',wallet:SIGN_WALLETS[wid]?wid:'anchor'}; SIGN_SESS.set(signKey(e),session); return signUpsert(e); }
 function signInName(n,perm){ n=String(n||'').trim().toLowerCase(); perm=String(perm||'active').trim().toLowerCase()||'active';
   if(!waNameOk(n)) throw new Error('Enter a valid WAX account name (a-z, 1-5, dots, up to 12).'); if(!waNameOk(perm)) throw new Error('Enter a valid permission, such as active.');
   const old=SIGNS.find(x=>x.actor===n&&x.perm===perm); if(old&&old.via==='wallet') signDropSession(old);
@@ -7027,11 +7042,12 @@ async function signForgetAll(){ const ws=SIGNS.some(x=>x.via==='wallet'); SIGNS=
   if(ws){ try{ const kit=await signKit(); await kit.logout(); }catch(x){} } signWipeStore(); toast('All saved accounts forgotten.'); }
 /* words used in summaries for "the account that signs" */
 function signWho(){ return SIGN?'<b>'+esc(SIGN.actor)+'</b> (signed in)':'the account you pick in your wallet'; }
+function signPopupMsg(msg){ return /popup|pop-up|window\.open|blocked/i.test(String(msg||''))?'Your browser blocked the My Cloud Wallet window. Allow pop-ups for this site, or tap Sign in at the top and choose My Cloud Wallet, then try again.':''; }
 function signMismatch(msg){ const m=/^MISMATCH:(.+)$/.exec(String(msg||'')); return m?'Your wallet picked '+m[1]+', but you are signed in as '+(SIGN?SIGN.actor:'another account')+'. Nothing was sent. Pick '+(SIGN?SIGN.actor:'that account')+' in the wallet, switch accounts, or sign out first.':''; }
 function signRenderHdr(){ const b=$('hdrAcct'); if(!b) return;
   b.classList.toggle('on',!!SIGN); b.classList.toggle('long',!!SIGN&&SIGN.actor.length>8);
   b.innerHTML=SIGN?'<span class="hdr-acct-dot" aria-hidden="true"></span><span class="hdr-acct-n">'+esc(SIGN.actor)+'</span>':'<span class="hdr-acct-n">'+(SIGNS.length?'Accounts':'Sign in')+'</span>';
-  b.title=SIGN?'Signed in as '+SIGN.actor+(SIGN.via==='wallet'?' with your wallet':' for QR signing')+'. Tap to switch accounts or sign out.':SIGNS.length?'Signed out. Tap to pick one of your saved accounts.':'Optional: sign in so wallet actions and the market know which account signs';
+  b.title=SIGN?'Signed in as '+SIGN.actor+(SIGN.via==='wallet'?' with '+signWalletName(SIGN):' for QR signing')+'. Tap to switch accounts or sign out.':SIGNS.length?'Signed out. Tap to pick one of your saved accounts.':'Optional: sign in so wallet actions and the market know which account signs';
   b.setAttribute('aria-label',SIGN?'Signed in as '+SIGN.actor+'. Accounts menu':SIGNS.length?'Signed out. Accounts menu':'Sign in (optional)');
   const bd=document.querySelector('header .badge'); if(bd) bd.textContent=SIGN?'Signed in as '+SIGN.actor+' · Public data':'Login optional · Public data · Wallet only when you sign'; }
 function signChanged(){ signRenderHdr();
@@ -7047,13 +7063,13 @@ function signDlg(html,onReady){ const old=$('signBackdrop'); if(old) old.remove(
   onReady(bd,close); requestAnimationFrame(()=>bd.classList.add('open')); return bd; }
 function signListHtml(){ if(!SIGNS.length) return '<div class="wa-hint">No saved accounts.</div>';
   return SIGNS.map(e=>{ const k=signKey(e), on=SIGN&&signKey(SIGN)===k;
-    return '<div class="sign-row'+(on?' on':'')+'"><button type="button" class="sign-use" data-sign-pick="'+esc(k)+'" aria-pressed="'+!!on+'"><span class="sign-dot" aria-hidden="true"></span><span class="sign-nm"><b>'+esc(e.actor)+'</b><span class="bid-dim">@'+esc(e.perm)+'</span></span><span class="sign-via">'+(e.via==='wallet'?'Wallet session':'QR signing')+(on?' · in use':'')+'</span></button>'
+    return '<div class="sign-row'+(on?' on':'')+'"><button type="button" class="sign-use" data-sign-pick="'+esc(k)+'" aria-pressed="'+!!on+'"><span class="sign-dot" aria-hidden="true"></span><span class="sign-nm"><b>'+esc(e.actor)+'</b><span class="bid-dim">@'+esc(e.perm)+'</span></span><span class="sign-via">'+esc(signWalletName(e))+(on?' · in use':'')+'</span></button>'
       +'<button type="button" class="linkbtn sign-forget" data-sign-forget="'+esc(k)+'" aria-label="Forget '+esc(e.actor)+'">Forget</button></div>'; }).join(''); }
 function signOpen(){ if(!SIGNS.length){ signPick(); return; }
   signDlg('<h3 id="signTitle">Accounts</h3>'
     +'<p class="muted" style="margin:0 0 10px;font-size:.84rem">Tap an account to use it. Wallet actions, the Market and bids sign as the account in use. Every request still opens a review, and your wallet still asks you to approve.</p>'
     +'<div id="signList" class="sign-list">'+signListHtml()+'</div>'
-    +'<p class="muted" style="margin:8px 0 0;font-size:.78rem"><b>Wallet session</b>: Sign goes straight to your wallet for that account. <b>QR signing</b>: QR codes and Anchor links are made for that account, and the wallet must sign with it. <b>Sign out</b> keeps this list; <b>Forget</b> removes an account and ends its wallet session.</p>'
+    +'<p class="muted" style="margin:8px 0 0;font-size:.78rem"><b>Anchor / Yellowstone</b> and <b>My Cloud Wallet</b>: Sign goes straight to that wallet for the account. <b>QR signing</b>: QR codes and Anchor links are made for that account, and the wallet must sign with it. <b>Sign out</b> keeps this list; <b>Forget</b> removes an account and ends its wallet session.</p>'
     +'<div class="modal-actions"><button type="button" class="secondary" data-sign-x>Close</button><button type="button" class="secondary" id="signAdd">Add account</button>'+(SIGN?'<button type="button" class="secondary" id="signLook">Look up '+esc(SIGN.actor)+'</button><button type="button" class="secondary" id="signOutBtn">Sign out</button>':'')+'<button type="button" class="danger" id="signForgetAll">Forget all</button></div>',
   (bd,close)=>{
     bd.addEventListener('click',async e=>{ const u=e.target.closest('[data-sign-pick]'); if(u){ signUse(u.getAttribute('data-sign-pick')); close(); return; }
@@ -7067,7 +7083,9 @@ function signPick(){
   const saved=new Set(SIGNS.map(x=>x.actor)), ws=(state.wallets||[]).filter(w=>!saved.has(w)).slice(0,12);
   signDlg('<h3 id="signTitle">'+(SIGNS.length?'Add an account':'Sign in (optional)')+'</h3>'
     +'<p class="muted" style="margin:0 0 10px">Signing in only tells this page which account will sign, so Wallet actions and the Market can fill it in for you. Everything works without it, and nothing is ever signed from this page.'+(SIGNS.length?' Your other saved accounts stay saved; switch between them from the header.':'')+'</p>'
-    +'<div class="sign-opt"><b>With your wallet</b><p class="muted">Uses WharfKit: Yellowstone or another Anchor-compatible wallet, or a QR to scan with Anchor on your phone. The session is kept in this browser until you forget the account, so signing skips the account picker.</p><button type="button" id="signWal" style="width:100%">Connect wallet</button></div>'
+    +'<div class="sign-opt"><b>With your wallet</b><p class="muted">Uses WharfKit. The session is kept in this browser until you forget the account, so signing skips the account picker.</p>'
+    +'<button type="button" id="signWal" style="width:100%">Anchor or Yellowstone</button><p class="muted" style="margin:4px 0 8px">Yellowstone or another Anchor-compatible wallet, or a QR to scan with Anchor on your phone.</p>'
+    +'<button type="button" id="signCw" class="secondary" style="width:100%">My Cloud Wallet</button><p class="muted" style="margin:4px 0 0">Opens mycloudwallet.com in a pop-up to sign in and to approve each request. If nothing opens, allow pop-ups for this site.</p></div>'
     +'<div class="sign-opt"><b>By account name, for QR signing</b><p class="muted">No connection. QR codes and Anchor links are made for this account, and the wallet must sign with it.</p>'
     +(ws.length?'<div class="mk-chips" style="margin:0 0 8px">'+ws.map(w=>'<button type="button" class="mk-chip" data-sign-use="'+esc(w)+'">'+esc(w)+'</button>').join('')+'</div>':'')
     +'<div class="wa-two" style="align-items:end"><div class="wa-f"><label class="anc-l" for="signName">Account</label><input type="text" id="signName" class="wa-in" maxlength="12" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="yolo"></div><div class="wa-f"><label class="anc-l" for="signPerm">Permission</label><input type="text" id="signPerm" class="wa-in" maxlength="12" autocomplete="off" autocapitalize="none" spellcheck="false" value="active"></div></div>'
@@ -7077,10 +7095,11 @@ function signPick(){
     bd.addEventListener('click',e=>{ const u=e.target.closest('[data-sign-use]'); if(u){ nm.value=u.getAttribute('data-sign-use'); nm.focus(); } });
     const useName=()=>{ try{ const s=signInName(nm.value,bd.querySelector('#signPerm').value); close(); toast('Signed in as '+s.actor+' for QR signing.'); }catch(e){ err.textContent=String(e.message||e); } };
     bd.querySelector('#signQr').onclick=useName; nm.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); useName(); } });
-    const wb=bd.querySelector('#signWal'); wb.onclick=async()=>{ if(wb.dataset.busy) return; wb.dataset.busy='1'; const l=wb.textContent; wb.textContent='Waiting for wallet…'; err.textContent='';
-      try{ const s=await signInWallet(); close(); toast('Signed in as '+s.actor+' with your wallet.'); }
-      catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. You are not signed in.':/import|fetch|module|network/i.test(msg)&&!WALLET_MODS?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,200); }
-      finally{ delete wb.dataset.busy; wb.textContent=l; } }; });
+    const connect=(btn,plugin)=>{ btn.onclick=async()=>{ if(btn.dataset.busy) return; const pop=plugin==='cloudwallet'?signPopupOpen():null; btn.dataset.busy='1'; const l=btn.textContent; btn.textContent='Waiting for wallet…'; err.textContent='';
+      try{ const s=await signInWallet(plugin); close(); toast('Signed in as '+s.actor+' with '+signWalletName(s)+'.'); }
+      catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=signPopupMsg(msg)||(/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. You are not signed in.':/import|fetch|module|network/i.test(msg)&&!WALLET_MODS?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,200)); }
+      finally{ signPopupDone(pop); delete btn.dataset.busy; btn.textContent=l; } }; };
+    connect(bd.querySelector('#signWal'),'anchor'); connect(bd.querySelector('#signCw'),'cloudwallet'); signPrewarm(); });
 }
 (function signInit(){ const b=$('hdrAcct'); if(b) b.addEventListener('click',signOpen); signRenderHdr(); })();
 /* ===== Wallet actions card (More → Wallet actions): send, stake, refund, RAM, vote rewards, claim a won name ===== */
@@ -7333,7 +7352,7 @@ function waSignOpen(plan){
   const bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='waBackdrop';
   bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="waTitle"><h3 id="waTitle">'+esc(plan.title)+'</h3>'
     +(plan.compare||'')+'<table class="anc-t">'+plan.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'<tr><td>Network</td><td>WAX mainnet</td></tr></table>'
-    +(SIGN?'<p class="wa-signas">Signing as <b>'+esc(SIGN.actor)+'@'+esc(SIGN.perm)+'</b> · '+(SIGN.via==='wallet'?'wallet session':'QR / link signing')+'</p>':'')+'<p class="muted" style="margin:8px 0">Nothing is signed or sent from this page. Your wallet shows these same details and asks you to approve. Check them there before you sign.</p>'
+    +(SIGN?'<p class="wa-signas">Signing as <b>'+esc(SIGN.actor)+'@'+esc(SIGN.perm)+'</b> · '+(SIGN.via==='wallet'?esc(signWalletName(SIGN)):'QR / link signing')+'</p>':'')+'<p class="muted" style="margin:8px 0">Nothing is signed or sent from this page. Your wallet shows these same details and asks you to approve. Check them there before you sign.</p>'
     +'<div id="waDlgErr" class="anc-err" role="alert"></div>'+(plan.onMark?'<p class="muted" style="margin:0 0 6px;font-size:.8rem">Signed in the Anchor app or by QR? <button type="button" class="linkbtn" id="waMarkBtn">Mark as returned</button></p>':'')
     +'<div class="modal-actions"><button type="button" class="secondary" id="waX">Cancel</button><button type="button" class="secondary" id="waCopy">Copy link</button><button type="button" class="secondary" id="waApp">Open in Anchor app</button><button type="button" class="secondary" id="waQrB">Show QR</button><button type="button" id="waSign">'+(SIGN&&SIGN.via==='wallet'?'Sign as '+esc(SIGN.actor):'Sign with wallet')+'</button></div>'
     +'<div id="waQrBox" hidden style="margin-top:12px;text-align:center"><canvas id="waQrC" style="width:100%;max-width:280px;height:auto;border-radius:8px;image-rendering:pixelated" role="img" aria-label="QR code of the signing request"></canvas><p class="muted" style="margin:6px 0 0;font-size:.8rem">Scan with Anchor on another device, then check the details there and approve.</p></div></div>';
@@ -7351,9 +7370,10 @@ function waSignOpen(plan){
     catch(e){ qb.textContent='Show QR'; err.textContent='Could not load the QR maker. Check your internet connection, or use Copy link.'; } };
   sb.onclick=async()=>{ if(sb.dataset.busy) return; sb.dataset.busy='1'; const l=sb.textContent; sb.textContent='Waiting for wallet…'; err.textContent='';
     try{ const r=await waWalletSign(plan.actions); close(); let t=null; if(plan.onDone) try{ t=plan.onDone(r); }catch(e){} if(t&&t.msg) toast(t.msg,t.label,t.fn); else toast(plan.title+' sent from '+r.actor+'.'+(r.id?' Transaction '+r.id.slice(0,10)+'…':'')); setTimeout(()=>{ WA.nfts={}; if(WA.infoFor) waLoadInfo(); WA.claim=null; if(WA.act==='claim'){ waLoadClaim(); if(WA.won&&WA.won.list) waFindWon(); } if(WA.act==='bidref') waLoadBref(); if(WA.act==='offers'&&WA.infoFor) waLoadOffers(WA.infoFor); if(['nftsend','nftburn','offers'].includes(WA.act)) waRefreshPickers(); },2500); }
-    catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=signMismatch(msg)||(/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. Nothing was sent.':(/import|fetch|module|network/i.test(msg)&&!WALLET_KIT)?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,240)); }
+    catch(e){ const msg=String((e&&e.message)||e||''); err.textContent=signMismatch(msg)||signPopupMsg(msg)||(/cancel|closed|reject|denied/i.test(msg)?'Cancelled in the wallet. Nothing was sent.':(/import|fetch|module|network/i.test(msg)&&!WALLET_KIT)?'Could not load the wallet connector. Check your internet connection and try again.':'Wallet error: '+msg.slice(0,240)); }
     finally{ delete sb.dataset.busy; sb.textContent=l; } };
   requestAnimationFrame(()=>{ bd.classList.add('open'); requestAnimationFrame(()=>mkFill(bd)); });
+  signPrewarm();
 }
 function waShow(){ if(WA.act==='bidref') waLoadBref(); if(!WA.v['wa-for']&&SIGN) WA.v['wa-for']=SIGN.actor; if(!WA.v['wa-for']&&(state.wallets||[]).length) WA.v['wa-for']=state.wallets[0]; const f=$('wa-for'); if(f) f.value=waVal('wa-for'); waRender(); waLoadInfo(); if(WA.act==='ram') waLoadRam(); if(WA.act==='claim') waLoadClaim(); }
 function waOpen(act,vals){ WA.act=act; Object.assign(WA.v,vals||{}); waSave(); activateTab('actions'); }
