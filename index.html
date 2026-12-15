@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-laxhokcXb66SgQHdExbmHALTICUlr1pqhuLWjQfuD1o=' https://esm.sh 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-H/i+Cr5tIRcUQewWzJH+dDCLQffeefTmE4JrmKO7+cw=' https://esm.sh 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -7633,6 +7633,7 @@ function waOpen(act,vals){ WA.act=act; Object.assign(WA.v,vals||{}); waSave(); a
     const oa=e.target.closest('[data-offer-act]'); if(oa){ waSignOpen(waOfferPlan(oa.getAttribute('data-offer-act'),oa.getAttribute('data-offer-id'))); return; }
     if(e.target.closest('[data-offers-reload]')){ if(WA.infoFor) waLoadOffers(WA.infoFor); return; }
     if(e.target.closest('[data-wa-loadabi]')){ waLoadAbi(); return; }
+    if(e.target.closest('[data-wa-xtest]')){ waXTest(); return; }
     if(e.target.closest('[data-prod-top]')){ const L=(WA.prods&&WA.prods.list)||[]; WA.v['wa-prods']=L.filter(x=>x.active).slice(0,16).map(x=>x.owner).join(','); waRefreshProds(); return; }
     if(e.target.closest('[data-prod-clear]')){ WA.v['wa-prods']=''; waRefreshProds(); }
   });
@@ -7811,8 +7812,9 @@ function waFormHtml2(a){
     if(A.err) return h+'<div class="wa-hint">'+esc(A.err)+'</div>';
     const cur=waVal('wa-xa');
     h+='<label class="anc-l" for="wa-xa">Action</label><select id="wa-xa" class="wa-in">'+A.abi.actions.map(x=>'<option value="'+esc(x.name)+'"'+(x.name===cur?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select>';
-    const fs=waCustomFields(); if(!fs.length) return h+'<div class="wa-hint">This action has no fields.</div>';
-    return h+fs.map(f=>{ const id='wa-xf-'+cur+'-'+f.name, k=waAbiKind(A.abi,f.type), lab=esc(f.name)+' <span class="bid-dim">('+esc(f.type)+')</span>';
+    const fs=waCustomFields(), test='<div class="wa-two" style="margin-top:8px;align-items:center"><button type="button" class="secondary" data-wa-xtest>Test run</button><div id="waXTest" class="wa-hint" role="status">'+(WA.xtest||'Tries it on the chain without sending anything.')+'</div></div>';
+    if(!fs.length) return h+'<div class="wa-hint">This action has no fields.</div>'+test;
+    return h+test+fs.map(f=>{ const id='wa-xf-'+cur+'-'+f.name, k=waAbiKind(A.abi,f.type), lab=esc(f.name)+' <span class="bid-dim">('+esc(f.type)+')</span>';
       if(k==='bool') return '<label class="toggle-row wa-chk"><input type="checkbox" id="'+id+'"'+(waVal(id)==='1'?' checked':'')+'> '+lab+'</label>';
       if(k==='json') return '<div class="wa-f"><label class="anc-l" for="'+id+'">'+lab+'</label><textarea id="'+id+'" class="wa-in" rows="3" spellcheck="false" placeholder="JSON, e.g. '+(f.type.endsWith('[]')?'[&quot;1&quot;,&quot;2&quot;]':'{&quot;key&quot;:&quot;value&quot;}')+'">'+esc(waVal(id))+'</textarea></div>';
       return '<div class="wa-f"><label class="anc-l" for="'+id+'">'+lab+'</label><input type="text" id="'+id+'" class="wa-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(waAbiHint(f.type))+'" value="'+esc(waVal(id))+'"></div>'; }).join('');
@@ -8150,6 +8152,13 @@ async function waRetGo(btn,row,trx){
   p.addEventListener('input',e=>{ if(e.target.id==='wa-retq'||e.target.id==='wa-retfrom'){ WA.retShow=WA_RET_STEP; waRetRefresh(); }
     if(e.target.id==='wa-retfrom'){ clearTimeout(WA.rtim); WA.rtim=setTimeout(()=>{ const f=String(waVal('wa-retfrom')).trim().toLowerCase(); if(WA.infoFor&&waNameOk(f)&&f!==WA.infoFor) waRetFetch(WA.infoFor,{sender:f}); },500); } });
 })();
+
+/* Custom action: try the action on the chain without sending it, and say what it would send you */
+async function waXTest(){ const out=$('waXTest'), say=t=>{ WA.xtest=t; if(out) out.innerHTML=t; };
+  const actor=SIGN?SIGN.actor:(typeof stWho==='function'?stWho():''); if(!actor){ say('Sign in first (or enter an account on the Balances page), so the test knows who would sign.'); return; }
+  say('Testing as '+esc(actor)+'…'); let plan; try{ plan=await waBuild2('custom'); }catch(e){ say(esc(e.message||String(e))); return; }
+  const r=await sxRehearse(plan.actions,actor);
+  say(r.ok?'✓ The chain would accept this from '+esc(actor)+(r.gets&&r.gets.length?' and send you <b>'+esc(r.gets.join(' + '))+'</b>.':'. It sent nothing in the test.'):r.ok===false?'✗ Would fail: '+esc((r.msg||'').slice(0,200)):'No node would run a test right now. You can still review and sign.'); }
 /* ===== Market: AtomicMarket listings for one collection at a time, a cart for bulk purchase, and market info in expanded NFT details ===== */
 const MKKEY='wax-market-v1', MK_PAGE=100, MK_STEP=50, MK_MAXCART=20, MK_REFRESH_MAX=600;
 const MK_SORTS={price_asc:['price','asc','Price: low to high'],price_desc:['price','desc','Price: high to low'],newest:['created','desc','Newest listings']};
@@ -9448,8 +9457,8 @@ const SX_PAGES=10, SX_ALLPAGES=500, SX_MAXC=20, SX_MAXC_ALL=40, SX_MAXT=30;
 const SX_SKIP=new Set(['eosio','eosio.token','eosio.msig','eosio.rex','eosio.ram','eosio.stake','eosio.vpay','eosio.bpay','eosio.names','eosio.saving','atomicassets','atomictoolsx','orng.wax','delphioracle','res.pink','boost.wax',
   'atomicmarket','atomicdropsx','atomicpacksx','neftyblocksd','neftyblocksp','blend.nefty','up.nefty','secure.nefty','stake.nefty','fees.nefty','waxdaomarket','blenderizerx','farms.waxdao','waxdaofarmer','tf.waxdao','dao.waxdao','waxdaolocker','waxdaobacker']);
 const SX_WHO=/^(user|owner|account|claimer|wallet|player|staker|receiver|recipient|who|username|miner|account_name|authorized_account|from|to|member|holder|beneficiary)$/;
-const SX_ACT=/claim|unstake|withdraw|refund|redeem|collect|harvest|unlock|release|retrieve|unbox|payout|getreward|exit/i, SX_NOT=/^(set|add|create|del|rm|remove|log|init|admin|config|edit|update|upsert|reset|ban|kick|fix)/;
-const SX={busy:false,prog:'',res:null,resFor:'',abi:new Map(),note:'',all:false,stop:false,actions:0,span:''};
+const SX_ACT=/claim|unstak|unstk|withdr|refund|redeem|collect|harvest|unlock|releas|retriev|unbox|payout|reward|exit|reclaim|recover|return|cancel|leave|unfarm|unlist|unlock/i, SX_NOT=/^(set|add|create|del|rm|remove|log|init|admin|config|edit|update|upsert|reset|ban|kick|fix)/;
+const SX={learn:new Map(),busy:false,prog:'',res:null,resFor:'',abi:new Map(),note:'',all:false,stop:false,actions:0,span:''};
 
 /* ---- the contract's own description (ABI), with type aliases resolved ---- */
 async function sxAbi(c){ if(SX.abi.has(c)) return SX.abi.get(c); let a=null; try{ const r=await rpcPost('/v1/chain/get_abi',{account_name:c},15000); a=r&&r.abi||null; }catch(e){} SX.abi.set(c,a); return a; }
@@ -9470,32 +9479,77 @@ function sxValue(fields,row){ const out=[]; fields.forEach(f=>{ const v=row[f.na
   else if(f.type==='uint64[]'&&Array.isArray(v)&&v.length&&/asset|nft|stake|id/i.test(f.name)) out.push(f.name+': '+v.length+' NFT'+(v.length>1?'s':'')+' (#'+v.slice(0,4).join(', #')+(v.length>4?'…':'')+')'); });
   return out; }
 
-/* ---- fill an action's fields from the row and the account; give up on any field it cannot fill ---- */
-function sxFill(abi,act,fields,row,who){ const sf=sxStruct(abi,act.type); if(!sf||!sf.length) return null; const out=[]; let mine=false;
-  const one=t=>{ const L=fields.filter(f=>f.type===t); return L.length===1?L[0]:null; };
-  for(const f of sf){ if(!SX_OK.has(f.type)) return null; let v;
-    if(row[f.name]!==undefined&&fields.some(x=>x.name===f.name&&x.type===f.type)) v=sxConv(f.type,row[f.name]);
-    if(v===undefined&&f.type==='name'&&SX_WHO.test(f.name)) v=who;
-    if(v===undefined&&f.type==='asset'){ const a=one('asset'); if(a) v=sxConv('asset',row[a.name]); }
-    if(v===undefined&&f.type==='uint64[]'){ const a=one('uint64[]'); if(a) v=sxConv('uint64[]',row[a.name]); }
-    if(v===undefined&&f.type==='uint64'&&/id$/i.test(f.name)&&fields[0]&&/^u?int64$/.test(fields[0].type)&&/id$/i.test(fields[0].name)) v=String(row[fields[0].name]);
-    if(v===undefined&&f.type==='symbol'){ const a=one('asset'); if(a){ const x=drAsset(row[a.name]); if(x.sym!=='NULL') v={prec:x.prec,sym:x.sym}; } }
-    if(v===undefined) return null; if(v===who) mine=true; out.push([f.name,f.type,v]); }
-  return mine||Object.values(row).includes(who)?out:null; }
+/* ---- suggested actions. Built as raw action data with the same encoder as Custom action, so any field type works ---- */
+const SX_TYPE_OK=t=>!!t;
+function sxRaw(c,abi,name,obj){ const t=waAbiActType(abi,name); if(!t) return null; try{ return {account:c,name,raw:{bin:waAbiEnc(abi,t,obj),json:obj}}; }catch(e){ return null; } }
+const sxKind=(abi,t)=>sxType(abi,String(t).replace(/[?$]$/,''));
+/* replace one account name everywhere in some action data (how a real call by someone else becomes yours) */
+function sxSwap(v,from,to){ if(v===from) return to; if(Array.isArray(v)) return v.map(x=>sxSwap(x,from,to)); if(v&&typeof v==='object'){ const o={}; for(const k in v) o[k]=sxSwap(v[k],from,to); return o; } return v; }
+/* every way to fill this action that seems worth a test: copies of real calls with your account swapped in, then guesses from the row */
+function sxCands(abi,name,row,who,examples){ const t=waAbiActType(abi,name); if(!t) return []; const F=waAbiFields(abi,t); if(!F.length) return [];
+  const out=[], seen=new Set(), push=o=>{ const k=JSON.stringify(o); if(!seen.has(k)&&out.length<8){ seen.add(k); out.push(o); } };
+  const rowOf=kind=>row?Object.keys(row).filter(k=>{ const v=row[k]; if(kind==='asset') return typeof v==='string'&&/^-?\d+(\.\d+)?\s+[A-Z]{1,7}$/.test(v); if(kind==='ids') return Array.isArray(v)&&v.length&&v.every(x=>/^\d+$/.test(String(x))); if(kind==='name') return typeof v==='string'&&v!==who&&waNameOk(v)&&v.length>1; return false; }):[];
+  const assets=rowOf('asset'), ids=rowOf('ids'), names=rowOf('name');
+  const fill=(base,f)=>{ const k=sxKind(abi,f.type);
+    if(row&&row[f.name]!==undefined) return row[f.name];
+    if(k==='name') return SX_WHO.test(f.name)||!names.length?who:row[names[0]];
+    if(k==='asset') return assets.length?row[assets[0]]:undefined;
+    if(k==='extended_asset') return undefined;
+    if(k==='symbol'){ if(!assets.length) return undefined; const m=String(row[assets[0]]).match(/^-?\d+(?:\.(\d+))?\s+([A-Z]+)$/); return (m[1]||'').length+','+m[2]; }
+    if(k==='symbol_code'){ if(!assets.length) return undefined; return String(row[assets[0]]).split(' ')[1]; }
+    if(k==='uint64[]') return ids.length?row[ids[0]]:[];
+    if(/^u?int(8|16|32|64)$/.test(k)){ if(row&&/id$/i.test(f.name)){ const pk=Object.keys(row).find(x=>/(^|_)id$/i.test(x)&&/^\d+$/.test(String(row[x]))); if(pk) return String(row[pk]); } return undefined; }
+    if(k==='string') return ''; if(k==='bool') return false; return undefined; };
+  /* 1: real calls other people made to get paid, with their account replaced by yours; then the same with this row's values */
+  examples.filter(e=>e.name===name).forEach(e=>{ const d=sxSwap(e.data||{},e.actor,who); push(d);
+    if(row){ const d2=Object.assign({},d); F.forEach(f=>{ if(row[f.name]!==undefined) d2[f.name]=row[f.name]; else if(sxKind(abi,f.type)==='uint64[]'&&ids.length) d2[f.name]=row[ids[0]]; else if(sxKind(abi,f.type)==='asset'&&assets.length) d2[f.name]=row[assets[0]]; }); push(d2); } });
+  /* 2: a guess from the row and your account; then one variant per other row value */
+  const g={}; let ok=true; F.forEach(f=>{ const v=fill(g,f); if(v===undefined) ok=false; else g[f.name]=v; }); if(ok&&Object.values(g).some(v=>JSON.stringify(v).includes('"'+who+'"')||v===who)) push(g);
+  if(ok) F.forEach(f=>{ const k=sxKind(abi,f.type);
+    if(k==='name') names.forEach(n=>{ if(row[n]!==g[f.name]) push(Object.assign({},g,{[f.name]:row[n]})); });
+    if(k==='asset') assets.slice(1).forEach(a=>push(Object.assign({},g,{[f.name]:row[a]})));
+    if(k==='uint64[]') ids.slice(1).forEach(a=>push(Object.assign({},g,{[f.name]:row[a]}))); });
+  return out; }
 
-/* ---- test-run actions on the chain without sending them: build the transaction and ask a node to compute it ---- */
+/* ---- learn from other people: find recent payouts from this contract, and the action the person paid signed in that transaction ---- */
+async function sxLearn(c,abi){ if(SX.learn.has(c)) return SX.learn.get(c); const ex=[];
+  try{ const r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(c)+'&filter=*:transfer&limit=60&sort=desc',20000,1), L=(r&&Array.isArray(r.actions))?r.actions:[], ids=new Map();
+    L.forEach(a=>{ const d=(a.act&&a.act.data)||{}; if(d.from===c&&d.to&&d.to!==c&&!ids.has(a.trx_id)&&ids.size<4) ids.set(a.trx_id,String(d.to)); });
+    for(const [id,payee] of ids){ let tx; try{ tx=await getTransaction(id); }catch(e){ continue; }
+      ((tx&&tx.actions)||[]).filter(a=>!a.creator_action_ordinal&&a.act&&a.act.account===c&&(a.act.authorization||[]).some(z=>z.actor===payee)).forEach(a=>ex.push({name:a.act.name,data:a.act.data||{},actor:payee,how:'paid '+payee})); } }catch(e){}
+  for(const a of (abi.actions||[]).filter(a=>SX_ACT.test(a.name)&&!SX_NOT.test(a.name)).slice(0,4)){ if(ex.some(e=>e.name===a.name)) continue;
+    try{ const r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(c)+'&filter='+encodeURIComponent(c+':'+a.name)+'&limit=4&sort=desc',15000,1);
+      ((r&&r.actions)||[]).forEach(x=>{ const z=(x.act&&x.act.authorization||[])[0]; if(z&&x.act.account===c) ex.push({name:a.name,data:x.act.data||{},actor:z.actor,how:'used by '+z.actor}); }); }catch(e){} }
+  SX.learn.set(c,ex); return ex; }
+
+/* ---- test-run actions on the chain without sending them, and read what they would send you ---- */
 function sxHex(b){ return b.map(x=>(x&255).toString(16).padStart(2,'0')).join(''); }
+function sxGets(traces,who){ const got=[]; let nfts=0;
+  (traces||[]).forEach(t=>{ const a=t.act||{}, d=a.data||{}; if(t.receiver&&t.receiver!==a.account) return;
+    if(a.name==='transfer'&&d.to===who&&d.from!==who){ if(Array.isArray(d.asset_ids)) nfts+=d.asset_ids.length; else if(d.quantity) got.push(String(d.quantity)); }
+    if(a.account==='atomicassets'&&a.name==='mintasset'&&d.new_asset_owner===who) nfts++; });
+  const sum=new Map(); got.forEach(q=>{ const x=drAsset(q); const k=x.sym; const o=sum.get(k)||{u:0n,prec:x.prec,sym:x.sym}; o.u+=x.u; sum.set(k,o); });
+  return [...sum.values()].map(drFmt).concat(nfts?[nfts+' NFT'+(nfts>1?'s':'')]:[]); }
 async function sxRehearse(actions,actor){ let info; try{ info=await rpcPost('/v1/chain/get_info',{},10000); }catch(e){ return {ok:null}; }
   const id=String(info.last_irreversible_block_id||info.head_block_id||''), ib=[]; for(let i=0;i<id.length;i+=2) ib.push(parseInt(id.slice(i,i+2),16));
   const refNum=((ib[2]<<8)|ib[3])&0xffff, refPre=(ib[8]|(ib[9]<<8)|(ib[10]<<16)|(ib[11]<<24))>>>0, exp=Math.floor(Date.parse(String(info.head_block_time).replace(/Z?$/,'Z'))/1000)+300;
   let b=waU32(exp).concat([refNum&255,refNum>>8],waU32(refPre),esrVar(0),[0],esrVar(0),esrVar(0),esrVar(actions.length));
-  try{ for(const a of actions){ const d=[].concat(...a.fields.map(f=>waBin(f[1],f[2])));
+  try{ for(const a of actions){ const d=a.raw?Array.from(a.raw.bin):[].concat(...a.fields.map(f=>waBin(f[1],f[2])));
       b=b.concat(esrU64(esrName(a.account)),esrU64(esrName(a.name)),esrVar(1),esrU64(esrName(actor)),esrU64(esrName('active')),esrVar(d.length),d); } }catch(e){ return {ok:false,msg:'could not be written out'}; }
   b=b.concat(esrVar(0)); const body=JSON.stringify({transaction:{signatures:[],compression:0,packed_context_free_data:'',packed_trx:sxHex(b)}});
   for(const base of getRpcList().slice(0,4)){ try{ const res=await fetch(base+'/v1/chain/compute_transaction',{method:'POST',headers:{'Content-Type':'application/json'},body});
-      const j=await res.json().catch(()=>null); if(res.ok&&j&&j.processed) return {ok:!j.processed.except,msg:j.processed.except?String(j.processed.except.message||''):''};
+      const j=await res.json().catch(()=>null); if(res.ok&&j&&j.processed){ const ex=j.processed.except; return {ok:!ex,msg:ex?String(ex.message||''):'',gets:ex?[]:sxGets(j.processed.action_traces,actor)}; }
       if(j&&j.error&&j.error.name!=='unsupported'&&j.error.code!==404){ const m=(j.error.details&&j.error.details[0]&&j.error.details[0].message)||j.error.what||''; return {ok:false,msg:String(m).replace(/^assertion failure with message:\s*/,'')}; } }catch(e){} }
   return {ok:null}; }
+/* try each candidate until one passes; one that pays you wins */
+async function sxTry(c,abi,row,who,examples,cap){ const names=[...new Set(examples.map(e=>e.name).concat((abi.actions||[]).map(a=>a.name).filter(n=>SX_ACT.test(n))))].filter(n=>!SX_NOT.test(n)&&n!=='transfer').slice(0,cap||5), out=[];
+  for(const n of names){ let best=null, lastFail=null, tries=0;
+    for(const obj of sxCands(abi,n,row,who,examples)){ const act=sxRaw(c,abi,n,obj); if(!act) continue; if(++tries>6) break; const test=await sxRehearse([act],who);
+      if(test.ok){ const cand={act,test,learned:examples.some(e=>e.name===n)}; if(!best||(test.gets&&test.gets.length&&!(best.test.gets||[]).length)) best=cand; if(test.gets&&test.gets.length) break; }
+      else if(test.ok===null){ if(!best) best={act,test,learned:examples.some(e=>e.name===n)}; break; }
+      else lastFail={act,test}; }
+    if(best) out.push(best); else if(lastFail) out.push(lastFail); }
+  return out.sort((a,b)=>((b.test.gets||[]).length?2:b.test.ok?1:0)-((a.test.gets||[]).length?2:a.test.ok?1:0)); }
 
 /* ---- which contracts has this wallet used? Its recent history: actions it signed, and where it sent tokens or NFTs ---- */
 async function sxContracts(who){ const seen=new Map(), add=(c,how,t)=>{ if(!c||c===who||SX_SKIP.has(c)||/^eosio\./.test(c)) return; const x=seen.get(c)||{c,n:0,how:new Set(),last:0}; x.n++; x.how.add(how); x.last=Math.max(x.last,t||0); seen.set(c,x); };
@@ -9516,7 +9570,7 @@ async function sxContracts(who){ const seen=new Map(), add=(c,how,t)=>{ if(!c||c
 
 /* ---- look in one contract's tables for rows tied to the account ---- */
 async function sxProbe(x,who){ const abi=await sxAbi(x.c); if(!abi) return []; const found=[], seen=new Set();
-  const tables=(abi.tables||[]).slice(0,SX_MAXT), acts=(abi.actions||[]).filter(a=>SX_ACT.test(a.name)&&!SX_NOT.test(a.name));
+  const tables=(abi.tables||[]).slice(0,SX_MAXT);
   for(const t of tables){ const fields=sxStruct(abi,t.type)||[]; if(!fields.length) continue;
     if((t.name==='accounts'&&fields.length===1&&fields[0].type==='asset')||t.name==='stat') continue;
     const names=fields.filter(f=>f.type==='name').map(f=>f.name), keep=(row,how)=>{ const k=t.name+'|'+JSON.stringify(row); if(seen.has(k)) return; const val=sxValue(fields,row); if(!val.length) return; seen.add(k); found.push({table:t.name,how,row,fields,val}); };
@@ -9524,9 +9578,11 @@ async function sxProbe(x,who){ const abi=await sxAbi(x.c); if(!abi) return []; c
     (await q({scope:who})).forEach(r=>keep(r,'kept under your account'));
     if(names.length){ (await q({scope:x.c,lower_bound:who,upper_bound:who,limit:1})).filter(r=>names.some(n=>r[n]===who)).forEach(r=>keep(r,'kept for your account'));
       for(const pos of [2,3]) (await q({scope:x.c,index_position:pos,key_type:'name',lower_bound:who,upper_bound:who,limit:50})).filter(r=>names.some(n=>r[n]===who)).forEach(r=>keep(r,'kept for your account')); } }
-  for(const f of found){ f.sugg=[];
-    for(const a of acts){ if(f.sugg.length>=3) break; const fl=sxFill(abi,a,f.fields,f.row,who); if(!fl) continue;
-      const act={account:x.c,name:a.name,fields:fl}, test=await sxRehearse([act],who); f.sugg.push({act,test}); } }
+  const ex=await sxLearn(x.c,abi); x.learned=ex.length;
+  for(const f of found) f.sugg=await sxTry(x.c,abi,f.row,who,ex,5);
+  /* nothing visible in its tables: still ask the chain whether the actions others use to get paid would pay this account */
+  if(!found.length&&ex.length){ const s2=(await sxTry(x.c,abi,null,who,ex,3)).filter(s=>s.test.ok&&s.test.gets&&s.test.gets.length);
+    if(s2.length) found.push({table:'(not in a table this search can read)',how:'the actions other people use to get paid would pay you',row:null,fields:[],val:['Would send you: '+s2[0].test.gets.join(', ')],sugg:s2}); }
   return found; }
 
 async function sxRun(all){ const who=stWho(); if(!who){ toast('Enter the account to check.'); return; } if(SX.busy) return;
@@ -9546,22 +9602,34 @@ function sxRender(){ const el=$('sxOut'); if(!el) return; const who=stWho(); let
   if(SX.res&&SX.resFor===who&&!SX.busy){ const hits=SX.res.filter(r=>r.found.length), quiet=SX.res.filter(r=>!r.found.length);
     h+='<p class="wa-hint" role="status">Read '+SX.actions.toLocaleString()+' actions'+(SX.span?' ('+esc(SX.span)+')':'')+' and looked inside '+SX.res.length+' contract'+(SX.res.length===1?'':'s')+(SX.more?', the most recently used ones':'')+'. '+(hits.length?hits.length+' hold something for it.':'None of them hold anything for it that this search can see.')+'</p>';
     hits.forEach((r,ci)=>{ h+='<div class="anc-l" style="margin-top:12px">'+esc(r.x.c)+' <span class="bid-dim">'+esc([...r.x.how].join(', '))+'</span></div>';
-      r.found.forEach((f,fi)=>{ const pass=f.sugg.filter(s=>s.test.ok), fail=f.sugg.filter(s=>s.test.ok===false), unk=f.sugg.filter(s=>s.test.ok===null);
+      r.found.forEach((f,fi)=>{ const show=f.sugg.filter(x=>x.test.ok!==false), fail=f.sugg.filter(x=>x.test.ok===false);
         h+='<div class="mk-r dr-r"><div class="dr-name">'+esc(f.table)+' <span class="bid-dim">· '+esc(f.how)+'</span></div>'+f.val.map(v=>'<div class="dr-time">'+esc(v)+'</div>').join('')
-          +(pass.length||unk.length?'<div class="mk-act" style="flex-wrap:wrap;gap:6px">'+pass.concat(unk).map((s,si)=>'<button type="button" class="bid-flt dr-buy" data-sx-act="'+ci+'|'+fi+'|'+f.sugg.indexOf(s)+'">'+esc(s.act.name)+(s.test.ok?' ✓ test passed':' · not tested')+'</button>').join('')+'</div>':'')
-          +(fail.length?'<p class="wa-hint" style="margin:4px 0 0">'+fail.map(s=>esc(s.act.name)+' would fail now'+(s.test.msg?': “'+esc(s.test.msg.slice(0,140))+'”':'')).join('<br>')+'</p>':'')
-          +(!f.sugg.length?'<p class="wa-hint" style="margin:4px 0 0">No claim or withdraw action this page can fill in. Use '+esc(r.x.c)+'’s own site.</p>':'')+'</div>'; }); });
-    if(quiet.length) h+='<p class="wa-hint">Nothing found at: '+quiet.map(r=>esc(r.x.c)).join(', ')+'.</p>';
-    if(hits.length) h+='<p class="wa-hint" style="font-size:.78rem">These buttons are suggested by the page from each contract’s own description, not written for that game. A passing test means the chain would accept the action right now. Read the exact action in your wallet before you sign.</p>'; }
+          +(show.length?'<div class="mk-act" style="flex-wrap:wrap;gap:6px">'+show.map(x=>'<button type="button" class="bid-flt dr-buy" data-sx-act="'+ci+'|'+fi+'|'+f.sugg.indexOf(x)+'">'+esc(x.act.name)+(x.test.ok?(x.test.gets&&x.test.gets.length?' ✓ sends you '+esc(x.test.gets.join(' + ')):' ✓ test passed'):' · not tested')+'</button>').join('')+'</div>':'')
+          +(show.some(x=>x.learned)?'<p class="wa-hint" style="margin:4px 0 0">Copied from how other people get paid by '+esc(r.x.c)+', with your account in their place.</p>':'')
+          +(fail.length&&!show.length?'<p class="wa-hint" style="margin:4px 0 0">'+fail.map(x=>esc(x.act.name)+' would fail now'+(x.test.msg?': “'+esc(x.test.msg.slice(0,140))+'”':'')).join('<br>')+'</p>':'')
+          +'<div class="mk-act"><button type="button" class="linkbtn" data-sx-custom="'+ci+'|'+fi+'">'+(show.length?'Change it by hand in Custom action':'Build it by hand in Custom action')+'</button></div></div>'; }); });
+    if(quiet.length) h+='<p class="wa-hint">Nothing found at: '+quiet.map((r,i)=>'<button type="button" class="linkbtn" data-sx-open="'+esc(r.x.c)+'">'+esc(r.x.c)+'</button>').join(', ')+'. Tap one to open it in Custom action.</p>';
+    if(hits.length) h+='<p class="wa-hint" style="font-size:.78rem">These buttons are worked out by the page: copied from how other people get paid by that contract, or filled in from its own description. Each was test-run on the chain without being sent; “sends you” is what that test run paid out. Read the exact action in your wallet before you sign.</p>'; }
   el.innerHTML=h; }
-function sxSign(ci,fi,si){ const r=SX.res&&SX.res.filter(r=>r.found.length)[ci], f=r&&r.found[fi], s=f&&f.sugg[si]; if(!s) return; const who=SX.resFor;
+const sxHits=()=>SX.res?SX.res.filter(r=>r.found.length):[];
+function sxSign(ci,fi,si){ const r=sxHits()[ci], f=r&&r.found[fi], s=f&&f.sugg[si]; if(!s) return; const who=SX.resFor, data=s.act.raw?s.act.raw.json:{};
   waSignOpen({title:'Suggested: '+s.act.account+'::'+s.act.name,actor:who,actions:[s.act],
-    rows:[['Contract','<b>'+esc(s.act.account)+'</b> · '+esc(f.table)],['Holds',f.val.map(esc).join('<br>')],['Action',esc(s.act.name)+' with '+s.act.fields.map(x=>esc(x[0])+' = '+esc(Array.isArray(x[2])?x[2].length+' items':typeof x[2]==='object'?(x[2].quantity?drFmt(x[2].quantity):x[2].u!=null?drFmt(x[2]):x[2].prec+','+x[2].sym):String(x[2]))).join(', ')],
-      ['Test run',s.test.ok?'✓ The chain would accept this right now':'Could not be tested; check the action carefully'],['Note','Suggested by this page from the contract’s description, not made for this game.']],
-    onDone:()=>{ setTimeout(()=>{ if(SX.resFor===who) sxRun(); },3000); return {msg:'Sent. Checking again in a moment.'}; }}); }
+    rows:[['Contract','<b>'+esc(s.act.account)+'</b> · '+esc(f.table)],['Holds',f.val.map(esc).join('<br>')],['Action',esc(s.act.name)+' <code>'+esc(JSON.stringify(data)).slice(0,600)+'</code>'],
+      ['Test run',s.test.ok?(s.test.gets&&s.test.gets.length?'✓ Would send you <b>'+esc(s.test.gets.join(' + '))+'</b>':'✓ The chain would accept this right now (it sent nothing in the test)'):'Could not be tested; check the action carefully'],
+      ['How it was found',s.learned?'Copied from how other people get paid by this contract, with your account in their place.':'Filled in by the page from the contract’s description.']],
+    onDone:()=>{ setTimeout(()=>{ if(SX.resFor===who) sxRun(SX.all); },3000); return {msg:'Sent. Checking again in a moment.'}; }}); }
+/* hand any contract to Custom action, with the best guess filled in, so a claim can always be finished by hand */
+async function sxCustom(c,act,obj){ const abi=await sxAbi(c); if(!abi){ toast('Could not load '+c+'’s actions.'); return; }
+  WA.act='custom'; WA.xtest=''; WA.v['wa-xc']=c; WA.abi={contract:c,abi}; const name=act||((abi.actions||[]).find(a=>SX_ACT.test(a.name)&&!SX_NOT.test(a.name))||(abi.actions||[])[0]||{}).name||'';
+  WA.v['wa-xa']=name; const t=waAbiActType(abi,name), who=SX.resFor||stWho();
+  if(t) waAbiFields(abi,t).forEach(f=>{ const id='wa-xf-'+name+'-'+f.name, k=waAbiKind(abi,f.type); let v=obj&&obj[f.name]!==undefined?obj[f.name]:(sxKind(abi,f.type)==='name'&&SX_WHO.test(f.name)?who:undefined);
+    if(v===undefined) return; WA.v[id]=k==='bool'?(v?'1':''):k==='json'?JSON.stringify(v):String(v); });
+  activateTab('actions'); if(typeof waRender==='function') waRender(); toast('Opened in Custom action. Change anything, tap Test run, then review.'); }
 (function(){ const p=$('panel-stakes'); if(!p) return;
   p.addEventListener('click',e=>{ const t=e.target; if(t.closest('#sxGo')){ sxRun(false); return; } if(t.closest('#sxAll')){ sxRun(true); return; } if(t.closest('#sxStop')){ SX.stop=true; ST.stop=true; return; }
-    const a=t.closest('[data-sx-act]'); if(a){ const [c,f,s]=a.getAttribute('data-sx-act').split('|').map(Number); sxSign(c,f,s); } }); })();
+    const a=t.closest('[data-sx-act]'); if(a){ const [c,f,s]=a.getAttribute('data-sx-act').split('|').map(Number); sxSign(c,f,s); return; }
+    const cu=t.closest('[data-sx-custom]'); if(cu){ const [ci,fi]=cu.getAttribute('data-sx-custom').split('|').map(Number), r=sxHits()[ci], f=r&&r.found[fi]; if(!r) return; const b=f&&f.sugg[0]; sxCustom(r.x.c,b?b.act.name:'',b&&b.act.raw?b.act.raw.json:null); return; }
+    const op=t.closest('[data-sx-open]'); if(op) sxCustom(op.getAttribute('data-sx-open'),'',null); }); })();
 function bidNextMin(wax){ const u=Math.round(Math.abs(wax)*1e8), n=u+Math.floor(u/10)+1; return (n/1e8).toFixed(8).replace(/(\.\d*?[1-9])0+$/,'$1').replace(/\.0+$/,'.0')+' WAX'; }
 function bidFmtShort(ts){ if(!ts) return '—'; const d=new Date(ts); return d.toLocaleDateString([], {month:'short',day:'numeric'})+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); }
 function bidFmtDate(ts){ return ts?new Date(ts).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'; }
