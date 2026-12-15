@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-roeSKmDbYMuTApr9DRV6bUKDqocyD4yDKWXOrxBkDjg=' https://esm.sh 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HfDx3/6gUdxFtRZl2zcjdq9PuZQM6GMgGE/Yvx4YljA=' https://esm.sh 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -86,7 +86,7 @@ h1 span{
 
 /* Controls */
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input[type=text],select,textarea{
+input[type=text],input[type=search],input[type=password],select,textarea{
   background:var(--surface);
   border:1px solid var(--border);
   color:var(--text);
@@ -96,8 +96,8 @@ input[type=text],select,textarea{
   outline:none;
   transition:border-color .15s, box-shadow .15s, background .15s;
 }
-input[type=text]:hover,select:hover,textarea:hover{border-color:#4a5490}
-input[type=text]:focus,select:focus,textarea:focus{
+input[type=text]:hover,input[type=search]:hover,input[type=password]:hover,select:hover,textarea:hover{border-color:#4a5490}
+input[type=text]:focus,input[type=search]:focus,input[type=password]:focus,select:focus,textarea:focus{
   border-color:var(--accent);
   box-shadow:0 0 0 3px var(--accent-soft);
   background:var(--bg-elevated);
@@ -1168,6 +1168,29 @@ label.toggle-row:has(select){grid-template-columns:minmax(0,1fr) minmax(150px,55
 .bid-top .bid-pill{padding:0 9px}
 .bid-ec{display:flex;gap:8px;margin:0 0 8px}.bid-ec button{flex:1;min-height:36px;font-size:.82rem}
 body:has(.modal-backdrop.open) #toTop{display:none!important}#panel-actions [hidden]{display:none!important}.mobile-nav button[hidden],.tabs .tab[hidden]{display:none!important}.nav-mv{display:inline-flex;flex:0 0 auto;gap:2px}.nav-mv-b{width:27px!important;min-height:34px!important;padding:0!important;background:transparent!important;border:1px solid var(--border-soft)!important;border-radius:8px!important;color:var(--muted)!important;box-shadow:none!important;font-size:.85rem}.nav-mv-b:disabled{opacity:.25}.nav-cfg-h{margin-top:10px;display:flex;justify-content:space-between;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:0 0 6px}.nav-cfg-r{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:7px 0;border-top:1px solid var(--border-soft)}.nav-cfg-n{flex:1 1 auto;font-size:.88rem;min-width:0;line-height:1.2;overflow-wrap:anywhere}.nav-cfg-n .ico{display:inline-block;width:1.4em;text-align:center}.nav-seg{display:inline-flex;flex:0 0 auto;border:1px solid var(--border);border-radius:999px;overflow:hidden}.nav-seg-b{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;padding:6px 8px!important;min-height:34px!important;width:auto!important;font-size:.76rem!important;color:var(--muted)!important;font-weight:600}.nav-seg-b+.nav-seg-b{border-left:1px solid var(--border)!important}.nav-seg-b.on{background:var(--accent-dim)!important;color:#fff!important}.nav-seg-b:disabled{opacity:.35;cursor:not-allowed}.wa-wrap{max-width:640px}.mk-colls{margin:2px 0 10px}.mk-own{display:inline-block;margin-left:4px;font-size:.7rem;opacity:.75}.mk-ctl{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:8px}@media(min-width:640px){.mk-ctl{grid-template-columns:1fr 1.4fr}}.mk-step{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.mk-step b{min-width:52px;text-align:center}.mk-step button{min-height:36px!important;padding:4px 10px!important;width:auto!important}.mk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid var(--border-soft);border-radius:12px;padding:10px;margin:4px 0 0}.mk-stats>div{min-width:0;overflow-wrap:anywhere}.mk-stats .wa-nd{display:block;margin:0 0 2px}#mkList{margin-top:10px}.mk-r{border:1px solid var(--border-soft);border-radius:12px;padding:10px;margin-bottom:8px}.mk-r.mk-new{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}.mk-main{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.mk-l{min-width:0;overflow-wrap:anywhere}.mk-price{flex:0 0 auto;font-weight:800;text-align:right;white-space:nowrap}.mk-badge{display:inline-block;background:var(--accent);color:#fff;border-radius:6px;padding:1px 6px;font-size:.66rem;font-weight:800;vertical-align:middle}.mk-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mk-act a.bid-flt{text-decoration:none}.mk-more{margin-top:8px;border-top:1px solid var(--border-soft);padding-top:6px}.mk-asset+.mk-asset{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-soft)}.mk-info{display:block;font-size:.78rem;margin-top:6px;line-height:1.45;color:var(--text)}.mk-info a{color:var(--accent)}.mk-cartbar[hidden],#panel-market [hidden]{display:none!important}
+#panel-drops [hidden],#panel-blends [hidden]{display:none!important}
+.foot-don{margin:12px auto 0;max-width:360px;text-align:center}.foot-don button{min-height:40px;padding:8px 16px}.foot-don p{margin:6px 0 0;font-size:.76rem;line-height:1.4;color:var(--text-secondary)}
+.dr-name{font-weight:700;font-size:1rem;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.dr-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.dr-st,.dr-tag{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--border);line-height:1.5}
+.dr-live .dr-st{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.dr-upcoming .dr-st{background:var(--accent);border-color:var(--accent);color:#fff}
+.dr-soldout .dr-st,.dr-ended .dr-st{color:var(--text-secondary)}
+.dr-ended,.dr-soldout{opacity:.88}
+.dr-pin{border-color:var(--accent);border-width:2px}
+.dr-time{font-size:.82rem;color:var(--text-secondary);margin-top:6px;font-variant-numeric:tabular-nums}
+.dr-bar{height:4px;background:var(--border-soft);border-radius:4px;margin-top:6px;overflow:hidden}.dr-bar i{display:block;height:100%;background:var(--accent)}
+.dr-buy{font-weight:800}.dr-buy[aria-disabled=true]{opacity:.6}
+.dr-go{width:100%;margin-top:8px;min-height:40px}
+.dr-qty{display:flex;gap:6px;align-items:center}.dr-qty input{width:72px;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}.dr-qty button{min-width:40px;min-height:40px}
+.dr-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:8px 0}.dr-facts span{display:block;font-size:.72rem;color:var(--text-secondary)}.dr-facts b{font-weight:600;overflow-wrap:anywhere}
+.dr-desc{white-space:pre-wrap;font-size:.85rem;margin:4px 0 8px;max-height:12em;overflow:auto;overflow-wrap:anywhere}
+.dr-tpls .wa-nft{display:block;margin:4px 0}.dr-tpls .wa-nd{display:block}
+.dr-auth,.dr-buybox{border-top:1px solid var(--border-soft);margin-top:10px;padding-top:10px}
+.dr-rules{margin:4px 0 6px;padding-left:18px;font-size:.86rem}.dr-rules li{margin:3px 0;overflow-wrap:anywhere}
+.dr-r{min-width:0;overflow:hidden}.dr-r .mk-l{min-width:0}
+.mk-chip.dr-cc.in{background:var(--accent);border-color:var(--accent);color:#fff}.mk-chip.dr-cc.out{text-decoration:line-through;opacity:.75}
+.dr-sep{width:1px;height:22px;background:var(--border);margin:0 2px}
 .mk-fbox{margin:10px 0;border:1px solid var(--border);border-radius:12px;background:var(--surface2)}
 .mk-fbox>summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none}
 .mk-fbox>summary::-webkit-details-marker{display:none}
@@ -1177,6 +1200,7 @@ body:has(.modal-backdrop.open) #toTop{display:none!important}#panel-actions [hid
 .mk-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
 .mk-chip{border:1px solid var(--border);background:var(--surface);color:inherit;border-radius:999px;padding:6px 11px;font:inherit;font-size:.82rem;cursor:pointer;min-height:32px}
 .mk-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#panel-blends .mk-chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
 .mk-own{color:#f5c84c;font-size:.75rem}.mk-chip.on .mk-own{color:#fff}
 .mk-cartbar{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--accent);border-radius:14px;padding:10px 12px;margin:10px auto 0;max-width:640px;box-shadow:0 8px 24px rgba(0,0,0,.35)}@media(min-width:761px){.mk-cartbar{bottom:16px}}.mk-cart-r{display:flex;justify-content:space-between;gap:10px}.mk-cart-p{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}.mk-total{margin:10px 0 6px;font-size:.95rem}.mk-hr{border:none;border-top:1px dashed var(--border-soft);margin:6px 0}#mkCartBd .modal{overflow-y:auto;-webkit-overflow-scrolling:touch}.wa-cmp{border:1px solid var(--border-soft);border-radius:12px;margin:0 0 10px;overflow:hidden}.wa-cmp-h{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;padding:8px 10px;background:var(--surface2);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.wa-cmp-r{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;padding:9px 10px;border-top:1px solid var(--border-soft);font-size:.86rem;align-items:start}.wa-cmp-got{min-width:0;overflow-wrap:anywhere}.wa-cmp-back{min-width:0;overflow-wrap:anywhere;font-weight:600}.wa-cmp-back.ok{color:var(--accent)}.wa-cmp-back.no{color:var(--muted)}.wa-cmp-sum{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--border-soft);font-size:.8rem;color:var(--muted)}.wa-retd-btn{background:transparent!important;border:none!important;box-shadow:none!important;padding:2px 0!important;min-height:0!important;width:auto!important;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}.wa-retd{display:inline-block;font-size:.74rem;font-weight:700;color:var(--success,#2dd4bf);white-space:nowrap}.wa-ret-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:0 0 auto}.act-side{flex:0 0 auto;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}.act-ret{min-height:34px!important;padding:4px 12px!important;font-size:.8rem!important;white-space:nowrap}.wa-sug{border:1px solid var(--border);border-radius:10px;background:var(--surface2);margin:4px 0 6px;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.3)}.wa-sug-h{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 8px 4px}.wa-sug-r{display:block!important;width:100%!important;text-align:left;background:transparent!important;border:none!important;box-shadow:none!important;border-radius:8px!important;padding:8px 10px!important;min-height:44px!important;color:var(--text)!important;transform:none!important}.wa-sug-r:hover,.wa-sug-r.on{background:var(--surface3)!important}.wa-sug-f{position:sticky;bottom:-4px;background:var(--surface2);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border-soft);margin-top:4px;padding:8px 8px 4px}.wa-sug-f .wa-nd{margin:0}.wa-sug-more{flex:0 0 auto}.wa-sug-n{text-transform:none;letter-spacing:0}.wa-sug-v{display:block;font-weight:650;overflow-wrap:anywhere}.wa-collbtn{background:transparent!important;border:none!important;box-shadow:none!important;padding:2px 0!important;min-height:0!important;width:auto!important;text-align:left;cursor:pointer;color:var(--accent)!important;text-decoration:underline dotted;text-underline-offset:3px;max-width:100%}.wa-coll{display:block;font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.01em;margin-bottom:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wa-won{border:1px solid var(--border-soft);border-radius:10px;padding:8px 10px;margin:2px 0 12px}.wa-won>summary{cursor:pointer;font-size:.86rem;line-height:1.4;list-style:none}.wa-won>summary::-webkit-details-marker{display:none}.wa-won>summary::after{content:" ▾";color:var(--muted)}.wa-won[open]>summary::after{content:" ▴"}.wa-won-l{margin-top:6px;max-height:300px;overflow-y:auto}.wa-won-r{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--border-soft)}.wa-won-r>div{min-width:0;overflow-wrap:anywhere}.wa-won-r .bid-flt{flex:0 0 auto}.wa-grp{margin-bottom:4px}.wa-gl{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:8px 0 0}.wa-pick{margin:2px 0 10px}.wa-pick-h{font-size:.78rem;color:var(--muted);margin:2px 0 4px}.wa-pick-l{max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border-soft);border-radius:10px;padding:2px 10px;margin:4px 0 8px}.wa-pick-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 6px;padding:4px 0;border-bottom:1px solid var(--border-soft);font-size:.86rem;line-height:1.35}.wa-pick-r:last-child{border-bottom:none}.wa-pick-main{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer;min-width:0}.wa-pick-main input{flex:0 0 auto}.wa-pick-main>span{min-width:0;overflow-wrap:anywhere}.wa-exp{width:40px!important;min-height:40px!important;padding:0!important;background:transparent!important;border:1px solid var(--border-soft)!important;border-radius:10px!important;color:var(--muted)!important;font-size:.9rem}.wa-pick-more{grid-column:1/-1;padding:2px 0 8px 32px}.wa-nk{color:var(--text-secondary,var(--text));font-weight:600}.wa-nft>summary{cursor:pointer;list-style:none}.wa-nft>summary::-webkit-details-marker{display:none}.wa-nft>summary::after{content:" ▾";color:var(--muted);font-size:.8em}.wa-nft[open]>summary::after{content:" ▴"}.wa-nft-more{padding:4px 0 2px}.wa-nd{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:2px}.wa-mint{color:var(--accent);font-weight:700;white-space:nowrap}.wa-bad{color:var(--bad,#ef6a5b)!important}.wa-nlist{text-align:left;font-weight:400}.wa-nlist>div{padding:6px 0;border-bottom:1px solid var(--border-soft);overflow-wrap:anywhere}.wa-nlist>div:last-child{border-bottom:none}.wa-ol{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:8px}.wa-warn{background:rgba(239,106,91,.12);border:1px solid rgba(239,106,91,.45);border-radius:10px;padding:8px 10px;font-size:.84rem;margin:4px 0 10px}.wa-offer{border:1px solid var(--border-soft);border-radius:10px;padding:10px;margin-bottom:8px}textarea.wa-in{font-family:ui-monospace,Menlo,monospace;font-size:.82rem;width:100%}.wa-pad{padding:12px 14px}.wa-in{width:100%;margin-bottom:4px}select.wa-in{appearance:auto}.wa-hint{font-size:.78rem;color:var(--muted);margin:2px 0 10px;line-height:1.4}.wa-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wa-two>div{min-width:0}.wa-f{margin-bottom:6px}.wa-mode{margin:4px 0 10px}.wa-info{margin:8px 0 12px}.wa-info td:last-child{overflow-wrap:anywhere}.anc-t td.wa-for{text-align:left;font-weight:700;color:var(--accent)}.wa-chk{display:flex;gap:8px;align-items:flex-start;font-size:.85rem;margin:6px 0 10px}#waBackdrop .modal{overflow-y:auto;-webkit-overflow-scrolling:touch}#waBackdrop .anc-t td:last-child{overflow-wrap:anywhere;max-width:60vw}.bid-flt.on{background:var(--accent-dim)!important;border-color:var(--accent)!important;color:#fff!important}.bid-acts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 2px}.bid-flt{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-height:36px!important;padding:6px 14px!important;background:var(--surface2)!important;border:1px solid var(--border)!important;border-radius:999px!important;box-shadow:0 1px 0 rgba(0,0,0,.25)!important;color:var(--text)!important;font-size:.82rem;font-weight:650;text-decoration:none;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}.bid-flt:hover{border-color:var(--accent)!important}.bid-flt:active{transform:scale(.97)}.bid-flt:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.bid-flt.bid-go{background:var(--accent-dim)!important;border-color:var(--accent)!important;color:#fff!important}.bid-new{color:var(--warning);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
 .bid-pos{color:var(--muted);font-size:.78rem;font-weight:700;margin-right:4px}.bid-sub{display:block;margin-top:2px}
@@ -1314,6 +1338,9 @@ body:not([data-tab="main"]) header .controls{display:none}
   <button type="button" class="tab" data-tab="dive">Deep dive</button>
   <button type="button" class="tab" data-tab="actions">Wallet actions</button>
   <button type="button" class="tab" data-tab="market">Market</button>
+  <button type="button" class="tab" data-tab="drops">Drops</button>
+  <button type="button" class="tab" data-tab="blends">Blends</button>
+  <button type="button" class="tab" data-tab="stakes">Balances</button>
 </div>
 
 <div class="tab-panel active" id="panel-main">
@@ -1777,6 +1804,55 @@ body:not([data-tab="main"]) header .controls{display:none}
   </div>
   <div id="mkCartBar" class="mk-cartbar" hidden></div>
 </div>
+<div class="tab-panel" id="panel-drops">
+  <div class="panel-card wa-wrap">
+    <div class="panel-card-header"><strong>Drops</strong><button type="button" class="secondary" id="drRefresh" style="margin-left:auto;min-height:32px;padding:4px 12px">Refresh</button></div>
+    <div class="wa-pad">
+      <p class="wa-hint" style="font-size:.84rem">NeftyBlocks drops, read straight from the chain. Buy or claim live drops through your wallet. Upcoming, sold out and ended drops stay here with their timers.</p>
+      <div class="wa-two" style="align-items:end"><div class="wa-f"><label class="anc-l" for="drLink">Drop link, key or number</label><input type="text" id="drLink" class="wa-in" placeholder="https://neftyblocks.com/…/drops/12345?key=…" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="wa-f"><button type="button" id="drLinkGo" style="width:100%">Open</button></div></div>
+      <div id="drLinkInfo" class="wa-hint" role="status"></div>
+      <div class="wa-f" style="margin-top:8px"><label class="anc-l" for="drQ">Search</label><input type="search" id="drQ" class="wa-in" placeholder="Name, collection, template, #id, free…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="mk-ctl">
+        <div class="wa-f"><span class="anc-l">Show</span><div class="mk-chips" id="drStatus" role="group" aria-label="Which drops to show"></div></div>
+        <div class="wa-f"><label class="anc-l" for="drSort">Sort</label><select id="drSort" class="wa-in"></select></div>
+      </div>
+      <details class="mk-fbox" id="drCollBox"><summary>Collections<span id="drCollOn" class="mk-fon"></span></summary><div class="mk-flt">
+        <input type="search" id="drCollQ" class="wa-in" placeholder="Find a collection" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-top:8px">
+        <p class="wa-hint" style="margin:6px 0 0">Tap once to show only that collection, twice to hide it, a third time to clear.</p>
+        <div class="mk-chips" id="drColls"></div>
+        <div class="mk-fg"><button type="button" class="linkbtn" id="drCollClr">Clear collection filters</button></div>
+      </div></details>
+      <div id="drHead"></div>
+      <div id="drPinned"></div>
+      <div id="drList"></div>
+    </div>
+  </div>
+</div>
+<div class="tab-panel" id="panel-blends">
+  <div class="panel-card wa-wrap">
+    <div class="panel-card-header"><strong>Blends</strong><button type="button" class="secondary" id="blRefresh" style="margin-left:auto;min-height:32px;padding:4px 12px">Refresh</button></div>
+    <div class="wa-pad">
+      <p class="wa-hint" style="font-size:.84rem">Crafting recipes, upgrades and packs read straight from the chain: WaxDAO and NeftyBlocks blends, NeftyBlocks upgrades, Blenderizer recipes, and NeftyBlocks and AtomicHub packs. The page picks your NFTs, highest mint numbers first, and can run a blend, open packs or claim them several at a time in one signature. Your wallet shows everything before it signs.</p>
+      <div class="mk-chips" role="group" aria-label="Blend source"><button type="button" class="mk-chip" data-bl-src="waxdao">WaxDAO</button><button type="button" class="mk-chip" data-bl-src="nefty">NeftyBlocks</button><button type="button" class="mk-chip" data-bl-src="upgrades">Upgrades</button><button type="button" class="mk-chip" data-bl-src="blenderizer">Blenderizer</button><button type="button" class="mk-chip" data-bl-src="packs">Packs</button><button type="button" class="mk-chip" id="blLive">Live only</button></div>
+      <div class="wa-two" style="margin-top:8px"><div class="wa-f"><label class="anc-l" for="blWho" id="blWhoL">Blend as</label><input type="text" id="blWho" class="wa-in" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="wa-f" id="blSortWrap"><label class="anc-l" for="blSort">Sort</label><select id="blSort" class="wa-in"></select></div></div>
+      <div class="wa-f" style="margin-top:8px"><label class="anc-l" for="blQ">Search</label><input type="search" id="blQ" class="wa-in" placeholder="Name, collection, template, #number…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div id="blHead"></div>
+      <div id="blList"></div>
+    </div>
+  </div>
+</div>
+<div class="tab-panel" id="panel-stakes">
+  <div class="panel-card wa-wrap">
+    <div class="panel-card-header"><strong>Staking &amp; balances</strong></div>
+    <div class="wa-pad">
+      <p class="wa-hint" style="font-size:.84rem">Finds everything an account can claim or take back: leftover balances at the AtomicHub market and drops, NeftyBlocks drops, blends and upgrades; unstaked CPU and NET waiting for a refund; NeftyBlocks staking (stake.nefty); and WaxDAO’s NFT farms, older farms and token pools, token farms, DAOs, token locks and backed-NFT balances. Claim rewards or take things back one at a time, or all that are ready in one signature. Your wallet shows every step first.</p>
+      <div class="wa-two" style="align-items:end"><div class="wa-f"><label class="anc-l" for="stWhoIn">Account</label><input type="text" id="stWhoIn" class="wa-in" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="wa-f"><button type="button" id="stGo" style="width:100%">Check</button></div></div>
+      <div id="stOut"></div>
+    </div>
+  </div>
+</div>
 <div class="tab-panel" id="panel-actions">
   <div class="panel-card wa-wrap">
     <div class="panel-card-header"><strong>Wallet actions</strong></div>
@@ -2011,10 +2087,13 @@ body:not([data-tab="main"]) header .controls{display:none}
     <button type="button" data-tab="dive"><span class="ico">🔎</span>Deep dive</button>
     <button type="button" data-tab="actions"><span class="ico">✍</span>Wallet actions</button>
     <button type="button" data-tab="market"><span class="ico">🏷</span>Market</button>
+    <button type="button" data-tab="drops"><span class="ico">🎁</span>Drops</button>
+    <button type="button" data-tab="blends"><span class="ico">⚗</span>Blends</button>
+    <button type="button" data-tab="stakes"><span class="ico">💰</span>Balances</button>
   </div>
 </nav>
 
-<footer>Public WAX APIs</footer>
+<footer>Public WAX APIs<div class="foot-don"><button type="button" class="secondary" id="donateBtn">♥ Donate or send feedback</button><p>Opens Wallet actions → Send tokens with 0.00000001 WAX to ferret filled in. Change the amount, write feedback in the memo, and review it before anything is sent.</p></div></footer>
 </div>
 
 <div class="modal-backdrop" id="guideModal"><div class="modal guide-modal">
@@ -2715,6 +2794,10 @@ function cmdItems(q){
     {id:'tab-keys', label:'Go to Keys & Permissions', run:()=>activateTab('keys')},
     {id:'tab-bids', label:'Go to Name bids', run:()=>activateTab('bids')},
     {id:'tab-market', label:'Go to Market (listings, cart)', run:()=>activateTab('market')},
+    {id:'tab-drops', label:'Go to Drops (buy, keyed links)', run:()=>activateTab('drops')},
+    {id:'tab-blends', label:'Go to Blends (WaxDAO, NeftyBlocks, upgrades, Blenderizer)', run:()=>activateTab('blends')},
+    {id:'tab-stakes', label:'Find and claim all contract balances, stakes and rewards', run:()=>activateTab('stakes')},
+    {id:'tab-packs', label:'Open packs, or find unclaimed packs', run:()=>{ BL.src='packs'; blSave(); activateTab('blends'); }},
     {id:'act-density', label:'Toggle compact density', run:()=>{ setDensity(ui.density==='compact'?'comfortable':'compact'); }},
     {id:'act-select', label:'Select all shown wallets', run:()=>{ activateTab('main'); orderedWallets().forEach(n=>selected[n]=true); render(); }},
     {id:'act-lookup', label:'Look up an account…', run:()=>openAcct('')},
@@ -4288,6 +4371,7 @@ function updateOnline(){ const p=$('offlinePill'); if(p) p.hidden=navigator.onLi
 function initOffline(){
   updateOnline(); window.addEventListener('online',()=>{ updateOnline(); toast('Back online.'); }); window.addEventListener('offline',updateOnline);
   try{ const hs=document.getElementById('hdrSettings'); if(hs) hs.addEventListener('click',()=>{ if(curTabName()==='settings'&&settingsBack()) return; activateTab('settings'); window.scrollTo({top:0,behavior:'smooth'}); }); }catch(e){}
+  try{ if($('donateBtn')) $('donateBtn').addEventListener('click',()=>waDonate()); }catch(e){}
   try{ if($('appVer')) $('appVer').textContent=APP_VERSION; if($('checkUpdBtn')) $('checkUpdBtn').addEventListener('click',checkForUpdate); }catch(e){}
   try{ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     const had=!!navigator.serviceWorker.controller; let shown=false;
@@ -4299,7 +4383,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.14c';
+const APP_VERSION='2026.12.15';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -4350,7 +4434,7 @@ function initTotalsFade(){
   }
 }
 /* bottom navigation: tabs on the bar, a More sheet for the rest, hidden tabs nowhere. Set in Settings → Tabs. */
-const NAV_TABS=[['main','◈','Wallets'],['portfolio','◎','Tokens'],['health','▤','Health'],['compare','⇄','Compare'],['nfts','▣','NFTs'],['activity','⇅','Activity'],['keys','⚿','Keys'],['children','⑂','Children'],['snapshots','±','Changes'],['bids','🔨','Name bids'],['dive','🔎','Deep dive'],['actions','✍','Wallet actions'],['market','🏷','Market']];
+const NAV_TABS=[['main','◈','Wallets'],['portfolio','◎','Tokens'],['health','▤','Health'],['compare','⇄','Compare'],['nfts','▣','NFTs'],['activity','⇅','Activity'],['keys','⚿','Keys'],['children','⑂','Children'],['snapshots','±','Changes'],['bids','🔨','Name bids'],['dive','🔎','Deep dive'],['actions','✍','Wallet actions'],['market','🏷','Market'],['drops','🎁','Drops'],['blends','⚗','Blends'],['stakes','💰','Balances']];
 const NAV_DEFAULT={main:'bar',portfolio:'bar',activity:'bar',snapshots:'bar'}, NAV_MAX=5;   /* anything not listed starts in More */
 function navPlace(id){ if(id==='main') return 'bar'; const v=ui.nav&&ui.nav[id]; return v==='bar'||v==='more'||v==='hidden'?v:(NAV_DEFAULT[id]||'more'); }
 /* tab order (Settings → Tabs ↑↓): saved ids first, any tab not in the saved list keeps its default place after them */
@@ -4961,7 +5045,7 @@ function ddRestore(d){ if(!d||typeof d!=='object') return; const plain=o=>o&&typ
   try{ if(window.__ddReload) window.__ddReload(); }catch(e){} }
 function exportJson(){
   const st=JSON.parse(JSON.stringify(state)); delete st.sessionBase;
-  const json=JSON.stringify({version:11,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,cardSecs:ui.cardSecs||{},nav:ui.nav||{},navOrder:Array.isArray(ui.navOrder)?ui.navOrder:[],dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null,bidAuto:ui.bidAuto,bidFold:ui.bidFold||null,dailyOpen:ui.dailyOpen,picMode:ui.picMode,storeCap:ui.storeCap,tourDone:ui.tourDone===true},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound},deepDive:ddBackup(),nameBids:bidsBackup(),market:mkBackup(),returned:waRetBackup(),accounts:signBackup()},null,2);
+  const json=JSON.stringify({version:11,exportedAt:Date.now(),wallets:state.wallets,labels:state.labels,notes:state.notes,pins:state.pins,snapshots:state.snapshots,state:st,keyCache,childCache,hist:{h:hist,px:pxHist},ui:{hiddenActs:ui.hiddenActs||[],actTypes:ui.actTypes||[],actMode:ui.actMode||'show',density:ui.density,haptics:ui.haptics,swipe:ui.swipe,accent:ui.accent,actView:ui.actView,acctView:ui.acctView,cardSecs:ui.cardSecs||{},nav:ui.nav||{},navOrder:Array.isArray(ui.navOrder)?ui.navOrder:[],dailyPer:ui.dailyPer,chgShow:ui.chgShow,chgGroup:ui.chgGroup,daily:ui.daily!==false,snapHide:ui.snapHide===true,web:ui.web||null,bidAuto:ui.bidAuto,bidFold:ui.bidFold||null,dailyOpen:ui.dailyOpen,picMode:ui.picMode,storeCap:ui.storeCap,tourDone:ui.tourDone===true},prefs:{explorerUrl:(function(){ try{ return localStorage.getItem(EXPKEY)||''; }catch(e){ return ''; } })(),trustedHosts:trustedHosts()},alerts:{over:!!al.over,drop:!!al.drop,dropPct:al.dropPct,refund:!!al.refund,inbound:!!al.inbound},deepDive:ddBackup(),nameBids:bidsBackup(),market:mkBackup(),returned:waRetBackup(),accounts:signBackup(),drops:drBackup(),blends:blBackup(),stakes:stBackup()},null,2);
   const d=new Date(), fname='wax-tracker-backup-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
   const download=()=>{ const blob=new Blob([json],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); try{ markBackup(); }catch(e){} };
   /* phones: the share sheet has "Save to Files", which a plain download does not reliably offer in a home-screen app */
@@ -5021,6 +5105,9 @@ function activateTab(name,keepScroll){
   });
   if(name==='dive'&&window.__ddShow) window.__ddShow();
   if(name==='bids') bidsShow();   if(name==='actions') waShow();   if(name==='market') mkShow();
+  if(name==='drops') drShow();
+  if(name==='blends') blShow();
+  if(name==='stakes') stShow();
   if(name==='portfolio') renderAgg();
   if(name==='health') renderHealth();
   if(name==='compare') renderCompare();
@@ -6472,6 +6559,9 @@ $('jsonImportConfirm').addEventListener('click',()=>{
     if(data.nameBids) try{ bidsRestore(data.nameBids); }catch(e){}
     let nset=0; try{ nset=importSettings(st); }catch(e){}
     try{ if(data.market) mkRestore(data.market); }catch(e){}
+    try{ if(data.drops) drRestore(data.drops); }catch(e){}
+    try{ if(data.blends) blRestore(data.blends); }catch(e){}
+    try{ if(data.stakes) stRestore(data.stakes); }catch(e){}
     try{ if(data.returned) waRetRestore(data.returned); }catch(e){}
     let nacc=0; try{ if(data.accounts) nacc=signImport(data.accounts); }catch(e){}
     const added=addNames(names,labelsMap);
@@ -6898,6 +6988,8 @@ function anchorBidOpen(name){
 }
 /* ===== Wallet actions core: builds signing requests for any action. Nothing is signed here. ===== */
 const WA_SIGNER='$signer';
+/* a request that must be signed by one named account (a keyed drop claim); null means the wallet picks, or the signed-in account */
+let WA_ACTOR=null;
 const B58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 function waB58(s){ let n=0n; for(const c of s){ const i=B58.indexOf(c); if(i<0) return null; n=n*58n+BigInt(i); } const out=[]; while(n>0n){ out.unshift(Number(n&255n)); n>>=8n; } for(const c of s){ if(c==='1') out.unshift(0); else break; } return out; }
 function waRipemd160(msg){
@@ -6937,7 +7029,7 @@ function waFmt(u,prec,sym){ let s=BigInt(u).toString(); if(prec>0){ s=s.padStart
 function waU32(n){ n=Number(n)>>>0; return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]; }
 function waU16(n){ return [n&255,(n>>8)&255]; }
 function waStrBin(s){ const b=[...new TextEncoder().encode(String(s))]; return esrVar(b.length).concat(b); }
-function waNameBin(n){ return esrU64(esrName(n===WA_SIGNER?(SIGN?SIGN.actor:'............1'):n)); }
+function waNameBin(n){ return esrU64(esrName(n===WA_SIGNER?(WA_ACTOR||(SIGN?SIGN.actor:'............1')):n)); }
 function waBin(type,v){
   switch(type){
     case 'name': return waNameBin(v);
@@ -6949,7 +7041,12 @@ function waBin(type,v){
     case 'uint64': return esrU64(BigInt.asUintN(64,BigInt(v)));
     case 'uint64[]': return esrVar(v.length).concat(...v.map(x=>esrU64(BigInt.asUintN(64,BigInt(x)))));
     case 'name[]': return esrVar(v.length).concat(...v.map(waNameBin));
+    case 'uint32[]': return esrVar(v.length).concat(...v.map(x=>waU32(Number(x))));
+    case 'extended_asset': return waBin('asset',v.quantity).concat(waNameBin(v.contract));
+    case 'security_check': return v.kind==='ownership'?esrVar(1).concat(waNameBin(v.account),waBin('uint64[]',v.ids)):esrVar(0).concat(waNameBin(v.account));
     case 'symbol': return [v.prec].concat([...v.sym].map(c=>c.charCodeAt(0)),new Array(7-v.sym.length).fill(0));
+    case 'public_key': { const k=waKey(v); if(!k) throw new Error('Bad public key'); return [0].concat(k.bytes); }
+    case 'signature': { const s=waSigBytes(v); if(!s) throw new Error('Bad signature'); return [0].concat(s); }
     case 'authority': return v.key
       ? waU32(1).concat(esrVar(1),[0],v.key.bytes,waU16(1),esrVar(0),esrVar(0))
       : waU32(1).concat(esrVar(0),esrVar(1),waNameBin(v.acct),waNameBin('active'),waU16(1),esrVar(0));
@@ -6962,6 +7059,9 @@ function waJson(type,v,actor){
     case 'asset': return waFmt(v.u,v.prec,v.sym);
     case 'int64': case 'uint64': return String(v);
     case 'uint64[]': return v.map(String);
+    case 'uint32[]': return v.map(Number);
+    case 'security_check': return v.kind==='ownership'?['OWNERSHIP_CHECK',{account_name:v.account,asset_ids:v.ids.map(String)}]:['WHITELIST_CHECK',{account_name:v.account}];
+    case 'extended_asset': return {quantity:waFmt(v.quantity.u,v.quantity.prec,v.quantity.sym),contract:v.contract};
     case 'name[]': return v.map(x=>x===WA_SIGNER?actor:x);
     case 'symbol': return v.prec+','+v.sym;
     case 'authority': return v.key
@@ -6972,7 +7072,7 @@ function waJson(type,v,actor){
 }
 /* one action = {account, name, fields:[[field, type, value]]}; WA_SIGNER stands for the account you pick in the wallet */
 function waEsr(actions){
-  const enc=a=>{ const data=a.raw?Array.from(a.raw.bin):[].concat(...a.fields.map(f=>waBin(f[1],f[2]))); return [].concat(esrU64(esrName(a.account)),esrU64(esrName(a.name)),esrVar(1),esrU64(esrName(SIGN?SIGN.actor:'............1')),esrU64(esrName(SIGN?SIGN.perm:'............2')),esrVar(data.length),data); };
+  const enc=a=>{ const data=a.raw?Array.from(a.raw.bin):[].concat(...a.fields.map(f=>waBin(f[1],f[2]))); return [].concat(esrU64(esrName(a.account)),esrU64(esrName(a.name)),esrVar(1),esrU64(esrName(WA_ACTOR||(SIGN?SIGN.actor:'............1'))),esrU64(esrName(WA_ACTOR?(SIGN&&SIGN.actor===WA_ACTOR?SIGN.perm:'active'):(SIGN?SIGN.perm:'............2'))),esrVar(data.length),data); };
   const chain=ESR_WAX_CHAIN.match(/../g).map(h=>parseInt(h,16));
   const req=actions.length===1?[0].concat(enc(actions[0])):[1].concat(esrVar(actions.length),...actions.map(enc));
   const bytes=[2,1].concat(chain,req,[1,0,0]);
@@ -6992,14 +7092,82 @@ async function waWalletSignRun(actions){
   const send=async session=>{ const actor=String(session.actor);
     const r=await session.transact({actions:actions.map(a=>({account:a.account,name:a.name,authorization:[session.permissionLevel],data:a.raw?a.raw.json:Object.fromEntries(a.fields.map(f=>[f[0],waJson(f[1],f[2],actor)]))}))});
     return {actor,id:waTxId(r)}; };
-  if(SIGN&&SIGN.via==='wallet'){ const session=await signSession(); return send(session); }
+  if(SIGN&&SIGN.via==='wallet'&&(!WA_ACTOR||WA_ACTOR===SIGN.actor)){ const session=await signSession(); return send(session); }
   const kit=await walletKit();
   const {session}=await kit.login();
   try{
-    if(SIGN&&String(session.actor)!==SIGN.actor) throw new Error('MISMATCH:'+String(session.actor));
+    if((WA_ACTOR||(SIGN&&SIGN.actor))&&String(session.actor)!==(WA_ACTOR||SIGN.actor)) throw new Error('MISMATCH:'+String(session.actor));
     return await send(session);
   }finally{ try{ await kit.logout(session); }catch(e){} }
 }
+
+/* a uint64 written as an account-style name: some contracts use a number (such as an asset id) as a table scope */
+function waU64Name(v){ v=BigInt.asUintN(64,BigInt(v)); const ch='.12345abcdefghijklmnopqrstuvwxyz'; let s='';
+  for(let i=0;i<=12;i++){ const c=i===0?Number(v&0x0fn):Number(v&0x1fn); s=ch[c]+s; v>>=(i===0?4n:5n); } return s.replace(/\.+$/,''); }
+/* ===== Drop keys: read a drop's private key and sign a keyed claim with it, in this browser. Used only for drop keys, never wallet keys; nothing is stored ===== */
+function waSha256(bytes){
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const m=Array.from(bytes), bits=m.length*8; m.push(0x80); while(m.length%64!==56) m.push(0);
+  for(let i=7;i>=0;i--) m.push(i>=4?0:(bits>>>(8*i))&255);
+  let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const r=(x,n)=>(x>>>n)|(x<<(32-n)), w=new Array(64);
+  for(let o=0;o<m.length;o+=64){
+    for(let i=0;i<16;i++) w[i]=(m[o+4*i]<<24)|(m[o+4*i+1]<<16)|(m[o+4*i+2]<<8)|m[o+4*i+3];
+    for(let i=16;i<64;i++){ const s0=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3), s1=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10); w[i]=(w[i-16]+s0+w[i-7]+s1)|0; }
+    let [a,b,c,d,e,f,g,hh]=h;
+    for(let i=0;i<64;i++){ const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+w[i])|0, t2=((r(a,2)^r(a,13)^r(a,22))+((a&b)^(a&c)^(b&c)))|0; hh=g; g=f; f=e; e=(d+t1)|0; d=c; c=b; b=a; a=(t1+t2)|0; }
+    h=h.map((x,i)=>(x+[a,b,c,d,e,f,g,hh][i])|0);
+  }
+  const out=[]; h.forEach(x=>{ for(let i=3;i>=0;i--) out.push((x>>>(8*i))&255); }); return out;
+}
+function waHmac256(key,msg){ let k=key.length>64?waSha256(key):key.slice(); while(k.length<64) k.push(0); return waSha256(k.map(x=>x^0x5c).concat(waSha256(k.map(x=>x^0x36).concat(msg)))); }
+function waB58enc(bytes){ let n=0n; bytes.forEach(b=>{ n=n*256n+BigInt(b); }); let s=''; while(n>0n){ s=B58[Number(n%58n)]+s; n/=58n; } for(const b of bytes){ if(b===0) s='1'+s; else break; } return s; }
+const EC_P=2n**256n-2n**32n-977n, EC_N=0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141n;
+const EC_G=[0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798n,0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8n];
+const ecMod=(a,m=EC_P)=>{ const r=a%m; return r<0n?r+m:r; };
+function ecInv(a,m=EC_P){ let [lo,hi,x0,x1]=[ecMod(a,m),m,1n,0n]; while(lo>1n){ const q=hi/lo; [lo,hi]=[hi-q*lo,lo]; [x0,x1]=[x1-q*x0,x0]; } return ecMod(x0,m); }
+/* points in Jacobian form [X,Y,Z]; null is the point at infinity */
+function ecDbl(p){ if(!p) return null; const [X,Y,Z]=p; if(Y===0n) return null; const S=ecMod(4n*X*Y*Y), M=ecMod(3n*X*X), X3=ecMod(M*M-2n*S), Y3=ecMod(M*(S-X3)-8n*Y*Y*Y*Y), Z3=ecMod(2n*Y*Z); return [X3,Y3,Z3]; }
+function ecAdd(p,q){ if(!p) return q; if(!q) return p; const [X1,Y1,Z1]=p,[X2,Y2,Z2]=q, Z1s=ecMod(Z1*Z1), Z2s=ecMod(Z2*Z2), U1=ecMod(X1*Z2s), U2=ecMod(X2*Z1s), S1=ecMod(Y1*Z2s*Z2), S2=ecMod(Y2*Z1s*Z1);
+  if(U1===U2) return S1===S2?ecDbl(p):null; const H=ecMod(U2-U1), R=ecMod(S2-S1), H2=ecMod(H*H), H3=ecMod(H2*H), X3=ecMod(R*R-H3-2n*U1*H2), Y3=ecMod(R*(U1*H2-X3)-S1*H3), Z3=ecMod(H*Z1*Z2); return [X3,Y3,Z3]; }
+function ecMul(k){ let r=null, p=[EC_G[0],EC_G[1],1n]; while(k>0n){ if(k&1n) r=ecAdd(r,p); p=ecDbl(p); k>>=1n; } if(!r) return null; const zi=ecInv(r[2]), zi2=ecMod(zi*zi); return [ecMod(r[0]*zi2),ecMod(r[1]*zi2*zi)]; }
+const ecBytes=n=>{ const o=[]; for(let i=31;i>=0;i--) o.push(Number((n>>BigInt(8*i))&255n)); return o; };
+const ecNum=b=>b.reduce((n,x)=>n*256n+BigInt(x),0n);
+/* a drop's private key: PVT_K1_… or the older 5… form, checksum verified */
+function waPrivKey(str){
+  str=String(str||'').trim(); let d=null;
+  if(/^PVT_K1_/.test(str)){ const b=waB58(str.slice(7)); if(!b||b.length!==36) return null; const k=b.slice(0,32), h=waRipemd160(k.concat([75,49])); if(b.slice(32).some((x,i)=>x!==h[i])) return null; d=ecNum(k); }
+  else if(/^5[HJK][1-9A-HJ-NP-Za-km-z]{49}$/.test(str)){ const b=waB58(str); if(!b||b.length!==37||b[0]!==0x80) return null; const h=waSha256(waSha256(b.slice(0,33))); if(b.slice(33).some((x,i)=>x!==h[i])) return null; d=ecNum(b.slice(1,33)); }
+  else return null;
+  if(d<=0n||d>=EC_N) return null;
+  const Q=ecMul(d), pub=[Q[1]&1n?3:2].concat(ecBytes(Q[0]));
+  return {d,pub,pubK1:'PUB_K1_'+waB58enc(pub.concat(waRipemd160(pub.concat([75,49])).slice(0,4))),pubLegacy:'EOS'+waB58enc(pub.concat(waRipemd160(pub).slice(0,4)))};
+}
+/* signature bytes from SIG_K1_…, checksum verified */
+function waSigBytes(str){ str=String(str||''); if(!/^SIG_K1_/.test(str)) return null; const b=waB58(str.slice(7)); if(!b||b.length!==69) return null; const s=b.slice(0,65), h=waRipemd160(s.concat([75,49])); return b.slice(65).some((x,i)=>x!==h[i])?null:s; }
+/* RFC 6979 nonce, with a counter as extra data so a non-canonical result can be retried, as WAX requires canonical signatures */
+function waSignDigest(digest,d){
+  const x=ecBytes(d), z=ecNum(digest)%EC_N;
+  for(let n=0;n<64;n++){
+    const extra=n?waSha256(digest.concat([n])):[];
+    let V=new Array(32).fill(1), K=new Array(32).fill(0);
+    K=waHmac256(K,V.concat([0],x,ecBytes(z),extra)); V=waHmac256(K,V); K=waHmac256(K,V.concat([1],x,ecBytes(z),extra)); V=waHmac256(K,V);
+    for(;;){ V=waHmac256(K,V); const k=ecNum(V); if(k>0n&&k<EC_N){
+        const R=ecMul(k), r=R[0]%EC_N; if(r===0n) break;
+        let s=ecMod(ecInv(k,EC_N)*(z+r*d),EC_N); if(s===0n) break;
+        let rec=Number(R[1]&1n)|(R[0]>=EC_N?2:0); if(s>EC_N/2n){ s=EC_N-s; rec^=1; }
+        const rb=ecBytes(r), sb=ecBytes(s);
+        if((rb[0]&0x80)||(rb[0]===0&&!(rb[1]&0x80))||(sb[0]&0x80)||(sb[0]===0&&!(sb[1]&0x80))) break;   // not canonical: next counter
+        const sig=[rec+27+4].concat(rb,sb);
+        return {bytes:sig,str:'SIG_K1_'+waB58enc(sig.concat(waRipemd160(sig.concat([75,49])).slice(0,4)))};
+      }
+      K=waHmac256(K,V.concat([0])); V=waHmac256(K,V); }
+  }
+  throw new Error('Could not make a canonical signature');
+}
+/* the claim proof neftyblocksd checks: the drop key signs sha256("drop_id-claimer-nonce") */
+function waDropClaimSig(key,dropId,claimer,nonce){ const msg=[...new TextEncoder().encode(String(dropId)+'-'+claimer+'-'+String(nonce))]; return waSignDigest(waSha256(msg),key.d); }
+function waNonce(){ const a=new Uint32Array(2); crypto.getRandomValues(a); return (BigInt(a[0]&0x1fffff)<<32n)|BigInt(a[1]); }
 /* ---- Small ABI encoder for Custom action: turns a contract's ABI + your field values into action bytes, so the QR and Anchor app links work without extra libraries ---- */
 function waAbiEnc(abi,type,value){
   const out=[], structs=new Map((abi.structs||[]).map(s=>[s.name,s])), alias=new Map((abi.types||[]).map(t=>[t.new_type_name,t.type])), variants=new Map((abi.variants||[]).map(v=>[v.name,v]));
@@ -7107,7 +7275,7 @@ async function signForgetAll(){ const ws=SIGNS.some(x=>x.via==='wallet'); SIGNS=
 /* words used in summaries for "the account that signs" */
 function signWho(){ return SIGN?'<b>'+esc(SIGN.actor)+'</b> (signed in)':'the account you pick in your wallet'; }
 function signPopupMsg(msg){ return /popup|pop-up|window\.open|blocked/i.test(String(msg||''))?'Your browser blocked the My Cloud Wallet window. Allow pop-ups for this site, or tap Sign in at the top and choose My Cloud Wallet, then try again.':''; }
-function signMismatch(msg){ const m=/^MISMATCH:(.+)$/.exec(String(msg||'')); return m?'Your wallet picked '+m[1]+', but you are signed in as '+(SIGN?SIGN.actor:'another account')+'. Nothing was sent. Pick '+(SIGN?SIGN.actor:'that account')+' in the wallet, switch accounts, or sign out first.':''; }
+function signMismatch(msg){ const m=/^MISMATCH:(.+)$/.exec(String(msg||'')); if(!m) return ''; const want=WA_ACTOR||(SIGN?SIGN.actor:''); return WA_ACTOR?'Your wallet picked '+m[1]+', but this request is for '+want+'. Nothing was sent. Pick '+want+' in the wallet.':'Your wallet picked '+m[1]+', but you are signed in as '+(want||'another account')+'. Nothing was sent. Pick '+(want||'that account')+' in the wallet, switch accounts, or sign out first.'; }
 function signRenderHdr(){ const b=$('hdrAcct'); if(!b) return;
   b.classList.toggle('on',!!SIGN); b.classList.toggle('long',!!SIGN&&SIGN.actor.length>8);
   b.innerHTML=SIGN?'<span class="hdr-acct-dot" aria-hidden="true"></span><span class="hdr-acct-n">'+esc(SIGN.actor)+'</span>':'<span class="hdr-acct-n">'+(SIGNS.length?'Accounts':'Sign in')+'</span>';
@@ -7173,6 +7341,11 @@ try{ const o=JSON.parse(localStorage.getItem(WAKEY)||'{}'); if(o.act) WA.act=o.a
 const WA_GROUPS=[['Tokens',[['send','Send tokens'],['tokbal','Open / close balance']]],['Resources',[['stake','Stake / unstake'],['refund','Claim refund'],['ram','Buy / sell RAM']]],['Voting',[['voteprod','Vote'],['vote','Claim vote rewards']]],['Names',[['claim','Claim a won name'],['bidref','Bid refund']]],['NFTs',[['nftsend','Send NFTs'],['nftburn','Burn NFTs'],['offers','Trade offers']]],['Returns',[['ret','Return received']]],['Advanced',[['custom','Custom action']]]];
 const WA_NOINFO=['claim','bidref','custom'];
 function waSave(){ try{ localStorage.setItem(WAKEY,JSON.stringify({act:WA.act,for:WA.v['wa-for']||''})); }catch(e){} }
+/* the footer's donate / feedback button: fills Send tokens, then you change what you like and review it yourself */
+const WA_DONATE_TO='ferret';
+function waDonate(){ WA.act='send'; Object.assign(WA.v,{'wa-to':WA_DONATE_TO,'wa-tok':'eosio.token:WAX','wa-amt':'0.00000001','wa-memo':''}); waSave();
+  activateTab('actions'); waRender();
+  setTimeout(()=>{ const f=$('waForm'); if(f&&f.scrollIntoView) f.scrollIntoView({block:'start',behavior:'smooth'}); const m=$('wa-memo'); if(m){ m.placeholder='Feedback or a thank-you note (optional)'; } toast('Thank you! Change the amount or add feedback in the memo, then tap Review and sign.'); },150); }
 function waVal(id,def){ return WA.v[id]!=null?WA.v[id]:(def==null?'':def); }
 function waField(id,label,ph,hint,mode){ return '<div class="wa-f"><label class="anc-l" for="'+id+'">'+label+'</label><input type="text" id="'+id+'" class="wa-in" autocomplete="off" autocapitalize="off" spellcheck="false"'+(mode?' inputmode="'+mode+'"':'')+' placeholder="'+esc(ph||'')+'" value="'+esc(waVal(id))+'">'+(hint?'<div class="wa-hint">'+hint+'</div>':'')+'</div>'; }
 function waMode(id,opts){ const cur=waVal(id,opts[0][0]); return '<div class="bid-acts wa-mode" role="group">'+opts.map(o=>'<button type="button" class="bid-flt'+(o[0]===cur?' on':'')+'" data-wa-mode="'+id+'" data-v="'+o[0]+'" aria-pressed="'+(o[0]===cur)+'">'+o[1]+'</button>').join('')+'</div>'; }
@@ -7412,17 +7585,18 @@ async function waBuild(){
 }
 /* review and sign dialog: wallet, QR, Anchor app, copy link */
 function waSignOpen(plan){
+  WA_ACTOR=plan.actor||null;
   const link=waEsr(plan.actions), old=$('waBackdrop'); if(old) old.remove();
   const bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='waBackdrop';
   bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="waTitle"><h3 id="waTitle">'+esc(plan.title)+'</h3>'
     +(plan.compare||'')+'<table class="anc-t">'+plan.rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('')+'<tr><td>Network</td><td>WAX mainnet</td></tr></table>'
-    +(SIGN?'<p class="wa-signas">Signing as <b>'+esc(SIGN.actor)+'@'+esc(SIGN.perm)+'</b> · '+(SIGN.via==='wallet'?esc(signWalletName(SIGN)):'QR / link signing')+'</p>':'')+'<p class="muted" style="margin:8px 0">Nothing is signed or sent from this page. Your wallet shows these same details and asks you to approve. Check them there before you sign.</p>'
+    +(WA_ACTOR?'<p class="wa-signas">Must be signed by <b>'+esc(WA_ACTOR)+'</b>'+(SIGN&&SIGN.actor===WA_ACTOR?' · '+(SIGN.via==='wallet'?esc(signWalletName(SIGN)):'QR / link signing'):'')+'</p>':SIGN?'<p class="wa-signas">Signing as <b>'+esc(SIGN.actor)+'@'+esc(SIGN.perm)+'</b> · '+(SIGN.via==='wallet'?esc(signWalletName(SIGN)):'QR / link signing')+'</p>':'')+'<p class="muted" style="margin:8px 0">Nothing is signed or sent from this page. Your wallet shows these same details and asks you to approve. Check them there before you sign.</p>'
     +'<div id="waDlgErr" class="anc-err" role="alert"></div>'+(plan.onMark?'<p class="muted" style="margin:0 0 6px;font-size:.8rem">Signed in the Anchor app or by QR? <button type="button" class="linkbtn" id="waMarkBtn">Mark as returned</button></p>':'')
-    +'<div class="modal-actions"><button type="button" class="secondary" id="waX">Cancel</button><button type="button" class="secondary" id="waCopy">Copy link</button><button type="button" class="secondary" id="waApp">Open in Anchor app</button><button type="button" class="secondary" id="waQrB">Show QR</button><button type="button" id="waSign">'+(SIGN&&SIGN.via==='wallet'?'Sign as '+esc(SIGN.actor):'Sign with wallet')+'</button></div>'
+    +'<div class="modal-actions"><button type="button" class="secondary" id="waX">Cancel</button><button type="button" class="secondary" id="waCopy">Copy link</button><button type="button" class="secondary" id="waApp">Open in Anchor app</button><button type="button" class="secondary" id="waQrB">Show QR</button><button type="button" id="waSign">'+(SIGN&&SIGN.via==='wallet'&&(!WA_ACTOR||WA_ACTOR===SIGN.actor)?'Sign as '+esc(SIGN.actor):'Sign with wallet')+'</button></div>'
     +'<div id="waQrBox" hidden style="margin-top:12px;text-align:center"><canvas id="waQrC" style="width:100%;max-width:280px;height:auto;border-radius:8px;image-rendering:pixelated" role="img" aria-label="QR code of the signing request"></canvas><p class="muted" style="margin:6px 0 0;font-size:.8rem">Scan with Anchor on another device, then check the details there and approve.</p></div></div>';
   document.body.appendChild(bd);
   const err=bd.querySelector('#waDlgErr'), sb=bd.querySelector('#waSign'), qb=bd.querySelector('#waQrB'), qbox=bd.querySelector('#waQrBox');
-  const close=()=>{ bd.classList.remove('open'); setTimeout(()=>bd.remove(),150); document.removeEventListener('keydown',k); };
+  const close=()=>{ WA_ACTOR=null; bd.classList.remove('open'); setTimeout(()=>bd.remove(),150); document.removeEventListener('keydown',k); };
   const k=e=>{ if(e.key==='Escape') close(); };
   bd.querySelector('#waX').onclick=close; bd.addEventListener('click',e=>{ if(e.target===bd) close(); }); document.addEventListener('keydown',k);
   const pb=bd.querySelector('[data-wa-pic]'); if(pb) pb.onclick=()=>{ if(!plan.pic) return; picOpen(plan.pic); const pk=$('picBackdrop'); if(pk) document.body.appendChild(pk); };
@@ -8314,6 +8488,931 @@ function mkShow(){ mkRender(); if(MK.coll) mkMeta(MK.coll); mkRenderFlt(); if(MK
   p.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='mk-coll'){ e.preventDefault(); mkLoad(e.target.value,{reset:true}); } });
   mkRender();
 })();
+/* ===== Drops: NeftyBlocks drops read straight from the chain (neftyblocksd). Buy live ones through your wallet; see upcoming, ended and sold out ones too ===== */
+const DRKEY='wax-drops-v1', DR_CONTRACT='neftyblocksd', DR_MAXQ=100, DR_PAGE=100, DR_FIRST=300, DR_STEP=40, DR_AUTO=60000;
+const DR_STATUS={live:'Live',upcoming:'Upcoming',soldout:'Sold out',ended:'Ended'};
+const DR_SORTS={status:'Live first',recent:'Newest drops',oldest:'Oldest drops',price_asc:'Price: low to high',price_desc:'Price: high to low',ending:'Ending soonest',starting:'Starting soonest',claimed:'Most claimed',left:'Fewest left',name:'Name A–Z',collection:'Collection A–Z'};
+const DR={rows:new Map(),minId:null,done:false,busy:false,err:'',show:DR_STEP,sort:'status',status:{live:true,upcoming:true,soldout:true,ended:true},price:'any',inc:[],exc:[],q:'',collQ:'',
+  tpl:new Map(),tplQ:new Set(),cfg:null,median:0,medianAt:0,keys:new Map(),keyInfo:new Map(),wl:new Map(),proof:new Map(),stats:new Map(),bal:new Map(),
+  proofSat:new Map(),pinned:[],open:new Set(),qty:new Map(),claimer:'',timer:null,auto:null,lastAt:0,statusSig:''};
+try{ const o=JSON.parse(localStorage.getItem(DRKEY)||'null'); if(o) drApply(o); }catch(e){}
+function drApply(o){ if(DR_SORTS[o.sort]) DR.sort=o.sort; if(o.status&&typeof o.status==='object') Object.keys(DR_STATUS).forEach(k=>{ if(typeof o.status[k]==='boolean') DR.status[k]=o.status[k]; });
+  if(['any','free','paid'].includes(o.price)) DR.price=o.price; const ok=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&waNameOk(x)).slice(0,200):[];
+  DR.inc=ok(o.inc); DR.exc=ok(o.exc).filter(x=>!DR.inc.includes(x)); if(typeof o.q==='string') DR.q=o.q.slice(0,200); if(typeof o.claimer==='string'&&(o.claimer===''||waNameOk(o.claimer))) DR.claimer=o.claimer; }
+function drSave(){ try{ localStorage.setItem(DRKEY,JSON.stringify(drBackup())); }catch(e){} }
+/* backups carry the page's choices; drop keys are never saved anywhere */
+function drBackup(){ return {sort:DR.sort,status:Object.assign({},DR.status),price:DR.price,inc:DR.inc.slice(),exc:DR.exc.slice(),q:DR.q,claimer:DR.claimer}; }
+function drRestore(o){ if(o&&typeof o==='object'){ drApply(o); drSave(); } }
+
+/* ---- reading the chain ---- */
+const drId=v=>{ try{ return BigInt(String(v)).toString(); }catch(e){ return String(v); } };
+const drRows=q=>tableRows(Object.assign({code:DR_CONTRACT,scope:DR_CONTRACT},q),15000);
+function drAsset(s){ const m=String(s||'').trim().match(/^(-?\d+)(?:\.(\d+))?\s+([A-Z]{1,7})$/); if(!m) return {u:0n,prec:0,sym:'NULL'}; const fr=m[2]||''; return {u:BigInt(m[1]+fr),prec:fr.length,sym:m[3]}; }
+function drSym(s){ const m=String(s||'').match(/^(\d+),([A-Z]{1,7})$/); return m?{prec:+m[1],sym:m[2]}:{prec:0,sym:'NULL'}; }
+function drMap(x){ let disp={}; try{ disp=JSON.parse(x.display_data||'{}')||{}; }catch(e){ disp={}; }
+  const price=drAsset(x.listing_price), settle=drSym(x.settlement_symbol);
+  return {id:drId(x.drop_id),coll:String(x.collection_name||''),name:String(disp.name||'').trim(),desc:String(disp.description||'').trim(),price,settle,
+    free:price.u===0n||price.sym==='NULL',auth:!!(x.auth_required===true||x.auth_required===1||x.auth_required==='1'),hidden:!!(x.is_hidden===true||x.is_hidden===1),
+    max:Number(x.max_claimable)||0,claimed:Number(x.current_claimed)||0,limit:Number(x.account_limit)||0,cool:Number(x.account_limit_cooldown)||0,
+    start:Number(x.start_time)||0,end:Number(x.end_time)||0,recipient:String(x.price_recipient||''),
+    tpls:(Array.isArray(x.assets_to_mint)?x.assets_to_mint:[]).map(a=>({id:String(a.template_id),pool:!!a.use_pool,back:(a.tokens_to_back||[]).length}))}; }
+async function drLoad(more){
+  if(DR.busy||(more&&DR.done)) return; DR.busy=true; DR.err=''; drRender();
+  try{
+    let want=more?DR_PAGE*2:DR_FIRST, upper=more&&DR.minId?String(BigInt(DR.minId)-1n):null, got=0, guard=0;
+    while(got<want&&guard++<8){
+      const q={table:'drops',reverse:true,limit:DR_PAGE}; if(upper) q.upper_bound=upper;
+      const r=await drRows(q), L=Array.isArray(r.rows)?r.rows:[];
+      L.forEach(x=>{ const d=drMap(x); DR.rows.set(d.id,d); if(DR.minId===null||BigInt(d.id)<BigInt(DR.minId)) DR.minId=d.id; });
+      got+=L.length; if(!L.length||!r.more){ DR.done=!r.more; break; } upper=String(BigInt(L[L.length-1].drop_id)-1n);
+    }
+    DR.lastAt=Date.now(); drMeta();
+  }catch(e){ DR.err='Could not read drops from the chain right now. Check your connection or your nodes in Settings → Endpoints.'; }
+  DR.busy=false; drRender(); }
+/* the newest drops again, for claimed counts and new drops */
+async function drRefresh(){ if(DR.busy) return; try{ const r=await drRows({table:'drops',reverse:true,limit:DR_PAGE}); (r.rows||[]).forEach(x=>{ const d=drMap(x); DR.rows.set(d.id,d); });
+    for(const id of DR.pinned){ await drFetchOne(id); } DR.lastAt=Date.now(); drMeta(); drRender(); }catch(e){} }
+async function drFetchOne(id){ const r=await drRows({table:'drops',lower_bound:String(id),upper_bound:String(id),limit:1}); const x=(r.rows||[])[0]; if(!x||drId(x.drop_id)!==drId(id)) return null; const d=drMap(x); DR.rows.set(d.id,d); return d; }
+/* template names, the contract's token list and the WAX/USD rate, loaded once and as needed */
+async function drMeta(){
+  try{ if(!DR.cfg){ const r=await drRows({table:'config',limit:1}); DR.cfg=(r.rows||[])[0]||{}; } }catch(e){ DR.cfg=DR.cfg||null; }
+  if([...DR.rows.values()].some(d=>!d.free&&d.price.sym!==d.settle.sym)&&Date.now()-DR.medianAt>120000) await drMedian();
+  const need=[...new Set([...DR.rows.values()].flatMap(d=>d.tpls.map(t=>t.id)))].filter(id=>!DR.tpl.has(id)&&!DR.tplQ.has(id));
+  for(let i=0;i<need.length;i+=100){ const ids=need.slice(i,i+100); ids.forEach(id=>DR.tplQ.add(id));
+    try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/templates?ids='+ids.join(',')+'&limit=100',null,15000);
+      (j&&Array.isArray(j.data)?j.data:[]).forEach(t=>{ const d=t.immutable_data||{}; DR.tpl.set(String(t.template_id),{name:String(d.name||''),schema:String((t.schema&&t.schema.schema_name)||''),max:String(t.max_supply||''),issued:String(t.issued_supply||'')}); });
+    }catch(e){} }
+  drRender(); }
+async function drMedian(){ try{ const r=await tableRows({code:'delphioracle',scope:'waxpusd',table:'datapoints',limit:30},15000); const L=(r.rows||[]).slice().sort((a,b)=>String(b.timestamp).localeCompare(String(a.timestamp)));
+    if(L[0]&&Number(L[0].median)>0){ DR.median=Number(L[0].median); DR.medianAt=Date.now(); } }catch(e){} }
+function drTokenContract(sym){ const L=(DR.cfg&&Array.isArray(DR.cfg.supported_tokens))?DR.cfg.supported_tokens:[]; const t=L.find(x=>drSym(x.token_symbol).sym===sym); return t?String(t.token_contract):(sym==='WAX'?'eosio.token':''); }
+
+/* ---- prices, status and time ---- */
+const drNow=()=>Math.floor(Date.now()/1000);
+function drStatus(d,now=drNow()){ if(d.max&&d.claimed>=d.max) return 'soldout'; if(d.end&&now>=d.end) return 'ended'; if(d.start&&now<d.start) return 'upcoming'; return 'live'; }
+function drTrim(s){ return s.replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,''); }
+function drFmt(a){ if(a.sym==='NULL') return 'Free'; let s=a.u.toString(); if(a.prec>0){ s=s.padStart(a.prec+1,'0'); s=s.slice(0,-a.prec)+'.'+s.slice(-a.prec); } if(a.sym!=='USD') s=drTrim(s); const [i,f]=s.split('.'); return Number(i).toLocaleString()+(f?'.'+f:'')+' '+a.sym; }
+/* what one claim costs in the settlement token: the listing price, or USD turned into WAX at the oracle's rate */
+function drUnitCost(d){ if(d.free) return {u:0n,prec:d.settle.prec,sym:d.settle.sym}; if(d.price.sym===d.settle.sym) return {u:d.price.u,prec:d.price.prec,sym:d.price.sym};
+  if(d.price.sym==='USD'&&d.settle.sym==='WAX'&&DR.median>0){ const cents=d.price.u*10n**BigInt(2-d.price.prec); return {u:(cents*10n**10n+BigInt(DR.median)-1n)/BigInt(DR.median),prec:8,sym:'WAX',oracle:true}; }
+  return null; }
+function drPriceTxt(d){ if(d.free) return 'Free'; const c=drUnitCost(d); return drFmt(d.price)+(c&&c.oracle?' ≈ '+drFmt(c):''); }
+function drWaxValue(d){ const c=drUnitCost(d); if(!c) return Infinity; return Number(c.u)/10**c.prec; }
+function drSpan(sec){ sec=Math.max(0,Math.floor(sec)); const dd=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60), s=sec%60, p=n=>String(n).padStart(2,'0');
+  return dd?dd+'d '+h+'h '+p(m)+'m':h?h+'h '+p(m)+'m '+p(s)+'s':m+'m '+p(s)+'s'; }
+function drEvery(sec){ if(sec%86400===0) return sec===86400?'per day':'every '+sec/86400+' days'; if(sec%3600===0) return sec===3600?'per hour':'every '+sec/3600+' hours'; if(sec%60===0) return 'every '+sec/60+' min'; return 'every '+drSpan(sec); }
+function drWhen(t){ return new Date(t*1000).toLocaleString(undefined,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}); }
+function drTimer(d,now=drNow()){ const st=drStatus(d,now);
+  if(st==='upcoming') return 'Starts in '+drSpan(d.start-now);
+  if(st==='live') return d.end?'Ends in '+drSpan(d.end-now):'No end time';
+  if(st==='soldout') return 'Sold out'+(d.end&&now<d.end?' · ends in '+drSpan(d.end-now):'');
+  return 'Ended '+mkAgo(d.end*1000); }
+function drLeft(d){ return d.max?Math.max(0,d.max-d.claimed):Infinity; }
+/* the most one purchase can take now, and what sets it: what is left, this account's limit, or 100 per purchase */
+function drCap(d){ const left=drLeft(d), mine=drMine(d); let n=DR_MAXQ, why='100 per purchase';
+  if(left<n){ n=left; why='what is left in the drop'; } if(mine<n){ n=mine; why=drClaimer()?'what '+drClaimer()+' may still claim':'the limit per account'; }
+  return {n:Math.max(0,n),why}; }
+/* after typing an amount: fix the box, the total and the button in place, so a tap on Buy right after still lands */
+function drQtyUi(card,d){ if(!card) return; const q=drQty(d), cap=drCap(d).n, c=drUnitCost(d), inp=card.querySelector('[data-dr-qtyin]'), go=card.querySelector('.dr-go'), tot=card.querySelector('[data-dr-total]');
+  if(inp) inp.value=String(q); const mi=card.querySelector('[data-dr-qty="-1"]'), pl=card.querySelector('[data-dr-qty="1"]'); if(mi) mi.disabled=q<=1; if(pl) pl.disabled=q>=cap;
+  if(go) go.textContent=(d.free?'Claim':'Buy')+' '+q+' · review in wallet';
+  if(tot&&c&&!d.free) tot.textContent='Total '+drFmt({u:c.u*BigInt(q),prec:c.prec,sym:c.sym})+(c.oracle?' at the current oracle rate':''); }
+function drQty(d){ const c=drCap(d).n, q=Math.floor(Number(DR.qty.get(d.id))||1); return Math.min(Math.max(1,q),Math.max(1,c)); }
+
+/* ---- links and keys: a pasted drop link gives the drop and its key ---- */
+function drParse(text){ text=String(text||'').trim(); const out={id:null,key:null};
+  const km=text.match(/PVT_K1_[1-9A-HJ-NP-Za-km-z]{40,60}|5[HJK][1-9A-HJ-NP-Za-km-z]{49}/); if(km) out.key=km[0];
+  const im=text.match(/\/drops?\/(\d{1,12})(?!\d)/)||text.match(/[?&#](?:drop|drop_id|id)=(\d{1,12})/)||text.match(/^#?(\d{1,12})$/); if(im) out.id=drId(im[1]);
+  return out; }
+async function drOpenLink(){ const inp=$('drLink'), info=$('drLinkInfo'), p=drParse(inp.value); const say=t=>{ info.textContent=t; };
+  if(!p.id&&!p.key){ say('Paste a drop link (…/drops/12345?key=…), a drop key, or a drop number.'); return; }
+  let key=null; if(p.key){ key=waPrivKey(p.key); if(!key){ say('That key does not look right: check that it was copied whole.'); return; } }
+  inp.value=''; inp.type='text';
+  if(!p.id){ const id=DR.pinned[0]; if(!id){ say('Got the key. Now open the drop it belongs to: paste its link or number.'); DR.keyWait=key; return; } p.id=id; }
+  say('Opening drop #'+p.id+'…');
+  let d=DR.rows.get(p.id); try{ d=await drFetchOne(p.id)||d; }catch(e){}
+  if(!d){ say('No drop #'+p.id+' on the drops contract.'); return; }
+  key=key||DR.keyWait||null; DR.keyWait=null;
+  DR.pinned=[p.id].concat(DR.pinned.filter(x=>x!==p.id)).slice(0,5); DR.open.add(p.id);
+  if(key){ DR.keys.set(p.id,key); DR.keyInfo.delete(p.id); }
+  say('Drop #'+p.id+(d.name?' · '+d.name:'')+(key?' · key added (kept only until you close this page)':'')+'.');
+  drMeta(); drRender(); drCheckAuth(p.id);
+  const el=document.querySelector('#drPinned [data-dr-row="'+p.id+'"]'); if(el&&el.scrollIntoView) el.scrollIntoView({block:'start',behavior:'smooth'}); }
+/* what unlocks an auth drop: the pasted key (checked against the drop's keys), the account's whitelist spot, or proof of ownership */
+async function drCheckAuth(id){ const d=DR.rows.get(id); if(!d) return;
+  if(!DR.proof.has(id)){ DR.proof.set(id,null); try{ const r=await drRows({table:'proofown',lower_bound:String(id),upper_bound:String(id),limit:1}); const x=(r.rows||[])[0]; DR.proof.set(id,x&&drId(x.drop_id)===drId(id)&&x.group?drGroup(x.group):false); }catch(e){ DR.proof.delete(id); } drRender(); }
+  const g=DR.proof.get(id); if(g) await drProofCheck(id);
+  if(!d.auth) return;
+  const key=DR.keys.get(id);
+  if(key&&!DR.keyInfo.has(id)){ DR.keyInfo.set(id,{busy:true}); drRender();
+    try{ const r=await drRows({scope:String(id),table:'authkeys',limit:200}); const hex=b=>b.map(x=>x.toString(16).padStart(2,'0')).join(''), mine=hex(key.pub);
+      const row=(r.rows||[]).find(x=>{ const k=waKey(x.key); return k&&hex(k.bytes)===mine; });
+      DR.keyInfo.set(id,row?{ok:true,limit:Number(row.key_limit)||0,cool:Number(row.key_limit_cooldown)||0,count:Number(row.counter)||0,last:Number(row.last_claim_time)||0}:{ok:false});
+    }catch(e){ DR.keyInfo.set(id,{err:true}); } drRender(); }
+  const who=drClaimer(); if(who&&!DR.wl.has(id+'|'+who)){ DR.wl.set(id+'|'+who,null);
+    try{ const r=await drRows({scope:String(id),table:'whitelists',lower_bound:who,upper_bound:who,limit:1}); const x=(r.rows||[])[0]; DR.wl.set(id+'|'+who,!!(x&&x.account===who)); }catch(e){ DR.wl.delete(id+'|'+who); } drRender(); }
+  }
+/* a proof-of-ownership gate: filters joined by AND (0) or OR (1); each asks to hold NFTs of a template, schema or collection, or a token amount */
+const DR_CMP=['exactly','not','more than','at least','fewer than','at most'];
+function drGroup(g){ const L=(Array.isArray(g.filters)?g.filters:[]).map(f=>{ const type=Array.isArray(f)?String(f[0]):'', v=Array.isArray(f)?f[1]||{}:{};
+    return {type,coll:String(v.collection_name||''),tpl:v.template_id!=null?String(v.template_id):'',schema:String(v.schema_name||''),op:Number(v.comparison_operator)||0,amount:v.amount,contract:String(v.token_contract||''),sym:String(v.token_symbol||'')}; });
+  return {any:Number(g.logical_operator)===1,filters:L}; }
+function drFilterTxt(f){ const cmp=DR_CMP[f.op]||'at least', t=f.tpl?DR.tpl.get(f.tpl):null;
+  if(f.type==='TOKEN_HOLDING') return cmp+' '+drFmt(drAsset(f.amount))+' ('+f.contract+')';
+  const n=Number(f.amount)||0; return cmp+' '+n+' × '+(f.type==='TEMPLATE_HOLDINGS'?(t&&t.name?t.name+' (template '+f.tpl+')':'template '+f.tpl):f.type==='SCHEMA_HOLDINGS'?'any NFT of schema '+f.schema:'any NFT')+' from '+f.coll; }
+const drCmp=(have,op,amt)=>[have===amt,have!==amt,have>amt,have>=amt,have<amt,have<=amt][op]??(have>=amt);
+/* does the Claim as account pass the gate, and which of its NFTs show it */
+async function drProofCheck(id){ const g=DR.proof.get(id), who=drClaimer(); if(!g||!who) return; const k=id+'|'+who; if(DR.proofSat.has(k)) return; DR.proofSat.set(k,{busy:true}); drRender();
+  const need=[...new Set(g.filters.filter(f=>f.tpl&&!DR.tpl.has(f.tpl)).map(f=>f.tpl))]; if(need.length) try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/templates?ids='+need.join(',')+'&limit=100',null,15000); (j&&Array.isArray(j.data)?j.data:[]).forEach(t=>{ const d=t.immutable_data||{}; DR.tpl.set(String(t.template_id),{name:String(d.name||''),schema:String((t.schema&&t.schema.schema_name)||''),max:String(t.max_supply||''),issued:String(t.issued_supply||'')}); }); }catch(e){}
+  try{ DR.proofSat.set(k,await proofEval(g,who)); }catch(e){ DR.proofSat.set(k,{err:true}); }
+  drRender(); }
+/* does an account pass a holder rule (shared by drops, blends and upgrades)? Returns which of its NFTs to show as proof, leaving out any in exclude (ones the same transaction sends away) */
+async function proofEval(g,who,exclude){ const res=[], ex=exclude||new Set();
+  for(const f of g.filters){
+    if(f.type==='TOKEN_HOLDING'){ const want=drAsset(f.amount); let have=0n; const r=await tableRows({code:f.contract,scope:who,table:'accounts',limit:100},15000); (r.rows||[]).forEach(x=>{ const a=drAsset(x.balance); if(a.sym===want.sym) have=a.u; });
+      res.push({f,ok:drCmp(Number(have),f.op,Number(want.u)),have:drFmt({u:have,prec:want.prec,sym:want.sym}),ids:[]}); continue; }
+    const n=Number(f.amount)||0, give=[0,3,2].includes(f.op)?(f.op===2?n+1:n):0, q='owner='+encodeURIComponent(who)+'&collection_name='+encodeURIComponent(f.coll)+(f.tpl?'&template_id='+encodeURIComponent(f.tpl):'')+(f.schema?'&schema_name='+encodeURIComponent(f.schema):'');
+    const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?'+q+'&limit='+Math.min(100,Math.max(1,give+ex.size+1))+'&order=asc&sort=asset_id',null,15000), L=(j&&Array.isArray(j.data)?j.data:[]).map(a=>String(a.asset_id)).filter(id=>!ex.has(id));
+    res.push({f,ok:drCmp(L.length,f.op,n),have:L.length+(L.length>give?'+':'')+' held',ids:L.slice(0,give)}); }
+  const ok=g.any?res.some(r=>r.ok):res.every(r=>r.ok), use=g.any?(res.find(r=>r.ok)||{ids:[]}).ids:res.flatMap(r=>r.ids);
+  return {ok,res,ids:[...new Set(use)]}; }
+/* the account's own limit on this drop, and anything it has left deposited at the contract */
+async function drCheckAccount(id){ const d=DR.rows.get(id), who=drClaimer(); if(!d||!who) return;
+  const k=id+'|'+who; if(d.limit&&!DR.stats.has(k)){ DR.stats.set(k,null); try{ const r=await drRows({scope:who,table:'accstats',lower_bound:String(id),upper_bound:String(id),limit:1}); const x=(r.rows||[])[0]; DR.stats.set(k,x&&drId(x.drop_id)===drId(id)?{count:Number(x.counter)||0,last:Number(x.last_claim_time)||0}:{count:0,last:0}); }catch(e){ DR.stats.delete(k); } drRender(); }
+  if(!DR.bal.has(who)){ DR.bal.set(who,null); try{ const r=await drRows({table:'balances',lower_bound:who,upper_bound:who,limit:1}); const x=(r.rows||[])[0]; DR.bal.set(who,x&&x.owner===who?(x.quantities||[]).map(drAsset).filter(a=>a.u>0n):[]); }catch(e){ DR.bal.delete(who); } drRender(); } }
+function drClaimer(){ const v=String(DR.claimer||'').trim().toLowerCase(); return waNameOk(v)?v:(SIGN?SIGN.actor:''); }
+/* how many this account may still claim now, from the drop's account limit and cooldown */
+function drMine(d){ if(!d.limit) return Infinity; const who=drClaimer(); if(!who) return d.limit; const s=DR.stats.get(d.id+'|'+who); if(!s) return d.limit;
+  if(d.cool&&drNow()-s.last>=d.cool) return d.limit; return Math.max(0,d.limit-s.count); }
+/* which claim action fits, or why none does yet */
+function drWay(d){ const g=DR.proof.get(d.id), who=drClaimer();
+  if(g){ if(!who) return {act:null,why:'Holders only. Enter the account to claim as, and the page checks what it holds.'};
+    const sat=DR.proofSat.get(d.id+'|'+who); if(!sat) setTimeout(()=>drProofCheck(d.id),0); if(!sat||sat.busy) return {act:null,why:'Checking what '+who+' holds…'}; if(sat.err) return {act:null,why:'Could not check what '+who+' holds right now. Try again in a moment.'};
+    if(sat.ok) return {act:'claimwproof',ids:sat.ids,need:'claimer'};
+    return {act:null,why:who+' does not meet this drop’s holder rule yet.'}; }
+  if(!d.auth) return {act:'claimdrop'};
+  const ki=DR.keyInfo.get(d.id), key=DR.keys.get(d.id);
+  if(key&&ki&&ki.ok) return {act:'claimdropkey',key,need:'claimer'};
+  if(who&&DR.wl.get(d.id+'|'+who)===true) return {act:'claimdropwl'};
+  if(key&&ki&&ki.busy) return {act:null,why:'Checking the key…'};
+  if(key&&ki&&ki.ok===false) return {act:null,why:'This key is not one of this drop’s keys.'};
+  if(key&&ki&&ki.err) return {act:null,why:'Could not check the key right now. Try again in a moment.'};
+  return {act:null,why:who?'Needs a key or a whitelist spot. '+who+' is not on its whitelist.':'Needs a key or a whitelist spot. Paste the drop’s link or key, or enter the account to claim as.'}; }
+
+/* ---- buying ---- */
+async function drBuy(id){ const d=DR.rows.get(id); if(!d) return; const st=drStatus(d);
+  if(!DR.proof.has(id)||(DR.proof.get(id)&&drClaimer()&&!DR.proofSat.has(id+'|'+drClaimer()))) await drCheckAuth(id);
+  if(st!=='live'){ toast('Drop #'+id+' is '+DR_STATUS[st].toLowerCase()+'.'); return; }
+  const way=drWay(d); if(!way.act){ toast(way.why); return; }
+  const typed=Math.floor(Number(DR.qty.get(id))||1), cap=drCap(d), who=drClaimer();
+  if(typed>cap.n&&cap.n>0){ DR.qty.set(id,cap.n); drRender(true); toast('Up to '+cap.n+' now ('+cap.why+'). Set to '+cap.n+'.'); return; }
+  const qty=Math.max(1,typed);
+  if(way.need==='claimer'&&!who){ toast(DR.proof.get(d.id)?'Enter the account to claim as: the holder rule is checked for one account.':'Enter the account to claim as: a keyed claim is signed for one account.'); const i=document.querySelector('[data-dr-claimer]'); if(i) i.focus(); return; }
+  const left=drLeft(d), mine=drMine(d); if(qty>left){ toast('Only '+left+' left in this drop.'); return; } if(qty>mine){ toast(mine?'This account can claim '+mine+' more now.':'This account has reached its limit for now.'); return; }
+  const unit=drUnitCost(d); if(!d.free&&!unit){ toast('Could not work out the price in '+d.settle.sym+' right now. Try again in a moment.'); return; }
+  /* a typed Claim as account, or a key, fixes the account; otherwise the wallet picks */
+  const fixed=way.need==='claimer'||!!String(DR.claimer||'').trim(), claimer=fixed?who:WA_SIGNER, actions=[], rows=[];
+  let total=null;
+  if(!d.free){ const contract=drTokenContract(d.settle.sym); if(!contract){ toast('The drops contract does not list a token for '+d.settle.sym+'.'); return; }
+    let u=unit.u*BigInt(qty); if(unit.oracle) u+=u/200n+1n;   // 0.5% room for the oracle rate; anything left stays as your deposit
+    total={u,prec:unit.prec,sym:unit.sym};
+    actions.push({account:contract,name:'transfer',fields:[['from','name',claimer],['to','name',DR_CONTRACT],['quantity','asset',total],['memo','string','deposit']]});
+    actions.push({account:DR_CONTRACT,name:'assertprice',fields:[['drop_id','uint64',d.id],['listing_price','asset',d.price],['settlement_symbol','symbol',d.settle]]}); }
+  const base=[['claimer','name',claimer],['drop_id','uint64',d.id],['amount','uint32',qty],['intended_delphi_median','uint64',unit&&unit.oracle?String(DR.median):'0']];
+  const tail=[['referrer','string',''],['country','string',''],['currency','symbol',d.settle],['referrer_account','name','']];
+  if(way.act==='claimdropkey'){ const nonce=waNonce(), sig=waDropClaimSig(way.key,d.id,who,nonce);
+    actions.push({account:DR_CONTRACT,name:'claimdropkey',fields:base.concat([['authkey_key','public_key',way.key.pubK1],['signature_nonce','uint64',nonce.toString()],['claim_signature','signature',sig.str]],tail)}); }
+  else if(way.act==='claimwproof') actions.push({account:DR_CONTRACT,name:'claimwproof',fields:base.concat([['referrer','string',''],['asset_ids','uint64[]',way.ids],['country','string',''],['currency','symbol',d.settle],['referrer_account','name','']])});
+  else actions.push({account:DR_CONTRACT,name:way.act,fields:base.concat(tail)});
+  const title=(d.free?'Claim':'Buy')+' drop #'+d.id;
+  rows.push(['Drop',esc(d.name||'Drop #'+d.id)+' <span class="bid-dim">#'+esc(d.id)+'</span>'],['Collection',esc(d.coll)],['Quantity',String(qty)],['Price each',esc(drPriceTxt(d))]);
+  if(total) rows.push(['You send','<b>'+esc(drFmt(total))+'</b> to '+DR_CONTRACT+(unit.oracle?' <span class="bid-dim">(USD at the oracle rate, plus 0.5%; any extra stays as your deposit there)</span>':'')]);
+  rows.push(['Claim as',fixed?'<b>'+esc(who)+'</b>':signWho()]);
+  if(way.act==='claimdropkey') rows.push(['Unlocked by','the drop key you pasted, which signed this claim in this browser. The key is not sent.']);
+  if(way.act==='claimdropwl') rows.push(['Unlocked by','the drop’s whitelist']);
+  if(way.act==='claimwproof') rows.push(['Unlocked by',way.ids.length?'holding '+way.ids.map(x=>'#'+esc(x)).join(', ')+' <span class="bid-dim">(shown as proof, not sent or used up)</span>':'meeting the holder rule']);
+  waSignOpen({title,rows,actions,actor:fixed?who:null,onDone:r=>{ setTimeout(()=>{ DR.stats.delete(d.id+'|'+r.actor); DR.bal.delete(r.actor); drFetchOne(d.id).then(()=>{ DR.open.forEach(id=>drCheckAccount(id)); drRender(); }); },2500);
+    return {msg:(d.free?'Claimed':'Bought')+' '+qty+' from drop #'+d.id+' as '+r.actor+(r.id?' · '+r.id.slice(0,10)+'…':'')+'. NFTs arrive in a moment.'}; }}); }
+function drWithdraw(who){ const L=DR.bal.get(who)||[]; if(!L.length) return;
+  waSignOpen({title:'Withdraw drop deposits',rows:[['Account','<b>'+esc(who)+'</b>'],['Amount',L.map(a=>esc(drFmt(a))).join(', ')],['From',DR_CONTRACT]],actor:who,
+    actions:L.map(a=>({account:DR_CONTRACT,name:'withdraw',fields:[['owner','name',who],['token_to_withdraw','asset',a]]})),
+    onDone:()=>{ setTimeout(()=>{ DR.bal.delete(who); drCheckAccount(DR.pinned[0]||[...DR.open][0]||''); },2500); return {msg:'Withdrawal sent for '+who+'.'}; }}); }
+
+/* ---- the list: filter, search, sort ---- */
+function drHay(d){ return [d.id,'#'+d.id,d.name,d.desc,d.coll,drPriceTxt(d),d.free?'free':'',d.auth?'key whitelist locked':'',DR_STATUS[drStatus(d)]].concat(d.tpls.map(t=>{ const x=DR.tpl.get(t.id); return x?x.name+' '+x.schema+' '+t.id:t.id; })).join(' ').toLowerCase(); }
+function drList(){ const now=drNow(), terms=DR.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const L=[...DR.rows.values()].filter(d=>{ if(DR.pinned.includes(d.id)) return false; if(d.hidden) return false; if(!DR.status[drStatus(d,now)]) return false;
+    if(DR.price==='free'&&!d.free) return false; if(DR.price==='paid'&&d.free) return false;
+    if(DR.inc.length&&!DR.inc.includes(d.coll)) return false; if(DR.exc.includes(d.coll)) return false;
+    if(terms.length){ const h=drHay(d); if(!terms.every(t=>h.includes(t))) return false; } return true; });
+  const rank={live:0,upcoming:1,soldout:2,ended:3}, idn=d=>Number(d.id), inf=v=>v===Infinity?1e18:v;
+  const by={status:(a,b)=>rank[drStatus(a,now)]-rank[drStatus(b,now)]||idn(b)-idn(a),recent:(a,b)=>idn(b)-idn(a),oldest:(a,b)=>idn(a)-idn(b),
+    price_asc:(a,b)=>inf(drWaxValue(a))-inf(drWaxValue(b))||idn(b)-idn(a),price_desc:(a,b)=>(drWaxValue(b)===Infinity?-1:drWaxValue(b))-(drWaxValue(a)===Infinity?-1:drWaxValue(a))||idn(b)-idn(a),
+    ending:(a,b)=>{ const k=d=>drStatus(d,now)==='live'&&d.end?d.end:9e12; return k(a)-k(b)||idn(b)-idn(a); },
+    starting:(a,b)=>{ const k=d=>drStatus(d,now)==='upcoming'?d.start:9e12; return k(a)-k(b)||idn(b)-idn(a); },
+    claimed:(a,b)=>b.claimed-a.claimed||idn(b)-idn(a),left:(a,b)=>inf(drLeft(a))-inf(drLeft(b))||idn(b)-idn(a),
+    name:(a,b)=>(a.name||'~').localeCompare(b.name||'~')||idn(b)-idn(a),collection:(a,b)=>a.coll.localeCompare(b.coll)||idn(b)-idn(a)};
+  return L.sort(by[DR.sort]||by.status); }
+function drCollCycle(c){ if(DR.inc.includes(c)){ DR.inc=DR.inc.filter(x=>x!==c); DR.exc.push(c); } else if(DR.exc.includes(c)){ DR.exc=DR.exc.filter(x=>x!==c); } else DR.inc.push(c); DR.show=DR_STEP; drSave(); drRender(); }
+
+/* ---- drawing ---- */
+function drCard(d,pinned){ const now=drNow(), st=drStatus(d,now), open=DR.open.has(d.id), left=drLeft(d), pct=d.max?Math.min(100,Math.round(d.claimed/d.max*100)):0;
+  const title=d.name||('Drop #'+d.id), way=drWay(d), ki=DR.keyInfo.get(d.id);
+  let h='<div class="mk-r dr-r dr-'+st+(pinned?' dr-pin':'')+'" data-dr-row="'+esc(d.id)+'">'
+    +'<div class="mk-main"><div class="mk-l"><button type="button" class="wa-coll" data-dr-coll="'+esc(d.coll)+'" title="Show only '+esc(d.coll)+'">'+esc(d.coll)+'</button>'
+    +'<div class="dr-name">'+esc(title)+'</div>'
+    +'<div class="dr-tags"><span class="dr-st">'+DR_STATUS[st]+'</span>'+(DR.proof.get(d.id)?'<span class="dr-tag">'+(way.act==='claimwproof'?'✓ Holder':'🛡 Holders only')+'</span>':d.auth?'<span class="dr-tag">'+(way.act==='claimdropkey'?'🔓 Unlocked':way.act==='claimdropwl'?'✓ Whitelisted':'🔒 Key or whitelist')+'</span>':'')+(d.hidden?'<span class="dr-tag">Hidden drop</span>':'')+(d.tpls.length>1?'<span class="dr-tag">'+d.tpls.length+' templates</span>':'')+'</div></div>'
+    +'<div class="mk-price">'+esc(d.free?'Free':drFmt(d.price))+(d.free?'':(()=>{ const c=drUnitCost(d); return c&&c.oracle?'<span class="wa-nd">≈ '+esc(drFmt(c))+'</span>':''; })())+'</div></div>'
+    +'<div class="dr-time"><span data-dr-t="'+esc(d.id)+'">'+esc(drTimer(d,now))+'</span>'+(d.max?' · '+d.claimed.toLocaleString()+' of '+d.max.toLocaleString()+' claimed':' · '+d.claimed.toLocaleString()+' claimed')+'</div>'
+    +(d.max?'<div class="dr-bar" role="img" aria-label="'+pct+'% claimed"><i style="width:'+pct+'%"></i></div>':'')
+    +'<div class="mk-act"><button type="button" class="bid-flt" data-dr-exp aria-expanded="'+open+'">'+(open?'▴ Less':'▾ Details')+'</button>'
+    +(st==='live'?'<button type="button" class="bid-flt dr-buy" data-dr-buy="'+esc(d.id)+'"'+(way.act?'':' aria-disabled="true"')+'>'+(d.free?'Claim':'Buy')+(way.act?'':' (locked)')+'</button>':'')
+    +'<span class="wa-nd" style="margin-left:auto">#'+esc(d.id)+'</span></div>';
+  if(open){
+    h+='<div class="mk-more">';
+    if(d.desc) h+='<div class="dr-desc">'+esc(d.desc.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/<[^>]*>/g,'').slice(0,1200))+'</div>';
+    h+='<div class="dr-facts">'
+      +'<div><span>Price</span><b>'+esc(drPriceTxt(d))+'</b></div>'
+      +(d.start?'<div><span>Starts</span><b>'+esc(drWhen(d.start))+'</b></div>':'')
+      +(d.end?'<div><span>Ends</span><b>'+esc(drWhen(d.end))+'</b></div>':'<div><span>Ends</span><b>No end time</b></div>')
+      +'<div><span>Supply</span><b>'+(d.max?left.toLocaleString()+' left of '+d.max.toLocaleString():'No cap')+'</b></div>'
+      +'<div><span>Per account</span><b>'+(d.limit?d.limit+(d.cool?' '+drEvery(d.cool):''):'No limit')+'</b></div>'
+      +'<div><span>Paid to</span><b>'+esc(d.recipient)+'</b></div></div>';
+    h+='<div class="dr-tpls">'+d.tpls.map(t=>{ const x=DR.tpl.get(t.id); return '<div class="wa-nft"><span class="wa-nd">'+esc(d.coll)+'</span> <b>'+esc(x&&x.name?x.name:'Template '+t.id)+'</b><span class="wa-nd">'+[x&&x.schema?'schema '+esc(x.schema):'','template '+esc(t.id),t.pool?'from a pre-minted pool':'minted on claim',x&&x.max&&x.max!=='0'?esc(x.issued||'0')+' of '+esc(x.max)+' minted':''].filter(Boolean).join(' · ')+'</span></div>'; }).join('')+'</div>';
+    const pg=DR.proof.get(d.id); if(pg){ const sat=DR.proofSat.get(d.id+'|'+drClaimer());
+      h+='<div class="dr-auth"><div class="anc-l">Holders only: '+(pg.filters.length>1?(pg.any?'any one of these':'all of these'):'you need')+'</div><ul class="dr-rules">'
+        +pg.filters.map((f,i)=>{ const r=sat&&sat.res?sat.res[i]:null; return '<li>'+(r?(r.ok?'✓ ':'✗ '):'')+esc(drFilterTxt(f))+(r?' <span class="bid-dim">· '+esc(drClaimer())+': '+esc(r.have)+'</span>':'')+'</li>'; }).join('')+'</ul>'
+        +'<div class="wa-hint" role="status">'+esc(way.act==='claimwproof'?(way.ids.length?'Ready: the claim shows '+way.ids.map(x=>'#'+x).join(', ')+' as proof. They stay in your wallet.':'Ready.'):way.why)+'</div></div>'; }
+    else if(d.auth){ h+='<div class="dr-auth">';
+      h+='<label class="anc-l" for="drKey'+esc(d.id)+'">Drop key or link</label><div class="wa-two" style="align-items:end"><div class="wa-f"><input type="password" id="drKey'+esc(d.id)+'" class="wa-in" data-dr-key="'+esc(d.id)+'" placeholder="'+(DR.keys.has(d.id)?'Key added ✓ (paste another to replace)':'Paste the key, or the whole link')+'" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="wa-f"><button type="button" class="secondary" data-dr-keygo="'+esc(d.id)+'" style="width:100%">Use key</button></div></div>';
+      h+='<div class="wa-hint" role="status">'+esc(way.act==='claimdropkey'?'Key accepted'+(ki&&ki.limit?' · '+Math.max(0,ki.limit-(ki.cool&&drNow()-ki.last>=ki.cool?0:ki.count))+' uses left on this key':''):way.act==='claimdropwl'?drClaimer()+' is on this drop’s whitelist.':way.why)+'</div>';
+      h+='<p class="wa-hint" style="font-size:.78rem">A drop key only unlocks this drop. Never paste your wallet’s own private key anywhere. Keys stay in this page until you close it.</p></div>'; }
+    if(st==='live'||st==='upcoming'){ const mine=drMine(d), cp=drCap(d), cap=cp.n, q=drQty(d), who=drClaimer();
+      h+='<div class="dr-buybox"><div class="wa-f"><label class="anc-l" for="drWho'+esc(d.id)+'">Claim as'+(DR.proof.get(d.id)?' (needed: its NFTs are checked)':way.need==='claimer'?' (needed for a key)':' (optional: blank lets your wallet pick)')+'</label><input type="text" id="drWho'+esc(d.id)+'" class="wa-in" data-dr-claimer value="'+esc(DR.claimer||(SIGN?SIGN.actor:''))+'" placeholder="'+(way.need==='claimer'||DR.proof.get(d.id)?'account name':'your wallet picks')+'" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"></div>'
+        +'<div class="wa-f" style="margin-top:8px"><label class="anc-l" for="drAmt'+esc(d.id)+'">Quantity</label><div class="dr-qty"><button type="button" class="secondary" data-dr-qty="-1" data-dr-id="'+esc(d.id)+'" aria-label="One less"'+(q<=1?' disabled':'')+'>−</button><input type="text" id="drAmt'+esc(d.id)+'" inputmode="numeric" pattern="[0-9]*" maxlength="4" data-dr-qtyin="'+esc(d.id)+'" value="'+q+'" autocomplete="off"><button type="button" class="secondary" data-dr-qty="1" data-dr-id="'+esc(d.id)+'" aria-label="One more"'+(q>=cap?' disabled':'')+'>+</button><button type="button" class="secondary" data-dr-max="'+esc(d.id)+'"'+(cap<1?' disabled':'')+'>Max '+cap+'</button></div></div>'
+        +'<div class="wa-hint">'+(cap<1?'Nothing more can be claimed now ('+esc(cp.why)+').':'Up to '+cap+' now: '+esc(cp.why)+'.')+'</div>';
+      const c=drUnitCost(d); h+='<div class="wa-hint"><span data-dr-total>'+(d.free?'Free to claim':c?'Total '+esc(drFmt({u:c.u*BigInt(q),prec:c.prec,sym:c.sym}))+(c.oracle?' at the current oracle rate':''):'Price in '+esc(d.settle.sym)+' not known yet')+'</span>'+(d.limit&&who?' · '+(mine===Infinity?'':mine+' more allowed for '+esc(who)+(d.cool?' this period':'')):'')+'</div>';
+      const bal=who?DR.bal.get(who):null; if(bal&&bal.length) h+='<div class="wa-hint">'+esc(who)+' has '+bal.map(a=>esc(drFmt(a))).join(', ')+' deposited at the drops contract. <button type="button" class="linkbtn" data-dr-withdraw="'+esc(who)+'">Withdraw</button></div>';
+      if(st==='live') h+='<button type="button" class="dr-go" data-dr-buy="'+esc(d.id)+'"'+(way.act?'':' disabled')+'>'+(d.free?'Claim':'Buy')+' '+q+' · review in wallet</button>';
+      h+='</div>'; }
+    h+='</div>'; }
+  return h+'</div>'; }
+function drRender(force){ const box=$('drList'); if(!box) return;
+  /* keep a field you are typing in: redraw when you leave it */
+  const ae=document.activeElement; if(!force&&ae&&ae.tagName==='INPUT'&&ae.closest&&ae.closest('#drList,#drPinned')){ DR.later=true; return; } DR.later=false;
+  const vb=$('drStatus'); if(vb){ const now=drNow(), cnt={live:0,upcoming:0,soldout:0,ended:0}; DR.rows.forEach(d=>{ if(!d.hidden||DR.pinned.includes(d.id)) cnt[drStatus(d,now)]++; });
+    vb.innerHTML=Object.keys(DR_STATUS).map(k=>'<button type="button" class="mk-chip'+(DR.status[k]?' on':'')+'" data-dr-st="'+k+'" aria-pressed="'+DR.status[k]+'">'+DR_STATUS[k]+' <span class="mk-own">'+cnt[k]+'</span></button>').join('')
+      +'<span class="dr-sep"></span>'+['any','free','paid'].map(k=>'<button type="button" class="mk-chip'+(DR.price===k?' on':'')+'" data-dr-price="'+k+'" aria-pressed="'+(DR.price===k)+'">'+({any:'Any price',free:'Free',paid:'Paid'})[k]+'</button>').join(''); }
+  const ss=$('drSort'); if(ss&&ss.value!==DR.sort) ss.value=DR.sort; const qi=$('drQ'); if(qi&&document.activeElement!==qi&&qi.value!==DR.q) qi.value=DR.q;
+  const cb=$('drColls'); if(cb){ const counts=new Map(); DR.rows.forEach(d=>{ if(!d.hidden) counts.set(d.coll,(counts.get(d.coll)||0)+1); }); DR.inc.concat(DR.exc).forEach(c=>{ if(!counts.has(c)) counts.set(c,0); });
+    const cq=DR.collQ.toLowerCase(), L=[...counts.entries()].filter(([c])=>!cq||c.includes(cq)).sort((a,b)=>(DR.inc.includes(b[0])||DR.exc.includes(b[0]))-(DR.inc.includes(a[0])||DR.exc.includes(a[0]))||b[1]-a[1]||a[0].localeCompare(b[0]));
+    cb.innerHTML=L.slice(0,80).map(([c,n])=>{ const s=DR.inc.includes(c)?'in':DR.exc.includes(c)?'out':''; return '<button type="button" class="mk-chip dr-cc'+(s?' '+s:'')+'" data-dr-cc="'+esc(c)+'" aria-label="'+esc(c)+(s==='in'?', included':s==='out'?', excluded':'')+'">'+(s==='in'?'✓ ':s==='out'?'✕ ':'')+esc(c)+' <span class="mk-own">'+n+'</span></button>'; }).join('')+(L.length>80?'<span class="wa-hint">+ '+(L.length-80)+' more: search to find one</span>':'')+(!L.length?'<span class="wa-hint">No collections match.</span>':'');
+    const on=$('drCollOn'); if(on) on.textContent=(DR.inc.length?' · '+DR.inc.length+' shown only':'')+(DR.exc.length?' · '+DR.exc.length+' hidden':''); const cl=$('drCollClr'); if(cl) cl.disabled=!(DR.inc.length||DR.exc.length); }
+  const pin=$('drPinned'); if(pin){ const P=DR.pinned.map(id=>DR.rows.get(id)).filter(Boolean); pin.innerHTML=P.length?'<div class="anc-l" style="margin:4px 0 6px">Opened from your link</div>'+P.map(d=>drCard(d,true)).join(''):''; }
+  const head=$('drHead'); if(head){ const ids=[...DR.rows.keys()].map(Number); head.innerHTML=DR.rows.size?'<div class="wa-hint">'+DR.rows.size.toLocaleString()+' newest drops loaded (#'+Math.min(...ids).toLocaleString()+' to #'+Math.max(...ids).toLocaleString()+')'+(DR.lastAt?' · updated '+new Date(DR.lastAt).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'')+'</div>':''; }
+  const L=drList(), y=box.scrollTop; let h=DR.err?'<div class="anc-err">'+esc(DR.err)+'</div>':'';
+  if(!DR.rows.size) h+=DR.busy?'<div class="wa-hint">Reading drops from the chain…</div>':'';
+  else if(!L.length) h+='<div class="wa-hint">No drops match. '+(DR.q?'Try fewer words, ':'')+'turn on more of the chips above, or load older drops.</div>';
+  else { h+=L.slice(0,DR.show).map(d=>drCard(d,false)).join(''); const more=L.length-DR.show; if(more>0) h+='<button type="button" class="secondary" data-dr-show style="width:100%;margin-top:8px">Show more · '+Math.min(DR_STEP,more)+' of '+more.toLocaleString()+' more</button>'; }
+  if(DR.rows.size&&!DR.done) h+='<button type="button" class="secondary" data-dr-older style="width:100%;margin-top:8px"'+(DR.busy?' disabled':'')+'>'+(DR.busy?'Loading…':'Load older drops')+'</button>';
+  if(DR.rows.size) h+='<div class="wa-hint" style="text-align:center;margin-top:6px">Showing '+Math.min(DR.show,L.length).toLocaleString()+' of '+L.length.toLocaleString()+' matching</div>';
+  box.innerHTML=h; box.scrollTop=y; DR.statusSig=drSig(); }
+/* the countdowns tick each second; a drop that starts, ends or sells out redraws the list */
+function drSig(){ const now=drNow(); let s=''; DR.rows.forEach(d=>{ s+=drStatus(d,now)[0]; }); return s; }
+function drTick(){ if(!drActive()) return; if(drSig()!==DR.statusSig){ drRender(); return; } const now=drNow();
+  document.querySelectorAll('#panel-drops [data-dr-t]').forEach(el=>{ const d=DR.rows.get(el.getAttribute('data-dr-t')); if(d) el.textContent=drTimer(d,now); }); }
+function drActive(){ const p=$('panel-drops'); return !!p&&p.classList.contains('active')&&!document.hidden; }
+function drShow(){ drRender(); if(!DR.rows.size&&!DR.busy) drLoad(false); else if(Date.now()-DR.lastAt>DR_AUTO) drRefresh();
+  clearInterval(DR.timer); DR.timer=setInterval(()=>{ if(!drActive()){ clearInterval(DR.timer); DR.timer=null; clearInterval(DR.auto); DR.auto=null; return; } drTick(); },1000);
+  clearInterval(DR.auto); DR.auto=setInterval(()=>{ if(drActive()) drRefresh(); },DR_AUTO); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&drActive()) drShow(); });
+function drInit(){ const p=$('panel-drops'); if(!p) return;
+  p.addEventListener('click',e=>{ const t=e.target;
+    if(t.closest('#drLinkGo')){ drOpenLink(); return; }
+    const st=t.closest('[data-dr-st]'); if(st){ const k=st.getAttribute('data-dr-st'); DR.status[k]=!DR.status[k]; DR.show=DR_STEP; drSave(); drRender(); return; }
+    const pr=t.closest('[data-dr-price]'); if(pr){ DR.price=pr.getAttribute('data-dr-price'); DR.show=DR_STEP; drSave(); drRender(); return; }
+    const cc=t.closest('[data-dr-cc]'); if(cc){ drCollCycle(cc.getAttribute('data-dr-cc')); return; }
+    const co=t.closest('[data-dr-coll]'); if(co){ const c=co.getAttribute('data-dr-coll'); DR.inc=[c]; DR.exc=DR.exc.filter(x=>x!==c); DR.show=DR_STEP; drSave(); drRender(); toast('Showing only '+c+'. Tap it again in Collections to undo.'); return; }
+    if(t.closest('#drCollClr')){ DR.inc=[]; DR.exc=[]; drSave(); drRender(); return; }
+    if(t.closest('#drRefresh')){ drRefresh(); return; }
+    if(t.closest('[data-dr-show]')){ DR.show+=DR_STEP; drRender(); return; }
+    if(t.closest('[data-dr-older]')){ drLoad(true); return; }
+    const ex=t.closest('[data-dr-exp]'); if(ex){ const id=ex.closest('[data-dr-row]').getAttribute('data-dr-row'); if(DR.open.has(id)) DR.open.delete(id); else { DR.open.add(id); drCheckAuth(id); drCheckAccount(id); } drRender(); return; }
+    const q=t.closest('[data-dr-qty]'); if(q){ const id=q.getAttribute('data-dr-id'), d=DR.rows.get(id); if(!d) return; DR.qty.set(id,drQty(d)+Number(q.getAttribute('data-dr-qty'))); DR.qty.set(id,drQty(d)); drRender(true); return; }
+    const mx=t.closest('[data-dr-max]'); if(mx){ const id=mx.getAttribute('data-dr-max'), d=DR.rows.get(id); if(!d) return; DR.qty.set(id,Math.max(1,drCap(d).n)); drRender(true); return; }
+    const kg=t.closest('[data-dr-keygo]'); if(kg){ const id=kg.getAttribute('data-dr-keygo'), inp=p.querySelector('[data-dr-key="'+id+'"]'), parsed=drParse(inp&&inp.value), key=parsed.key?waPrivKey(parsed.key):null;
+      if(!key){ toast('That key does not look right: check that it was copied whole.'); return; } if(parsed.id&&parsed.id!==id){ toast('That link is for drop #'+parsed.id+', not #'+id+'.'); return; }
+      DR.keys.set(id,key); DR.keyInfo.delete(id); inp.value=''; drRender(); drCheckAuth(id); return; }
+    const by=t.closest('[data-dr-buy]'); if(by){ drBuy(by.getAttribute('data-dr-buy')); return; }
+    const wd=t.closest('[data-dr-withdraw]'); if(wd) drWithdraw(wd.getAttribute('data-dr-withdraw'));
+  });
+  p.addEventListener('input',e=>{ if(e.target.matches('[data-dr-qtyin]')){ const v=e.target.value.replace(/\D/g,'').slice(0,4); if(v!==e.target.value) e.target.value=v; DR.qty.set(e.target.getAttribute('data-dr-qtyin'),Number(v)||1); return; }
+    if(e.target.id==='drQ'){ DR.q=e.target.value; DR.show=DR_STEP; clearTimeout(DR.qT); DR.qT=setTimeout(()=>{ drSave(); drRender(); },200); }
+    if(e.target.id==='drCollQ'){ DR.collQ=e.target.value; drRender(); const i=$('drCollQ'); if(i){ i.focus(); } } });
+  p.addEventListener('change',e=>{ if(e.target.matches('[data-dr-qtyin]')){ const id=e.target.getAttribute('data-dr-qtyin'), d=DR.rows.get(id); if(!d) return; const want=Number(e.target.value)||1, cap=drCap(d); DR.qty.set(id,want); if(want>cap.n&&cap.n>0) toast('Up to '+cap.n+' now ('+cap.why+').'); DR.qty.set(id,drQty(d)); drQtyUi(e.target.closest('[data-dr-row]'),d); return; }
+    if(e.target.id==='drSort'){ DR.sort=e.target.value; DR.show=DR_STEP; drSave(); drRender(); }
+    if(e.target.matches('[data-dr-claimer]')){ const v=e.target.value.trim().toLowerCase(); if(v&&!waNameOk(v)){ toast('That is not a valid WAX account name.'); return; } DR.claimer=v; drSave(); DR.open.forEach(id=>{ drCheckAuth(id); drCheckAccount(id); }); drRender(); } });
+  p.addEventListener('focusout',()=>{ if(DR.later) setTimeout(()=>{ if(DR.later) drRender(); },0); });
+  p.addEventListener('keydown',e=>{ if(e.target.id==='drLink'&&e.key==='Enter'){ e.preventDefault(); drOpenLink(); } });
+  p.addEventListener('paste',e=>{ if(e.target.id==='drLink') setTimeout(()=>{ const v=$('drLink').value; if(drParse(v).id||drParse(v).key) drOpenLink(); },0); });
+  const ss=$('drSort'); if(ss) ss.innerHTML=Object.keys(DR_SORTS).map(k=>'<option value="'+k+'">'+DR_SORTS[k]+'</option>').join('');
+  /* a link opened with #drop=… or ?drop=… on this page goes straight to that drop */
+  try{ const m=(location.hash+location.search).match(/[#?&]drop=(\d{1,12})/); if(m){ $('drLink').value=m[1]; setTimeout(()=>{ activateTab('drops'); drOpenLink(); },400); } }catch(e){}
+}
+drInit();
+/* ===== Blends: WaxDAO blends (waxdaomarket), NeftyBlocks blends (blend.nefty) and Blenderizer recipes (blenderizerx), read straight from the chain.
+   Each blend can run several times in one signature. Packs and unclaimed pack results are in pk.js ===== */
+const BLKEY='wax-blends-v1', BL_WD='waxdaomarket', BL_BZ='blenderizerx', BL_NB='blend.nefty', BL_UP='up.nefty', BL_SEC='secure.nefty', BL_PAGE=100, BL_FIRST=300, BL_STEP=30, BL_MAXX=10;
+const BL_SORTS={recent:'Newest first',oldest:'Oldest first',ending:'Ending soonest',name:'Name A–Z'};
+const BL_STATUS={live:'Live',upcoming:'Upcoming',soldout:'Used up',ended:'Ended'};
+const BL_SRCS={waxdao:'WaxDAO blends',nefty:'NeftyBlocks blends',upgrades:'NeftyBlocks upgrades',blenderizer:'Blenderizer',packs:'Packs'};
+const BL_CODE={waxdao:BL_WD,nefty:BL_NB,upgrades:BL_UP,blenderizer:BL_BZ}, BL_TABLE={waxdao:'blends',nefty:'blends',upgrades:'upgrades'};
+const blSrcState=()=>({rows:new Map(),min:null,done:false,busy:false,err:'',lastAt:0});
+const BL={src:'waxdao',sort:'recent',live:true,q:'',who:'',show:BL_STEP,open:new Set(),
+  L:{waxdao:blSrcState(),nefty:blSrcState(),upgrades:blSrcState()},sec:new Map(),
+  bz:new Map(),bzAll:false,bzBusy:false,bzN:0,bzErr:'',
+  chk:new Map(),coll:new Map(),times:new Map(),nbCfg:null,upCfg:null,later:false};
+try{ const o=JSON.parse(localStorage.getItem(BLKEY)||'null'); if(o) blApply(o); }catch(e){}
+function blApply(o){ if(BL_SRCS[o.src]) BL.src=o.src; if(BL_SORTS[o.sort]) BL.sort=o.sort; if(typeof o.live==='boolean') BL.live=o.live;
+  if(typeof o.q==='string') BL.q=o.q.slice(0,200); if(typeof o.who==='string'&&(o.who===''||waNameOk(o.who))) BL.who=o.who; }
+function blBackup(){ return {src:BL.src,sort:BL.sort,live:BL.live,q:BL.q,who:BL.who}; }
+function blSave(){ try{ localStorage.setItem(BLKEY,JSON.stringify(blBackup())); }catch(e){} }
+function blRestore(o){ if(o&&typeof o==='object'){ blApply(o); blSave(); } }
+const blWho=()=>{ const v=String(BL.who||'').trim().toLowerCase(); return waNameOk(v)?v:(SIGN?SIGN.actor:''); };
+const blNow=()=>Math.floor(Date.now()/1000);
+const blRowsOf=src=>src==='blenderizer'?BL.bz:BL.L[src].rows;
+const blVar=v=>Array.isArray(v)?{t:String(v[0]),v:v[1]||{}}:{t:'',v:{}};
+
+/* ---- amounts: WaxDAO keeps token amounts as plain numbers next to a symbol like "8,WAX" ---- */
+function blSym(s){ const m=String(s||'').match(/^(\d+),([A-Z]{1,7})$/); return m?{prec:Number(m[1]),sym:m[2]}:null; }
+function blAmt(n,symStr){ const s=blSym(symStr); if(!s) return null; const t=Number(n); if(!isFinite(t)||t<0) return null; const f=t.toFixed(s.prec).replace('.',''); return {u:BigInt(f),prec:s.prec,sym:s.sym}; }
+
+/* ---- WaxDAO blends ---- */
+function blWdMap(x){ const ing=(Array.isArray(x.blend_ingredients)?x.blend_ingredients:[]).map((g,i)=>({i,type:String(g.ingredient_type||''),by:String(g.filter_by||''),burn:g.burn_non_fungible!==false&&g.burn_non_fungible!==0,to:'',
+    coll:String(g.collection_name||''),schema:String(g.schema_name||''),tpl:String(g.template_id||''),n:Number(g.non_fungible_quantity)||0,
+    contract:String(g.fungible_token_contract||''),amt:String(g.ingredient_type)==='fungible'?blAmt(g.fungible_token_amount,g.fungible_token_symbol):null,attrs:[],wdAttrs:Array.isArray(g.required_attributes)?g.required_attributes.length:0}));
+  const res=(Array.isArray(x.blend_results)?x.blend_results:[]).map(r=>({type:String(r.result_type||''),coll:String(r.collection_name||''),tpl:String(r.template_id||''),n:Number(r.non_fungible_quantity)||1,
+    pool:Array.isArray(r.preminted_pool_id)?r.preminted_pool_id.map(String):[],name:String(r.nft_name||''),contract:String(r.fungible_token_contract||''),amt:String(r.result_type)==='fungible'?blAmt(r.fungible_token_amount,r.fungible_token_symbol):null}));
+  return {src:'waxdao',id:String(x.ID),creator:String(x.creator||''),start:Number(x.start_time)||0,end:Number(x.end_time)||0,max:Number(x.max_blends)||0,left:Number(x.blends_remaining)||0,
+    wl:String(x.whitelist_type||'none'),farm:String(x.whitelisted_farmname||''),stake:Number(x.minimum_to_stake)||0,lim:Number(x.limit_per_user)||0,cool:Number(x.cooldown_reset)||0,
+    wla:Array.isArray(x.whitelisted_accounts)?x.whitelisted_accounts.map(String):[],title:String(x.blend_title||'').slice(0,200),desc:String(x.blend_description||'').slice(0,2000),ing,res,
+    mintColl:((res.find(r=>r.type==='mintondemand')||{}).coll||'')}; }
+
+/* ---- NeftyBlocks blends: ingredients and results are tagged variants ---- */
+function blNbMap(x,src){ src=src||'nefty'; let dd={}; try{ dd=JSON.parse(x.display_data||'{}')||{}; }catch(e){}
+  const ing=(Array.isArray(x.ingredients)?x.ingredients:[]).map((raw,i)=>{ const {t,v}=blVar(raw), ef=blVar(v.effect);
+    const base={i,kind:t,burn:ef.t==='TYPED_EFFECT'&&Number(ef.v.type)===0,to:ef.t==='TRANSFER_EFFECT'?String(ef.v.to||''):'',effOk:(ef.t==='TYPED_EFFECT'&&Number(ef.v.type)===0)||ef.t==='TRANSFER_EFFECT',
+      coll:String(v.collection_name||x.collection_name||''),schema:String(v.schema_name||''),tpl:String(v.template_id||''),n:Number(v.amount)||0,attrs:[],contract:'',amt:null};
+    if(t==='TEMPLATE_INGREDIENT') return Object.assign(base,{type:'nonfungible',by:'template'});
+    if(t==='SCHEMA_INGREDIENT') return Object.assign(base,{type:'nonfungible',by:'schema'});
+    if(t==='COLLECTION_INGREDIENT') return Object.assign(base,{type:'nonfungible',by:'collection'});
+    if(t==='ATTRIBUTE_INGREDIENT') return Object.assign(base,{type:'nonfungible',by:'attribute',attrs:(Array.isArray(v.attributes)?v.attributes:[]).map(a=>({name:String(a.attribute_name||''),vals:(Array.isArray(a.allowed_values)?a.allowed_values:[]).map(String)}))});
+    if(t==='FT_INGREDIENT') return Object.assign(base,{type:'fungible',amt:drAsset(v.quantity),n:0});
+    return Object.assign(base,{type:t||'unknown'}); });
+  const specs=(Array.isArray(x.upgrade_specs)?x.upgrade_specs:[]).map(sp=>({schema:String(sp.schema_name||''),
+    reqs:(Array.isArray(sp.upgrade_requirements)?sp.upgrade_requirements:[]).map(r=>{ const {t,v}=blVar(r);
+      if(t==='TEMPLATE_REQUIREMENT') return {k:'tpls',tpls:[String(v.template_id)]}; if(t==='TEMPLATES_REQUIREMENT') return {k:'tpls',tpls:(v.template_ids||[]).map(String)};
+      if(t==='TYPED_ATTRIBUTE_REQUIREMENT'){ const d=v.typed_attribute_definition||{}, av=blVar(d.allowed_values); return {k:'attr',name:String(d.attribute_name||''),type:String(d.attribute_type||''),vals:(Array.isArray(av.v)?av.v:Array.isArray(d.allowed_values&&d.allowed_values[1])?d.allowed_values[1]:[]).map(String),cmp:Number(d.comparator)||0}; }
+      return {k:'other',t}; }),
+    results:(Array.isArray(sp.upgrade_results)?sp.upgrade_results:[]).map(r=>{ let val=r.value; for(let i=0;i<3&&Array.isArray(val);i++) val=val[1]; return {name:String(r.attribute_name||''),op:Number(r.op&&r.op.type)||0,val:val==null?'':String(val)}; })}));
+  const res=[], rtpl=[];
+  const one=o=>(Array.isArray(o.results)?o.results:[]).map(z=>{ const {t,v}=blVar(z);
+    if(t==='ON_DEMAND_NFT_RESULT'){ rtpl.push(String(v.template_id)); return {k:'tpl',tpl:String(v.template_id)}; }
+    if(t==='POOL_NFT_RESULT') return {k:'pool',pool:String(v.pool_name||'')};
+    if(t==='FT_RESULT'){ const a=v.amount||{}; return {k:'ft',amt:drAsset(a.quantity),contract:String(a.contract||'')}; }
+    return {k:'other',t}; });
+  (Array.isArray(x.rolls)?x.rolls:[]).forEach(r=>{ const outs=Array.isArray(r.outcomes)?r.outcomes:[], tot=Number(r.total_odds)||outs.reduce((s,o)=>s+(Number(o.odds)||0),0)||1;
+    if(outs.length===1) one(outs[0]).forEach(z=>res.push({type:'nb',z}));
+    else if(outs.length) res.push({type:'roll',outs:outs.map(o=>({pct:(Number(o.odds)||0)/tot*100,rs:one(o)}))}); });
+  if(specs.length) res.push(...specs.map(sp=>({type:'spec',sp})));
+  const max=Number(x.max)||0, used=Number(x.use_count)||0;
+  return {src,specs,secId:String(x.security_id||'0'),id:String(x.blend_id!=null?x.blend_id:x.upgrade_id),creator:String(x.collection_name||''),coll:String(x.collection_name||''),start:Number(x.start_time)||0,end:Number(x.end_time)||0,max,used,left:max>0?Math.max(0,max-used):0,
+    wl:'none',wla:[],lim:0,cool:0,farm:'',stake:0,title:String(dd.name||'').slice(0,200),desc:String(dd.description||'').slice(0,2000),ing,res,rtpl,
+    sec:String(x.security_id||'0')!=='0',hidden:!!x.is_hidden,cat:String(x.category||''),mintColl:rtpl.length||specs.length?String(x.collection_name||''):''}; }
+async function blCfgOf(code){ const m=new Map(); try{ const r=await blRows(code,{table:'config',limit:1}); const c=(r.rows||[])[0]||{};
+    [].concat(c.supported_tokens||[],c.supported_result_tokens||[]).forEach(e=>{ const s=blSym(e&&(e.sym||e.token_symbol)); if(s&&!m.has(s.sym)) m.set(s.sym,{contract:String(e.contract||e.token_contract||''),prec:s.prec}); }); }catch(e){} return m; }
+async function blNbCfg(){ if(!BL.nbCfg) BL.nbCfg=await blCfgOf(BL_NB); if(!BL.upCfg) BL.upCfg=await blCfgOf(BL_UP); return BL.nbCfg; }
+const blFtContract=g=>{ if(g.contract) return g.contract; if(!g.amt) return ''; for(const m of [BL.upCfg,BL.nbCfg]){ if(m&&m.get(g.amt.sym)&&m.get(g.amt.sym).contract) return m.get(g.amt.sym).contract; } return ''; };
+
+function blStatus(b,now){ now=now||blNow(); if(b.src==='blenderizer'){ const t=DR.tpl.get(b.target); return t&&Number(t.max)>0&&Number(t.issued)>=Number(t.max)?'soldout':'live'; }
+  if(b.start&&now<b.start) return 'upcoming'; if(b.end&&now>=b.end) return 'ended'; if(b.max>0&&b.left<=0) return 'soldout'; return 'live'; }
+const blRows=(code,q)=>tableRows(Object.assign({code,scope:code},q),15000);
+const blMap=(src,x)=>src==='waxdao'?blWdMap(x):blNbMap(x,src);
+async function blLoad(src,older){ const S=BL.L[src]; if(!S||S.busy) return; S.busy=true; S.err=''; blRender();
+  try{ if(src!=='waxdao') await blNbCfg(); let got=0; const want=older?BL_PAGE:BL_FIRST;
+    while(got<want&&!S.done){ if(S.min==='0'){ S.done=true; break; }
+      const q={table:BL_TABLE[src],reverse:true,limit:BL_PAGE}; if(S.min!=null) q.upper_bound=String(BigInt(S.min)-1n);
+      const r=await blRows(BL_CODE[src],q), L=r.rows||[]; L.forEach(x=>{ const b=blMap(src,x); S.rows.set(b.id,b); if(S.min==null||BigInt(b.id)<BigInt(S.min)) S.min=b.id; });
+      got+=L.length; if(!L.length||!r.more) S.done=true; }
+    S.lastAt=Date.now(); blTplNames();
+  }catch(e){ S.err='Could not load '+BL_SRCS[src]+' right now. Try Refresh in a moment.'; }
+  S.busy=false; blRender(); }
+async function blOne(src,id){ if(src!=='waxdao') await blNbCfg(); const r=await blRows(BL_CODE[src],{table:BL_TABLE[src],lower_bound:String(id),upper_bound:String(id),limit:1}); const x=(r.rows||[])[0]; if(!x) return null;
+  const b=blMap(src,x); if(b.id!==String(id)) return null; BL.L[src].rows.set(b.id,b); return b; }
+
+/* ---- Blenderizer recipes: one table keyed by the template you get, with no index by collection, so finding a collection's recipes reads them all once ---- */
+function blBzMap(x){ return {src:'blenderizer',id:String(x.target),target:String(x.target),coll:String(x.collection||''),owner:String(x.owner||''),mix:(Array.isArray(x.mixture)?x.mixture:[]).map(String)}; }
+const blBzSlots=b=>Object.entries(b.mix.reduce((m,t)=>(m[t]=(m[t]||0)+1,m),{})).map(([t,n],i)=>({i,type:'nonfungible',by:'template',tpl:t,n,burn:true,to:'',coll:'',schema:'',attrs:[]}));
+async function blBzOne(t){ const r=await blRows(BL_BZ,{table:'blenders',lower_bound:String(t),upper_bound:String(t),limit:1}); const x=(r.rows||[])[0]; if(!x||String(x.target)!==String(t)) return null; const b=blBzMap(x); BL.bz.set(b.id,b); return b; }
+async function blBzAll(){ if(BL.bzBusy||BL.bzAll) return; BL.bzBusy=true; BL.bzErr=''; BL.bzN=0; blRender();
+  try{ let lb=''; for(let guard=0;guard<200;guard++){ const q={table:'blenders',limit:1000}; if(lb!=='') q.lower_bound=lb;
+      const r=await blRows(BL_BZ,q), L=r.rows||[]; L.forEach(x=>{ const b=blBzMap(x); BL.bz.set(b.id,b); }); BL.bzN=BL.bz.size; blRender();
+      if(!r.more||!L.length) break; lb=r.next_key!=null&&r.next_key!==''?String(r.next_key):String(Number(L[L.length-1].target)+1); }
+    BL.bzAll=true; blTplNames();
+  }catch(e){ BL.bzErr='Could not read all Blenderizer recipes right now. Try again in a moment.'; }
+  BL.bzBusy=false; blRender(); }
+
+/* ---- names and checks from the AtomicAssets service ---- */
+let blTplT=null;
+function blTplNames(extra){ clearTimeout(blTplT); blTplT=setTimeout(async()=>{ const ids=new Set(extra||[]);
+  if(BL.src!=='packs') blList().slice(0,BL.show).forEach(b=>{ if(b.src==='blenderizer'){ ids.add(b.target); b.mix.forEach(t=>ids.add(t)); }
+    else { b.ing.forEach(g=>{ if(g.by==='template'&&g.tpl) ids.add(g.tpl); }); (b.specs||[]).forEach(sp=>sp.reqs.forEach(q=>(q.tpls||[]).forEach(t=>ids.add(t)))); if(b.src==='waxdao') b.res.forEach(r=>{ if(r.type==='mintondemand'&&r.tpl) ids.add(r.tpl); }); else b.rtpl.slice(0,30).forEach(t=>ids.add(t)); } });
+  else if(typeof pkTplIds==='function') pkTplIds().forEach(t=>ids.add(t));
+  const need=[...ids].filter(t=>t&&t!=='0'&&t!=='1'&&!DR.tpl.has(t)&&!DR.tplQ.has(t)).slice(0,100); if(!need.length) return; need.forEach(t=>DR.tplQ.add(t));
+  try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/templates?ids='+need.join(',')+'&limit=100',null,15000); (j&&Array.isArray(j.data)?j.data:[]).forEach(t=>{ const d=t.immutable_data||{}; DR.tpl.set(String(t.template_id),{name:String(d.name||''),schema:String((t.schema&&t.schema.schema_name)||''),max:String(t.max_supply||''),issued:String(t.issued_supply||''),coll:String((t.collection&&t.collection.collection_name)||'')}); }); }catch(e){}
+  need.forEach(t=>DR.tplQ.delete(t)); blRender(); },150); }
+const blTplName=t=>{ const x=DR.tpl.get(String(t)); return x&&x.name?x.name+' (template '+t+')':'template '+t; };
+async function blCollAuth(c){ if(!c) return null; if(BL.coll.has(c)) return BL.coll.get(c); BL.coll.set(c,null);
+  try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/collections/'+encodeURIComponent(c),null,15000); const a=j&&j.data&&Array.isArray(j.data.authorized_accounts)?j.data.authorized_accounts.map(String):null; BL.coll.set(c,a); return a; }catch(e){ BL.coll.delete(c); return null; } }
+async function blAssets(who,q,n){ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?owner='+encodeURIComponent(who)+q+'&limit='+Math.min(100,Math.max(1,n))+'&sort=template_mint&order=desc',null,15000);
+  return (j&&Array.isArray(j.data)?j.data:[]).filter(a=>a.is_transferable!==false).map(a=>({id:String(a.asset_id),mint:String(a.template_mint||''),burnable:a.is_burnable!==false,name:String((a.name)||((a.data||{}).name)||''),tpl:String((a.template&&a.template.template_id)||''),data:a.data||{}})); }
+async function blBal(contract,who,sym){ const r=await tableRows({code:contract,scope:who,table:'accounts',limit:100},15000); let have=null; (r.rows||[]).forEach(x=>{ const a=drAsset(x.balance); if(a.sym===sym.sym) have=a; }); return have||{u:0n,prec:sym.prec,sym:sym.sym}; }
+
+/* what a blend needs and gives, written out */
+function blIngTxt(g){ if(g.type==='fungible') return g.amt?drFmt(g.amt)+' ('+(blFtContract(g)||'token')+')'+(g.to?', paid to '+g.to:''):'a token amount';
+  if(g.type!=='nonfungible') return (g.kind||g.type||'something')+' (not handled here)';
+  const what=g.by==='template'?blTplName(g.tpl):g.by==='schema'?'any NFT of schema '+g.schema+' from '+g.coll:g.by==='collection'?'any NFT from '+g.coll
+    :g.by==='attribute'?'NFT of schema '+g.schema+' from '+g.coll+' where '+g.attrs.map(a=>a.name+' is '+a.vals.join(' or ')).join(' and '):'NFTs from '+g.coll;
+  return g.n+' × '+what+(g.wdAttrs?' with set traits':'')+(g.to?' (sent to '+g.to+')':g.burn?'':' (sent to the blend, not burned)'); }
+function blNbZ(z){ return z.k==='tpl'?blTplName(z.tpl)+', newly minted':z.k==='pool'?'an NFT from the '+z.pool+' pool':z.k==='ft'?drFmt(z.amt)+' ('+z.contract+')':(z.t||'something'); }
+const BL_CMPW=['is','is not','is above','is at least','is below','is at most'];
+function blReqTxt(q){ return q.k==='tpls'?(q.tpls.length>1?'one of '+q.tpls.map(blTplName).join(', '):blTplName(q.tpls[0])):q.k==='attr'?q.name+' '+(BL_CMPW[q.cmp]||'is')+' '+q.vals.join(' or '):q.t||'?'; }
+function blSpecTxt(sp){ const ch=sp.results.map(r=>r.op===0?r.name+' becomes '+(r.val.length>40?r.val.slice(0,40)+'…':r.val):r.name+' changes ('+r.val+')');
+  return 'Changes one of your '+sp.schema+' NFTs'+(sp.reqs.length?' where '+sp.reqs.map(blReqTxt).join(' and '):'')+': '+(ch.join(', ')||'its data')+'. It stays in your wallet.'; }
+function blResTxt(r){ if(r.type==='spec') return blSpecTxt(r.sp); if(r.type==='nb') return blNbZ(r.z);
+  if(r.type==='roll'){ const o=r.outs.slice().sort((a,c)=>c.pct-a.pct), top=o.slice(0,6).map(x=>(x.pct>=1?Math.round(x.pct*10)/10:Math.round(x.pct*100)/100)+'% '+(x.rs.length?x.rs.map(blNbZ).join(' + '):'nothing'));
+    return 'One random result: '+top.join('; ')+(o.length>6?'; and '+(o.length-6)+' more':''); }
+  if(r.type==='fungible') return r.amt?drFmt(r.amt)+' ('+r.contract+')':'tokens';
+  if(r.type==='mintondemand') return r.n+' × '+(r.name&&!DR.tpl.has(r.tpl)?r.name+' (template '+r.tpl+')':blTplName(r.tpl))+', newly minted';
+  if(r.type==='preminted') return r.n+' × an NFT from the blend’s pre-minted pool';
+  return r.type||'a result this page does not know'; }
+function blUnsupported(b){ if(b.src==='blenderizer') return '';
+  if(b.src==='upgrades'){ if(!b.specs.length) return 'This upgrade changes nothing this page can see.';
+    for(const sp of b.specs) for(const q of sp.reqs) if(q.k==='other') return 'This upgrade has a requirement this page does not handle yet ('+q.t+').'; }
+  else if(!b.ing.length) return 'This blend lists no ingredients.';
+  if(b.sec){ const si=BL.sec.get(b.coll+'|'+b.secId); if(si&&si.type==='unknown') return 'This one is protected by a check this page does not know.'; }
+  for(const g of b.ing){
+    if(g.type!=='fungible'&&g.type!=='nonfungible') return 'One ingredient is of a kind this page does not handle yet ('+(g.kind||g.type)+').';
+    if(b.src!=='waxdao'&&!g.effOk) return 'One ingredient has an effect this page does not know.';
+    if(g.type==='nonfungible'&&(g.wdAttrs||!['template','collection','schema','attribute'].includes(g.by))) return 'One ingredient asks for NFTs with set traits. Picking those is not supported here yet.';
+    if(g.type==='fungible'&&(!g.amt||!blFtContract(g))) return 'One token ingredient has no known token contract.'; }
+  return ''; }
+
+/* NeftyBlocks protection (secure.nefty): a whitelist, or a holder rule like the drops' one. Rules are stored per collection; whitelists per security id */
+async function blSecInfo(b){ const k=b.coll+'|'+b.secId; if(BL.sec.has(k)&&!BL.sec.get(k).err) return BL.sec.get(k);
+  try{ const pr=await tableRows({code:BL_SEC,scope:b.coll,table:'proofown',lower_bound:b.secId,upper_bound:b.secId,limit:1},15000), x=(pr.rows||[])[0];
+    if(x&&String(x.security_id)===b.secId&&x.group){ BL.sec.set(k,{type:'proof',g:drGroup(x.group)}); return BL.sec.get(k); }
+    const sr=await tableRows({code:BL_SEC,scope:b.coll,table:'security',lower_bound:b.secId,upper_bound:b.secId,limit:1},15000), y=(sr.rows||[])[0];
+    BL.sec.set(k,{type:y&&String(y.id)===b.secId&&Number(y.type)===1?'unknown':'wl',name:y?String(y.name||''):''}); }catch(e){ BL.sec.set(k,{err:true}); }
+  return BL.sec.get(k); }
+async function blOnWl(id,who){ const r=await tableRows({code:BL_SEC,scope:waU64Name(id),table:'whitelists',lower_bound:who,upper_bound:who,limit:1},15000), x=(r.rows||[])[0]; return !!x&&String(x.account)===who; }
+/* does one of this account's NFTs meet an upgrade's requirements? Attribute rules compare the NFT's data */
+function blMeets(a,sp){ return sp.reqs.every(q=>{ if(q.k==='tpls') return q.tpls.includes(a.tpl); if(q.k!=='attr') return false; const v=a.data[q.name]; if(v==null) return false;
+  const num=/int|float|double/.test(q.type); if(q.cmp<=1){ const hit=q.vals.some(x=>num?Number(x)===Number(v):String(x)===String(v)); return q.cmp===0?hit:!hit; }
+  const n=Number(v), w=Number(q.vals[0]); return [0,0,n>w,n>=w,n<w,n<=w][q.cmp]; }); }
+
+/* can this account make it, and how many times? Picks its highest mint numbers first and never uses one NFT twice */
+const blSlots=b=>b.src==='blenderizer'?blBzSlots(b):b.ing;
+const blCap=b=>b.src!=='blenderizer'&&b.max>0?Math.min(BL_MAXX,b.left):BL_MAXX;
+async function blCheck(b){ const who=blWho(); if(!who) return; const k=b.src+'|'+b.id+'|'+who; if(BL.chk.has(k)&&!BL.chk.get(k).err) return; BL.chk.set(k,{busy:true}); blRender();
+  try{ const used=new Set(), rows=[], cap=Math.max(1,blCap(b)); let why='';
+    const rank={template:0,attribute:1,schema:2,collection:3}, order=blSlots(b).slice().sort((a,c)=>(rank[a.by]??4)-(rank[c.by]??4));
+    for(const g of order){
+      if(g.type==='fungible'){ const have=await blBal(blFtContract(g),who,{prec:g.amt.prec,sym:g.amt.sym}); const times=g.amt.u>0n?Number(have.u/g.amt.u):cap; rows[g.i]={times,ok:times>=1,have:drFmt(have)}; continue; }
+      const q=g.by==='template'?'&template_id='+encodeURIComponent(g.tpl):(g.coll?'&collection_name='+encodeURIComponent(g.coll):'')+((g.by==='schema'||g.by==='attribute')&&g.schema?'&schema_name='+encodeURIComponent(g.schema):'');
+      let L=await blAssets(who,q,g.by==='attribute'?100:g.n*cap+used.size+5);
+      if(g.by==='attribute') L=L.filter(a=>g.attrs.every(t=>t.vals.includes(String(a.data[t.name]))));
+      L=L.filter(a=>!used.has(a.id)&&(!g.burn||a.burnable)); const pick=L.slice(0,g.n*cap); pick.forEach(a=>used.add(a.id));
+      const times=g.n>0?Math.floor(pick.length/g.n):cap; rows[g.i]={times,ok:times>=1,have:L.length>=100?'100+':String(L.length),pick}; }
+    let max=Math.min(cap,...rows.filter(Boolean).map(r=>r.times)); if(!isFinite(max)) max=cap;
+    let targets=null; if(b.src==='upgrades'){ targets=[];
+      for(const sp of b.specs){ const t1=sp.reqs.find(q=>q.k==='tpls'&&q.tpls.length===1), q='&collection_name='+encodeURIComponent(b.coll)+(sp.schema?'&schema_name='+encodeURIComponent(sp.schema):'')+(t1?'&template_id='+encodeURIComponent(t1.tpls[0]):'');
+        const L=(await blAssets(who,q,100)).filter(a=>!used.has(a.id)&&blMeets(a,sp)).slice(0,cap); L.forEach(a=>used.add(a.id)); targets.push(L); max=Math.min(max,L.length); } }
+    let proof=null, wl=null;
+    if(b.sec){ const si=await blSecInfo(b);
+      if(!si||si.err) throw new Error('security');
+      if(si.type==='proof'){ proof=await proofEval(si.g,who,used); if(!proof.ok){ max=0; why=who+' does not meet this '+(b.src==='upgrades'?'upgrade':'blend')+'’s holder rule.'; } }
+      else if(si.type==='wl'){ wl=await blOnWl(b.secId,who); if(!wl){ max=0; why=who+' is not on this '+(b.src==='upgrades'?'upgrade':'blend')+'’s whitelist.'; } } }
+    if(b.wla&&b.wla.length&&!b.wla.includes(who)){ max=0; why=who+' is not on this blend’s list of allowed accounts.'; }
+    const mintColl=b.src==='blenderizer'?(DR.tpl.get(b.target)||{}).coll||b.coll:b.mintColl;
+    if(mintColl){ const auth=await blCollAuth(mintColl), by=BL_CODE[b.src]; if(auth&&!auth.includes(by)){ max=0; why=why||'The '+mintColl+' collection no longer lets '+by+(b.src==='upgrades'?' change its NFTs, so this upgrade would fail.':' mint, so this blend would fail.'); } }
+    BL.chk.set(k,{ok:max>=1,max,rows,why,targets,proof,wl});
+  }catch(e){ BL.chk.set(k,{err:true}); }
+  blRender(); }
+const blTimes=(b,c)=>Math.max(1,Math.min(c&&c.max||1,Number(BL.times.get(b.src+'|'+b.id))||1));
+
+/* ---- making the blend: each extra time repeats the same steps with other NFTs, all in one signature ---- */
+async function blGo(src,id){ const b=blRowsOf(src).get(id); if(!b) return; const who=blWho();
+  if(!who){ toast('Enter the account to blend as: its NFTs are picked for the blend.'); const i=$('blWho'); if(i) i.focus(); return; }
+  const st=blStatus(b); if(st!=='live'){ toast('This blend is '+BL_STATUS[st].toLowerCase()+'.'); return; }
+  const un=blUnsupported(b); if(un){ toast(un); return; }
+  const k=src+'|'+id+'|'+who; if(!BL.chk.has(k)||BL.chk.get(k).err) await blCheck(b); const c=BL.chk.get(k);
+  if(!c||c.busy){ toast('Still checking what '+who+' holds…'); return; } if(c.err){ toast('Could not check what '+who+' holds right now.'); return; }
+  if(!c.ok){ toast(c.why||who+' does not have everything this blend needs yet.'); return; }
+  const times=blTimes(b,c), actions=[], rows=[], burn=[], sent=[], up=[], slots=blSlots(b), part=(g,r)=>c.rows[g.i].pick.slice(r*g.n,(r+1)*g.n);
+  for(let r=0;r<times;r++){
+    if(src==='waxdao'){ const uid=(BigInt(Date.now())*1000n+BigInt(r*97+Math.floor(Math.random()*97))).toString();
+      actions.push({account:BL_WD,name:'assertblend',fields:[['blend_ID','uint64',b.id],['user','name',who],['unique_id','uint64',uid]]});
+      slots.forEach(g=>{ const memo='|blend_deposit|'+b.id+'|'+g.i+'|';
+        if(g.type==='fungible') actions.push({account:g.contract,name:'transfer',fields:[['from','name',who],['to','name',BL_WD],['quantity','asset',g.amt],['memo','string',memo]]});
+        else { const p=part(g,r); actions.push({account:'atomicassets',name:'transfer',fields:[['from','name',who],['to','name',BL_WD],['asset_ids','uint64[]',p.map(a=>a.id)],['memo','string',memo]]}); (g.burn?burn:sent).push(...p); } }); }
+    else if(src==='nefty'||src==='upgrades'){ const code=BL_CODE[src], ids=[]; slots.forEach(g=>{ if(g.type==='nonfungible'){ const p=part(g,r); p.forEach(a=>ids.push(a.id)); (g.to?sent:burn).push(...p); } });
+      if(ids.length){ actions.push({account:code,name:'announcedepo',fields:[['owner','name',who],['count','uint32',ids.length]]});
+        actions.push({account:'atomicassets',name:'transfer',fields:[['from','name',who],['to','name',code],['asset_ids','uint64[]',ids],['memo','string','deposit']]}); }
+      slots.filter(g=>g.type==='fungible').forEach(g=>{ if(r===0) actions.push({account:code,name:'openbal',fields:[['owner','name',who],['token_symbol','symbol',{prec:g.amt.prec,sym:g.amt.sym}]]});
+        actions.push({account:blFtContract(g),name:'transfer',fields:[['from','name',who],['to','name',code],['quantity','asset',g.amt],['memo','string','deposit']]}); });
+      const sec=b.sec?(c.proof?{kind:'ownership',account:who,ids:c.proof.ids}:{kind:'whitelist',account:who}):null;
+      const f=[['claimer','name',who],[src==='nefty'?'blend_id':'upgrade_id','uint64',b.id],['transferred_assets','uint64[]',ids],['own_assets','uint64[]',[]]];
+      if(src==='upgrades'){ const tg=c.targets.map(L=>L[r]); up.push(...tg); f.push(['assets_to_upgrade','uint64[]',tg.map(a=>a.id)]); }
+      if(sec) f.push(['security_check','security_check',sec]);
+      actions.push({account:code,name:src==='nefty'?(sec?'fuse':'nosecfuse'):(sec?'upgradesec':'upgrade'),fields:f}); }
+    else { const ids=[]; slots.forEach(g=>part(g,r).forEach(a=>{ ids.push(a.id); burn.push(a); }));
+      actions.push({account:'atomicassets',name:'transfer',fields:[['from','name',who],['to','name',BL_BZ],['asset_ids','uint64[]',ids],['memo','string',b.target]]}); } }
+  const name=src==='blenderizer'?blTplName(b.target):(b.title||'Blend #'+b.id);
+  rows.push([src==='upgrades'?'Upgrade':'Blend',esc(name)+' <span class="bid-dim">'+(src==='blenderizer'?'Blenderizer · '+esc(b.coll):'#'+esc(b.id)+' on '+(src==='waxdao'?'WaxDAO':'NeftyBlocks'))+'</span>']);
+  if(times>1) rows.push(['Times','<b>'+times+'</b> in one signature']);
+  const tok=src==='blenderizer'?[]:slots.filter(g=>g.type==='fungible');
+  if(tok.length) rows.push(['You send',tok.map(g=>'<b>'+esc(drFmt({u:g.amt.u*BigInt(times),prec:g.amt.prec,sym:g.amt.sym}))+'</b>'+(g.to?' (goes to '+esc(g.to)+')':'')).join(' + ')+' to '+BL_CODE[src]]);
+  rows.push(['You get',(times>1?times+' × ':'')+(src==='blenderizer'?'1 × '+esc(blTplName(b.target))+', newly minted':b.res.map(r=>esc(blResTxt(r))).join('<br>')||'—')]);
+  const li=a=>'#'+esc(a.id)+(a.mint?' <span class="bid-dim">mint '+esc(a.mint)+'</span>':''), lst=L=>L.slice(0,12).map(li).join(', ')+(L.length>12?' and '+(L.length-12)+' more':'');
+  if(burn.length) rows.push(['Burned','<b>'+burn.length+' NFT'+(burn.length>1?'s':'')+'</b>: '+lst(burn)+' <span class="bid-dim">(highest mint numbers picked first; burned for good)</span>']);
+  if(sent.length) rows.push(['Sent, not burned',lst(sent)]);
+  if(up.length) rows.push(['Upgraded','<b>'+up.length+' NFT'+(up.length>1?'s':'')+'</b>: '+up.slice(0,12).map(a=>'#'+esc(a.id)+(a.name?' <span class="bid-dim">'+esc(a.name)+'</span>':'')).join(', ')+(up.length>12?' and '+(up.length-12)+' more':'')+' <span class="bid-dim">(they stay in your wallet; their data changes)</span>']);
+  if(b.sec) rows.push(['Protection',c.proof?'Holder rule: shows '+(c.proof.ids.length?c.proof.ids.slice(0,8).map(i=>'#'+esc(i)).join(', ')+(c.proof.ids.length>8?' and '+(c.proof.ids.length-8)+' more':''):'your token balance')+' as proof <span class="bid-dim">(not sent or used up)</span>':'Whitelist: '+esc(who)+' is on it']);
+  rows.push([src==='upgrades'?'Upgrade as':'Blend as','<b>'+esc(who)+'</b>']);
+  if(src==='nefty'&&b.res.some(r=>r.type==='roll')) rows.push(['Random result','Drawn by WAX’s random oracle a few seconds after signing, then sent to '+esc(who)+'. If it has not arrived after a few minutes, look in Packs → Unclaimed.']);
+  waSignOpen({title:(src==='upgrades'?'Upgrade':'Blend')+(times>1?' ×'+times:'')+': '+name,rows,actions,actor:who,onDone:()=>{ BL.chk.delete(k); setTimeout(()=>{ if(src!=='blenderizer') blOne(src,b.id).then(blRender).catch(()=>{}); },2500); return {msg:(times>1?times+' blends':'Blend')+' sent for '+who+'. Results show in your wallet in a moment.'}; }}); }
+
+/* ---- list ---- */
+function blList(){ const q=BL.q.trim().toLowerCase(), now=blNow(), exact=q.replace(/^#/,''); let L;
+  if(BL.src==='packs') return [];
+  if(BL.src==='blenderizer') L=[...BL.bz.values()];
+  else { L=[...BL.L[BL.src].rows.values()].filter(b=>!b.hidden||b.id===exact); if(BL.live) L=L.filter(b=>blStatus(b,now)==='live'||b.id===exact); }
+  if(q){ const words=exact.split(/\s+/).filter(Boolean);
+    L=L.filter(b=>{ const hay=(b.src!=='blenderizer'?[b.id,b.title,b.creator,b.cat||'',b.desc.slice(0,300)].concat(b.ing.map(g=>g.coll+' '+g.schema+' '+g.tpl+' '+blIngTxt(g)),b.res.map(blResTxt))
+        :[b.target,b.coll,b.owner,blTplName(b.target)].concat(b.mix.map(t=>t+' '+blTplName(t)))).join(' ').toLowerCase();
+      return words.every(w=>hay.includes(w)); }); }
+  const s=BL.sort, num=x=>Number(x.id)||0;
+  L.sort((a,c)=>s==='oldest'?num(a)-num(c):s==='ending'?((a.end||9e12)-(c.end||9e12))||num(c)-num(a):s==='name'?String(a.title||blTplName(a.target||'')).localeCompare(String(c.title||blTplName(c.target||'')))||num(c)-num(a):num(c)-num(a));
+  return L; }
+function blCard(b){ const now=blNow(), st=blStatus(b,now), open=BL.open.has(b.src+'|'+b.id), who=blWho(), c=who?BL.chk.get(b.src+'|'+b.id+'|'+who):null, un=blUnsupported(b), bz=b.src==='blenderizer';
+  const title=bz?blTplName(b.target):(b.title||'Blend #'+b.id), coll=bz?b.coll:b.src==='nefty'?b.coll:((b.res.find(r=>r.coll)||b.ing.find(g=>g.coll)||{}).coll||b.creator);
+  const slots=blSlots(b), ingL=slots.map(g=>bz?g.n+' × '+blTplName(g.tpl):blIngTxt(g));
+  let h='<div class="mk-r dr-r dr-'+st+'" data-bl-row="'+esc(b.src+'|'+b.id)+'"><div class="mk-main"><div class="mk-l">'+(coll?'<span class="wa-nd">'+esc(coll)+(b.cat?' · '+esc(b.cat):'')+'</span>':'')
+    +'<div class="dr-name">'+esc(title)+'</div><div class="dr-tags"><span class="dr-st">'+BL_STATUS[st]+'</span>'
+    +(b.wl&&b.wl!=='none'?'<span class="dr-tag">'+(b.wla.length?'Allowed accounts only':'Stakers only')+'</span>':'')+(b.res&&b.res.some(r=>r.type==='roll')?'<span class="dr-tag">🎲 Random</span>':'')
+    +(b.hidden?'<span class="dr-tag">Hidden</span>':'')+(un?'<span class="dr-tag">Not supported here</span>':'')+(c&&c.ok?'<span class="dr-tag">✓ You can make '+(c.max>1?'up to '+c.max+(c.max>=BL_MAXX?'+':''):'this')+'</span>':'')+'</div></div></div>'
+    +'<div class="dr-time">'+(b.src==='upgrades'?esc((b.specs[0]?'Upgrades one '+b.specs[0].schema+' NFT':'Upgrade')+(ingL.length?' · needs '+ingL.slice(0,3).join(' + ')+(ingL.length>3?' + '+(ingL.length-3)+' more':''):' · no cost')):'Needs: '+esc(ingL.slice(0,3).join(' + ')+(ingL.length>3?' + '+(ingL.length-3)+' more':'')))+'</div>'
+    +(!bz?'<div class="dr-time">'+(st==='upcoming'?'Starts in '+drSpan(b.start-now):st==='ended'?'Ended':b.end&&b.end-now<86400*365*20?'Ends in '+drSpan(b.end-now):'No end date')+(b.max>0?' · '+b.left.toLocaleString()+' of '+b.max.toLocaleString()+' left':b.used?' · used '+(b.used===1?'once':b.used.toLocaleString()+' times'):'')+'</div>':'')
+    +'<div class="mk-act"><button type="button" class="bid-flt" data-bl-exp aria-expanded="'+open+'">'+(open?'▴ Less':'▾ Details')+'</button><span class="wa-nd" style="margin-left:auto">'+(bz?'makes '+esc(b.target):'#'+esc(b.id))+'</span></div>';
+  if(open){ h+='<div class="mk-more">';
+    if(b.desc) h+='<div class="dr-desc">'+esc(b.desc)+'</div>';
+    h+='<div class="anc-l">You put in'+(c&&c.max>1?' (each time)':'')+'</div><ul class="dr-rules">'+slots.map(g=>{ const r=c&&c.rows?c.rows[g.i]:null, p=r&&r.pick?r.pick.slice(0,g.n):[];
+      return '<li>'+(r?(r.ok?'✓ ':'✗ '):'')+esc(bz?g.n+' × '+blTplName(g.tpl)+' (burned)':blIngTxt(g))+(r?' <span class="bid-dim">· '+esc(who)+': '+esc(r.have)+(p.length&&r.ok?' · uses '+p.map(a=>'#'+a.id+(a.mint?' (mint '+a.mint+')':'')).join(', ')+(c.max>1?' first':''):'')+'</span>':'')+'</li>'; }).join('')+'</ul>';
+    if(!slots.length) h+='<ul class="dr-rules"><li>Nothing</li></ul>';
+    if(c&&c.targets&&c.targets.length) h+='<div class="anc-l">Your NFTs that can be upgraded</div><ul class="dr-rules">'+c.targets.map((L,i)=>'<li>'+(L.length?'✓ ':'✗ ')+esc(b.specs[i].schema)+': '+(L.length?L.slice(0,6).map(a=>'#'+esc(a.id)+(a.name?' '+esc(a.name):'')).join(', ')+(L.length>6?' and '+(L.length-6)+' more':''):'none of '+esc(who)+'’s NFTs match')+'</li>').join('')+'</ul>';
+    if(b.sec){ const si=BL.sec.get(b.coll+'|'+b.secId);
+      h+='<div class="anc-l">Protected</div><ul class="dr-rules">'+(!si?'<li>Checking the rule…</li>':si.type==='proof'?si.g.filters.map((f,i)=>{ const r=c&&c.proof?c.proof.res[i]:null; return '<li>'+(r?(r.ok?'✓ ':'✗ '):'')+esc(drFilterTxt(f))+(r?' <span class="bid-dim">· '+esc(who)+': '+esc(r.have)+'</span>':'')+'</li>'; }).join('')+(si.g.filters.length>1?'<li class="bid-dim">'+(si.g.any?'Any one of these is enough.':'All of these are needed.')+'</li>':'')
+        :si.type==='wl'?'<li>'+(c&&c.wl!=null?(c.wl?'✓ ':'✗ '):'')+'Whitelist'+(si.name?' “'+esc(si.name)+'”':'')+(c&&c.wl!=null?' · '+esc(who)+(c.wl?' is on it':' is not on it'):'')+'</li>':'<li>A check this page does not know</li>')+'</ul>'; }
+    h+='<div class="anc-l">You get</div><ul class="dr-rules">'+(bz?'<li>1 × '+esc(blTplName(b.target))+', newly minted</li>':b.res.map(r=>'<li>'+esc(blResTxt(r))+'</li>').join(''))+'</ul>';
+    if(!bz){ const f=[]; if(b.lim>0) f.push('Up to '+b.lim+' per account'+(b.cool>0?' every '+drSpan(b.cool):'')); else if(b.cool>0) f.push('Wait '+drSpan(b.cool)+' between blends');
+      if(b.wla.length) f.push('Only these accounts: '+b.wla.slice(0,20).join(', ')+(b.wla.length>20?'…':''));
+      else if(b.wl&&b.wl!=='none') f.push('Only for stakers'+(b.farm?' in the '+b.farm+' farm':'')+(b.stake?' with at least '+b.stake+' staked':'')+'. This page does not check that: the chain refuses the blend if you do not qualify, and nothing is lost.');
+      if(b.src==='nefty') f.push('Collection '+b.coll+'. Per-account limits, if any, are checked by the chain: a blend over the limit is refused and nothing is lost.'); else f.push('Made by '+b.creator);
+      h+='<p class="wa-hint">'+f.map(esc).join('<br>')+'</p>'; }
+    else { const t=DR.tpl.get(b.target); h+='<p class="wa-hint">'+esc((t&&Number(t.max)>0?Number(t.issued).toLocaleString()+' of '+Number(t.max).toLocaleString()+' minted · ':'')+'Set up by '+b.owner+'. Blenderizer mints from RAM the collection paid for; if that has run out the chain refuses the blend and nothing is lost.')+'</p>'; }
+    if(st==='live'&&!un){ const ready=c&&c.ok, t=blTimes(b,c);
+      h+='<div class="wa-hint" role="status">'+esc(!who?'Enter the account to blend as, at the top.':!c||c.busy?'Checking what '+who+' holds…':c.err?'Could not check what '+who+' holds right now.':c.ok?(c.max>1?'Ready. '+who+' can make this up to '+c.max+' times in one go'+(c.max>=BL_MAXX?' (the most in one signature)':'')+'.':'Ready. The NFTs listed above are the ones used.'):(c.why||who+' does not have everything yet.'))+'</div>';
+      if(ready&&c.max>1) h+='<div class="wa-f" style="margin-top:8px"><span class="anc-l">Times</span><div class="dr-qty"><button type="button" class="secondary" data-bl-t="-1" aria-label="One fewer"'+(t<=1?' disabled':'')+'>−</button><input type="text" inputmode="numeric" maxlength="2" data-bl-tin value="'+t+'" aria-label="Times" autocomplete="off"><button type="button" class="secondary" data-bl-t="1" aria-label="One more"'+(t>=c.max?' disabled':'')+'>+</button><button type="button" class="secondary" data-bl-tmax>Max '+c.max+'</button></div></div>';
+      h+='<button type="button" class="dr-go" data-bl-go'+(ready?'':' disabled')+'>'+(b.src==='upgrades'?'Upgrade':'Blend')+(ready&&t>1?' ×'+t:'')+' · review in wallet</button>'; }
+    else if(un) h+='<div class="wa-hint" role="status">'+esc(un)+'</div>';
+    h+='</div>'; }
+  return h+'</div>'; }
+function blRender(){ const p=$('panel-blends'); if(!p||!p.classList.contains('active')) return;
+  const ae=document.activeElement; if(ae&&p.contains(ae)&&ae.matches('input,select')&&ae.id!=='blQ'){ BL.later=true; return; } BL.later=false;
+  p.querySelectorAll('[data-bl-src]').forEach(x=>x.setAttribute('aria-pressed',String(x.getAttribute('data-bl-src')===BL.src)));
+  const lv=$('blLive'); if(lv){ lv.hidden=!BL.L[BL.src]; lv.setAttribute('aria-pressed',String(BL.live)); }
+  const sw=$('blSortWrap'); if(sw) sw.hidden=BL.src==='packs';
+  const ss=$('blSort'); if(ss&&ss.value!==BL.sort) ss.value=BL.sort; const wi=$('blWho'); if(wi&&document.activeElement!==wi) wi.value=BL.who; if(wi) wi.placeholder=SIGN?SIGN.actor+' (signed in)':'account name';
+  const wl=$('blWhoL'); if(wl) wl.textContent=BL.src==='packs'?'Account':'Blend as';
+  if(BL.src==='packs'){ if(typeof pkRender==='function') pkRender(); return; }
+  const L=blList(), q=BL.q.trim(); let head='';
+  if(BL.src!=='blenderizer'){ const S=BL.L[BL.src]; head=S.busy&&!S.rows.size?'Loading '+BL_SRCS[BL.src]+'…':S.err||(L.length+' '+(BL.live?'live ':'')+'blend'+(L.length===1?'':'s')+(q?' match':'')+' · '+S.rows.size+' loaded'); }
+  else head=BL.bzBusy?'Reading Blenderizer recipes… '+BL.bzN.toLocaleString():BL.bzErr||(BL.bzAll?L.length.toLocaleString()+' recipe'+(L.length===1?'':'s')+(q?' match':'')+' of '+BL.bz.size.toLocaleString():'Type the template number you want to make, or read all recipes to search by collection or name.');
+  $('blHead').innerHTML='<p class="wa-hint" role="status">'+esc(head)+'</p>'+(BL.src==='blenderizer'&&!BL.bzAll&&!BL.bzBusy?'<button type="button" class="secondary" data-bl-all style="width:100%;margin-bottom:8px">Read all Blenderizer recipes (about 18,000, a few seconds)</button>':'');
+  const S=BL.L[BL.src], shown=L.slice(0,BL.show);
+  $('blList').innerHTML=shown.map(blCard).join('')+(L.length>BL.show?'<button type="button" class="secondary" data-bl-more style="width:100%;margin-top:8px">Show more ('+(L.length-BL.show)+')</button>':'')
+    +(S&&!S.done&&!S.busy&&S.rows.size?'<button type="button" class="secondary" data-bl-older style="width:100%;margin-top:8px">Load older blends</button>':''); }
+function blShow(){ blRender(); if(BL.src==='packs'){ if(typeof pkShow==='function') pkShow(); return; } if(BL.L[BL.src]&&!BL.L[BL.src].rows.size&&!BL.L[BL.src].busy) blLoad(BL.src,false); else blTplNames(); }
+async function blFind(){ const q=BL.q.trim().replace(/^#/,''); if(!/^\d{1,10}$/.test(q)||BL.src==='packs') return;
+  try{ if(BL.src==='blenderizer'){ if(!BL.bz.has(q)){ const b=await blBzOne(q); if(b){ BL.open.add('blenderizer|'+b.id); blCheck(b); } else toast('No Blenderizer recipe makes template '+q+'.'); } }
+    else if(!BL.L[BL.src].rows.has(q)){ const b=await blOne(BL.src,q); if(b){ BL.open.add(BL.src+'|'+b.id); blCheck(b); } }
+  }catch(e){} blTplNames(); blRender(); }
+function blSetTimes(row,v){ const [src,id]=row.split('|'), b=blRowsOf(src).get(id); if(!b) return; const c=BL.chk.get(row+'|'+blWho()); BL.times.set(row,Math.max(1,Math.min(c&&c.max||1,v))); blRender(); }
+function blInit(){ const p=$('panel-blends'); if(!p) return;
+  const ss=$('blSort'); if(ss) ss.innerHTML=Object.keys(BL_SORTS).map(k=>'<option value="'+k+'">'+BL_SORTS[k]+'</option>').join('');
+  const qi=$('blQ'); if(qi) qi.value=BL.q;
+  p.addEventListener('click',e=>{ const t=e.target;
+    const sr=t.closest('[data-bl-src]'); if(sr){ BL.src=sr.getAttribute('data-bl-src'); BL.show=BL_STEP; blSave(); blShow(); return; }
+    if(t.closest('#blLive')){ BL.live=!BL.live; BL.show=BL_STEP; blSave(); blRender(); return; }
+    if(t.closest('#blRefresh')){ BL.chk.clear(); if(BL.src==='packs'){ if(typeof pkRefresh==='function') pkRefresh(); }
+      else if(BL.src==='blenderizer'){ if(BL.bzAll){ BL.bzAll=false; blBzAll(); } else blRender(); }
+      else { BL.L[BL.src]=blSrcState(); blLoad(BL.src,false); } return; }
+    if(t.closest('[data-bl-all]')){ blBzAll(); return; }
+    if(t.closest('[data-bl-more]')){ BL.show+=BL_STEP; blTplNames(); blRender(); return; }
+    if(t.closest('[data-bl-older]')){ blLoad(BL.src,true); return; }
+    if(BL.src==='packs'&&typeof pkClick==='function'&&pkClick(t)) return;
+    const row=t.closest('[data-bl-row]'); if(!row) return; const key=row.getAttribute('data-bl-row'), [src,id]=key.split('|'), b=blRowsOf(src).get(id); if(!b) return;
+    if(t.closest('[data-bl-exp]')){ if(BL.open.has(key)) BL.open.delete(key); else { BL.open.add(key); blCheck(b); blTplNames(); } blRender(); return; }
+    const tb=t.closest('[data-bl-t]'); if(tb){ blSetTimes(key,blTimes(b,BL.chk.get(key+'|'+blWho()))+Number(tb.getAttribute('data-bl-t'))); return; }
+    if(t.closest('[data-bl-tmax]')){ blSetTimes(key,BL_MAXX); return; }
+    if(t.closest('[data-bl-go]')) blGo(src,id); });
+  p.addEventListener('input',e=>{ if(e.target.id==='blQ'){ BL.q=e.target.value; BL.show=BL_STEP; clearTimeout(BL.qT); BL.qT=setTimeout(()=>{ blSave(); blRender(); blTplNames(); blFind(); },250); }
+    if(e.target.matches('[data-bl-tin]')){ const v=e.target.value.replace(/\D/g,'').slice(0,2); if(v!==e.target.value) e.target.value=v; } });
+  p.addEventListener('change',e=>{ if(e.target.id==='blSort'){ BL.sort=e.target.value; blSave(); blRender(); }
+    if(e.target.matches('[data-bl-tin]')){ const row=e.target.closest('[data-bl-row]'); if(row){ e.target.blur(); blSetTimes(row.getAttribute('data-bl-row'),Number(e.target.value)||1); } }
+    if(e.target.id==='blWho'){ const v=e.target.value.trim().toLowerCase(); if(v&&!waNameOk(v)){ toast('That is not a valid WAX account name.'); return; } BL.who=v; blSave();
+      BL.open.forEach(k=>{ const [s,i]=k.split('|'), b=blRowsOf(s).get(i); if(b) blCheck(b); }); if(BL.src==='packs'&&typeof pkWhoChanged==='function') pkWhoChanged(); blRender(); } });
+  p.addEventListener('focusout',()=>{ if(BL.later) setTimeout(()=>{ if(BL.later) blRender(); },0); });
+}
+blInit();
+/* ===== Packs: open NeftyBlocks (neftyblocksp) and AtomicHub (atomicpacksx) packs, and find every pack that was opened but never claimed.
+   Opening sends the pack NFT with memo "unbox"; WAX's random oracle draws the contents; then the owner claims them (a second signature) ===== */
+const PK_NP='neftyblocksp', PK_AH='atomicpacksx', PK_MAXOPEN=20, PK_MAXCLAIM=20, PK_SHOW=40;
+const PK_NAME={[PK_NP]:'NeftyBlocks',[PK_AH]:'AtomicHub'};
+const PK={packs:new Map(),byId:new Map(),byRecipe:new Map(),loaded:false,busy:false,err:'',n:0,
+  mine:null,mineFor:'',mineBusy:false,mineErr:'',qty:new Map(),
+  pend:new Map(),pendLoaded:false,pendBusy:false,pendErr:'',pendN:0,all:false,ahBusy:new Set(),show:PK_SHOW,
+  watch:new Map(),pollT:null};
+const pkWho=()=>blWho();
+const pkName=s=>{ try{ const d=JSON.parse(s||'{}'); return String(d.name||'').slice(0,120); }catch(e){ return ''; } };
+async function pkScan(code,table,onRow,lbField){ let lb=''; for(let guard=0;guard<300;guard++){ const q={code,scope:code,table,limit:1000}; if(lb!=='') q.lower_bound=lb;
+    const r=await tableRows(q,20000), L=r.rows||[]; L.forEach(onRow); if(!r.more||!L.length) break;
+    lb=r.next_key!=null&&r.next_key!==''?String(r.next_key):(BigInt(String(L[L.length-1][lbField]))+1n).toString(); } }
+
+/* ---- every pack both contracts know, keyed by the pack NFT's template ---- */
+async function pkLoad(){ if(PK.loaded||PK.busy) return; PK.busy=true; PK.err=''; blRender();
+  try{ for(const c of [PK_NP,PK_AH]) await pkScan(c,'packs',x=>{ const p={c,packId:String(x.pack_id),coll:String(x.collection_name||''),tpl:String(x.pack_template_id||''),unlock:Number(x.unlock_time)||0,name:pkName(x.display_data)};
+        if(p.tpl&&p.tpl!=='-1'&&p.tpl!=='0') PK.packs.set(c+'|'+p.tpl,p); PK.byId.set(c+'|'+p.packId,p); if(c===PK_NP&&x.recipe_id!=null) PK.byRecipe.set(String(x.recipe_id),p); PK.n++; if(PK.n%500===0) blRender(); },'pack_id');
+    PK.loaded=true; }catch(e){ PK.err='Could not read the pack lists right now. Try again in a moment.'; }
+  PK.busy=false; blRender(); }
+/* ---- which packs this account holds: one call for its template counts ---- */
+async function pkMine(){ const who=pkWho(); if(!who){ toast('Enter the account at the top.'); return; } if(PK.mineBusy) return;
+  if(!PK.loaded) await pkLoad(); if(!PK.loaded) return;
+  PK.mineBusy=true; PK.mineErr=''; PK.mineFor=who; blRender();
+  try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/accounts/'+encodeURIComponent(who),null,20000), T=(j&&j.data&&Array.isArray(j.data.templates))?j.data.templates:[];
+    const L=[]; T.forEach(t=>{ const id=String(t.template_id); [PK_NP,PK_AH].forEach(c=>{ const p=PK.packs.get(c+'|'+id); if(p) L.push({key:c+'|'+id,count:Number(t.assets)||0}); }); });
+    PK.mine=L.sort((a,b)=>b.count-a.count); blTplNames(L.map(x=>x.key.split('|')[1]));
+  }catch(e){ PK.mineErr='Could not look up '+who+'’s NFTs right now.'; }
+  PK.mineBusy=false; blRender(); }
+
+/* ---- opening: one transfer per pack, all in one signature ---- */
+async function pkOpen(key){ const p=PK.packs.get(key), who=pkWho(); if(!p||!who) return; const m=(PK.mine||[]).find(x=>x.key===key);
+  if(p.unlock&&p.unlock>blNow()){ toast('These packs unlock in '+drSpan(p.unlock-blNow())+'.'); return; }
+  const n=Math.max(1,Math.min(Number(PK.qty.get(key))||1,PK_MAXOPEN,m?m.count:1));
+  let L=[]; try{ L=(await blAssets(who,'&template_id='+encodeURIComponent(p.tpl),n)).slice(0,n); }catch(e){ toast('Could not find '+who+'’s packs right now.'); return; }
+  if(!L.length){ toast(who+' holds none of these packs now.'); return; }
+  const actions=L.map(a=>({account:'atomicassets',name:'transfer',fields:[['from','name',who],['to','name',p.c],['asset_ids','uint64[]',[a.id]],['memo','string','unbox']]}));
+  const title=p.name||blTplName(p.tpl);
+  waSignOpen({title:'Open '+(L.length>1?L.length+' packs':'pack')+': '+title,actor:who,actions,rows:[['Pack',esc(title)+' <span class="bid-dim">'+esc(p.coll)+' · '+PK_NAME[p.c]+'</span>'],
+      ['Opening','<b>'+L.length+'</b> pack'+(L.length>1?'s':'')+': '+L.map(a=>'#'+esc(a.id)).join(', ')],
+      ['Then','WAX’s random oracle draws the contents, usually within a minute. This page watches for them; claim them under Unclaimed packs with a second signature.'],['Account','<b>'+esc(who)+'</b>']],
+    onDone:()=>{ L.forEach(a=>PK.watch.set(p.c+'|'+a.id,{c:p.c,id:a.id,who,since:Date.now()})); PK.mine=null; PK.all=false; pkPoll(); setTimeout(pkMine,3000); return {msg:'Packs sent for opening. Their contents appear under Unclaimed packs once drawn.'}; }}); }
+
+/* ---- unclaimed: everything opened but not claimed yet, on both contracts ---- */
+function pkPendRow(o){ const k=o.c+'|'+o.id, old=PK.pend.get(k); PK.pend.set(k,Object.assign(old||{},o)); }
+async function pkPendLoad(){ if(PK.pendBusy) return; PK.pendBusy=true; PK.pendErr=''; PK.pendN=0; blRender();
+  try{ if(!PK.loaded) pkLoad(); const seen=new Set();
+    await pkScan(PK_NP,'claimassets',x=>{ const id=String(x.claim_id); seen.add(PK_NP+'|'+id); pkPendRow({c:PK_NP,id,who:String(x.recipient||''),coll:String(x.collection_name||''),recipe:String(x.recipe_id||''),state:'ready',claims:(Array.isArray(x.claims)?x.claims:[]).map((y,i)=>Object.assign({i,done:!!y.is_claimed},blVar(y.claim)))}); PK.pendN++; },'claim_id');
+    await pkScan(PK_NP,'orngjobs',x=>{ const id=String(x.claim_id); if(seen.has(PK_NP+'|'+id)) return; seen.add(PK_NP+'|'+id); pkPendRow({c:PK_NP,id,who:String(x.recipient||''),coll:String(x.collection_name||''),recipe:String(x.recipe_id||''),state:'waiting'}); PK.pendN++; },'claim_id');
+    await pkScan(PK_AH,'unboxpacks',x=>{ const id=String(x.pack_asset_id); seen.add(PK_AH+'|'+id); const old=PK.pend.get(PK_AH+'|'+id); pkPendRow({c:PK_AH,id,packId:String(x.pack_id||''),who:String(x.unboxer||''),state:old&&old.state!=='gone'?old.state:'unknown'}); PK.pendN++; if(PK.pendN%1000===0) blRender(); },'pack_asset_id');
+    [...PK.pend.keys()].forEach(k=>{ if(!seen.has(k)) PK.pend.delete(k); });
+    PK.pendLoaded=true; }catch(e){ PK.pendErr='Could not read all unclaimed packs right now. Try again in a moment.'; }
+  PK.pendBusy=false; pkAhFill(); blRender(); }
+/* AtomicHub keeps each opened pack's drawn templates in a table scoped by the pack's asset id */
+async function pkAh(o){ const k=PK_AH+'|'+o.id; if(PK.ahBusy.has(k)) return; PK.ahBusy.add(k);
+  try{ const r=await tableRows({code:PK_AH,scope:waU64Name(o.id),table:'unboxassets',limit:100},15000), L=(r.rows||[]).map(x=>({roll:String(x.origin_roll_id),tpl:String(x.template_id)}));
+    const cur=PK.pend.get(k); if(cur){ cur.rolls=L; cur.state=L.length?'ready':'waiting'; } }catch(e){}
+  PK.ahBusy.delete(k); }
+async function pkAhFill(){ const L=pkList().filter(o=>o.c===PK_AH&&o.state==='unknown').slice(0,PK.show); for(let i=0;i<L.length;i+=6){ await Promise.all(L.slice(i,i+6).map(pkAh)); blRender(); }
+  blTplNames(); }
+function pkList(){ const who=pkWho(), q=BL.q.trim().toLowerCase().replace(/^#/,''); let L=[...PK.pend.values()];
+  if(!PK.all) L=L.filter(o=>o.who===who);
+  if(q) L=L.filter(o=>{ const p=o.packId?PK.byId.get(o.c+'|'+o.packId):o.recipe?PK.byRecipe.get(o.recipe):null; return [o.id,o.who,o.coll,p?p.name+' '+p.coll:'',PK_NAME[o.c]].join(' ').toLowerCase().includes(q); });
+  const rank={ready:0,unknown:1,waiting:2}; return L.sort((a,b)=>(rank[a.state]??3)-(rank[b.state]??3)||(BigInt(b.id)>BigInt(a.id)?1:-1)); }
+function pkClaimTxt(x){ const v=x.v||{}; if(/ON_DEMAND_NFT_CLAIM/.test(x.t)) return blTplName(v.template_id); if(x.t==='POOL_NFT_CLAIM') return 'NFT #'+v.asset_id;
+  if(x.t==='FT_CLAIM'){ const a=v.amount||{}; return drFmt(drAsset(a.quantity))+' ('+(a.contract||'')+')'; } if(x.t==='EMPTY_CLAIM') return 'nothing'; return x.t||'something'; }
+function pkContents(o){ if(o.c===PK_NP) return (o.claims||[]).filter(x=>!x.done).map(pkClaimTxt); return (o.rolls||[]).map(r=>blTplName(r.tpl)); }
+function pkClaimAction(o){ if(o.c===PK_NP){ const idx=(o.claims||[]).filter(x=>!x.done).map(x=>x.i); return idx.length?{account:PK_NP,name:'claim',fields:[['claim_id','uint64',o.id],['roll_indexes','uint32[]',idx]]}:null; }
+  const r=(o.rolls||[]).map(x=>x.roll); return r.length?{account:PK_AH,name:'claimunboxed',fields:[['pack_asset_id','uint64',o.id],['origin_roll_ids','uint64[]',r]]}:null; }
+/* claim one, or every ready one for an account (up to PK_MAXCLAIM a signature); only the account that opened a pack can claim it */
+function pkClaim(keys){ const L=keys.map(k=>PK.pend.get(k)).filter(o=>o&&o.state==='ready'), who=L.length?L[0].who:''; if(!L.length){ toast('Nothing ready to claim.'); return; }
+  const mine=L.filter(o=>o.who===who).slice(0,PK_MAXCLAIM), actions=mine.map(pkClaimAction).filter(Boolean); if(!actions.length){ toast('Nothing ready to claim.'); return; }
+  const items=mine.map(o=>{ const p=o.packId?PK.byId.get(o.c+'|'+o.packId):o.recipe?PK.byRecipe.get(o.recipe):null; return '<li>'+esc((p&&p.name)||(o.coll?o.coll+' pack':'Pack'))+' <span class="bid-dim">#'+esc(o.id)+'</span>: '+esc(pkContents(o).join(', ')||'—')+'</li>'; }).join('');
+  waSignOpen({title:'Claim '+(mine.length>1?mine.length+' packs':'pack'),actor:who,actions,rows:[['Packs','<ul class="dr-rules" style="margin:0">'+items+'</ul>'],['Sent to','<b>'+esc(who)+'</b> (the account that opened them)']],
+    onDone:()=>{ mine.forEach(o=>PK.pend.delete(o.c+'|'+o.id)); blRender(); return {msg:'Claim sent. The contents show in '+who+'’s wallet in a moment.'}; }}); }
+/* after opening, watch those packs until their contents are drawn */
+function pkPoll(){ clearTimeout(PK.pollT); if(!PK.watch.size) return; PK.pollT=setTimeout(async()=>{
+  for(const [k,w] of [...PK.watch]){ try{
+      if(w.c===PK_NP){ const r=await tableRows({code:PK_NP,scope:PK_NP,table:'claimassets',lower_bound:w.id,upper_bound:w.id,limit:1},15000), x=(r.rows||[])[0];
+        if(x&&String(x.claim_id)===w.id){ pkPendRow({c:PK_NP,id:w.id,who:String(x.recipient||w.who),coll:String(x.collection_name||''),recipe:String(x.recipe_id||''),state:'ready',claims:(x.claims||[]).map((y,i)=>Object.assign({i,done:!!y.is_claimed},blVar(y.claim)))}); PK.watch.delete(k); }
+        else pkPendRow({c:PK_NP,id:w.id,who:w.who,state:'waiting'}); }
+      else { pkPendRow({c:PK_AH,id:w.id,who:w.who,state:'unknown'}); await pkAh({id:w.id}); if((PK.pend.get(k)||{}).state==='ready') PK.watch.delete(k); }
+    }catch(e){}
+    if(Date.now()-w.since>10*60000) PK.watch.delete(k); }
+  blTplNames(); blRender(); pkPoll(); },4000); }
+const pkTplIds=()=>{ const s=new Set(); (PK.mine||[]).forEach(x=>s.add(x.key.split('|')[1])); pkList().slice(0,PK.show).forEach(o=>{ (o.rolls||[]).forEach(r=>s.add(r.tpl)); (o.claims||[]).forEach(x=>{ if(x.v&&x.v.template_id) s.add(String(x.v.template_id)); }); }); return [...s]; };
+
+function pkRender(){ const who=pkWho(), now=blNow();
+  let h='<div class="dr-auth" style="margin-top:0;border-top:0;padding-top:0"><div class="anc-l">Your packs</div>';
+  if(!who) h+='<p class="wa-hint">Enter the account at the top to find its packs.</p>';
+  else if(PK.busy||PK.mineBusy) h+='<p class="wa-hint" role="status">'+(PK.busy?'Reading the pack lists… '+PK.n.toLocaleString():'Looking up '+esc(who)+'’s packs…')+'</p>';
+  else if(PK.err||PK.mineErr) h+='<p class="wa-hint" role="status">'+esc(PK.err||PK.mineErr)+'</p>';
+  if(who&&!PK.busy&&!PK.mineBusy&&(!PK.mine||PK.mineFor!==who)) h+='<button type="button" class="secondary" data-pk-mine style="width:100%">Find packs held by '+esc(who)+'</button>';
+  if(PK.mine&&PK.mineFor===who&&!PK.mineBusy){ if(!PK.mine.length) h+='<p class="wa-hint">'+esc(who)+' holds no NeftyBlocks or AtomicHub packs.</p>';
+    PK.mine.forEach(m=>{ const p=PK.packs.get(m.key), locked=p.unlock&&p.unlock>now, cap=Math.min(PK_MAXOPEN,m.count), q=Math.max(1,Math.min(cap,Number(PK.qty.get(m.key))||1));
+      h+='<div class="mk-r dr-r" data-pk-key="'+esc(m.key)+'"><div class="mk-main"><div class="mk-l"><span class="wa-nd">'+esc(p.coll)+' · '+PK_NAME[p.c]+'</span><div class="dr-name">'+esc(p.name||blTplName(p.tpl))+'</div>'
+        +'<div class="dr-tags"><span class="dr-tag">'+m.count+' held</span>'+(locked?'<span class="dr-tag">Unlocks in '+esc(drSpan(p.unlock-now))+'</span>':'')+'</div></div></div>'
+        +(locked?'':'<div class="dr-qty" style="margin-top:8px"><button type="button" class="secondary" data-pk-q="-1" aria-label="One fewer"'+(q<=1?' disabled':'')+'>−</button><input type="text" inputmode="numeric" maxlength="2" data-pk-qin value="'+q+'" aria-label="Packs to open" autocomplete="off"><button type="button" class="secondary" data-pk-q="1" aria-label="One more"'+(q>=cap?' disabled':'')+'>+</button><button type="button" class="secondary" data-pk-qmax>Max '+cap+'</button></div>'
+        +'<button type="button" class="dr-go" data-pk-open>Open '+q+' · review in wallet</button>')+'</div>'; }); }
+  h+='</div><div class="dr-auth"><div class="anc-l">Unclaimed packs</div><p class="wa-hint" style="margin-top:0">Packs that were opened but whose contents were never claimed, on NeftyBlocks and AtomicHub. Only the account that opened a pack can claim it.</p>';
+  if(!PK.pendLoaded&&!PK.pendBusy) h+='<button type="button" class="secondary" data-pk-pend style="width:100%">Find all unclaimed packs</button>';
+  if(PK.pendBusy) h+='<p class="wa-hint" role="status">Reading unclaimed packs… '+PK.pendN.toLocaleString()+'</p>';
+  if(PK.pendErr) h+='<p class="wa-hint" role="status">'+esc(PK.pendErr)+'</p>';
+  if(PK.pendLoaded||PK.pend.size){ const L=pkList(), ready=L.filter(o=>o.state==='ready'), tot=PK.pend.size;
+    h+='<div class="mk-chips" role="group" aria-label="Whose packs"><button type="button" class="mk-chip" data-pk-all="0" aria-pressed="'+!PK.all+'">'+(who?esc(who):'Account')+'</button><button type="button" class="mk-chip" data-pk-all="1" aria-pressed="'+PK.all+'">All accounts ('+tot.toLocaleString()+')</button></div>'
+      +'<p class="wa-hint" role="status">'+(PK.all?L.length.toLocaleString()+' unclaimed across all accounts':!who?'Enter the account at the top, or show all accounts.':L.length?esc(who)+' has '+L.length+' unclaimed pack'+(L.length>1?'s':'')+(ready.length?', '+ready.length+' ready to claim':''):esc(who)+' has no unclaimed packs.')+'</p>';
+    if(!PK.all&&ready.length) h+='<button type="button" class="dr-go" data-pk-claimall>Claim '+(ready.length>PK_MAXCLAIM?PK_MAXCLAIM+' of '+ready.length:'all '+ready.length)+' · review in wallet</button>';
+    L.slice(0,PK.show).forEach(o=>{ const p=o.packId?PK.byId.get(o.c+'|'+o.packId):o.recipe?PK.byRecipe.get(o.recipe):null, c=pkContents(o);
+      h+='<div class="mk-r dr-r" data-pk-pend-row="'+esc(o.c+'|'+o.id)+'"><div class="mk-main"><div class="mk-l"><span class="wa-nd">'+esc((p&&p.coll)||o.coll||'')+' · '+PK_NAME[o.c]+' · opened by '+esc(o.who)+'</span>'
+        +'<div class="dr-name">'+esc((p&&p.name)||(o.coll?o.coll+' pack':'Pack'))+'</div><div class="dr-tags"><span class="dr-tag">'+(o.state==='ready'?'✓ Ready to claim':o.state==='waiting'?'Waiting for the random draw':'Checking…')+'</span></div></div></div>'
+        +(o.state==='ready'?'<div class="dr-time">Contents: '+esc(c.join(', ')||'—')+'</div>':'')
+        +'<div class="mk-act">'+(o.state==='ready'?'<button type="button" class="bid-flt dr-buy" data-pk-claim>Claim</button>':'')+'<span class="wa-nd" style="margin-left:auto">pack #'+esc(o.id)+'</span></div></div>'; });
+    if(L.length>PK.show) h+='<button type="button" class="secondary" data-pk-more style="width:100%;margin-top:8px">Show more ('+(L.length-PK.show)+')</button>'; }
+  h+='</div>';
+  $('blHead').innerHTML=''; $('blList').innerHTML=h; }
+function pkShow(){ blRender(); if(!PK.loaded&&!PK.busy) pkLoad(); }
+function pkRefresh(){ PK.mine=null; PK.pendLoaded=false; PK.pend.clear(); PK.show=PK_SHOW; pkPendLoad(); if(pkWho()) pkMine(); }
+function pkWhoChanged(){ PK.show=PK_SHOW; if(PK.pendLoaded) pkAhFill(); }
+function pkSetQty(key,v){ const m=(PK.mine||[]).find(x=>x.key===key); PK.qty.set(key,Math.max(1,Math.min(PK_MAXOPEN,m?m.count:1,v))); blRender(); }
+function pkClick(t){ if(t.closest('[data-pk-mine]')){ pkMine(); return true; } if(t.closest('[data-pk-pend]')){ pkPendLoad(); return true; }
+  const al=t.closest('[data-pk-all]'); if(al){ PK.all=al.getAttribute('data-pk-all')==='1'; PK.show=PK_SHOW; blRender(); pkAhFill(); return true; }
+  if(t.closest('[data-pk-more]')){ PK.show+=PK_SHOW; blRender(); pkAhFill(); return true; }
+  if(t.closest('[data-pk-claimall]')){ pkClaim(pkList().filter(o=>o.state==='ready').map(o=>o.c+'|'+o.id)); return true; }
+  const pr=t.closest('[data-pk-pend-row]'); if(pr&&t.closest('[data-pk-claim]')){ pkClaim([pr.getAttribute('data-pk-pend-row')]); return true; }
+  const r=t.closest('[data-pk-key]'); if(r){ const key=r.getAttribute('data-pk-key'), cur=Math.max(1,Number(PK.qty.get(key))||1);
+    const q=t.closest('[data-pk-q]'); if(q){ pkSetQty(key,cur+Number(q.getAttribute('data-pk-q'))); return true; }
+    if(t.closest('[data-pk-qmax]')){ pkSetQty(key,PK_MAXOPEN); return true; }
+    if(t.closest('[data-pk-open]')){ pkOpen(key); return true; } }
+  return false; }
+(function(){ const p=$('panel-blends'); if(!p) return;
+  p.addEventListener('input',e=>{ if(e.target.matches('[data-pk-qin]')){ const v=e.target.value.replace(/\D/g,'').slice(0,2); if(v!==e.target.value) e.target.value=v; } });
+  p.addEventListener('change',e=>{ if(e.target.matches('[data-pk-qin]')){ const r=e.target.closest('[data-pk-key]'); if(r){ e.target.blur(); pkSetQty(r.getAttribute('data-pk-key'),Number(e.target.value)||1); } } }); })();
+/* ===== Staking: find what stake.nefty and WaxDAO's staking contracts hold for an account, and claim or withdraw it.
+   Contracts: stake.nefty, farms.waxdao (NFT farms), waxdaofarmer (older farms and token pools), tf.waxdao (token farms),
+   dao.waxdao (DAO staking), waxdaolocker (token locks), waxdaobacker (token-backed NFT balances) ===== */
+const STKEY='wax-stakes-v1', ST_NS='stake.nefty', ST_F2='farms.waxdao', ST_F1='waxdaofarmer', ST_TF='tf.waxdao', ST_DAO='dao.waxdao', ST_LK='waxdaolocker', ST_BK='waxdaobacker', ST_BULK=20;
+const ST_BAL='balances', ST_RF='eosio';
+const ST_SRC={[ST_BAL]:'Leftover contract balances',[ST_RF]:'Unstaked CPU and NET (WAX system)',[ST_NS]:'NeftyBlocks staking',[ST_F2]:'WaxDAO NFT farms',[ST_F1]:'WaxDAO farms and pools (older)',[ST_TF]:'WaxDAO token farms',[ST_DAO]:'WaxDAO DAOs',[ST_LK]:'WaxDAO token locks',[ST_BK]:'WaxDAO backed-NFT balances'};
+const ST={who:'',busy:false,prog:{},items:null,itemsFor:'',errs:[],idx:new Map(),scan:new Map(),at:0};
+try{ const o=JSON.parse(localStorage.getItem(STKEY)||'null'); if(o&&typeof o.who==='string'&&(o.who===''||waNameOk(o.who))) ST.who=o.who; }catch(e){}
+function stBackup(){ return {who:ST.who}; }
+function stSave(){ try{ localStorage.setItem(STKEY,JSON.stringify(stBackup())); }catch(e){} }
+function stRestore(o){ if(o&&typeof o==='object'&&typeof o.who==='string'&&(o.who===''||waNameOk(o.who))){ ST.who=o.who; stSave(); } }
+const stWho=()=>{ const v=String(ST.who||'').trim().toLowerCase(); return waNameOk(v)?v:(SIGN?SIGN.actor:''); };
+const stNow=()=>Math.floor(Date.now()/1000);
+const stSymScope=sym=>{ let v=0n; [...sym].forEach((c,i)=>{ v|=BigInt(c.charCodeAt(0))<<BigInt(8*i); }); return waU64Name(v); };
+const stZero=a=>!a||a.u<=0n;
+const stExt=x=>({q:drAsset(x&&x.quantity),contract:String((x&&(x.contract||x.token_contract))||'')});
+const stWhen=t=>{ const d=t-stNow(); return d<=0?'ready now':'in '+drSpan(d); };
+
+/* rows of a table whose account field is this account: by the table's account index when it has one (checked first against a known row), else by reading the whole table once */
+async function stProbe(code,table,field){ try{ const r=await tableRows({code,scope:code,table,limit:3},15000), L=r.rows||[]; if(!L.length) return 0; const u=String(L[0][field]);
+    for(const pos of [2,3]){ try{ const q=await tableRows({code,scope:code,table,index_position:pos,key_type:'name',lower_bound:u,upper_bound:u,limit:50},15000), M=q.rows||[];
+        if(M.length&&M.every(x=>String(x[field])===u)&&M.some(x=>JSON.stringify(x)===JSON.stringify(L[0]))) return pos; }catch(e){} } }catch(e){} return 0; }
+async function stRowsBy(code,table,field,who,pk){ const k=code+'|'+table;
+  if(!ST.idx.has(k)) ST.idx.set(k,await stProbe(code,table,field)); const ix=ST.idx.get(k);
+  if(ix){ try{ const r=await tableRows({code,scope:code,table,index_position:ix,key_type:'name',lower_bound:who,upper_bound:who,limit:500},15000), L=r.rows||[]; if(L.every(x=>String(x[field])===who)) return L; }catch(e){} }
+  if(!ST.scan.has(k)){ const all=[]; await pkScan(code,table,x=>{ all.push(x); if(all.length%2000===0){ ST.prog[code]='reading '+all.length.toLocaleString()+' rows…'; stRender(); } },pk); ST.scan.set(k,all); }
+  return ST.scan.get(k).filter(x=>String(x[field])===who); }
+
+/* ---- each contract: what it holds, and the actions that take it back ---- */
+const A=(account,name,fields)=>({account,name,fields});
+async function stNefty(who,out){ const cfg=await tableRows({code:ST_NS,scope:ST_NS,table:'stakerewards',limit:100},15000);
+  for(const t of (cfg.rows||[])){ const tot=drAsset(t.total_staked); if(!tot.sym||tot.sym==='NULL') continue; const contract=String(t.token_contract||''), delay=Number(t.refund_delay)||0;
+    const r=await tableRows({code:ST_NS,scope:stSymScope(tot.sym),table:'stakers',lower_bound:who,upper_bound:who,limit:1},15000), x=(r.rows||[])[0];
+    if(!x||String(x.account)!==who) continue; const staked=drAsset(x.staked), refunding=drAsset(x.refunding), rewards=drAsset(x.rewards);
+    if(stZero(staked)&&stZero(refunding)&&stZero(rewards)) continue; const acts=[];
+    if(!stZero(rewards)) acts.push({kind:'claim',label:'Claim '+drFmt(rewards),ready:true,act:A(ST_NS,'claim',[['account','name',who],['token_symbol','symbol',{prec:tot.prec,sym:tot.sym}]])});
+    if(!stZero(staked)) acts.push({kind:'start',label:'Start unstaking '+drFmt(staked),ready:true,note:delay?'Starts a '+drSpan(delay)+' wait, then withdraw it here.':'',act:A(ST_NS,'unstake',[['account','name',who],['to_refund','extended_asset',{quantity:staked,contract}]])});
+    out.push({src:ST_NS,title:tot.sym+' staking',lines:[!stZero(staked)?'Staked: '+drFmt(staked):'',!stZero(refunding)?'Unstaking: '+drFmt(refunding)+' (listed below once it can be withdrawn)':'',!stZero(rewards)?'Rewards: '+drFmt(rewards):''].filter(Boolean),acts}); }
+  const L=await stRowsBy(ST_NS,'usrrefund','user',who,'id');
+  L.forEach(x=>{ const e=stExt(x.refunding), u=Number(x.unlock_time)||0; out.push({src:ST_NS,title:'Unstaked '+e.q.sym,lines:[drFmt(e.q)+' · '+(u<=stNow()?'can be withdrawn now':'can be withdrawn '+stWhen(u))],
+    acts:[{kind:'withdraw',label:'Withdraw '+drFmt(e.q),ready:u<=stNow(),why:'Unlocks '+stWhen(u),act:A(ST_NS,'claimtokuser',[['refund_id','uint64',String(x.id)]])}]}); });
+  const us=await tableRows({code:ST_NS,scope:ST_NS,table:'usrstaking',lower_bound:who,upper_bound:who,limit:1},15000), u=(us.rows||[])[0];
+  if(u&&String(u.user)===who) (u.stakings||[]).map(stExt).filter(e=>!stZero(e.q)).forEach(e=>out.push({src:ST_NS,title:'Level staking '+e.q.sym,lines:['Staked for staking level '+(u.stakinglevel||'')+': '+drFmt(e.q)],
+    acts:[{kind:'start',label:'Start unstaking '+drFmt(e.q),ready:true,act:A(ST_NS,'unstakeuser',[['account','name',who],['to_refund','extended_asset',{quantity:e.q,contract:e.contract}]])}]})); }
+async function stFarms2(who,out){ (await stRowsBy(ST_F2,'stakers','user',who,'ID')).forEach(x=>{ const ids=(x.asset_ids||[]).map(String), cl=(x.claimable_balances||[]).map(stExt).filter(e=>!stZero(e.q)), f=String(x.farmname);
+  if(!ids.length&&!cl.length) return; const acts=[];
+  if(cl.length) acts.push({kind:'claim',label:'Claim '+cl.map(e=>drFmt(e.q)).join(' + '),ready:true,act:A(ST_F2,'claim',[['user','name',who],['farmname','name',f]])});
+  for(let i=0;i<ids.length;i+=100) acts.push({kind:'withdraw',label:'Unstake '+(ids.length>100?ids.slice(i,i+100).length+' of ':'')+ids.length+' NFT'+(ids.length>1?'s':''),ready:true,act:A(ST_F2,'unstake',[['user','name',who],['farmname','name',f],['asset_ids','uint64[]',ids.slice(i,i+100)]])});
+  out.push({src:ST_F2,title:'Farm '+f,lines:[ids.length?ids.length+' NFT'+(ids.length===1?'':'s')+' staked':'',cl.length?'Rewards: '+cl.map(e=>drFmt(e.q)+' ('+e.contract+')').join(', '):''].filter(Boolean),acts}); }); }
+async function stFarms1(who,out){
+  (await stRowsBy(ST_F1,'stakerzz','username',who,'ID')).forEach(x=>{ const ids=(x.assets||[]).map(String), cl=drAsset(x.claimable), f=String(x.farmname), u=Number(x.unlocktime)||0;
+    if(!ids.length&&stZero(cl)) return; const acts=[];
+    if(!stZero(cl)) acts.push({kind:'claim',label:'Claim '+drFmt(cl),ready:true,act:A(ST_F1,'claimrewards',[['farm','name',f],['user','name',who]])});
+    if(ids.length) acts.push({kind:'withdraw',label:'Unstake all '+ids.length+' NFT'+(ids.length>1?'s':''),ready:u<=stNow(),why:'Locked '+stWhen(u),act:A(ST_F1,'unstakeall',[['user','name',who],['farmname','name',f]])});
+    out.push({src:ST_F1,title:'Farm '+f,lines:[ids.length?ids.length+' NFT'+(ids.length===1?'':'s')+' staked'+(u>stNow()?', locked '+stWhen(u):''):'',!stZero(cl)?'Rewards: '+drFmt(cl)+(x.contract?' ('+x.contract+')':''):''].filter(Boolean),acts}); });
+  const nc=new Map(); (await stRowsBy(ST_F1,'noncustodial','wallet',who,'asset_id')).forEach(x=>{ const f=String(x.farmname); if(!nc.has(f)) nc.set(f,[]); nc.get(f).push(String(x.asset_id)); });
+  nc.forEach((ids,f)=>out.push({src:ST_F1,title:'Farm '+f+' (NFTs stay in your wallet)',lines:[ids.length+' NFT'+(ids.length===1?'':'s')+' registered for rewards; they never left your wallet'],
+    acts:[{kind:'other',label:'Stop staking them',ready:true,act:A(ST_F1,'unstknoncust',[['user','name',who],['farmname','name',f],['assets_to_unstake','uint64[]',ids.slice(0,100)]])}]}));
+  (await stRowsBy(ST_F1,'tokens','user',who,'ID')).forEach(x=>{ const amt=drAsset(x.amountstaked), cl=drAsset(x.claimable), p=String(x.poolname), u=Number(x.unlocktime)||0;
+    if(stZero(amt)&&stZero(cl)) return; const acts=[];
+    if(!stZero(cl)) acts.push({kind:'claim',label:'Claim '+drFmt(cl),ready:true,act:A(ST_F1,'claimpoolrwd',[['pool','name',p],['user','name',who]])});
+    if(!stZero(amt)) acts.push({kind:'withdraw',label:'Unstake '+drFmt(amt),ready:u<=stNow(),why:'Locked '+stWhen(u),act:A(ST_F1,'unstaketoken',[['amount','asset',amt],['user','name',who],['poolname','name',p]])});
+    out.push({src:ST_F1,title:'Token pool '+p,lines:[!stZero(amt)?'Staked: '+drFmt(amt)+(u>stNow()?', locked '+stWhen(u):''):'',!stZero(cl)?'Rewards: '+drFmt(cl):''].filter(Boolean),acts}); }); }
+async function stTf(who,out){ const r=await tableRows({code:ST_TF,scope:who,table:'stakers',limit:200},15000);
+  (r.rows||[]).forEach(x=>{ const bal=drAsset(x.balance), cl=(x.claimable_balances||[]).map(stExt).filter(e=>!stZero(e.q)), f=String(x.farm_name), u=Number(x.vesting_end_time)||0;
+    if(stZero(bal)&&!cl.length) return; const acts=[];
+    if(cl.length) acts.push({kind:'claim',label:'Claim '+cl.map(e=>drFmt(e.q)).join(' + '),ready:true,act:A(ST_TF,'getreward',[['user','name',who],['farm_name','name',f]])});
+    if(!stZero(bal)) acts.push({kind:'withdraw',label:'Unstake '+drFmt(bal),ready:u<=stNow(),why:'Vesting ends '+stWhen(u),act:A(ST_TF,'unstake',[['user','name',who],['farm_name','name',f],['amount','asset',bal]])});
+    out.push({src:ST_TF,title:'Token farm '+f,lines:[!stZero(bal)?'Staked: '+drFmt(bal)+(u>stNow()?', vesting ends '+stWhen(u):''):'',cl.length?'Rewards: '+cl.map(e=>drFmt(e.q)).join(', '):''].filter(Boolean),acts}); }); }
+async function stDao(who,out){ const t=await tableRows({code:ST_DAO,scope:who,table:'stakedtokens',limit:200},15000);
+  (t.rows||[]).forEach(x=>{ const bal=drAsset(x.balance), d=String(x.dao), u=Number(x.unlock_time)||0; if(stZero(bal)) return;
+    out.push({src:ST_DAO,title:'DAO '+d,lines:['Staked: '+drFmt(bal)+(u>stNow()?', locked '+stWhen(u):'')],acts:[{kind:'withdraw',label:'Unstake '+drFmt(bal),ready:u<=stNow(),why:'Locked '+stWhen(u),act:A(ST_DAO,'unstaketoken',[['user','name',who],['dao','name',d],['quantity','asset',bal]])}]}); });
+  const n=await tableRows({code:ST_DAO,scope:who,table:'stakednfts',limit:200},15000);
+  (n.rows||[]).forEach(x=>{ const ids=(x.staked_nfts||[]).map(String); if(!ids.length) return;
+    out.push({src:ST_DAO,title:'DAO '+x.dao+' (staked NFTs)',lines:[ids.length+' NFT'+(ids.length===1?'':'s')+' staked: '+ids.slice(0,8).map(i=>'#'+i).join(', ')+(ids.length>8?'…':''),'This contract has no action to take staked NFTs back, so this page cannot return them.'],acts:[]}); }); }
+async function stLocks(who,out){ const L=[]; await pkScan(ST_LK,'locks',x=>{ if(String(x.receiver)===who||String(x.creator)===who) L.push(x); },'ID');
+  L.forEach(x=>{ const st=Number(x.status), a=drAsset(x.amount), u=Number(x.unlock_time)||0, id=String(x.ID);
+    if(st===1&&String(x.receiver)===who) out.push({src:ST_LK,title:'Lock #'+id,lines:[drFmt(a)+' ('+x.token_contract+') · '+(u<=stNow()?'unlocked':'unlocks '+stWhen(u)),String(x.creator)!==who?'Locked for you by '+x.creator:''].filter(Boolean),
+      acts:[{kind:'withdraw',label:'Withdraw '+drFmt(a),ready:u<=stNow(),why:'Unlocks '+stWhen(u),act:A(ST_LK,'withdraw',[['lock_ID','uint64',id]])}]});
+    else if(st===0&&String(x.creator)===who) out.push({src:ST_LK,title:'Lock #'+id+' (never funded)',lines:['Set up for '+drFmt(a)+' to '+x.receiver+' but no tokens were sent to it.'],
+      acts:[{kind:'other',label:'Cancel this lock',ready:true,act:A(ST_LK,'cancellock',[['lock_ID','uint64',id]])}]}); }); }
+async function stBacker(who,out){ const r=await tableRows({code:ST_BK,scope:ST_BK,table:'balances',lower_bound:who,upper_bound:who,limit:1},15000), x=(r.rows||[])[0];
+  if(!x||String(x.wallet)!==who) return; const L=(x.balances||[]).map(stExt).filter(e=>!stZero(e.q)); if(!L.length) return;
+  out.push({src:ST_BK,title:'Tokens from burned backed NFTs',lines:['Waiting for you: '+L.map(e=>drFmt(e.q)+' ('+e.contract+')').join(', ')],
+    acts:[{kind:'withdraw',label:'Withdraw all',ready:true,act:A(ST_BK,'withdraw',[['user','name',who],['contract_ignore_list','name[]',[]]])}]}); }
+
+/* leftover deposits: what was sent to a market, drop, blend or upgrade contract and not used. Each contract keeps them per account */
+const ST_BALS=[{code:'atomicmarket',label:'AtomicHub market',key:'owner',ext:false},{code:'atomicdropsx',label:'AtomicHub drops',key:'identifier',ext:false},{code:'neftyblocksd',label:'NeftyBlocks drops',key:'owner',ext:false},
+  {code:'blend.nefty',label:'NeftyBlocks blends',key:'owner',ext:true,table:'extbalances'},{code:'up.nefty',label:'NeftyBlocks upgrades',key:'owner',ext:true,table:'extbalances'}];
+async function stBalances(who,out){ for(const c of ST_BALS){ let x=null; try{ const r=await tableRows({code:c.code,scope:c.code,table:c.table||'balances',lower_bound:who,upper_bound:who,limit:1},15000); x=(r.rows||[])[0]; }catch(e){ continue; }
+    if(!x||String(x[c.key])!==who) continue; const L=(x.quantities||[]).map(q=>c.ext?stExt(q):{q:drAsset(q),contract:''}).filter(e=>!stZero(e.q)); if(!L.length) continue;
+    out.push({src:ST_BAL,title:c.label,lines:['Left at '+c.code+': '+L.map(e=>drFmt(e.q)).join(', ')],
+      acts:L.map(e=>({kind:'withdraw',label:'Withdraw '+drFmt(e.q),ready:true,act:c.ext?A(c.code,'withdrawubal',[['owner','name',who],['amount','extended_asset',{quantity:e.q,contract:e.contract}]]):A(c.code,'withdraw',[['owner','name',who],['token_to_withdraw','asset',e.q]])}))}); } }
+/* WAX given back from unstaked CPU or NET waits 3 days, then needs a refund action */
+async function stRefund(who,out){ const r=await tableRows({code:'eosio',scope:who,table:'refunds',limit:1},15000), x=(r.rows||[])[0]; if(!x||String(x.owner)!==who) return;
+  const net=drAsset(x.net_amount), cpu=drAsset(x.cpu_amount), tot={u:net.u+cpu.u,prec:8,sym:'WAX'}; if(stZero(tot)) return;
+  const t=Math.floor(Date.parse(String(x.request_time).replace(/Z?$/,'Z'))/1000)+3*86400;
+  out.push({src:ST_RF,title:'Unstaked WAX',lines:[drFmt(tot)+' from unstaked CPU and NET · '+(t<=stNow()?'ready':'ready '+stWhen(t))],acts:[{kind:'withdraw',label:'Get '+drFmt(tot)+' back',ready:t<=stNow(),why:'Ready '+stWhen(t),act:A('eosio','refund',[['owner','name',who]])}]}); }
+
+async function stCheck(){ const who=stWho(); if(!who){ toast('Enter the account to check.'); const i=$('stWhoIn'); if(i) i.focus(); return; } if(ST.busy) return;
+  ST.busy=true; ST.errs=[]; ST.prog={}; ST.itemsFor=who; const out=[]; stRender();
+  const run=async(code,fn)=>{ ST.prog[code]='checking…'; stRender(); try{ const mine=[]; await fn(who,mine); out.push(...mine); ST.prog[code]=mine.length?mine.length+' found':'nothing'; }catch(e){ ST.prog[code]='could not check'; ST.errs.push(code); } stRender(); };
+  await Promise.all([run(ST_BAL,stBalances),run(ST_RF,stRefund),run(ST_NS,stNefty),run(ST_F2,stFarms2),run(ST_F1,stFarms1),run(ST_TF,stTf),run(ST_DAO,stDao),run(ST_LK,stLocks),run(ST_BK,stBacker)]);
+  const order=Object.keys(ST_SRC); ST.items=out.sort((a,b)=>order.indexOf(a.src)-order.indexOf(b.src)); ST.at=Date.now(); ST.busy=false; stRender(); }
+
+/* ---- signing: one action, or every ready claim or withdrawal together (up to ST_BULK in one signature) ---- */
+function stSign(list,title){ const who=ST.itemsFor; if(!list.length){ toast('Nothing ready.'); return; } const L=list.slice(0,ST_BULK);
+  waSignOpen({title:title+(list.length>ST_BULK?' ('+ST_BULK+' of '+list.length+')':''),actor:who,actions:L.map(x=>x.a.act),
+    rows:[['Steps','<ul class="dr-rules" style="margin:0">'+L.map(x=>'<li>'+esc(x.i.title)+': '+esc(x.a.label)+' <span class="bid-dim">'+esc(x.a.act.account+'::'+x.a.act.name)+'</span>'+(x.a.note?'<br><span class="bid-dim">'+esc(x.a.note)+'</span>':'')+'</li>').join('')+'</ul>'],['Account','<b>'+esc(who)+'</b>']],
+    onDone:()=>{ setTimeout(()=>{ ST.scan.clear(); if(ST.itemsFor===who) stCheck(); },3000); return {msg:'Sent for '+who+'. This list refreshes in a moment.'}; }}); }
+const stAll=kind=>(ST.items||[]).flatMap(i=>i.acts.filter(a=>(kind==='all'?a.kind==='claim'||a.kind==='withdraw':a.kind===kind)&&a.ready).map(a=>({i,a})));
+function stRender(){ const p=$('panel-stakes'); if(!p||!p.classList.contains('active')) return; const wi=$('stWhoIn');
+  if(wi&&document.activeElement!==wi){ wi.value=ST.who; wi.placeholder=SIGN?SIGN.actor+' (signed in)':'account name'; }
+  const who=stWho(), prog=Object.keys(ST_SRC).filter(k=>ST.prog[k]).map(k=>'<li>'+esc(ST_SRC[k])+': '+esc(ST.prog[k])+'</li>').join('');
+  let h=prog?'<ul class="dr-rules">'+prog+'</ul>':'';
+  if(ST.items&&ST.itemsFor===who&&!ST.busy){ const cl=stAll('claim'), wd=stAll('withdraw');
+    h+='<p class="wa-hint" role="status">'+(ST.items.length?ST.items.length+' place'+(ST.items.length>1?'s':'')+' hold something for '+esc(who)+'.':'Nothing staked, locked, left over or waiting for '+esc(who)+' in these contracts.')+(ST.errs.length?' Some contracts could not be checked; try again.':'')+'</p>';
+    if(cl.length&&wd.length) h+='<button type="button" class="dr-go" data-st-bulk="all">Collect everything ready ('+(cl.length+wd.length)+') · review in wallet</button>';
+    if(cl.length) h+='<button type="button" class="dr-go" data-st-bulk="claim">Claim all rewards ('+cl.length+') · review in wallet</button>';
+    if(wd.length) h+='<button type="button" class="dr-go" data-st-bulk="withdraw">Withdraw everything ready ('+wd.length+') · review in wallet</button>';
+    let last='';
+    ST.items.forEach((it,i)=>{ if(it.src!==last){ h+='<div class="anc-l" style="margin-top:12px">'+esc(ST_SRC[it.src])+' <span class="bid-dim">'+esc(it.src)+'</span></div>'; last=it.src; }
+      h+='<div class="mk-r dr-r"><div class="dr-name">'+esc(it.title)+'</div>'+it.lines.map(l=>'<div class="dr-time">'+esc(l)+'</div>').join('')
+        +(it.acts.length?'<div class="mk-act" style="flex-wrap:wrap;gap:6px">'+it.acts.map((a,j)=>'<button type="button" class="bid-flt'+(a.kind==='withdraw'||a.kind==='claim'?' dr-buy':'')+'" data-st-act="'+i+'|'+j+'"'+(a.ready?'':' aria-disabled="true"')+'>'+esc(a.label)+(a.ready?'':' · '+esc(a.why||'not yet'))+'</button>').join('')+'</div>':'')
+        +it.acts.filter(a=>a.note).map(a=>'<p class="wa-hint" style="margin:4px 0 0">'+esc(a.note)+'</p>').join('')+'</div>'; }); }
+  $('stOut').innerHTML=h; const b=$('stGo'); if(b){ b.disabled=ST.busy; b.textContent=ST.busy?'Checking…':'Check '+(who||'account'); } }
+function stShow(){ stRender(); }
+(function(){ const p=$('panel-stakes'); if(!p) return;
+  p.addEventListener('click',e=>{ const t=e.target;
+    if(t.closest('#stGo')){ ST.scan.clear(); stCheck(); return; }
+    const bk=t.closest('[data-st-bulk]'); if(bk){ const k=bk.getAttribute('data-st-bulk'); stSign(stAll(k),k==='claim'?'Claim all rewards':k==='all'?'Collect everything ready':'Withdraw everything ready'); return; }
+    const ac=t.closest('[data-st-act]'); if(ac){ const [i,j]=ac.getAttribute('data-st-act').split('|').map(Number), it=(ST.items||[])[i], a=it&&it.acts[j]; if(!a) return;
+      if(!a.ready){ toast(a.why||'Not ready yet.'); return; } stSign([{i:it,a}],a.label); } });
+  p.addEventListener('change',e=>{ if(e.target.id==='stWhoIn'){ const v=e.target.value.trim().toLowerCase(); if(v&&!waNameOk(v)){ toast('That is not a valid WAX account name.'); return; } ST.who=v; stSave(); stRender(); } });
+  p.addEventListener('keydown',e=>{ if(e.target.id==='stWhoIn'&&e.key==='Enter'){ e.preventDefault(); e.target.blur(); const v=e.target.value.trim().toLowerCase(); if(!v||waNameOk(v)){ ST.who=v; stSave(); } stCheck(); } }); })();
 function bidNextMin(wax){ const u=Math.round(Math.abs(wax)*1e8), n=u+Math.floor(u/10)+1; return (n/1e8).toFixed(8).replace(/(\.\d*?[1-9])0+$/,'$1').replace(/\.0+$/,'.0')+' WAX'; }
 function bidFmtShort(ts){ if(!ts) return '—'; const d=new Date(ts); return d.toLocaleDateString([], {month:'short',day:'numeric'})+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}); }
 function bidFmtDate(ts){ return ts?new Date(ts).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'; }

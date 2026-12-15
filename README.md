@@ -2,7 +2,7 @@
 
 A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions.
 
-**Version 2026.12.14c**
+**Version 2026.12.15**
 
 ## Privacy and safety
 
@@ -10,6 +10,7 @@ A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs
 - Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.
 - Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.
 - **This page never signs anything and never sees private keys.** Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.
+- **Drops** are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.
 - Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.
 - The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.
 
@@ -28,7 +29,7 @@ Open the site in Safari (iPhone) or Chrome (Android), then Share → **Add to Ho
 
 ## Backups
 
-Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's **Save to Files**). Import → **Choose backup file…** restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.
+Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's **Save to Files**). Import → **Choose backup file…** restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.
 
 ## Updating
 
