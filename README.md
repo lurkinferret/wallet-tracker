@@ -1,8 +1,8 @@
 # WAX Multi-Wallet Tracker
 
-A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions.
+A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.
 
-**Version 2026.12.15**
+**Version 2026.12.17x**
 
 ## Privacy and safety
 
@@ -26,6 +26,7 @@ Open the site in Safari (iPhone) or Chrome (Android), then Share → **Add to Ho
 | `sw.js` | Offline support and updates |
 | `manifest.webmanifest`, `icon-*.png` | Home-screen app name and icons |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+| `README.md` | This read-me (also inside the site under Settings → Read me) |
 
 ## Backups
 
@@ -34,3 +35,10 @@ Settings → Backup → Export saves one JSON file (on a phone, use the share sh
 ## Updating
 
 Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.
+
+## Local data and optional add-ons
+
+- The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.
+- Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.
+- Protocol adapters live in `adapters/`. See `adapters/README.md` before adding one.
+- `_headers` is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.
