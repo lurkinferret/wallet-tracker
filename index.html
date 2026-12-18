@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZURsqp+qCJ5x0aBfF1SU2RaKlSg3qUf37pv3M78ATYI=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-M5JjSkQguJQQmpEFpMR8pA5jxo2o9pSOplINDp//cWQ=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -1489,6 +1489,9 @@ span.act-now,td .act-now{display:block}
 .st-n{padding:8px 0;border-top:1px solid rgba(127,127,127,.25)}
 .st-n .mk-act{margin-top:6px}
 .st-n .wa-hint{margin:4px 0 0}
+
+.st-needs-h{margin-top:6px}
+.st-needs{margin:2px 0 4px;font-size:12px}
 </style>
 
 
@@ -2484,7 +2487,8 @@ span.act-now,td .act-now{display:block}
         <option value="300">Every 5 min</option>
         <option value="600">Every 10 min</option>
       </select>
-      <div class="empty" style="padding:6px 0 0">Stale after 10 min. Use <strong>Refresh stale</strong> to refresh only those. The tab must stay open.</div>
+      <div class="empty" style="padding:6px 0 0">Stale after 10 min. Use <strong>Refresh stale</strong> to refresh only those.</div>
+      <div class="empty" style="padding:6px 0 0">Wallets refresh only while you’re on a page that shows them (Wallets, Activity, NFTs, Portfolio, Health, Compare and Wallet actions) with the app in front, and right away when you come back to one if a refresh is due. With wallet alerts on, a check also runs every 15 minutes in the background while the tab stays open.</div>
   </div></details>
 
   <details class="settings-group"><summary>Endpoints and failover</summary><div class="panel-card-body">
@@ -2586,7 +2590,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.18c</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.18e</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5278,7 +5282,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.18c';
+const APP_VERSION='2026.12.18e';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -5450,20 +5454,20 @@ function acctHtml(name,d,rows){
     '<div class="stat-grid" style="margin-bottom:10px">'+stat('Total WAX',formatNum(s.total,4))+stat('Value',usd(s.total)||'—')+stat('Liquid',formatNum(s.liquid,4))+stat('Staked',formatNum(s.staked,4))+stat('Refunding',formatNum(s.refund,4))+'</div>'+
     '<div class="meta" style="margin-bottom:10px">'+(acc.created?'Created '+esc(String(acc.created).slice(0,10))+' · ':'')+(v.proxy?'Votes via proxy <b>'+esc(v.proxy)+'</b>':v.prods?'Votes for <b>'+v.prods+'</b> producer'+(v.prods===1?'':'s'):v.staked>0?'Not voting':'No stake')+(d.fromCache?' · saved data':'')+'</div>'+
     '<div class="section-title">Resources</div><div class="resources">'+bar('CPU',cpu)+bar('NET',net)+bar('RAM',ram,' · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB')+'</div>'+
-    '<div class="section-title" style="margin-top:12px">Recent activity</div>'+acctSwitchMarkup()+'<div class="list-scroll" id="acctActList">'+acctRowsHtml(name,rows)+'</div><div id="acctMoreWrap">'+acctMoreHtml()+'</div>'+acctWebMarkup()+
+    acctSortTitle()+acctSwitchMarkup()+'<div class="list-scroll" id="acctActList">'+acctRowsHtml(name,rows)+'</div><div id="acctMoreWrap">'+acctMoreHtml()+'</div>'+acctWebMarkup()+
     '<div class="acct-cols"><div><div class="section-title" style="margin-top:12px">Tokens</div><div class="list-scroll">'+toks+'</div></div><div><div class="section-title" style="margin-top:12px">NFTs · '+(Number(d.nfts&&d.nfts.assets)||cols.reduce((a,c)=>a+c.a,0)).toLocaleString()+'</div><div class="list-scroll">'+nftHtml+'</div></div></div>';
 }
-function acctMoreHtml(){ return acctDone?'<div class="meta" style="text-align:center;padding:8px 0">No older activity</div>':'<button type="button" class="secondary" id="acctMore" style="width:100%;margin-top:8px"'+(acctBusy?' disabled':'')+'>'+(acctBusy?'Loading…':'Load older ('+acctRows.length+' shown)')+'</button>'; }
+function acctMoreHtml(){ return acctDone?'<div class="meta" style="text-align:center;padding:8px 0">'+(state.acctSort==='asc'?'No newer activity':'No older activity')+'</div>':'<button type="button" class="secondary" id="acctMore" style="width:100%;margin-top:8px"'+(acctBusy?' disabled':'')+'>'+(acctBusy?'Loading…':(state.acctSort==='asc'?'Load newer (':'Load older (')+acctRows.length+' shown)')+'</button>'; }
 function acctMergeRows(rows){
   const seen=new Set(acctRows.map(r=>(r.trx||'')+'|'+(r.kind||'')+'|'+(r.name||'')+'|'+(r.quantity||'')+'|'+r.ts+'|'+(r.from||'')+'|'+(r.to||'')));
   for(const r of rows){ const k=(r.trx||'')+'|'+(r.kind||'')+'|'+(r.name||'')+'|'+(r.quantity||'')+'|'+r.ts+'|'+(r.from||'')+'|'+(r.to||''); if(!seen.has(k)){ seen.add(k); acctRows.push(r); } }
-  acctRows=acctRows.filter(r=>r.ts).sort((a,b)=>new Date(b.ts)-new Date(a.ts));
+  acctRows=acctRows.filter(r=>r.ts).sort((a,b)=>state.acctSort==='asc'?new Date(a.ts)-new Date(b.ts):new Date(b.ts)-new Date(a.ts));
 }
 function acctRefreshList(){ const l=$('acctActList'); if(l) l.innerHTML=acctRowsHtml(acctName,acctRows); const w=$('acctMoreWrap'); if(w) w.innerHTML=acctMoreHtml(); acctWebUpdate(); }
 async function acctLoadMore(){
   if(acctBusy||acctDone) return; const my=acctSeq, name=acctName; acctBusy=true; acctRefreshList();
   try{
-    const [a,b]=await Promise.all([fetchTransferPage(name,acctSkip).catch(()=>null), fetchActPage(name,acctSkip).catch(()=>null)]);
+    const [a,b]=await Promise.all([fetchTransferPage(name,acctSkip,25,state.acctSort).catch(()=>null), fetchActPage(name,acctSkip,state.acctSort).catch(()=>null)]);
     if(my!==acctSeq) return;
     if(!a&&!b){ toast('Could not load older activity'); }
     else{
@@ -5482,7 +5486,7 @@ async function loadAcct(name){
     if(!state.wallets.includes(name)&&!had) delete state.seenActivity[name];
     if(my!==acctSeq) return;
     acctMergeRows(((d.transfers||[]).map(t=>Object.assign({kind:'tr'},t))).concat(more));
-    body.innerHTML=acctHtml(name,d,acctRows); acctData=d; acctWebAttach(); try{ xpAcctExtras(name,d); }catch(_x){}
+    body.innerHTML=acctHtml(name,d,acctRows); acctData=d; if(state.acctSort==='asc') acctSetOrder('asc'); acctWebAttach(); try{ xpAcctExtras(name,d); }catch(_x){}
   }catch(e){ if(my!==acctSeq) return; try{ xpAcctMissing(name); }catch(_x){} body.innerHTML='<div class="empty" style="padding:18px 0">Could not load <b>'+esc(name)+'</b>: '+esc(friendlyError((e&&e.message)||'error'))+'</div>'; }
 }
 let acctData=null;
@@ -6051,6 +6055,7 @@ function setupAutoRefresh(){
   const secs=Number(state.autoRefresh)||0;
   // Tick every 30s: full auto-refresh on schedule + per-wallet intervals
   autoTimer=setInterval(()=>{
+    if(arHold()) return;
     const now=Date.now();
     if(secs>0 && lastRefreshAt && (now-lastRefreshAt)>=secs*1000){
       refreshAll();
@@ -6164,6 +6169,7 @@ function activateTab(name,keepScroll){
   const panel=$('panel-'+name);
   if(name==='settings'&&!panel.classList.contains('active')) panel.querySelectorAll('details.settings-group[open]').forEach(d=>{ d.open=false; });
   if(panel) panel.classList.add('active');
+  try{ arResume(); }catch(e){}
   const acp=$('acctBackdrop'); if(acp) acp.classList.toggle('open',name==='lookup');
   if(name!=='lookup'&&typeof XP==='object'&&XP&&XP.ready&&xpOwnHash()) xpSetHash('','');
   if(name!=='creator') xpCrOff();
@@ -6396,8 +6402,8 @@ async function getRecentMints(name){ try{ return (await fetchMintPage(name,0)).r
 let actLimit=100, actLoading=false;
 function activityWallets(){ return state.wallets.filter(n=>passK(n,'activity')); }
 function fillActivityFolders(){ fillFpBtn('activity'); }
-async function fetchTransferPage(name,skip,limit){
-    const data=await histGet('/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter=*:transfer&limit='+(limit||25)+'&sort=desc&skip='+skip,20000,limit||25);
+async function fetchTransferPage(name,skip,limit,order){
+    const data=await histGet('/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter=*:transfer&limit='+(limit||25)+'&sort='+(order==='asc'?'asc':'desc')+'&skip='+skip,20000,limit||25);
     const acts=Array.isArray(data.actions)?data.actions:[];
     const rows=acts.map(transferRow).filter(x=>x.from&&x.to&&x.quantity);
     return {rows,count:acts.length};
@@ -6446,8 +6452,8 @@ function normAct(a){
   const trx=/^[0-9a-f]{64}$/.test(String(a.trx_id||''))?String(a.trx_id):'';
   return {kind:'act',ts,from:au,to:'',quantity:actSummary(acc,nm,d),memo:'',contract:acc,name:nm,assetId:'g'+(a.global_sequence||''),trx,blk:a.block_num||0,data:slimData(d),auth:(Array.isArray(act.authorization)?act.authorization.map(x=>(x.actor||'')+'@'+(x.permission||'')).join(', '):'')};
 }
-async function fetchActPage(name,skip){
-    const data=await histGet('/v2/history/get_actions?account='+encodeURIComponent(name)+'&limit=25&sort=desc&skip='+skip,20000,25);
+async function fetchActPage(name,skip,order){
+    const data=await histGet('/v2/history/get_actions?account='+encodeURIComponent(name)+'&limit=25&sort='+(order==='asc'?'asc':'desc')+'&skip='+skip,20000,25);
     const acts=Array.isArray(data.actions)?data.actions:[];
     const seqs=acts.map(a=>Number(a.global_sequence)||0);
     return {rows:acts.map(normAct).filter(Boolean),count:acts.length,seqs};
@@ -12515,7 +12521,7 @@ function sxWhyNot(owner,st,ex){
   if(st.opened&&!ex.length) return 'People did sign the returns from '+owner+' that this page opened, but with actions it won’t copy ('+[...st.names].slice(0,4).join(', ')+'), such as purchases. You can try '+owner+'’s own actions under “Edit and test run” below.';
   return 'Others got NFTs out of '+owner+', but none of their steps could be copied for your NFTs. Open “Edit and test run” below to try '+owner+'’s own actions yourself.'; }
 async function stDeep(owner){ if(ST.deepBusy) return; const it=(ST.items||[]).find(i=>i.deep&&i.deep.owner===owner); if(!it) return;
-  ST.deepBusy=true; it.deepBusy=true; SX_DEEP=true; const prog=ST.prog&&ST.prog[ST_HELD];
+  ST.deepBusy=true; it.deepBusy=true; if(!ST.busy) ST.stop=false; SX_DEEP=true; const prog=ST.prog&&ST.prog[ST_HELD];
   SX.learn.delete(owner); [...SX.lx.keys()].forEach(k=>{ if(k.startsWith(owner+'|')) SX.lx.delete(k); }); if(SX.lc) [...SX.lc.keys()].forEach(k=>{ if(k.startsWith(owner+'|')) SX.lc.delete(k); });
   it.lines=it.lines.slice(0,2).concat(['Searching all of '+owner+'’s history and test-running its actions with your NFTs…']); it.acts=[]; stRender();
   try{ await stDeepPasses(owner,it); }catch(e){ it.lines[2]='Could not finish the deeper search right now. Try again in a moment.'; }
@@ -12551,10 +12557,11 @@ async function stHeldLearn0(owner,L,colls,who,it){ sxlPhase('Reading what '+owne
       it.acts=sxPickWays(s).map(x=>({kind:'other',ids:sxActIds(x),selfReq:x.ex&&x.ex.self?{c:owner,gap:x.ex.selfGap||0}:null,label:(x.ex&&x.ex.self?'Ask '+owner+' to send them back: ':'')+sxNm(x)+(x.test.gets&&x.test.gets.length?' ✓ sends you '+x.test.gets.join(' + '):' ✓ test passed'),ready:true,act:x.act,acts:x.acts,retest:true,note:how(x)+(x.ex&&x.ex.self?' '+stSelfNote(owner,x.ex):'')+(sxStepNote(x)?' '+sxStepNote(x):'')})); } }
   else if(pick){ const msgs=[pick.test&&pick.test.msg?seqOf({act:pick.act}).map(a=>a.name).join(' + ')+': “'+String(pick.test.msg).slice(0,160)+'”':'', pick.pre&&pick.pre.test&&pick.pre.test.msg?pick.pre.acts.map(a=>a.name).join(' + ')+' first: “'+String(pick.pre.test.msg).slice(0,160)+'”':''].filter(Boolean);
     it.lines[2]=(pick.ex?'Others got NFTs out of '+owner+' with '+seqOf(pick).map(a=>a.name).join(', then ')+', but copying that':'Its '+seqOf(pick).map(a=>a.name).join(' + ')+' action filled in from your row')+' for your NFTs did not pass a test run yet'+(msgs.length?'. The chain said '+msgs.join('; '):'')+'. Open “Edit and test run” below to change the steps and test them again.'; }
-  else it.lines[2]=sxWhyNot(owner,exAll.stat,exAll); }
+  else it.lines[2]=sxWhyNot(owner,exAll.stat,exAll);
+  it.needs=stNeeds(owner,all,exAll.stat,it); }
 
 async function stCheck(){ const who=stWho(); if(!who){ toast('Enter the account to check.'); const i=$('stWhoIn'); if(i) i.focus(); return; } if(ST.busy) return;
-  ST.busy=true; ST.stop=false; ST.errs=[]; ST.prog={}; ST.itemsFor=who; ST.items=[]; stRender();
+  ST.busy=true; ST.stop=false; ST.errs=[]; ST.prog={}; ST.ledReady=new Promise(r=>{ ST.ledDone=r; }); ST.ownC=new Map(); ST.itemsFor=who; ST.items=[]; stRender();
   /* each place shows up as soon as it is found; nothing waits for the other checks to finish */
   const run=async(code,fn)=>{ ST.prog[code]='checking…'; stRender(); try{ const mine=[]; mine.push=function(...a){ if(ST.itemsFor===who&&ST.items) ST.items.push(...a); stSoon(); return Array.prototype.push.apply(this,a); }; await fn(who,mine); ST.prog[code]=mine.length?mine.length+' found':'nothing'; }catch(e){ ST.prog[code]='could not check'; ST.errs.push(code); } stRender(); };
   await Promise.all([run(ST_HELD,stHeld),run(ST_WAIT,stWait),run(ST_LED,stLedger),run(ST_MK,stMarkets),run(ST_BAL,stBalances),run(ST_RF,stRefund),run(ST_NS,stNefty),run(ST_F2,stFarms2),run(ST_F1,stFarms1),run(ST_TF,stTf),run(ST_DAO,stDao),run(ST_LK,stLocks),run(ST_BK,stBacker)]);
@@ -12585,7 +12592,7 @@ function stRender(){ const p=$('panel-stakes'); if(!p||!p.classList.contains('ac
     if(!ST.busy) h+='<p class="wa-hint">NFTs held by contracts: checked '+(ST.heldMore?esc(who)+'’s latest '+ST.heldN.toLocaleString():'all '+ST.heldN.toLocaleString()+' of '+esc(who)+'’s')+' NFT transfers.'+(ST.heldMore?' <button type="button" class="linkbtn" data-st-older>Look further back</button> · <button type="button" class="linkbtn" data-st-allheld>All of them</button>':'')+'</p>';
     let last='';
     view.forEach(it=>{ if(it.src!==last){ h+='<div class="anc-l" style="margin-top:12px">'+esc(ST_SRC[it.src])+' <span class="bid-dim">'+esc(it.src)+'</span></div>'; last=it.src; }
-      h+='<div class="mk-r dr-r"><div class="dr-name">'+esc(it.title)+'</div>'+it.lines.map(l=>'<div class="dr-time">'+esc(l)+'</div>').join('')
+      h+='<div class="mk-r dr-r"><div class="dr-name">'+esc(it.title)+'</div>'+it.lines.map(l=>'<div class="dr-time">'+esc(l)+'</div>').join('')+(it.needs&&it.needs.length?'<div class="dr-time st-needs-h"><b>Steps it may need before anything comes back</b></div><ul class="dr-rules st-needs">'+it.needs.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')
         +(it.acts.length?'<div class="mk-act" style="flex-wrap:wrap;gap:6px">'+it.acts.map(a=>'<button type="button" class="bid-flt'+(a.kind==='withdraw'||a.kind==='claim'?' dr-buy':'')+'" data-st-act="'+stUid(it)+'|'+stUid(a)+'"'+(a.ready?'':' aria-disabled="true"')+'>'+esc(a.label)+(a.ready?'':' · '+esc(a.why||'not yet'))+'</button>').join('')+'</div>':'')
         +it.acts.filter(a=>a.note).map(a=>'<p class="wa-hint" style="margin:4px 0 0">'+esc(a.note)+'</p>').join('')+(SXL&&SXL.it===it?sxlHtml():sxlSumHtml(it))+(it.deep?'<div class="mk-act" style="margin-top:6px"><button type="button" class="bid-flt" data-st-deep="'+esc(it.deep.owner)+'"'+(ST.deepBusy||ST.busy?' disabled':'')+'>'+(it.deepBusy?'Searching all history…':it.deepDone?'Search deeper again':'Search deeper')+'</button></div>':'')+(it.ed?edHtml(it.ed):'')+'</div>'; }); h+=stNftList(who); }
   $('stOut').innerHTML=h; const b=$('stGo'); if(b){ b.disabled=ST.busy; b.textContent=ST.busy?'Checking…':'Check '+(who||'account'); } }
@@ -12724,6 +12731,7 @@ async function sxLearn(c,abi,want){ want=want||{syms:new Set(),amts:new Map(),id
     if(!own.length) (await sxAsked(c,p,st)).forEach(e=>{ if(!ex.some(f=>f.tx===e.tx&&f.name===e.name&&(f.account||c)===(e.account||c))) ex.push(e); });
     /* a payout the person paid for (they sent tokens in the same transaction) is a purchase, never a return */
     const paid=((tx&&tx.actions)||[]).some(a=>a.act&&a.act.name==='transfer'&&a.act.data&&a.act.data.from===p.to);
+    if(paid&&own.length){ const fq=((tx&&tx.actions)||[]).filter(a=>a.act&&a.act.name==='transfer'&&a.act.data&&a.act.data.from===p.to&&typeof a.act.data.quantity==='string').map(a=>({q:String(a.act.data.quantity),to:String(a.act.data.to)})); if(fq.length){ st.fees=st.fees||[]; st.fees.push({by:p.to,q:fq,names:own.map(a=>String(a.act.name))}); } }
     if(!paid&&p.ids.length) own.filter(a=>a.act.account===c&&!(SX_ACT.test(a.act.name)&&!SX_NOT.test(a.act.name))&&!SX_WIDE_NOT.test(String(a.act.name))&&sxHasIds(a.act.data,p.ids))
       .forEach(a=>{ if(!ex.some(e=>e.tx===p.tx&&e.name===a.act.name)) ex.push({account:c,name:String(a.act.name),data:a.act.data||{},actor:p.to,ids:p.ids.slice(),tpls:(p.tpls||[]).slice(),q:p.q,sym:p.sym,coll:p.coll,tx:p.tx,at:p.at,match:p.s>=2,how:howOf(p),hist:p.hist||'',wide:true}); });
     ((tx&&tx.actions)||[]).filter(a=>!a.creator_action_ordinal&&a.act&&SX_ACT.test(a.act.name)&&!SX_NOT.test(a.act.name)&&a.act.name!=='transfer'&&a.act.account!=='eosio'&&a.act.account!=='eosio.token'&&a.act.account!=='atomicassets'
@@ -12862,7 +12870,7 @@ function sxTimeVal(abi,f,v){ const k=sxKind(abi,f.type);
   if(k==='time_point_sec'||k==='time_point'||k==='block_timestamp_type'){ const t=Date.parse(String(v||'').replace(/Z?$/,'Z')); return t>86400000?new Date(t).toLocaleString():'not set'; }
   return null; }
 async function sxIdRows(c,abi,who,ids){ const out=[], want=new Set((ids||[]).map(String)); if(!want.size||!abi) return out;
-  for(const t of (abi.tables||[]).slice(0,sxCap(8,Infinity))){ const F=waAbiFields(abi,t.type), idf=F.find(f=>/asset/i.test(f.name)&&/^u?int64$/.test(sxKind(abi,f.type))); if(!idf) continue;
+  for(const t of (abi.tables||[]).slice(0,sxCap(8,Infinity))){ if(sxlStop()) break; const F=waAbiFields(abi,t.type), idf=F.find(f=>/asset/i.test(f.name)&&/^u?int64$/.test(sxKind(abi,f.type))); if(!idf) continue;
     let rows=[]; try{ const r=await tableRows({code:c,table:t.name,scope:who,limit:200},12000); rows=(r&&r.rows)||[]; }catch(e){}
     if(!rows.some(r=>want.has(String(r[idf.name])))) for(const id of [...want].slice(0,sxCap(5,Infinity))){ try{ const r=await tableRows({code:c,table:t.name,scope:c,lower_bound:id,upper_bound:id,limit:1},12000); rows.push(...((r&&r.rows)||[])); }catch(e){} }
     rows.filter(r=>want.has(String(r[idf.name]))).forEach(r=>{ if(!out.some(o=>o.id===String(r[idf.name]))) out.push({id:String(r[idf.name]),table:t.name,row:r,F}); }); if(out.length) break; }
@@ -12909,7 +12917,7 @@ async function sxContracts(who){ const seen=new Map(), add=(c,how,t)=>{ c=String
 
 /* ---- look in one contract's tables for rows tied to the account ---- */
 async function sxProbe(x,who,onRow){ const tell=(f,c)=>{ if(onRow) try{ onRow(f,c); }catch(_){} }; const abi=await sxAbi(x.c); if(!abi) return []; const found=[], seen=new Set();
-  const tables=(abi.tables||[]), halt=()=>SXL?sxlStop():!!SX.stop, idS=new Set(((x.ids&&x.ids.length)?x.ids:((typeof ST!=='undefined'&&ST.heldBy&&ST.heldBy.get(x.c))||[])).map(String)), full=SX_DEEP||SX.all;
+  const tables=(abi.tables||[]), halt=()=>sxlStop()||!!SX.stop, idS=new Set(((x.ids&&x.ids.length)?x.ids:((typeof ST!=='undefined'&&ST.heldBy&&ST.heldBy.get(x.c))||[])).map(String)), full=SX_DEEP||SX.all;
   for(const t of tables){ if(halt()) break; sxlCur('Reading '+x.c+'’s '+t.name+' table'); sxlCount('tables'); const fields=sxStruct(abi,t.type)||[]; if(!fields.length) continue;
     if((t.name==='accounts'&&fields.length===1&&fields[0].type==='asset')||t.name==='stat') continue;
     const names=fields.filter(f=>f.type==='name').map(f=>f.name), keep=(row,how,mine,byId)=>{ const k=t.name+'|'+JSON.stringify(row); if(seen.has(k)) return; let val=sxValue(fields,row), pend=false;
@@ -15681,7 +15689,7 @@ async function xpVotes(name){
   }catch(e){ if(my===acctSeq) el.innerHTML=xpErr(e); }
 }
 function xpHistForm(){ const f=(id,l,ph,t)=>'<label>'+l+'<input type="'+(t||'text')+'" id="'+id+'" placeholder="'+esc(ph||'')+'" autocapitalize="off" spellcheck="false"></label>';
-  return '<div class="xp-form">'+f('xp-h-c','Contract','any, e.g. eosio.token')+f('xp-h-a','Action','any, e.g. transfer')+f('xp-h-t','Token','any, e.g. WAX')+f('xp-h-from','From date','','date')+f('xp-h-to','To date','','date')+'</div>'+
+  return '<div class="xp-form">'+f('xp-h-c','Contract','any, e.g. eosio.token')+f('xp-h-a','Action','any, e.g. transfer')+f('xp-h-t','Token','any, e.g. WAX')+f('xp-h-from','From date','','date')+f('xp-h-to','To date','','date')+'<label>Order<select id="xp-h-sort"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select></label></div>'+
     '<div class="toolbar" style="margin:8px 0"><button type="button" id="xp-h-go">Show history</button><button type="button" class="secondary icon" id="xp-h-clear">Clear filters</button></div>'+
     '<div class="meta">Filters by contract and action and by date run on the history server. The token filter keeps actions that move that token.</div>'; }
 function xpRowToken(a,sym){ const re=new RegExp('^-?\\d+(\\.\\d+)? '+sym.replace(/[^A-Z0-9]/g,'')+'$'), d=a&&a.act&&a.act.data; if(!d||typeof d!=='object') return false;
@@ -15691,7 +15699,7 @@ function xpHistRow(a){ const act=a.act||{}, d=act.data||{}, trx=a.trx_id||'';
   let s=''; if(d.from!=null&&d.to!=null&&(d.quantity||d.amount)) s=xpAcctLink(d.from)+' → '+xpAcctLink(d.to)+' <b>'+esc(xpVal(d.quantity||d.amount))+'</b>'+(d.memo?' <span class="meta">'+esc(xpShort(d.memo,60))+'</span>':'');
   else s='<span class="meta">'+esc(xpShort(Object.keys(d).slice(0,4).map(k=>k+': '+xpVal(d[k])).join(' · '),120))+'</span>';
   return '<div class="tx-row'+(trx?' tx-open" data-tx-open="'+esc(trx):'')+'"><div style="min-width:0;flex:1"><span class="src-badge">'+esc((act.account||'')+'::'+(act.name||''))+'</span> '+s+'<div class="meta">'+xpTime(a['@timestamp']||a.timestamp)+(a.block_num?' · '+xpA('block',String(a.block_num),'block '+Number(a.block_num).toLocaleString()):'')+'</div></div></div>'; }
-function xpHistQuery(){ const g=id=>$(id)?String($(id).value||'').trim():''; return {c:g('xp-h-c').toLowerCase(),a:g('xp-h-a').toLowerCase(),t:g('xp-h-t').toUpperCase(),from:g('xp-h-from'),to:g('xp-h-to')}; }
+function xpHistQuery(){ const g=id=>$(id)?String($(id).value||'').trim():''; return {c:g('xp-h-c').toLowerCase(),a:g('xp-h-a').toLowerCase(),t:g('xp-h-t').toUpperCase(),from:g('xp-h-from'),to:g('xp-h-to'),o:g('xp-h-sort')==='asc'?'asc':'desc'}; }
 async function xpHistLoad(reset){
   const H=XP.h; if(!H) return; const out=$('xp-h-out'); if(!out) return;
   if(reset){ const q=xpHistQuery();
@@ -15701,7 +15709,7 @@ async function xpHistLoad(reset){
     if(q.from&&q.to&&q.from>q.to){ out.innerHTML='<div class="empty">The from date is after the to date.</div>'; return; }
     H.q=q; H.skip=0; H.rows=[]; H.done=false; H.busy=false; }
   if(H.busy||H.done||!H.q) return; H.busy=true; const my=acctSeq, q=H.q; if(reset) out.innerHTML=skelRows(4); else xpHistPaint();
-  const base='/v2/history/get_actions?account='+encodeURIComponent(H.name)+'&limit=100&sort=desc'+(q.c||q.a?'&filter='+encodeURIComponent((q.c||'*')+':'+(q.a||'*')):(q.t?'&filter='+encodeURIComponent('*:transfer'):''))+
+  const base='/v2/history/get_actions?account='+encodeURIComponent(H.name)+'&limit=100&sort='+(q.o||'desc')+(q.c||q.a?'&filter='+encodeURIComponent((q.c||'*')+':'+(q.a||'*')):(q.t?'&filter='+encodeURIComponent('*:transfer'):''))+
     (q.from?'&after='+encodeURIComponent(q.from+'T00:00:00.000Z'):'')+(q.to?'&before='+encodeURIComponent(q.to+'T23:59:59.999Z'):'');
   try{ let got=0, tries=0;
     while(got<25&&tries<5&&!H.done){ tries++;
@@ -15713,7 +15721,7 @@ async function xpHistLoad(reset){
 }
 function xpHistPaint(){ const H=XP.h, out=$('xp-h-out'); if(!H||!out) return;
   out.innerHTML=(H.rows.length?'<div class="meta" style="margin:4px 0">'+H.rows.length+' action'+(H.rows.length===1?'':'s')+' shown</div><div class="list-scroll">'+H.rows.map(xpHistRow).join('')+'</div>':(H.busy?'':'<div class="empty">No actions match these filters'+(H.done?'':' in the history read so far')+'.</div>'))+
-    (H.done?(H.rows.length?'<div class="meta" style="text-align:center;padding:8px 0">No older matching actions</div>':''):'<button type="button" class="secondary" id="xp-h-more" style="width:100%;margin-top:8px"'+(H.busy?' disabled':'')+'>'+(H.busy?'Loading…':'Load older')+'</button>'); }
+    (H.done?(H.rows.length?'<div class="meta" style="text-align:center;padding:8px 0">'+(H.q&&H.q.o==='asc'?'No newer matching actions':'No older matching actions')+'</div>':''):'<button type="button" class="secondary" id="xp-h-more" style="width:100%;margin-top:8px"'+(H.busy?' disabled':'')+'>'+(H.busy?'Loading…':(H.q&&H.q.o==='asc'?'Load newer':'Load older'))+'</button>'); }
 
 /* ---- events ---- */
 document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return;
@@ -16445,7 +16453,7 @@ function sxlStart(it,owner){ SXL={it,owner,t0:Date.now(),phases:[],cur:'',log:[]
 function sxlEnd(){ if(!SXL) return; clearInterval(sxlTick); sxlTick=null; const x=SXL, secs=Math.round((Date.now()-x.t0)/1000);
   if(x.it){ x.it.sxlSum={owner:x.owner,stopped:x.stop,secs,n:Object.assign({},x.n),log:x.log.slice(-40),deep:x.deep}; }
   SXL=null; try{ stRender(); }catch(e){} }
-function sxlStop(){ return !!(SXL&&SXL.stop); }
+function sxlStop(){ return !!((SXL&&SXL.stop)||(ST.busy&&ST.stop)||(SX.busy&&SX.stop)||(ST.ledHalt&&ST.ledHalt())); }
 function sxlPhase(t){ if(!SXL) return; SXL.phases.push(t); SXL.cur=''; try{ if(typeof ST!=='undefined'&&ST.prog) ST.prog[ST_HELD]=t.charAt(0).toLowerCase()+t.slice(1)+'…'; }catch(e){} sxlPaint(); }
 function sxlCur(t){ if(!SXL) return; SXL.cur=t; sxlPaint(); }
 function sxlNote(t){ if(!SXL) return; SXL.log.push(t); if(SXL.log.length>200) SXL.log.shift(); sxlPaint(); }
@@ -16723,14 +16731,14 @@ function stNftList(who){ if(ST.itemsFor!==who) return ''; const H=(ST.items||[])
 /* ===== 2026.12.18c: Staking & balances reads every token you sent to a contract and every one you took out,
    copies your own earlier withdrawal with what's left (test run first, your wallet signs), follows contracts that pay out by themselves
    after a request, remembers step 2 of an unstake-wait-claim across visits, and looks into auctions, offers and other markets ===== */
-const ST_LED_PAGES=50, ST_MK_RX=/market|drop|auct|rizz|hive|shop|store|sale|bazaar|blend|pack|unbox/i, ST_WKEY='wt-wait18c';
+const ST_LED_PAGES=Infinity, ST_MK_RX=/market|drop|auct|rizz|hive|shop|store|sale|bazaar|blend|pack|unbox/i, ST_WKEY='wt-wait18c';
 const stTs=s=>Date.parse(String(s||'').replace(/Z?$/,'Z'))||0;
 function stLedRem(m){ return [...m.tok.values()].filter(o=>o.dep>o.wd).map(o=>({con:o.con,sym:o.sym,prec:o.prec,u:o.dep-o.wd})); }
 function stLedSent(m){ return [...m.tok.values()].filter(o=>o.dep>o.wd).map(o=>'You sent it '+drFmt({u:o.dep,prec:o.prec,sym:o.sym})+' and got back '+drFmt({u:o.wd,prec:o.prec,sym:o.sym})).join('; ')+'.'; }
 
 /* every token and NFT transfer in or out of your account, newest first. A transfer where you also got something back in the same
    transaction (a purchase or a swap) is not a deposit */
-async function stLedRead(who){ const T=new Map(), ev=[], seen=new Set(); let before='', n=0, oldest=0, tries=0, done=false; const maxP=ST.ledPages||ST_LED_PAGES;
+async function stLedRead(who){ const T=new Map(), ev=[], seen=new Set(); let before='', n=0, oldest=0, tries=0, done=false, stale=0; const maxP=ST.ledPages||ST_LED_PAGES;
   for(let p=0;p<maxP&&!ST.stop;p++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter='+encodeURIComponent('*:transfer')+'&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),25000,1); tries=0; }catch(e){ if(++tries<4){ p--; await new Promise(z=>setTimeout(z,1500*tries)); continue; } break; }
     const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
     L.forEach(a=>{ const k=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(seen.has(k)) return; seen.add(k); fresh++; n++;
@@ -16742,18 +16750,18 @@ async function stLedRead(who){ const T=new Map(), ev=[], seen=new Set(); let bef
     ST.prog[ST_LED]='read '+n.toLocaleString()+' of your transfers'+(oldest?', back to '+new Date(oldest).toLocaleDateString():'')+'…'; if(p%3===2) stRender();
     const lastTs=String((L[L.length-1]||{}).timestamp||'');
     if(L.length<100){ done=true; break; }
-    if(!fresh){ const t1=stTs(lastTs); if(!t1) break; before=new Date(t1-1).toISOString().replace('Z',''); continue; }
-    before=lastTs; if(!before) break; }
+    if(!fresh){ if(++stale>1) break; const t1=stTs(lastTs); if(!t1) break; before=new Date(t1-1).toISOString().replace('Z',''); continue; }
+    stale=0; before=lastTs; if(!before) break; }
   const outT=new Map(), inT=new Set(); ev.forEach(e=>{ if(e.out){ if(!outT.has(e.trx)) outT.set(e.trx,new Set()); outT.get(e.trx).add(e.ctr); } else inT.add(e.trx); });
   const M=c=>{ let m=T.get(c); if(!m){ m={c,tok:new Map(),last:0,wdN:0,attr:new Set(),ins:[]}; T.set(c,m); } return m; };
   ev.forEach(e=>{ const m=M(e.ctr); m.last=Math.max(m.last,e.t); ST.led.ctr.set(e.ctr,Math.max(ST.led.ctr.get(e.ctr)||0,e.t)); if(e.nft||!e.q) return;
     if(e.out&&inT.has(e.trx)) return; if(!e.out&&outT.has(e.trx)&&outT.get(e.trx).has(e.ctr)) return;
     const k=e.con+'|'+e.q.sym; let o=m.tok.get(k); if(!o){ o={con:e.con,sym:e.q.sym,prec:e.q.prec,dep:0n,wd:0n}; m.tok.set(k,o); } if(e.q.prec!==o.prec) return;
-    if(e.out) o.dep+=e.q.u; else { o.wd+=e.q.u; m.wdN++; if(m.ins.length<500) m.ins.push({t:e.t,trx:e.trx,sym:e.q.sym,q:e.q}); } });
+    if(e.out) o.dep+=e.q.u; else { o.wd+=e.q.u; m.wdN++; m.ins.push({t:e.t,trx:e.trx,sym:e.q.sym,q:e.q}); } });
   ST.led.n=n; ST.led.more=!done; ST.led.oldest=oldest; return T; }
 
 /* the actions you signed on one contract, newest first */
-async function stLedOwn(c,who,maxP,it){ const out=[], seen=new Set(); let before='';
+async function stLedOwn(c,who,maxP,it){ const ck=c+'|'+who+'|'+maxP; if(ST.ownC&&ST.ownC.has(ck)) return ST.ownC.get(ck); const out=[], seen=new Set(); let before='';
   for(let p=0;p<maxP&&!ST.stop&&!(it&&it.ledStop);p++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter='+encodeURIComponent(c+':*')+'&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),20000,1); }catch(e){ break; }
     const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
     L.forEach(a=>{ const act=a.act||{}, au=act.authorization||[], k=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(seen.has(k)) return; seen.add(k); fresh++;
@@ -16761,25 +16769,25 @@ async function stLedOwn(c,who,maxP,it){ const out=[], seen=new Set(); let before
       out.push({name:String(act.name),data:act.data||{},tx:String(a.trx_id||''),at:stTs(a.timestamp)}); });
     if(it){ it.lines[1]='Reading your history with '+c+'… '+seen.size.toLocaleString()+' actions'; stSoon(); }
     if(L.length<100||!fresh) break; const lt=String((L[L.length-1]||{}).timestamp||''); if(!lt||lt===before) break; before=lt; }
-  return out; }
+  if(ST.ownC&&!ST.stop&&!(it&&it.ledStop)) ST.ownC.set(ck,out); return out; }
 
 /* your own earlier withdrawals from it (a step you signed that paid you, with nothing paid in), and requests it answered by itself */
 async function stLedLearn(c,who,own,m,deep,it){ const ex=[], syms=new Set(stLedRem(m).map(r=>r.sym)), ownTx=new Set(own.map(a=>a.tx));
   const cand=own.filter(a=>!SX_NOT.test(a.name)&&(SX_ACT.test(a.name)||!SX_WIDE_NOT.test(a.name)));
-  let opened=0, selfN=0; const cap=deep?Infinity:8, W=sxCap(7,30)*86400e3;
+  let opened=0; const cap=Infinity;
   for(const a of cand){ if(opened>=cap||(it&&it.ledStop)||ST.stop) break; opened++; if(it){ it.lines[1]='Opening your earlier '+a.name+' on '+c+' ('+opened+')…'; stSoon(); }
     let tx; try{ tx=await getTransaction(a.tx); }catch(e){ continue; } const acts=(tx&&tx.actions)||[], seen=new Set();
     const tf=acts.filter(z=>{ if(!z.act||z.act.name!=='transfer'||!z.act.data||typeof z.act.data.quantity!=='string') return false; const k=String(z.action_ordinal||'')+'|'+String(z.global_sequence||''); if(seen.has(k)) return false; seen.add(k); return true; });
     if(tf.some(z=>z.act.data.from===who)) continue; const pays=tf.filter(z=>z.act.data.to===who&&z.act.data.from!==who);
     if(!pays.length){ /* nothing paid in that transaction: was it a request it answered later, by itself? */
-      if(selfN<3&&(SX_ACT.test(a.name)||/req|ask|queue|start|init|begin/i.test(a.name))){ const hit=m.ins.find(x=>syms.has(x.sym)&&x.t>a.at&&x.t-a.at<=W&&!ownTx.has(x.trx));
-        if(hit&&!ex.some(e=>e.self&&e.name===a.name)){ selfN++; ex.push({account:c,name:a.name,data:a.data,actor:who,ids:[],q:bxQ(hit.q),sym:hit.sym,coll:'',tx:a.tx,at:a.at,match:true,own:true,self:true,selfGap:hit.t-a.at,how:'asked '+c+' with '+a.name+', and '+c+' paid out '+drFmt(hit.q)+' by itself about '+sxHrs(hit.t-a.at)+' later',hist:'yours'}); } }
+      if((SX_ACT.test(a.name)||/req|ask|queue|start|init|begin/i.test(a.name))){ const hit=m.ins.filter(x=>syms.has(x.sym)&&x.t>a.at&&!ownTx.has(x.trx)).sort((p1,p2)=>p1.t-p2.t)[0];
+        if(hit&&!ex.some(e=>e.self&&e.name===a.name)){ ex.push({account:c,name:a.name,data:a.data,actor:who,ids:[],q:bxQ(hit.q),sym:hit.sym,coll:'',tx:a.tx,at:a.at,match:true,own:true,self:true,selfGap:hit.t-a.at,how:'asked '+c+' with '+a.name+', and '+c+' paid out '+drFmt(hit.q)+' by itself about '+sxHrs(hit.t-a.at)+' later',hist:'yours'}); } }
       continue; }
     let hit=false; pays.forEach(z=>{ const q=drAsset(z.act.data.quantity); if(syms.has(q.sym)) hit=true;
       if(String(z.act.data.from)!==c&&!m.attr.has(a.tx)){ const o=m.tok.get(String(z.act.account)+'|'+q.sym); if(o&&q.prec===o.prec){ o.wd+=q.u; (m.via=m.via||new Set()).add(String(z.act.data.from)); } } });
     m.attr.add(a.tx); const q0=pays[0].act.data.quantity;
     if(hit&&!ex.some(e=>!e.self&&e.name===a.name&&JSON.stringify(e.data)===JSON.stringify(a.data))) ex.push({account:c,name:a.name,data:a.data,actor:who,ids:[],q:q0,sym:drAsset(q0).sym,coll:'',tx:a.tx,at:a.at,match:true,own:true,how:'took '+drFmt(drAsset(q0))+' out',hist:'yours'}); }
-  for(const e of ex.filter((e,i,A)=>A.filter(f=>f.name===e.name).indexOf(e)<2).slice(0,sxCap(6,20))){ try{ e.prev=await sxPrev(c,e); }catch(err){ e.prev=[]; } }
+  for(const e of ex.filter((e,i,A)=>A.filter(f=>f.name===e.name).indexOf(e)<2)){ try{ e.prev=await sxPrev(c,e); }catch(err){ e.prev=[]; } }
   return ex; }
 
 /* the biggest amount, up to what's left, that your own withdrawal still passes a test run with */
@@ -16812,16 +16820,16 @@ function stLedActs(it,c,ok,res,R,who){ const left=R.map(r=>drFmt(r)).join(', '),
   it.lines[1]=f?((f.ex&&f.ex.actor===who?'Your own '+f.ex.name+' from '+D(f):sxNm(f))+', copied with what’s left, failed its test run: “'+String(f.test.msg).slice(0,160)+'”.'+(it.bisTried?' Smaller amounts failed too, so '+c+' may not hold this for you any more.':'')):'Nothing copied from '+c+' passed a test run for your account yet.'; }
 
 /* work out one contract: your own earlier withdrawals (and, when you search deeper, other people's), copied with what's left and test-run */
-async function stLedWork(it,deep){ const m=it.ledM, c=m.c, who=it.who; if(it.ledBusy) return; it.ledBusy=true; it.ledStop=false; it.bisTried=false; const pD=SX_DEEP, pM=SX_MULT; if(deep){ SX_DEEP=true; SX_MULT=5; }
+async function stLedWork(it,deep){ const m=it.ledM, c=m.c, who=it.who; if(it.ledBusy) return; it.ledBusy=true; it.ledStop=false; if(deep&&!ST.busy) ST.stop=false; const prevHalt=ST.ledHalt; if(deep) ST.ledHalt=()=>it.ledStop; it.bisTried=false; const pD=SX_DEEP, pM=SX_MULT; if(deep){ SX_DEEP=true; SX_MULT=5; }
   const stopBtn={kind:'other',label:'Stop searching',ready:true,led:m,deep:true};
   try{ it.acts=deep?[stopBtn]:[]; it.lines[1]=(deep?'Reading all of your history with ':'Looking for your own withdrawals from ')+c+'…'; stSoon();
     const abi=await sxAbi(c); if(!abi){ it.lines[1]='Could not read '+c+'’s actions from the chain right now. Try again in a moment.'; it.acts=[]; return; }
-    const own=await stLedOwn(c,who,deep?Infinity:1,it), ex=await stLedLearn(c,who,own,m,deep,it), R=stLedRem(m);
+    const own=await stLedOwn(c,who,Infinity,it), ex=await stLedLearn(c,who,own,m,deep,it), R=stLedRem(m);
     it.lines[0]=stLedSent(m)||it.lines[0]; it.title=R.length?c+' may still hold '+R.map(drFmt).join(', '):c;
     if(!R.length){ it.lines[1]='Your withdrawals from '+c+' were paid out by '+(m.via?[...m.via].join(', '):'another account')+', so nothing seems to be left there.'; it.acts=[]; return; }
     const want={syms:new Set(R.map(r=>r.sym)),amts:new Map(R.map(r=>[r.sym,bxQ(r)])),ids:[],colls:new Set(),who};
     let E=ex.slice(); if(deep&&!E.some(e=>!e.self)&&!it.ledStop){ it.lines[1]='You haven’t taken tokens out of '+c+' yourself, so this is learning how other people got paid by it…'; stSoon(); try{ E=E.concat((await sxLearn(c,abi,want)).filter(e=>!e.ids||!e.ids.length)); }catch(e){} }
-    if(!E.length){ it.lines[1]=deep?'Nobody’s withdrawal from '+c+' could be found to copy, yours or anyone else’s, so this page can’t build a step for it. Look for a withdraw option on that game’s or site’s own page.':'No withdrawal of yours from '+c+' showed up in your latest 100 actions with it. Search deeper reads all of them and also tries how other people got paid by it.'; it.acts=[]; return; }
+    if(!E.length){ it.lines[1]=deep?'Nobody’s withdrawal from '+c+' could be found to copy, yours or anyone else’s, so this page can’t build a step for it. Look for a withdraw option on that game’s or site’s own page.':'No withdrawal of yours from '+c+' showed up in your history with it. Search deeper reads all of them and also tries how other people got paid by it.'; it.acts=[]; return; }
     it.lines[1]='Test-running '+(ex.some(e=>!e.self)?'your own earlier withdrawal':'what it learned')+' with what’s left…'; stSoon();
     /* your own earlier withdrawal is tried with what's left in place of the amount, before anything else */
     E.forEach(e=>{ if(e.actor===who&&!e.self&&e.data0===undefined){ e.data0=e.data; e.data=sxSwapAmt(e.data,want.amts); } });
@@ -16831,12 +16839,12 @@ async function stLedWork(it,deep){ const m=it.ledM, c=m.c, who=it.who; if(it.led
     const oldAmt=x=>x.ex&&x.ex.actor===who&&!x.ex.self&&x.act&&x.act.raw&&hasAmt(x.ex.data0)&&JSON.stringify(x.act.raw.json)===JSON.stringify(x.ex.data0);
     const ok=res.filter(x=>x.test&&x.test.ok===true&&!x.test.sent&&!oldAmt(x)&&(x.step||(x.ex&&x.ex.self)||R.some(r=>(x.test.gets||[]).some(g=>String(g).endsWith(' '+r.sym)))));
     if(!ok.some(x=>!x.step)) for(const r of R){ let b=null; for(const e of ex.filter(e=>!e.self).slice(0,3)){ if(it.ledStop||ST.stop) break; b=await stLedBisect(c,abi,e,r,who,Math.min(64,r.u.toString(2).length+1),it); if(b) break; } if(b) ok.unshift(b); }
-    stLedActs(it,c,ok,res,R,who);
+    stLedActs(it,c,ok,res,R,who); it.needs=stNeeds(c,ok.concat(res.filter(x=>!ok.includes(x))),E.stat||null,it);
     const st=ok.find(x=>x.step); if(st&&!ok.some(x=>!x.step)){ const did=await sxDidStep1(c,who,st.acts.map(a=>a.name),st.step.next.name); if(did) await stDidStep(it,c,st,did,who); } }
-  finally{ if(deep){ SX_DEEP=pD; SX_MULT=pM; } it.ledBusy=false; it.acts=it.acts.filter(a=>a!==stopBtn); if(!it.ledM.gone) it.acts.push({kind:'other',label:deep?'Search deeper again':'Search deeper',ready:true,led:m,deep:true}); stSoon(); } }
+  finally{ if(deep){ SX_DEEP=pD; SX_MULT=pM; ST.ledHalt=prevHalt; } it.ledBusy=false; it.acts=it.acts.filter(a=>a!==stopBtn); if(!it.ledM.gone) it.acts.push({kind:'other',label:deep?'Search deeper again':'Search deeper',ready:true,led:m,deep:true}); stSoon(); } }
 
 /* the source: every contract you sent tokens to and didn't get them all back from */
-async function stLedger(who,out){ let done; ST.ledReady=new Promise(r=>{ done=r; }); ST.led={who,ctr:new Map(),n:0,more:false,oldest:0};
+async function stLedger(who,out){ const done=ST.ledDone||(()=>{}); ST.led={who,ctr:new Map(),n:0,more:false,oldest:0};
   let T; try{ T=await stLedRead(who); } finally{ done(); }
   const skip=new Set(ST_BALS.map(b=>b.code)), rows=[];
   for(const m of [...T.values()].sort((a,b)=>b.last-a.last)){ if(ST.stop) break; const c=m.c; if(c===who||skip.has(c)||SX_SKIP.has(c)||/^eosio/.test(c)||[...m.tok.values()].some(o=>o.con===c)) continue;
@@ -16844,8 +16852,8 @@ async function stLedger(who,out){ let done; ST.ledReady=new Promise(r=>{ done=r;
   ST.led.rows=rows.length; const solo=rows.filter(m=>m.wdN), rest=rows.filter(m=>!m.wdN);
   for(const m of solo){ if(ST.stop) break; const it=stLedCard(m,who); out.push(it); stSoon(); try{ await stLedWork(it,false); }catch(e){ it.lines[1]='Could not finish checking '+m.c+' right now. Try again in a moment.'; } }
   if(rest.length) out.push({src:ST_LED,who,title:'You sent tokens to '+rest.length+' other contract'+(rest.length>1?'s':'')+' and never got any back',
-    lines:rest.slice(0,30).map(m=>m.c+': '+stLedRem(m).map(drFmt).join(', ')).concat(rest.length>30?['and '+(rest.length-30)+' more']:[]).concat(['Many of these may be purchases or fees, which don’t come back. “Look into” reads all of your history with that contract, copies a withdrawal of yours or of other people’s if there is one, and test-runs it with what’s left.']),
-    acts:rest.slice(0,20).map(m=>({kind:'other',label:'Look into '+m.c,ready:true,led:m}))}); }
+    lines:rest.map(m=>m.c+': '+stLedRem(m).map(drFmt).join(', ')).concat(['Many of these may be purchases or fees, which don’t come back. “Look into” reads all of your history with that contract, copies a withdrawal of yours or of other people’s if there is one, and test-runs it with what’s left.']),
+    acts:rest.map(m=>({kind:'other',label:'Look into '+m.c,ready:true,led:m}))}); }
 function stLedHint(who){ const L=ST.led; if(!L||L.who!==who||!L.n) return '';
   return '<p class="wa-hint">Tokens sent to contracts: read '+(L.more?esc(who)+'’s latest '+L.n.toLocaleString():'all '+L.n.toLocaleString()+' of '+esc(who)+'’s')+' token and NFT transfers'+(L.oldest?', back to '+esc(new Date(L.oldest).toLocaleDateString()):'')+'.'+(L.more?' <button type="button" class="linkbtn" data-st-ledall>Read all of them</button>':'')+'</p>'; }
 function stLedClick(it,a){ if(it.ledBusy){ it.ledStop=true; toast('Stopping after the current step…'); stRender(); return; }
@@ -16853,9 +16861,11 @@ function stLedClick(it,a){ if(it.ledBusy){ it.ledStop=true; toast('Stopping afte
   it.acts=it.acts.filter(x=>x!==a); const c2=stLedCard(a.led,it.who); const i=ST.items.indexOf(it); ST.items.splice(i<0?ST.items.length:i,0,c2); stRender(); stLedWork(c2,true); }
 
 /* ---- two visits: did you already run step 1 (an unstake) after your last step 2 (the claim)? ---- */
-async function sxDidStep1(c,who,n1,n2){ ST.did=ST.did||new Map(); const k=c+'|'+who+'|'+n1.join(',')+'|'+n2; if(ST.did.has(k)) return ST.did.get(k); let r, out=null;
-  try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter='+encodeURIComponent(c+':*')+'&limit=50&sort=desc',15000,1); }catch(e){ return null; }
-  for(const a of ((r&&r.actions)||[])){ const act=a.act||{}, au=act.authorization||[]; if(act.account!==c||!au.some(z=>z.actor===who)) continue; if(act.name===n2) break; if(n1.includes(String(act.name))){ out={name:String(act.name),at:stTs(a.timestamp)}; break; } }
+async function sxDidStep1(c,who,n1,n2){ ST.did=ST.did||new Map(); const k=c+'|'+who+'|'+n1.join(',')+'|'+n2; if(ST.did.has(k)) return ST.did.get(k); let out=null, before='', done=false; const seen=new Set();
+  for(let pg=0;!done&&!ST.stop;pg++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter='+encodeURIComponent(c+':*')+'&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),15000,1); }catch(e){ return null; }
+    const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
+    for(const a of L){ const kk=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(seen.has(kk)) continue; seen.add(kk); fresh++; const act=a.act||{}, au=act.authorization||[]; if(act.account!==c||!au.some(z=>z.actor===who)) continue; if(act.name===n2){ done=true; break; } if(n1.includes(String(act.name))){ out={name:String(act.name),at:stTs(a.timestamp)}; done=true; break; } }
+    if(L.length<100||!fresh) break; const lt=String((L[L.length-1]||{}).timestamp||''); if(!lt||lt===before) break; before=lt; }
   ST.did.set(k,out); return out; }
 async function stDidStep(it,c,st,did,who){ const s2=it.acts.find(a=>a.step2); if(!s2) return; const t=await sxRehearse([st.step.next],who), at=new Date(did.at).toLocaleString(), gap=st.step.gap||0;
   if(t.ok===true&&!t.sent){ s2.label='Step 2: '+st.step.next.name+(t.gets&&t.gets.length?' ✓ sends you '+t.gets.join(' + '):' ✓ test passed'); it.lines[2]='You already ran step 1 ('+did.name+') on '+at+'. Step 2 passed a test run now, so its button is first.'; }
@@ -16872,7 +16882,7 @@ function stWaitSave(L,who){ let A=stWaitLoad().filter(e=>Date.now()-(e.at||0)<60
     if(a.selfReq) A.push({k:key(),who,kind:'self',c:a.selfReq.c,name:(a.acts||[a.act]).filter(Boolean).map(z=>z.name).join(' + '),gap:a.selfReq.gap||0,ids:a.ids||[],at:Date.now()}); });
   stWaitPut(A); }
 async function stIdsBack(ids,who){ try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+ids.slice(0,100).map(encodeURIComponent).join(',')+'&limit=100',null,15000); const L=(j&&Array.isArray(j.data))?j.data:[]; return {all:L.length>0&&L.every(a=>a.owner===who),n:L.filter(a=>a.owner===who).length}; }catch(e){ return {all:false,n:0}; } }
-async function stWait(who,out){ const A=stWaitLoad().filter(e=>e.who===who); if(!A.length) return;
+async function stWait(who,out){ const A=stWaitLoad().filter(e=>e.who===who);
   for(const e of A){ if(ST.stop) break; const D=new Date(e.at).toLocaleString(), it={src:ST_WAIT,title:e.kind==='self'?'Waiting for '+e.c+' to send things back':'Step 2 at '+e.c+': '+e.name,lines:[],acts:[{kind:'other',label:'Forget this',ready:true,forget:e.k}]};
     if(e.ids&&e.ids.length){ const back=await stIdsBack(e.ids,who); if(back.all){ stWaitDrop(e.k); it.lines=['Back in your account: #'+e.ids.slice(0,6).join(', #')+(e.ids.length>6?' and '+(e.ids.length-6)+' more':'')+'. This is now off the list.']; it.acts=[]; out.push(it); continue; } }
     if(e.kind==='self'){ it.lines=['You asked '+e.c+' with '+e.name+' on '+D+'.',e.gap?e.c+' sent things back by itself about '+sxHrs(e.gap)+' after a request the last time, so look again after '+new Date(e.at+e.gap).toLocaleString()+'.':e.c+' sends things back by itself. This list looks again each time you tap Check.']; out.push(it); continue; }
@@ -16880,18 +16890,23 @@ async function stWait(who,out){ const A=stWaitLoad().filter(e=>e.who===who); if(
     const t=await sxRehearse([act],who);
     if(t.ok===true&&!t.sent){ it.lines=['You ran step 1 on '+D+'. Step 2 passed a test run now.']; it.acts.unshift({kind:'other',label:'Step 2: '+e.name+(t.gets&&t.gets.length?' ✓ sends you '+t.gets.join(' + '):' ✓ test passed'),ready:true,act,retest:true,waitKey:e.k,note:''}); }
     else { it.lines=['You ran step 1 on '+D+'. Step 2 didn’t pass a test run yet'+(t.msg?' (the chain said “'+String(t.msg).slice(0,140)+'”)':'')+'.',e.gap?'Others ran it about '+sxHrs(e.gap)+' after step 1, so it should be ready around '+new Date(e.at+e.gap).toLocaleString()+'.':'Look again later. This list test-runs it each time you tap Check.']; it.acts.unshift({kind:'other',label:'Step 2: '+e.name+' · test runs when you tap',ready:true,act,retest:true,waitKey:e.k}); }
-    out.push(it); } }
+    out.push(it); }
+  await stWaitChain(who,out,A); }
 
 /* ---- a contract that sent things back by itself: the step the person signed with it shortly before ---- */
-async function sxAsked(c,p,st){ if(!p||!p.to||!p.at) return []; st.asked=st.asked||0; if(st.asked>=sxCap(6,40)) return []; st.asked++; let r;
-  try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(p.to)+'&filter='+encodeURIComponent(c+':*')+'&limit=40&sort=desc&before='+encodeURIComponent(new Date(p.at-1000).toISOString().slice(0,19)),15000,1); }catch(e){ return []; }
-  const W=sxCap(7,30)*86400e3, ids=(p.ids||[]).map(String), what=p.q?drFmt(drAsset(p.q)):ids.length+' NFT'+(ids.length>1?'s':''), out=[];
-  for(const a of ((r&&r.actions)||[])){ const act=a.act||{}, au=act.authorization||[], t=stTs(a.timestamp), nm=String(act.name||''); if(!t||p.at-t>W) break;
-    if(act.account!==c||nm==='transfer'||!au.length||!au.every(z=>z.actor===p.to)) continue; if(SX_NOT.test(nm)||(SX_WIDE_NOT.test(nm)&&!SX_ACT.test(nm))) continue;
-    const named=ids.length>0&&sxHasIds(act.data,ids); if(!named&&!SX_ACT.test(nm)) continue;
-    out.push({named,e:{account:c,name:nm,data:act.data||{},actor:p.to,ids:ids.slice(),tpls:(p.tpls||[]).slice(),q:p.q,sym:p.sym,coll:p.coll,tx:String(a.trx_id||''),at:t,match:p.s>=2,hist:p.hist||'',self:true,selfGap:p.at-t,
-      how:'asked '+c+' for '+what+' with '+nm+', and '+c+' sent '+(ids.length>1?'them':'it')+' back by itself about '+sxHrs(p.at-t)+' later'}}); if(named) break; }
-  out.sort((a,b)=>(b.named?1:0)-(a.named?1:0)); const e=out.length?out[0].e:null;
+async function sxAsked(c,p,st){ if(!p||!p.to||!p.at) return []; const ids=(p.ids||[]).map(String), what=p.q?drFmt(drAsset(p.q)):ids.length+' NFT'+(ids.length>1?'s':''), seen=new Set();
+  let before=new Date(p.at-1000).toISOString().slice(0,19), named=null, first=null;
+  for(let pg=0;!named&&!sxlStop()&&!ST.stop;pg++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(p.to)+'&filter='+encodeURIComponent(c+':*')+'&limit=100&sort=desc&before='+encodeURIComponent(before),15000,1); }catch(e){ break; }
+    const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
+    for(const a of L){ const k=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(seen.has(k)) continue; seen.add(k); fresh++;
+      const act=a.act||{}, au=act.authorization||[], t=stTs(a.timestamp), nm=String(act.name||''); if(!t) continue;
+      if(act.account!==c||nm==='transfer'||!au.length||!au.every(z=>z.actor===p.to)) continue; if(SX_NOT.test(nm)||(SX_WIDE_NOT.test(nm)&&!SX_ACT.test(nm))) continue;
+      const isNamed=ids.length>0&&sxHasIds(act.data,ids); if(!isNamed&&!SX_ACT.test(nm)) continue;
+      const e={account:c,name:nm,data:act.data||{},actor:p.to,ids:ids.slice(),tpls:(p.tpls||[]).slice(),q:p.q,sym:p.sym,coll:p.coll,tx:String(a.trx_id||''),at:t,match:p.s>=2,hist:p.hist||'',self:true,selfGap:p.at-t,
+        how:'asked '+c+' for '+what+' with '+nm+', and '+c+' sent '+(ids.length>1?'them':'it')+' back by itself about '+sxHrs(p.at-t)+' later'};
+      if(isNamed||!ids.length){ named=e; break; } if(!first) first=e; }
+    if(L.length<100||!fresh) break; const lt=String((L[L.length-1]||{}).timestamp||''); if(!lt||lt===before) break; before=lt; }
+  const e=named||first;
   if(e){ st.selfReq=(st.selfReq||0)+1; sxlNote(c+' sent '+what+' back to '+p.to+' by itself; copying the '+e.name+' that '+p.to+' signed '+sxHrs(e.selfGap)+' before'); }
   return e?[e]:[]; }
 function stSelfNote(owner,e){ return owner+' sends them back by itself after the request'+(e.selfGap?', about '+sxHrs(e.selfGap)+' later when this was done before':'')+'. The request is listed under “'+ST_SRC[ST_WAIT]+'” until they arrive.'; }
@@ -16899,7 +16914,7 @@ function stSelfNote(owner,e){ return owner+' sends them back by itself after the
 /* ---- markets: AtomicMarket auctions and buy offers, then any market or drop contract you used ---- */
 function stMkAct(abi,c,name,id,who){ const t=waAbiActType(abi,name); if(!t) return null; const o={};
   for(const f of waAbiFields(abi,t)){ const k=sxKind(abi,f.type); if(/^u?int64$/.test(k)) o[f.name]=String(id); else if(k==='name') o[f.name]=who; else return null; } return sxRaw(c,abi,name,o); }
-async function stMkPages(path){ const L=[]; for(let pg=1;pg<=20&&!ST.stop;pg++){ let j=null; try{ j=await fetchJSON(ATOMIC+path+'&page='+pg+'&limit=100',null,20000); }catch(e){ break; } const d=(j&&Array.isArray(j.data))?j.data:[]; L.push(...d); if(d.length<100) break; } return L; }
+async function stMkPages(path){ const L=[]; for(let pg=1;!ST.stop;pg++){ let j=null; try{ j=await fetchJSON(ATOMIC+path+'&page='+pg+'&limit=100',null,20000); }catch(e){ break; } const d=(j&&Array.isArray(j.data))?j.data:[]; L.push(...d); if(d.length<100) break; } return L; }
 const stMkPrice=p=>p&&p.amount!=null?drFmt({u:BigInt(String(p.amount).split('.')[0]||'0'),prec:Number(p.token_precision)||0,sym:String(p.token_symbol||'')}):'';
 const stMkNames=L=>(L||[]).slice(0,4).map(x=>'#'+x.asset_id+(x.name?' '+x.name:'')).join(', ')+((L||[]).length>4?' and '+((L||[]).length-4)+' more':'');
 async function stMkPush(out,who,title,why,act,kind,label){ const t=await sxRehearse([act],who);
@@ -16922,12 +16937,78 @@ async function stMarkets(who,out){ await (ST.ledReady||Promise.resolve()); const
     if(tbN) for(const b of await stMkPages('/atomicmarket/v1/template_buyoffers?buyer='+encodeURIComponent(who)+'&state=0&order=desc&sort=created')){ if(ST.stop) break; const id=String(b.buyoffer_id), act=stMkAct(abi,'atomicmarket',tbN,id,who); if(!act) continue;
       await stMkPush(out,who,'AtomicMarket template offer '+id+(b.template&&b.template.immutable_data&&b.template.immutable_data.name?': '+b.template.immutable_data.name:''),'Your standing offer of '+(stMkPrice(b.price)||'tokens')+' for any NFT of template '+String((b.template&&b.template.template_id)||'')+' is still open. Cancelling it puts the money back in your AtomicMarket balance.',act,'other','Cancel the offer'); } }
   /* other markets and drops with a contract of their own that you used: look in their tables for anything kept for you and test-run their actions */
-  const C=[...((ST.led&&ST.led.ctr)||new Map()).entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(c=>c!=='atomicmarket'&&c!==who&&!SX_SKIP.has(c)&&(ST_MK_RX.test(c)||!!MK_EXT[c])).slice(0,ST.ledPages===Infinity?Infinity:12);
+  const C=[...((ST.led&&ST.led.ctr)||new Map()).entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(c=>c!=='atomicmarket'&&c!==who&&!SX_SKIP.has(c)&&(ST_MK_RX.test(c)||!!MK_EXT[c]));
   for(const c of C){ if(ST.stop) break; if(!(await stIsContract(c))) continue; ST.prog[ST_MK]='looking inside '+c+'…'; stRender(); let found=[]; try{ found=await sxProbe({c,how:new Set()},who); }catch(e){} if(!found.length) continue;
     const ok=[]; found.forEach(f=>(f.sugg||[]).forEach(x=>{ if(x.test&&x.test.ok===true&&!x.test.sent&&!ok.includes(x)) ok.push(x); }));
     const f0=found.map(f=>(f.sugg||[]).find(x=>x.test&&x.test.ok===false&&x.test.msg)).find(Boolean);
     out.push({src:ST_MK,title:(MK_EXT[c]&&MK_EXT[c].name?MK_EXT[c].name+' ('+c+')':c)+' keeps something for you',lines:['Found in '+found.slice(0,3).map(f=>f.table+': '+f.val.slice(0,3).join(', ')).join('; ')+'.',ok.length?'Each button passed a test run and runs again before your wallet opens.':'None of its actions passed a test run for your account yet'+(f0?'. The chain said “'+String(f0.test.msg).slice(0,140)+'”':'')+'.'],
       acts:sxPickWays(ok).slice(0,4).map(x=>({kind:'other',label:sxNm(x)+(x.test.gets&&x.test.gets.length?' ✓ sends you '+x.test.gets.join(' + '):' ✓ test passed'),ready:true,act:x.act,acts:x.acts,retest:true,note:x.ex?'Learned from how '+x.ex.actor+' '+x.ex.how+' of '+c+', copied with your account.':'Filled in from '+c+'’s own description and your row in it.'}))}); } }
+
+/* ===== 2026.12.18d: no fixed limits in Staking & balances (Stop still ends any search), step 2 of a two-visit claim found from your
+   own history on any device, the steps each balance or NFT may need before anything comes back, and oldest-first account history ===== */
+const ST_STEP1=/unstak|unstk|requn|reqw|request|startw|startun|beginun|unlock|unbond|cooldown|initw|withdrawreq|reqclaim/i;
+/* your history with one contract: you ran a step 1 (an unstake) last, and earlier you ran that step 1 and later a step of yours that paid you */
+async function stTwoVisit(c,who){ const isAct=a=>!SX_NOT.test(a.name)&&(SX_ACT.test(a.name)||ST_STEP1.test(a.name));
+  let acts=(await stLedOwn(c,who,1,null)).filter(isAct); if(!acts.length||!ST_STEP1.test(acts[0].name)) return null;
+  acts=(await stLedOwn(c,who,Infinity,null)).filter(isAct); const A=acts[0]; if(!A||!ST_STEP1.test(A.name)) return null;
+  for(let i=1;i<acts.length&&!ST.stop;i++){ if(acts[i].name!==A.name) continue;
+    for(let j=i-1;j>=1&&!ST.stop;j--){ const B=acts[j]; if(B.name===A.name) break; let tx; try{ tx=await getTransaction(B.tx); }catch(e){ continue; } const L=(tx&&tx.actions)||[];
+      const paid=L.some(z=>z.act&&z.act.name==='transfer'&&z.act.data&&z.act.data.to===who&&z.act.data.from!==who), spent=L.some(z=>z.act&&z.act.name==='transfer'&&z.act.data&&z.act.data.from===who);
+      if(paid&&!spent) return {A,A0:acts[i],B,gap:B.at-acts[i].at}; } }
+  return null; }
+async function stWaitChain(who,out,A){ await (ST.ledReady||Promise.resolve()); if(ST.stop||!ST.led||ST.led.who!==who) return;
+  const have=new Set(A.map(e=>e.c+'|'+e.name)), skip=new Set(ST_BALS.map(b=>b.code)), C=[...ST.led.ctr.keys()].filter(c=>c!==who&&!SX_SKIP.has(c)&&!/^eosio/.test(c)&&!skip.has(c));
+  let n=0; for(const c of C){ if(ST.stop) break; n++; ST.prog[ST_WAIT]='looking in your history for an unstake waiting for its second step ('+n+' of '+C.length+')…'; if(n%5===1) stRender();
+    if(!(await stIsContract(c))) continue; let tv=null; try{ tv=await stTwoVisit(c,who); }catch(e){} if(!tv||have.has(c+'|'+tv.B.name)) continue;
+    const abi=await sxAbi(c); if(!abi) continue; let dd=tv.B.data; const oi=sxIdsIn(tv.A0.data), ni=sxIdsIn(tv.A.data); if(oi.length&&ni.length) dd=sxSwapIds(dd,oi,ni);
+    const am=new Map(); JSON.stringify(tv.A.data).replace(/"(-?\d+(?:\.\d+)?)\s+([A-Z]{1,7})"/g,(z,v,s)=>{ am.set(s,v+' '+s); return z; }); if(am.size) dd=sxSwapAmt(dd,am);
+    if(!(await sxNoOthers(dd,who,c))) continue; const act=sxRaw(c,abi,tv.B.name,dd); if(!act) continue; const t=await sxRehearse([act],who), D=new Date(tv.A.at).toLocaleString();
+    const it={src:ST_WAIT,title:'Step 2 at '+c+': '+tv.B.name,lines:[],acts:[]}, from='It copies your own '+tv.B.name+' from '+new Date(tv.B.at).toLocaleDateString()+', found in your history, so it works from any device.';
+    if(t.ok===true&&!t.sent){ it.lines=['Your history shows you ran '+tv.A.name+' on '+D+' and haven’t run '+tv.B.name+' since. Step 2 passed a test run now.',from]; it.acts=[{kind:'other',label:'Step 2: '+tv.B.name+(t.gets&&t.gets.length?' ✓ sends you '+t.gets.join(' + '):' ✓ test passed'),ready:true,act,retest:true,note:''}]; }
+    else { it.lines=['Your history shows you ran '+tv.A.name+' on '+D+' and haven’t run '+tv.B.name+' since. Step 2 didn’t pass a test run yet'+(t.msg?' (the chain said “'+String(t.msg).slice(0,140)+'”)':'')+'.',tv.gap>0?'Last time you ran '+tv.B.name+' about '+sxHrs(tv.gap)+' after '+tv.A.name+', so it should be ready around '+new Date(tv.A.at+tv.gap).toLocaleString()+'.':'Look again later.',from]; it.acts=[{kind:'other',label:'Step 2: '+tv.B.name+' · test runs when you tap',ready:true,act,retest:true}]; }
+    out.push(it); } }
+
+/* the steps a balance or an NFT may need before anything comes back, read from what was learned and from the chain's answers */
+function stNeeds(c,all,stat,it){ const out=[], add=t=>{ if(t&&!out.includes(t)) out.push(t); }, q=m=>'“'+String(m).replace(/^assertion failure with message:\s*/,'').slice(0,100)+'”';
+  (all||[]).filter(Boolean).forEach(x=>{ const e=x.ex, m=String((x.test&&x.test.msg)||'');
+    if(x.step) add('Two visits: '+x.acts.map(a=>a.name).join(' + ')+' first, then '+x.step.next.name+(x.step.gap?' about '+sxHrs(x.step.gap)+' later':' after a wait')+'.');
+    else if(x.acts&&x.acts.length>1) add(x.acts.map(a=>a.name).join(', then ')+' run together in one transaction.');
+    else if(e&&e.prev&&e.prev.length&&!(x.test&&x.test.ok===true)) add((e.actor===(it&&it.who)?'You':'Others')+' ran '+e.prev.map(p=>p.name).join(', then ')+' before '+e.name+'.');
+    if(e&&e.self) add('After the request, '+c+' sends things back by itself'+(e.selfGap?', about '+sxHrs(e.selfGap)+' later the last time':'')+'.');
+    if(x.test&&x.test.ok===false&&m){ const nm=sxNm(x);
+      if(/\bram\b/i.test(m)) add(nm+' needs more RAM on your account first, the chain said '+q(m)+'.');
+      else if(/cool|wait|lock|too (early|soon)|not (yet|ready)|time|period|delay|unstak/i.test(m)) add(nm+' is waiting on a timer, the chain said '+q(m)+'.');
+      else if(/fee|pay|deposit|insufficient|balance|overdrawn/i.test(m)) add(nm+' may need a payment or a balance first, the chain said '+q(m)+'.');
+      else if(/regist|signup|sign up|join|not found|no (row|record|account|user)|does not exist|doesn.t exist/i.test(m)) add(nm+' may need you registered with '+c+' first, the chain said '+q(m)+'.'); } });
+  if(it&&it.idRows&&it.idRows.some(o=>o.text)) add('Times in '+c+'’s '+it.idRows[0].table+' table: '+it.idRows.filter(o=>o.text).slice(0,3).map(o=>'#'+o.id+' '+o.text).join('; ')+'.');
+  if(stat&&stat.fees&&stat.fees.length){ const f=stat.fees; add('In '+f.length+' of the returns from '+c+' that this page opened, the person also sent tokens in the same transaction (for example '+f.slice(0,2).map(z=>z.q.map(y=>drFmt(drAsset(y.q))+' to '+y.to).join(', ')).join('; ')+'). That may be a fee or a purchase. This page doesn’t build payment steps, so check that game’s or site’s own page before you pay anything.'); }
+  if(stat&&stat.opened&&!stat.self&&stat.by&&stat.by.size) add('The returns this page opened were sent by '+[...stat.by.keys()].slice(0,2).join(' or ')+' itself, so a step on that game’s or site’s own page may come first.');
+  if(!out.length&&it&&(it.acts||[]).some(a=>a.ready&&!a.led&&!a.forget&&!a.step1&&!a.step2)) add('None seen: the button does it in one transaction.');
+  return out; }
+
+/* ---- account history, oldest first ---- */
+function acctSortTitle(){ const o=state.acctSort==='asc'?'asc':'desc'; return '<div class="section-title" style="margin-top:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">'+(o==='asc'?'Earliest activity':'Recent activity')+' <select id="acctSort" title="Order" style="width:auto;font-size:12px"><option value="desc"'+(o==='desc'?' selected':'')+'>Newest first</option><option value="asc"'+(o==='asc'?' selected':'')+'>Oldest first</option></select></div>'; }
+function acctSetOrder(o){ state.acctSort=o==='asc'?'asc':'desc'; try{ saveState(); }catch(e){} acctSeq++; acctRows=[]; acctSkip=0; acctDone=false; acctBusy=false;
+  const t=document.getElementById('acctSort'); if(t&&t.parentElement){ const h=document.createElement('div'); h.innerHTML=acctSortTitle(); t.parentElement.replaceWith(h.firstChild); }
+  acctRefreshList(); acctLoadMore(); }
+document.addEventListener('change',e=>{ const t=e.target; if(!t) return; if(t.id==='acctSort'){ acctSetOrder(t.value); return; } if(t.id==='xp-h-sort'){ xpHistLoad(true); } });
+
+/* ===== 2026.12.18e: wallets auto-refresh only while you're on a page that shows them and the app is in front, and as soon as you come back.
+   With wallet alerts on, a slower check keeps running in the background (every 15 minutes, or the chosen interval if longer) ===== */
+const AR_PAGES=['main','activity','nfts','portfolio','health','compare','actions'], AR_BG_MS=15*60e3;
+let arLastBg=0, arBusy=false;
+function arOnWalletPage(){ return !document.hidden&&AR_PAGES.includes(curTabName()); }
+function arAlertsOn(){ return !!(state.alertCritical||state.alertHigh||state.activityWatch||(state.watchTokens||[]).length||(state.watchNfts||[]).length); }
+function arAnyAuto(){ return (Number(state.autoRefresh)||0)>0||state.wallets.some(n=>walletInterval(n)>0); }
+function arRun(fn){ if(arBusy) return; arBusy=true; Promise.resolve().then(fn).catch(()=>{}).finally(()=>{ arBusy=false; }); }
+/* the 30-second tick asks this first: true means skip the usual refresh this time */
+function arHold(){ if(arOnWalletPage()) return false; const now=Date.now(), secs=Number(state.autoRefresh)||0;
+  if(arAnyAuto()&&arAlertsOn()&&now-Math.max(arLastBg,lastRefreshAt||0)>=Math.max(AR_BG_MS,secs*1000)){ arLastBg=now; arRun(refreshAll); }
+  return true; }
+/* back on a wallet page, or back in the app: refresh at once if a refresh is due */
+function arResume(){ if(!arOnWalletPage()||!arAnyAuto()) return; const secs=Number(state.autoRefresh)||0, now=Date.now();
+  if(secs>0&&lastRefreshAt&&now-lastRefreshAt>=secs*1000) arRun(refreshAll); else arRun(refreshDueWallets); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) arResume(); });
 })();
 </script>
 </body>
