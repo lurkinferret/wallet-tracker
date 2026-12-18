@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tT4IYefmZcVve3Zzqt1rFRnzKCu33IQ2suFdv2hd/dQ=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZURsqp+qCJ5x0aBfF1SU2RaKlSg3qUf37pv3M78ATYI=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -1470,6 +1470,25 @@ details.sxl-sum summary{cursor:pointer;opacity:.85}
 .act-now{display:block;margin-top:3px;font-size:.75rem;opacity:.8;overflow-wrap:anywhere;font-weight:400}
 span.act-now,td .act-now{display:block}
 .readme-body{font-size:.88rem;line-height:1.5;text-align:left}.readme-body h4{margin:14px 0 4px;font-size:.95rem}.readme-body h4:first-child{margin-top:0}.readme-body p{margin:6px 0}.readme-body ul{margin:6px 0;padding-left:20px}.readme-body li{margin:3px 0}.readme-body code{font-size:.82rem;padding:0 3px;border-radius:4px;background:var(--surface-2,rgba(127,127,127,.15))}.readme-body table{width:100%;border-collapse:collapse;margin:6px 0}.readme-body td,.readme-body th{padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--border,rgba(127,127,127,.25))}
+
+.brand-logo.x-home{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brand-logo.x-home:focus-visible{outline:2px solid var(--accent,#8f7cff);outline-offset:3px}
+.x-test{margin:8px 0;padding:8px 10px;border:1px solid rgba(143,124,255,.25);border-radius:10px}
+.x-test-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0}
+.x-test-as{display:flex;align-items:center;gap:6px;flex:1 1 180px;margin:0}
+.x-test-as input{flex:1 1 120px;min-width:0}
+.x-test-out:empty{display:none}
+.x-test-out{margin-top:8px;font-size:.88rem;overflow-wrap:anywhere}
+.x-test-ok{margin:0 0 4px}
+.x-test-l{margin:0 0 6px;padding-left:18px}
+.x-test-t{margin:4px 0 0;table-layout:fixed;width:100%}
+.x-test-t td{overflow-wrap:anywhere;vertical-align:top}
+.x-test-t td:first-child{width:38%}
+
+.st-nl{list-style:none;padding:0;margin:4px 0 0}
+.st-n{padding:8px 0;border-top:1px solid rgba(127,127,127,.25)}
+.st-n .mk-act{margin-top:6px}
+.st-n .wa-hint{margin:4px 0 0}
 </style>
 
 
@@ -2567,7 +2586,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.17x</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.18c</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5259,7 +5278,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.17x';
+const APP_VERSION='2026.12.18c';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -8033,6 +8052,7 @@ function anchorBidOpen(name){
     link=m?'':waEsr(waBidActs(name,u)); bd.querySelector('#ancBid').textContent=m?'—':(Number(u)/1e8).toFixed(8).replace(/\.?0+$/,'')+' WAX'; };
   const qrRefresh=()=>{ if(qbox.hidden||!QR_LIB) return; if(!link){ qc.style.visibility='hidden'; return; } qc.style.visibility=''; qrDraw(qc,QR_LIB,link); };
   inp.addEventListener('input',check); inp.addEventListener('input',qrRefresh); check();
+  try{ xTestBox(bd,()=>{ check(); const u=anchorUnits(inp.value); return link&&u!==null?waBidActs(name,u):null; },''); }catch(e){}
   open.onclick=()=>{ check(); if(!link) { inp.focus(); return; } window.location.href=link; };
   cp.onclick=()=>{ check(); if(!link){ inp.focus(); return; } copyText(link,'Signing request link copied.'); };
   qb.onclick=async()=>{ if(!qbox.hidden){ qbox.hidden=true; qb.textContent='Show QR'; return; } check(); if(!link){ inp.focus(); return; }
@@ -8908,6 +8928,7 @@ function waSignOpen(plan){
   const mk=bd.querySelector('#waMarkBtn'); if(mk) mk.onclick=()=>{ plan.onMark(); close(); toast('Marked as returned.'); };
   const riskBlocked=()=>{ if(!_an.needConfirm) return false; const ack=bd.querySelector('#waRiskAck'); if(ack&&String(ack.value||'').trim().toUpperCase()==='CONFIRM') return false; err.textContent='Type CONFIRM in the high-risk box before continuing.'; if(ack) ack.focus(); return true; };
   try{ xSignModalExtras(bd,plan,_an,riskBlocked,close); }catch(e){}
+  try{ xTestBox(bd,()=>plan.actions,plan.actor); }catch(e){}
   bd.querySelector('#waCopy').onclick=()=>{ if(riskBlocked()) return; copyText(link,'Signing request link copied.'); };
   bd.querySelector('#waApp').onclick=()=>{ if(riskBlocked()) return; window.location.href=link; };
   qb.onclick=async()=>{ if(riskBlocked()) return; if(!qbox.hidden){ qbox.hidden=true; qb.textContent='Show QR'; return; } qb.textContent='Loading…';
@@ -12368,7 +12389,8 @@ function pkClick(t){ if(t.closest('[data-pk-mine]')){ pkMine(); return true; } i
    dao.waxdao (DAO staking), waxdaolocker (token locks), waxdaobacker (token-backed NFT balances) ===== */
 const STKEY='wax-stakes-v1', ST_NS='stake.nefty', ST_F2='farms.waxdao', ST_F1='waxdaofarmer', ST_TF='tf.waxdao', ST_DAO='dao.waxdao', ST_LK='waxdaolocker', ST_BK='waxdaobacker', ST_BULK=20;
 const ST_BAL='balances', ST_RF='eosio', ST_HELD='held', ST_HELD_STEP=Infinity;
-const ST_SRC={[ST_HELD]:'NFTs a contract still holds',[ST_BAL]:'Leftover contract balances',[ST_RF]:'Unstaked CPU and NET (WAX system)',[ST_NS]:'NeftyBlocks staking',[ST_F2]:'WaxDAO NFT farms',[ST_F1]:'WaxDAO farms and pools (older)',[ST_TF]:'WaxDAO token farms',[ST_DAO]:'WaxDAO DAOs',[ST_LK]:'WaxDAO token locks',[ST_BK]:'WaxDAO backed-NFT balances'};
+const ST_LED='ledger', ST_WAIT='waiting', ST_MK='markets';
+const ST_SRC={[ST_HELD]:'NFTs a contract still holds',[ST_WAIT]:'Second steps and returns you’re waiting for',[ST_LED]:'Tokens you sent to contracts that may still be there',[ST_MK]:'Auctions, offers and other markets',[ST_BAL]:'Leftover contract balances',[ST_RF]:'Unstaked CPU and NET (WAX system)',[ST_NS]:'NeftyBlocks staking',[ST_F2]:'WaxDAO NFT farms',[ST_F1]:'WaxDAO farms and pools (older)',[ST_TF]:'WaxDAO token farms',[ST_DAO]:'WaxDAO DAOs',[ST_LK]:'WaxDAO token locks',[ST_BK]:'WaxDAO backed-NFT balances'};
 const ST={stop:false,heldAll:false,heldPages:ST_HELD_STEP,heldN:0,heldMore:false,code:new Map(),who:'',busy:false,prog:{},items:null,itemsFor:'',errs:[],idx:new Map(),scan:new Map(),at:0};
 try{ const o=JSON.parse(localStorage.getItem(STKEY)||'null'); if(o&&typeof o.who==='string'&&(o.who===''||waNameOk(o.who))) ST.who=o.who; }catch(e){}
 function stBackup(){ return {who:ST.who}; }
@@ -12472,20 +12494,20 @@ async function stHeld(who,out){ const last=new Map(); let n=0, more=false, learn
   const seenT=new Set(); let bf=0, tries=0;
   for(let pg=1;pg<=ST.heldPages&&!ST.stop;pg++){ let j=null; try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?sender='+encodeURIComponent(who)+(bf?'&before='+bf:'')+'&page=1&limit=100&order=desc&sort=created',null,25000); tries=0; }catch(e){ if(++tries<4){ pg--; await new Promise(z=>setTimeout(z,1500*tries)); continue; } throw e; } const L0=(j&&Array.isArray(j.data))?j.data:[], L=L0.filter(t=>{ const k=String(t.transfer_id||t.txid+'|'+t.created_at_time); if(seenT.has(k)) return false; seenT.add(k); return true; });
     let stuck=false; if(L0.length){ const t0=Number(L0[L0.length-1].created_at_time)||0; if(!t0) stuck=true; else if(L.length) bf=t0+1; else if(bf===t0) stuck=true; else bf=t0; }
-    L.forEach(t=>{ n++; (t.assets||[]).forEach(a=>{ const id=String(a.asset_id); if(!last.has(id)) last.set(id,{to:String(t.recipient_name||''),memo:String(t.memo||''),at:Number(t.created_at_time)||0,name:String(a.name||((a.data||{}).name)||''),coll:String((a.collection&&a.collection.collection_name)||'')}); }); });
+    L.forEach(t=>{ n++; (t.assets||[]).forEach(a=>{ const id=String(a.asset_id); if(!last.has(id)) last.set(id,{to:String(t.recipient_name||''),memo:String(t.memo||''),at:Number(t.created_at_time)||0,name:String(a.name||((a.data||{}).name)||''),coll:String((a.collection&&a.collection.collection_name)||''),tpl:a.template&&a.template.template_id!=null?String(a.template.template_id):''}); }); });
     if(L0.length<100||stuck) break; if(pg===ST.heldPages||ST.stop) more=true; ST.prog[ST_HELD]='read '+n.toLocaleString()+' NFT transfers, back to '+new Date(Number(L0[L0.length-1].created_at_time)||0).toLocaleDateString()+'…'; if(pg%2===0) stRender(); }
   ST.heldN=n; ST.heldMore=more;
   const ids=[...last.keys()], held=new Map();
-  for(let i=0;i<ids.length;i+=100){ const part=ids.slice(i,i+100), j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+part.join(',')+'&limit=100',null,20000);
-    ((j&&Array.isArray(j.data))?j.data:[]).forEach(a=>{ const id=String(a.asset_id), t=last.get(id), owner=String(a.owner||''); if(t&&owner&&owner===t.to&&owner!==who){ if(!held.has(owner)) held.set(owner,[]); held.get(owner).push(Object.assign({id},t)); } }); }
-  for(const [owner,L] of held){ if(!(await stIsContract(owner))) continue; L.sort((a,b)=>b.at-a.at);
+  await stHeldWhere(who,ids,last,held);
+  for(const [owner,L] of held){ if(!(await stIsContract(owner))) continue; L.sort((a,b)=>b.at-a.at); ST.heldBy.set(owner,L.map(x=>x.id));
     const colls=[...new Set(L.map(x=>x.coll).filter(Boolean))], when=x=>x.at?new Date(x.at).toLocaleDateString():'', memos=[...new Set(L.map(x=>x.memo).filter(Boolean))].slice(0,3);
     out.push({src:ST_HELD,title:owner+' holds '+L.length+' of your NFTs',lines:[(colls.length?'From '+colls.slice(0,4).join(', ')+(colls.length>4?' and '+(colls.length-4)+' more':'')+'. ':'')+'Sent '+(L.length>1?'between '+when(L[L.length-1])+' and '+when(L[0]):'on '+when(L[0]))+(memos.length?' · memo “'+memos.join('”, “').slice(0,80)+'”':''),
       L.slice(0,8).map(x=>'#'+x.id+(x.name?' '+x.name:'')).join(', ')+(L.length>8?' and '+(L.length-8)+' more':''),
       ST_KNOWN[owner]?'Can be taken back here: '+ST_KNOWN[owner]+'.':'This page does not know '+owner+'’s actions yet, so it cannot take these back. Look for an unstake or withdraw option in that game or site.'],acts:[]});
-    if(!ST_KNOWN[owner]){ const it=out[out.length-1]; it.deep={owner,L:L.map(x=>({id:x.id})),colls,who}; it.ed=edEnsure('h|'+who+'|'+owner,()=>({c:owner,who,ids:L.map(x=>x.id),learned:[],needDefault:true,okNames:new Set(),okAccts:new Set([owner]),gap:0}));
+    stHeldNote(out[out.length-1],owner,L);
+    if(!ST_KNOWN[owner]){ const it=out[out.length-1]; it.deep={owner,L:L.map(x=>({id:x.id,tpl:x.tpl||''})),colls,who}; it.ed=edEnsure('h|'+who+'|'+owner,()=>({c:owner,who,ids:L.map(x=>x.id),learned:[],needDefault:true,okNames:new Set(),okAccts:new Set([owner]),gap:0}));
       it.lines[2]='This page does not know '+owner+'’s actions yet. Open “Edit and test run” below to try its unstake or withdraw actions with your NFTs; nothing is sent by a test run.';
-      if(learnN<25){ learnN++; try{ await stHeldLearn(owner,L,colls,who,it); }catch(e){} } } } }
+      if(!ST.stop){ learnN++; try{ await stHeldLearn(owner,L,colls,who,it); }catch(e){} } } } }
 function sxWhyNot(owner,st,ex){
   if(!st||!st.pays) return 'This page saw no NFTs or tokens going back out of '+owner+' lately, so there was nothing to learn from. Open “Edit and test run” below to try '+owner+'’s own unstake or withdraw actions with your NFTs.';
   if(st.opened&&!st.self){ const by=[...st.by.entries()].sort((a,b)=>b[1]-a[1]).slice(0,2).map(x=>x[0]);
@@ -12496,36 +12518,37 @@ async function stDeep(owner){ if(ST.deepBusy) return; const it=(ST.items||[]).fi
   ST.deepBusy=true; it.deepBusy=true; SX_DEEP=true; const prog=ST.prog&&ST.prog[ST_HELD];
   SX.learn.delete(owner); [...SX.lx.keys()].forEach(k=>{ if(k.startsWith(owner+'|')) SX.lx.delete(k); }); if(SX.lc) [...SX.lc.keys()].forEach(k=>{ if(k.startsWith(owner+'|')) SX.lc.delete(k); });
   it.lines=it.lines.slice(0,2).concat(['Searching all of '+owner+'’s history and test-running its actions with your NFTs…']); it.acts=[]; stRender();
-  try{ await stHeldLearn(owner,it.deep.L,it.deep.colls,it.deep.who,it); }catch(e){ it.lines[2]='Could not finish the deeper search right now. Try again in a moment.'; }
+  try{ await stDeepPasses(owner,it); }catch(e){ it.lines[2]='Could not finish the deeper search right now. Try again in a moment.'; }
   finally{ SX_DEEP=false; ST.deepBusy=false; it.deepBusy=false; it.deepDone=true; if(ST.prog){ if(prog) ST.prog[ST_HELD]=prog; else delete ST.prog[ST_HELD]; } stRender(); } }
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-st-deep]'); if(!b) return; e.preventDefault(); stDeep(b.getAttribute('data-st-deep')); });
 async function stHeldLearn0(owner,L,colls,who,it){ sxlPhase('Reading what '+owner+' can do'); const abi=await sxAbi(owner); if(!abi){ sxlNote('Could not read '+owner+'’s actions from the chain right now'); return; } ST.prog[ST_HELD]='learning how others got NFTs out of '+owner+'…'; stRender();
-  const live=[], liveIds=new Set(L.map(x=>x.id)), offer=x=>sxLive(it,owner,live,liveIds,x);
-  const want={syms:new Set(),amts:new Map(),ids:L.map(x=>x.id),colls:new Set(colls),who}, exAll=(sxlPhase('Finding payouts from '+owner+' and how people got them'),await sxLearn(owner,abi,want)), ex=exAll.filter(e=>e.ids&&e.ids.length);
+  if(SX.evFail) SX.evFail.delete(owner); const live=[], liveIds=new Set(L.map(x=>x.id)), offer=x=>{ sxCovAdd(it,x,liveIds); sxLive(it,owner,live,liveIds,x); };
+  const want={syms:new Set(),amts:new Map(),ids:sxTplSort(L).map(x=>x.id),colls:new Set(colls),who,tpls:new Set(L.map(x=>x.tpl).filter(Boolean)),tplOf:new Map(L.map(x=>[String(x.id),x.tpl||'']))}, exAll=(sxlPhase('Finding payouts from '+owner+' and how people got them'),await sxLearn(owner,abi,want)), ex=(it.learnStat=exAll.stat||null,exAll.filter(e=>e.ids&&e.ids.length));
   let all=ex.length?(sxlPhase('Test-running what it learned, with your account and NFTs'),await sxTry(owner,abi,null,who,ex,sxCap(6,12),want,offer)).filter(x=>x.learned):[], rows=[];
   /* nothing learned passes: look for your own rows in its tables (a listing, a stake) and test the actions those rows fit */
   const mine=new Set(want.ids); sxOwnOnly(all,mine);
   /* even after a way passes, keep going: look in its tables and test-run every other action that could return your NFTs */
-  { ST.prog[ST_HELD]=(live.length?'a way passed; still checking the other possible transactions in ':'looking for your rows in ')+owner+'…'; sxlPhase('Looking for your NFTs in '+owner+'’s tables'); stRender(); try{ rows=await sxProbe({c:owner,how:new Set()},who,(f,c)=>{ if(f&&c&&(c.test.gets||[]).some(g=>/NFT/.test(g))){ c.rowOf=c.rowOf||f.table; offer(c); } }); }catch(e){}
-    const fr=[]; rows.forEach(f=>(f.sugg||[]).forEach(x=>{ if(x.test.ok===true&&(x.test.gets||[]).some(g=>/NFT/.test(g))){ x.rowOf=f.table; fr.push(x); } })); rows.forEach(f=>sxIdsIn(f.row).forEach(i=>mine.add(i))); sxOwnOnly(fr,mine); if(fr.length) all=fr.concat(all);
+  { ST.prog[ST_HELD]=(live.length?'a way passed; still checking the other possible transactions in ':'looking for your rows in ')+owner+'…'; sxlPhase('Looking for your NFTs in '+owner+'’s tables'); stRender(); try{ rows=await sxProbe({c:owner,how:new Set(),ids:want.ids.slice()},who,(f,c)=>{ if(f&&c&&(c.test.gets||[]).some(g=>/NFT/.test(g))){ c.rowOf=c.rowOf||f.table; offer(c); } }); }catch(e){}
+    const fr=[]; rows.forEach(f=>(f.sugg||[]).forEach(x=>{ if(x.test.ok===true&&(x.test.gets||[]).some(g=>/NFT/.test(g))){ x.rowOf=f.table; fr.push(x); } })); { const cf=await sxConfirmIds(owner,who,[...new Set(rows.filter(f=>f.mine||f.byId).flatMap(f=>sxNumsIn(f.row)))]); cf.ids.forEach(i=>{ mine.add(i); if(!liveIds.has(i)){ liveIds.add(i); if(!want.ids.includes(i)) want.ids.push(i); } const v=cf.info.get(i); if(v&&v.why==='held') stNftAdd(it,owner,i,v.a); }); } sxOwnOnly(fr,mine); if(fr.length) all=fr.concat(all);
     ST.prog[ST_HELD]=(live.length?'a way passed; still test-running ':'test-running ')+owner+'’s own actions with your NFTs…'; sxlPhase('Test-running each of '+owner+'’s own actions with your NFTs'); stRender();
     try{ all=all.concat(await sxEvery(owner,abi,who,want,rows,new Set(all.flatMap(x=>(x.acts||[x.act]).concat(x.step?[x.step.next]:[]).filter(Boolean).map(a=>a.name))),offer)); }catch(e){}
     sxOwnOnly(all,mine); }
   live.forEach(y=>{ if(!all.includes(y.x)) all.push(y.x); }); it.live=false;
   const nSteps=x=>(x.acts||[x.act]).length+(x.step?1:0), s=all.filter(x=>x.test.ok===true).sort((a,b)=>sxBackOf(b,mine)-sxBackOf(a,mine)||nSteps(a)-nSteps(b)||(b.ex?1:0)-(a.ex?1:0)), pick=s[0]||all.find(x=>!(x.test&&x.test.own))||all[0]||null;
+  s.forEach(x=>sxCovAdd(it,x,liveIds)); { const f=all.find(x=>x&&x.test&&x.test.ok===false&&x.test.msg&&!x.test.own); it.failMsg=f?sxNm(f)+' failed its test run: “'+String(f.test.msg).slice(0,160)+'”':((SX.evFail&&SX.evFail.get(owner))||''); }
   if(rows.length) it.lines.push('Kept for you in '+owner+': '+rows.slice(0,2).map(f=>f.table+' · '+f.val.slice(0,3).join(', ')).join('; ')+'.');
-  try{ sxlPhase('Checking where your NFTs stand'); const st=await sxIdRows(owner,abi,who,want.ids); if(st.length) it.lines.push('Where they stand in '+owner+'’s '+st[0].table+' table: '+st.slice(0,4).map(o=>'#'+o.id+(o.text?' '+o.text:'')).join('; ')+(st.length>4?' and '+(st.length-4)+' more':'')+'.'); }catch(e){}
+  try{ sxlPhase('Checking where your NFTs stand'); const st=await sxIdRows(owner,abi,who,want.ids); it.idRows=st; if(st.length) it.lines.push('Where they stand in '+owner+'’s '+st[0].table+' table: '+st.slice(0,4).map(o=>'#'+o.id+(o.text?' '+o.text:'')).join('; ')+(st.length>4?' and '+(st.length-4)+' more':'')+'.'); }catch(e){}
   const seqOf=x=>!x?[]:x.step?x.acts.concat([x.step.next]):x.acts?x.acts:x.pre?x.pre.acts.concat([x.act]):[x.act];
   const lessonGap=x=>x&&(x.gap||(x.step&&x.step.gap)||(x.ex&&x.ex.prev&&x.ex.prev.length&&x.ex.at&&x.ex.prev[x.ex.prev.length-1].at?x.ex.at-x.ex.prev[x.ex.prev.length-1].at:0))||0;
   { const names=new Set(exAll.filter(e=>e.wide).map(e=>e.name)), accts=new Set([owner]); all.forEach(x=>seqOf(x).forEach(a=>{ names.add(a.name); accts.add(a.account); }));
     edEnsure(it.ed||('h|'+who+'|'+owner),()=>({c:owner,who,ids:want.ids.slice(),learned:seqOf(pick).map(edStepOf),needDefault:!pick,okNames:names,okAccts:accts,gap:lessonGap(pick)})); }
   const how=x=>x&&x.ex?'Learned from how '+x.ex.actor+' '+x.ex.how+' of '+owner+(x.ex.at?' on '+new Date(x.ex.at).toLocaleDateString():'')+', copied with your account and your NFTs.':x&&x.rowOf?'Filled in from '+owner+'’s own description and your row in its '+x.rowOf+' table.':x&&x.every?'Found by test-running '+owner+'’s own '+x.act.name+' action with your account and your NFT IDs. Nobody else’s steps were copied.':'';
   if(s.length){ const st=sxBackOf(s[0],mine)?null:s.find(x=>x.step);
-    if(st){ it.lines[2]='Others got their NFTs back out of '+owner+' in '+(st.step.n+1)+' steps: '+seqOf(st).map(a=>a.name).join(', then ')+(st.step.gap?' about '+sxHrs(st.step.gap)+' later':'')+'. The first button does step 1 for your NFTs and passed a test run. The step 2 button test-runs again when you tap it and opens your wallet only if it passes.';
-      it.acts=[{kind:'other',label:'Step 1: '+st.acts.map(a=>a.name).join(' + ')+' ✓ test passed',ready:true,act:st.act,acts:st.acts,retest:true,note:how(st)+' '+sxStepNote(st)},
-        {kind:'other',label:'Step 2: '+st.step.next.name+(st.step.gap?' · after about '+sxHrs(st.step.gap):' · after step 1'),ready:true,act:st.step.next,retest:true,note:''}]; }
+    if(st){ const did=await sxDidStep1(owner,who,st.acts.map(a=>a.name),st.step.next.name); it.lines[2]='Others got their NFTs back out of '+owner+' in '+(st.step.n+1)+' steps: '+seqOf(st).map(a=>a.name).join(', then ')+(st.step.gap?' about '+sxHrs(st.step.gap)+' later':'')+'. The first button does step 1 for your NFTs and passed a test run. The step 2 button test-runs again when you tap it and opens your wallet only if it passes.';
+      it.acts=[{kind:'other',ids:sxActIds(st),step1:true,then:stThen(owner,st),label:'Step 1: '+st.acts.map(a=>a.name).join(' + ')+' ✓ test passed',ready:true,act:st.act,acts:st.acts,retest:true,note:how(st)+' '+sxStepNote(st)},
+        {kind:'other',ids:sxActIds(st),step2:true,label:'Step 2: '+st.step.next.name+(st.step.gap?' · after about '+sxHrs(st.step.gap):' · after step 1'),ready:true,act:st.step.next,retest:true,note:''}]; if(did) await stDidStep(it,owner,st,did,who); }
     else { it.lines[2]=(s.some(x=>x.ex)?'Others got their NFTs back out of '+owner+' with '+[...new Set(s.filter(x=>x.ex).map(x=>sxNm(x)))].join(', ')+'. ':'')+'The buttons use your account and your NFTs. Each passed a test run, and runs again before your wallet opens.'+(s.length>1?' The one that returns the most of your NFTs in the fewest steps is first.':'');
-      it.acts=s.slice(0,5).map(x=>({kind:'other',label:sxNm(x)+(x.test.gets&&x.test.gets.length?' ✓ sends you '+x.test.gets.join(' + '):' ✓ test passed'),ready:true,act:x.act,acts:x.acts,retest:true,note:how(x)+(sxStepNote(x)?' '+sxStepNote(x):'')})); } }
+      it.acts=sxPickWays(s).map(x=>({kind:'other',ids:sxActIds(x),selfReq:x.ex&&x.ex.self?{c:owner,gap:x.ex.selfGap||0}:null,label:(x.ex&&x.ex.self?'Ask '+owner+' to send them back: ':'')+sxNm(x)+(x.test.gets&&x.test.gets.length?' ✓ sends you '+x.test.gets.join(' + '):' ✓ test passed'),ready:true,act:x.act,acts:x.acts,retest:true,note:how(x)+(x.ex&&x.ex.self?' '+stSelfNote(owner,x.ex):'')+(sxStepNote(x)?' '+sxStepNote(x):'')})); } }
   else if(pick){ const msgs=[pick.test&&pick.test.msg?seqOf({act:pick.act}).map(a=>a.name).join(' + ')+': “'+String(pick.test.msg).slice(0,160)+'”':'', pick.pre&&pick.pre.test&&pick.pre.test.msg?pick.pre.acts.map(a=>a.name).join(' + ')+' first: “'+String(pick.pre.test.msg).slice(0,160)+'”':''].filter(Boolean);
     it.lines[2]=(pick.ex?'Others got NFTs out of '+owner+' with '+seqOf(pick).map(a=>a.name).join(', then ')+', but copying that':'Its '+seqOf(pick).map(a=>a.name).join(' + ')+' action filled in from your row')+' for your NFTs did not pass a test run yet'+(msgs.length?'. The chain said '+msgs.join('; '):'')+'. Open “Edit and test run” below to change the steps and test them again.'; }
   else it.lines[2]=sxWhyNot(owner,exAll.stat,exAll); }
@@ -12534,7 +12557,7 @@ async function stCheck(){ const who=stWho(); if(!who){ toast('Enter the account 
   ST.busy=true; ST.stop=false; ST.errs=[]; ST.prog={}; ST.itemsFor=who; ST.items=[]; stRender();
   /* each place shows up as soon as it is found; nothing waits for the other checks to finish */
   const run=async(code,fn)=>{ ST.prog[code]='checking…'; stRender(); try{ const mine=[]; mine.push=function(...a){ if(ST.itemsFor===who&&ST.items) ST.items.push(...a); stSoon(); return Array.prototype.push.apply(this,a); }; await fn(who,mine); ST.prog[code]=mine.length?mine.length+' found':'nothing'; }catch(e){ ST.prog[code]='could not check'; ST.errs.push(code); } stRender(); };
-  await Promise.all([run(ST_HELD,stHeld),run(ST_BAL,stBalances),run(ST_RF,stRefund),run(ST_NS,stNefty),run(ST_F2,stFarms2),run(ST_F1,stFarms1),run(ST_TF,stTf),run(ST_DAO,stDao),run(ST_LK,stLocks),run(ST_BK,stBacker)]);
+  await Promise.all([run(ST_HELD,stHeld),run(ST_WAIT,stWait),run(ST_LED,stLedger),run(ST_MK,stMarkets),run(ST_BAL,stBalances),run(ST_RF,stRefund),run(ST_NS,stNefty),run(ST_F2,stFarms2),run(ST_F1,stFarms1),run(ST_TF,stTf),run(ST_DAO,stDao),run(ST_LK,stLocks),run(ST_BK,stBacker)]);
   const order=Object.keys(ST_SRC); if(ST.itemsFor===who&&ST.items) ST.items.sort((a,b)=>order.indexOf(a.src)-order.indexOf(b.src)); ST.at=Date.now(); ST.busy=false; stRender(); }
 function stSoon(){ if(ST.soon) return; ST.soon=true; Promise.resolve().then(()=>{ ST.soon=false; stRender(); }); }
 const stUid=o=>o.uid||(o.uid=(ST.uidN=(ST.uidN||0)+1));
@@ -12546,32 +12569,37 @@ async function stSign(list,title){ const who=ST.itemsFor; if(!list.length){ toas
   for(const x of L) if(x.a.retest){ toast('Test-running it on the chain first…'); const re=await sxRehearse(x.a.acts||[x.a.act],who); if(re.ok!==true){ toast(re.ok===false?'The test run failed just now'+(re.msg?': '+re.msg.slice(0,140):'')+'. Nothing was opened.':'The test run could not be done right now, so nothing was opened.'); return; } }
   waSignOpen({title:title+(list.length>ST_BULK?' ('+ST_BULK+' of '+list.length+')':''),actor:who,actions:L.flatMap(x=>x.a.acts||[x.a.act]),
     rows:[['Steps','<ul class="dr-rules" style="margin:0">'+L.map(x=>'<li>'+esc(x.i.title)+': '+esc(x.a.label)+' <span class="bid-dim">'+esc((x.a.acts||[x.a.act]).map(a=>a.account+'::'+a.name).join(' then '))+'</span>'+(x.a.note?'<br><span class="bid-dim">'+esc(x.a.note)+'</span>':'')+'</li>').join('')+'</ul>'],['Account','<b>'+esc(who)+'</b>']],
-    onDone:()=>{ setTimeout(()=>{ ST.scan.clear(); if(ST.itemsFor===who) stCheck(); },3000); return {msg:'Sent for '+who+'. This list refreshes in a moment.'}; }}); }
+    onDone:()=>{ try{ stWaitSave(L,who); }catch(e){} setTimeout(()=>{ ST.scan.clear(); if(ST.itemsFor===who) stCheck(); },3000); return {msg:'Sent for '+who+'. This list refreshes in a moment.'}; }}); }
 const stAll=kind=>(ST.items||[]).flatMap(i=>i.acts.filter(a=>(kind==='all'?a.kind==='claim'||a.kind==='withdraw':a.kind===kind)&&a.ready).map(a=>({i,a})));
 function stRender(){ const p=$('panel-stakes'); if(!p||!p.classList.contains('active')) return; if(stTyping('stOut')){ ST.pend=true; return; } ST.pend=false; const wi=$('stWhoIn');
   if(wi&&document.activeElement!==wi){ wi.value=ST.who; wi.placeholder=SIGN?SIGN.actor+' (signed in)':'account name'; }
   const who=stWho(), prog=Object.keys(ST_SRC).filter(k=>ST.prog[k]).map(k=>'<li>'+esc(ST_SRC[k])+': '+esc(ST.prog[k])+'</li>').join('');
   let h=prog?'<ul class="dr-rules">'+prog+'</ul>':'';
+  if(ST.busy) h='<button type="button" class="secondary" data-st-stop style="width:100%;margin:0 0 8px"'+(ST.stop?' disabled':'')+'>'+(ST.stop?'Stopping after the current step…':'Stop checking')+'</button>'+h;
   if(ST.items&&ST.itemsFor===who&&(ST.items.length||!ST.busy)){ const cl=stAll('claim'), wd=stAll('withdraw'), order=Object.keys(ST_SRC), view=ST.items.slice().sort((a,b)=>order.indexOf(a.src)-order.indexOf(b.src));
     h+='<p class="wa-hint" role="status">'+(ST.busy?'Still checking. '+ST.items.length+' place'+(ST.items.length>1?'s':'')+' found so far for '+esc(who)+'. Buttons show up as soon as their test run passes.':ST.items.length?ST.items.length+' place'+(ST.items.length>1?'s':'')+' hold something for '+esc(who)+'.':'Nothing staked, locked, left over or waiting for '+esc(who)+' in these contracts.')+(ST.errs.length?' Some contracts could not be checked; try again.':'')+'</p>';
     if(cl.length&&wd.length) h+='<button type="button" class="dr-go" data-st-bulk="all">Collect everything ready ('+(cl.length+wd.length)+') · review in wallet</button>';
     if(cl.length) h+='<button type="button" class="dr-go" data-st-bulk="claim">Claim all rewards ('+cl.length+') · review in wallet</button>';
     if(wd.length) h+='<button type="button" class="dr-go" data-st-bulk="withdraw">Withdraw everything ready ('+wd.length+') · review in wallet</button>';
+    if(!ST.busy) h+=stLedHint(who);
     if(!ST.busy) h+='<p class="wa-hint">NFTs held by contracts: checked '+(ST.heldMore?esc(who)+'’s latest '+ST.heldN.toLocaleString():'all '+ST.heldN.toLocaleString()+' of '+esc(who)+'’s')+' NFT transfers.'+(ST.heldMore?' <button type="button" class="linkbtn" data-st-older>Look further back</button> · <button type="button" class="linkbtn" data-st-allheld>All of them</button>':'')+'</p>';
     let last='';
     view.forEach(it=>{ if(it.src!==last){ h+='<div class="anc-l" style="margin-top:12px">'+esc(ST_SRC[it.src])+' <span class="bid-dim">'+esc(it.src)+'</span></div>'; last=it.src; }
       h+='<div class="mk-r dr-r"><div class="dr-name">'+esc(it.title)+'</div>'+it.lines.map(l=>'<div class="dr-time">'+esc(l)+'</div>').join('')
         +(it.acts.length?'<div class="mk-act" style="flex-wrap:wrap;gap:6px">'+it.acts.map(a=>'<button type="button" class="bid-flt'+(a.kind==='withdraw'||a.kind==='claim'?' dr-buy':'')+'" data-st-act="'+stUid(it)+'|'+stUid(a)+'"'+(a.ready?'':' aria-disabled="true"')+'>'+esc(a.label)+(a.ready?'':' · '+esc(a.why||'not yet'))+'</button>').join('')+'</div>':'')
-        +it.acts.filter(a=>a.note).map(a=>'<p class="wa-hint" style="margin:4px 0 0">'+esc(a.note)+'</p>').join('')+(SXL&&SXL.it===it?sxlHtml():sxlSumHtml(it))+(it.deep?'<div class="mk-act" style="margin-top:6px"><button type="button" class="bid-flt" data-st-deep="'+esc(it.deep.owner)+'"'+(ST.deepBusy||ST.busy?' disabled':'')+'>'+(it.deepBusy?'Searching all history…':it.deepDone?'Search deeper again':'Search deeper')+'</button></div>':'')+(it.ed?edHtml(it.ed):'')+'</div>'; }); }
+        +it.acts.filter(a=>a.note).map(a=>'<p class="wa-hint" style="margin:4px 0 0">'+esc(a.note)+'</p>').join('')+(SXL&&SXL.it===it?sxlHtml():sxlSumHtml(it))+(it.deep?'<div class="mk-act" style="margin-top:6px"><button type="button" class="bid-flt" data-st-deep="'+esc(it.deep.owner)+'"'+(ST.deepBusy||ST.busy?' disabled':'')+'>'+(it.deepBusy?'Searching all history…':it.deepDone?'Search deeper again':'Search deeper')+'</button></div>':'')+(it.ed?edHtml(it.ed):'')+'</div>'; }); h+=stNftList(who); }
   $('stOut').innerHTML=h; const b=$('stGo'); if(b){ b.disabled=ST.busy; b.textContent=ST.busy?'Checking…':'Check '+(who||'account'); } }
 function stShow(){ stRender(); }
 (function(){ const p=$('panel-stakes'); if(!p) return;
   p.addEventListener('click',e=>{ const t=e.target;
-    if(t.closest('#stGo')){ ST.scan.clear(); ST.heldPages=ST_HELD_STEP; stCheck().then(()=>{ if(!SX.busy&&!ST.stop) sxRun(false); }); return; }
+    if(t.closest('#stGo')){ ST.scan.clear(); ST.heldPages=ST_HELD_STEP; ST.ledPages=0; stCheck().then(()=>{ if(!SX.busy&&!ST.stop) sxRun(false); }); return; }
+    if(t.closest('[data-st-stop]')){ ST.stop=true; if(SXL) SXL.stop=true; toast('Stopping after the current step…'); stRender(); return; }
     if(t.closest('[data-st-older]')){ ST.heldPages+=20; stCheck(); return; }
     if(t.closest('[data-st-allheld]')){ ST.heldPages=100000; stCheck(); return; }
+    if(t.closest('[data-st-ledall]')){ ST.ledPages=Infinity; stCheck(); return; }
     const bk=t.closest('[data-st-bulk]'); if(bk){ const k=bk.getAttribute('data-st-bulk'); stSign(stAll(k),k==='claim'?'Claim all rewards':k==='all'?'Collect everything ready':'Withdraw everything ready'); return; }
     const ac=t.closest('[data-st-act]'); if(ac){ const [iu,au]=ac.getAttribute('data-st-act').split('|').map(Number), it=(ST.items||[]).find(x=>x.uid===iu), a=it&&it.acts.find(y=>y.uid===au); if(!a){ toast('The list just changed. Tap the button again.'); stRender(); return; }
+      if(a.forget){ stWaitDrop(a.forget); const ix=ST.items.indexOf(it); if(ix>=0) ST.items.splice(ix,1); stRender(); return; } if(a.led){ stLedClick(it,a); return; }
       if(!a.ready){ toast(a.why||'Not ready yet.'); return; } stSign([{i:it,a}],a.label); } });
   p.addEventListener('focusout',()=>setTimeout(()=>{ if(ST.pend) stRender(); if(SX.pend) sxRender(); },300));
   p.addEventListener('change',e=>{ if(e.target.id==='stWhoIn'){ const v=e.target.value.trim().toLowerCase(); if(v&&!waNameOk(v)){ toast('That is not a valid WAX account name.'); return; } ST.who=v; stSave(); stRender(); } });
@@ -12585,7 +12613,7 @@ const SX_SKIP=new Set(['eosio','eosio.token','eosio.msig','eosio.rex','eosio.ram
   'atomicmarket','atomicdropsx','neftyblocksd','blend.nefty','up.nefty','secure.nefty','stake.nefty','fees.nefty','farms.waxdao','waxdaofarmer','tf.waxdao','dao.waxdao','waxdaolocker','waxdaobacker']);
 const SX_WHO=/^(user|owner|account|claimer|wallet|player|staker|receiver|recipient|who|username|miner|account_name|authorized_account|from|to|member|holder|beneficiary)$/;
 const SX_ACT=/claim|unstak|unstk|withdr|refund|redeem|collect|harvest|unlock|releas|retriev|unbox|payout|reward|exit|reclaim|recover|return|cancel|leave|unfarm|unlist|unlock/i, SX_NOT=/^(set|add|create|del|rm|remove|log|init|admin|config|edit|update|upsert|reset|ban|kick|fix)/;
-let SX_DEEP=false; const sxCap=(a,b)=>SX_DEEP?b:a;
+let SX_DEEP=false, SX_MULT=1; const sxCap=(a,b)=>SX_DEEP?(SX_MULT===Infinity?Infinity:b*SX_MULT):a;
 const SX_WIDE_NOT=/buy|purch|bid|order|pay|depos|^stake|mint|swap|trade|sell|list|offer|transfer|burn|^set|^init|admin|config|^ban|^kick|^log|^upd|^edit|^add|^creat|^reg|^vote|^join|^open/i;
 const sxIdsIn=d=>{ const o=[]; const go=x=>{ if((typeof x==='string'||typeof x==='number')&&/^\d{13}$/.test(String(x))){ if(!o.includes(String(x))) o.push(String(x)); } else if(Array.isArray(x)) x.forEach(go); else if(x&&typeof x==='object') Object.values(x).forEach(go); }; go(d); return o; };
 const sxHasIds=(d,ids)=>{ const S=new Set((ids||[]).map(String)); return sxIdsIn(d).some(i=>S.has(i)); };
@@ -12651,12 +12679,12 @@ async function sxHarvestColl(c,want){ const colls=[...(want&&want.colls)||[]].sl
   for(const coll of colls) for(let pg=1;pg<=sxCap(3,20);pg++){ if(sxlStop()) break; sxlCur('Reading '+coll+' NFTs sent by '+c+', page '+pg); let j=null; try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?sender='+encodeURIComponent(c)+'&collection_name='+encodeURIComponent(coll)+'&page='+pg+'&limit=100&order=desc&sort=created',null,20000); }catch(e){ break; }
     const L=(j&&Array.isArray(j.data))?j.data:[];
     L.forEach(x=>{ const tx=String(x.txid||''), to=String(x.recipient_name||''); if(!tx||!to||to===c||base.has(tx)) return; const o=m.get(tx)||{tx,to,at:Number(x.created_at_time)||0,sym:'',q:'',con:'',coll:'',ids:[]};
-      (x.assets||[]).forEach(a=>{ const i=String(a.asset_id); if(!o.ids.includes(i)) o.ids.push(i); if(!o.coll&&a.collection&&a.collection.collection_name) o.coll=String(a.collection.collection_name); }); m.set(tx,o); });
+      (x.assets||[]).forEach(a=>{ const i=String(a.asset_id); if(!o.ids.includes(i)) o.ids.push(i); if(!o.coll&&a.collection&&a.collection.collection_name) o.coll=String(a.collection.collection_name); sxTplAdd(o,a); }); m.set(tx,o); });
     if(L.length<100) break; }
   const out=[...m.values()]; SX.lc.set(key,out); return out; }
 async function sxHarvest(c){ if(SX.learn.has(c)) return SX.learn.get(c); const pays=new Map(), T=s=>Date.parse(String(s||'').replace(/Z?$/,'Z'))||0;
   let before='';
-  for(let p=0;p<sxCap(3,20);p++){ if(sxlStop()) break; sxlCur('Reading '+c+'’s payout history, page '+(p+1)+' of up to '+sxCap(3,20)+' ('+pays.size.toLocaleString()+' so far)'); let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(c)+'&filter=*:transfer&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),20000,1); }catch(e){ break; }
+  for(let p=0;p<sxCap(3,20);p++){ if(sxlStop()) break; sxlCur('Reading '+c+'’s payout history, page '+(p+1)+(isFinite(sxCap(3,20))?' of up to '+sxCap(3,20):'')+' ('+pays.size.toLocaleString()+' so far)'); let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(c)+'&filter=*:transfer&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),20000,1); }catch(e){ break; }
     const L=(r&&Array.isArray(r.actions))?r.actions:[];
     L.forEach(a=>{ const act=a.act||{}, d=act.data||{}, tx=String(a.trx_id||''); if(!tx||d.from!==c||!d.to||d.to===c) return; const o=pays.get(tx)||{tx,to:String(d.to),at:T(a.timestamp),sym:'',q:'',con:'',coll:'',ids:[]};
       if(act.account==='atomicassets'&&Array.isArray(d.asset_ids)) d.asset_ids.forEach(i=>{ if(!o.ids.includes(String(i))) o.ids.push(String(i)); });
@@ -12666,44 +12694,47 @@ async function sxHarvest(c){ if(SX.learn.has(c)) return SX.learn.get(c); const p
   for(let pg=1;pg<=sxCap(2,20);pg++){ let j=null; try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?sender='+encodeURIComponent(c)+'&page='+pg+'&limit=100&order=desc&sort=created',null,20000); }catch(e){ break; }
     const L=(j&&Array.isArray(j.data))?j.data:[];
     L.forEach(x=>{ const tx=String(x.txid||''), to=String(x.recipient_name||''); if(!tx||!to||to===c) return; const o=pays.get(tx)||{tx,to,at:Number(x.created_at_time)||0,sym:'',q:'',con:'',coll:'',ids:[]};
-      (x.assets||[]).forEach(a=>{ const i=String(a.asset_id); if(!o.ids.includes(i)) o.ids.push(i); if(!o.coll&&a.collection&&a.collection.collection_name) o.coll=String(a.collection.collection_name); }); pays.set(tx,o); });
+      (x.assets||[]).forEach(a=>{ const i=String(a.asset_id); if(!o.ids.includes(i)) o.ids.push(i); if(!o.coll&&a.collection&&a.collection.collection_name) o.coll=String(a.collection.collection_name); sxTplAdd(o,a); }); pays.set(tx,o); });
     if(L.length<100) break; }
   const out=[...pays.values()]; SX.learn.set(c,out); return out; }
 /* what you hold at a contract, read from the rows found for you: token symbols and amounts, NFT ids and their collections */
-async function sxWant(found){ const w={syms:new Set(),amts:new Map(),ids:[],colls:new Set()};
+async function sxWant(found,c,who){ const w={syms:new Set(),amts:new Map(),ids:[],colls:new Set(),tpls:new Set(),tplOf:new Map()};
   (found||[]).forEach(f=>{ if(!f||!f.row) return; (f.fields||[]).forEach(fd=>{ const v=f.row[fd.name], addA=q=>{ const a=drAsset(q); if(a.sym&&a.sym!=='NULL'&&a.u>0n){ w.syms.add(a.sym); if(!w.amts.has(a.sym)) w.amts.set(a.sym,String(q)); } };
     if(fd.type==='asset') addA(v); else if(fd.type==='extended_asset'&&v) addA(v.quantity);
     else if((fd.type==='asset[]'||fd.type==='extended_asset[]')&&Array.isArray(v)) v.forEach(x=>addA(x&&x.quantity?x.quantity:x));
     else if(fd.type==='uint64[]'&&Array.isArray(v)&&/asset|nft|stake|id/i.test(fd.name)) v.forEach(i=>{ i=String(i); if(!w.ids.includes(i)) w.ids.push(i); }); }); });
-  if(w.ids.length){ try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+w.ids.slice(0,100).join(',')+'&limit=100',null,15000); ((j&&Array.isArray(j.data))?j.data:[]).forEach(a=>{ const n=a&&a.collection&&a.collection.collection_name; if(n) w.colls.add(String(n)); }); }catch(e){} }
+  if(c&&who){ const N=[...new Set((found||[]).filter(f=>f&&f.row&&(f.mine||f.byId)).flatMap(f=>sxNumsIn(f.row)).concat(w.ids))]; if(N.length){ const cf=await sxConfirmIds(c,who,N); if(cf.ok) w.ids=cf.ids; } }
+  if(w.ids.length){ try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+w.ids.slice(0,100).join(',')+'&limit=100',null,15000); ((j&&Array.isArray(j.data))?j.data:[]).forEach(a=>{ const n=a&&a.collection&&a.collection.collection_name; if(n) w.colls.add(String(n)); const tp=a&&a.template&&a.template.template_id; if(tp!=null){ w.tpls.add(String(tp)); w.tplOf.set(String(a.asset_id),String(tp)); } }); }catch(e){} }
   return w; }
 /* then, for payouts of the same token or collection first, open the transaction and keep the claim-type action the person paid signed themselves.
    Only the contract's own claim, withdraw, unstake and similar actions are kept, and only ones the person ran for their own payout */
 async function sxLearn(c,abi,want){ want=want||{syms:new Set(),amts:new Map(),ids:[],colls:new Set()};
   const key=c+'|'+[...want.syms].sort().join(',')+'|'+[...want.colls].sort().join(',')+'|'+(want.ids.length?want.ids.map(String).sort().join(','):0)+'|'+(want.who||'')+'|'+(SX_DEEP?1:0); if(SX.lx.has(key)) return SX.lx.get(key);
-  const hist=await sxHarvestHist(c,want), hTx=new Set(hist.map(p=>p.tx)), pays=hist.concat((await sxHarvest(c)).concat((sxlCur('Reading '+c+'’s NFT transfers by collection'),await sxHarvestColl(c,want))).filter(p=>!hTx.has(p.tx))), score=p=>(p.hist==='same'?10:p.hist==='yours'?8:0)+(p.sym&&want.syms.has(p.sym)?2:0)+(p.coll&&want.colls.has(p.coll)?2:0)+(p.ids.length&&want.ids.length?1:0);
+  const hist=sxTplMerge(await sxHarvestHist(c,want),await sxHarvestTpl(c,want)), hTx=new Set(hist.map(p=>p.tx)), pays=hist.concat((await sxHarvest(c)).concat((sxlCur('Reading '+c+'’s NFT transfers by collection'),await sxHarvestColl(c,want))).filter(p=>!hTx.has(p.tx))), score=p=>(p.hist==='same'?10:p.hist==='yours'?8:0)+(p.sym&&want.syms.has(p.sym)?2:0)+(p.coll&&want.colls.has(p.coll)?2:0)+(p.ids.length&&want.ids.length?1:0)+(sxTplHit(p,want)?9:0);
   const P=pays.map(p=>Object.assign({s:score(p)},p)).sort((a,b)=>b.s-a.s||b.at-a.at), pick=[], tos=new Set();
   P.forEach(p=>{ if(pick.length<sxCap(60,400)&&!tos.has(p.to)){ tos.add(p.to); pick.push(p); } }); P.forEach(p=>{ if(pick.length<sxCap(60,400)&&!pick.includes(p)) pick.push(p); });
   const wIds=new Set((want.ids||[]).map(String)), ex=[], howOf=p=>p.hist==='same'?'got this same NFT'+(p.ids.filter(i=>wIds.has(i)).length>1?'s':'')+' (#'+p.ids.filter(i=>wIds.has(i)).slice(0,3).join(', #')+') out':'got '+what(p)+' out', what=p=>p.q?drFmt(drAsset(p.q)):p.ids.length+' NFT'+(p.ids.length>1?'s':'')+(p.coll?' from '+p.coll:'');
-  const st={pays:pays.length,opened:0,self:0,by:new Map(),names:new Set()}; sxlCount('payouts',pays.length); sxlCount('of',pick.length); sxlNote('Found '+pays.length.toLocaleString()+' payout'+(pays.length===1?'':'s')+' from '+c+'; opening up to '+pick.length+' to see how each was made');
+  const st={pays:pays.length,opened:0,self:0,by:new Map(),names:new Set(),pick:pick.length}; sxlCount('payouts',pays.length); sxlCount('of',pick.length); sxlNote('Found '+pays.length.toLocaleString()+' payout'+(pays.length===1?'':'s')+' from '+c+'; opening up to '+pick.length+' to see how each was made');
   let lastN=-1, dry=0;
   for(const p of pick){ const mN=new Set(ex.map(e=>(e.account||c)+'|'+e.name)).size; if(lastN>=0) dry=mN>lastN?0:dry+1; lastN=mN;
     if(ex.length&&dry>=sxCap(15,60)) break; if(!ex.length&&!st.self&&st.opened>=sxCap(20,400)) break; if(sxlStop()) break; sxlCur('Opening payout '+(st.opened+1)+' of up to '+pick.length+' (to '+p.to+')'); let tx; try{ tx=await getTransaction(p.tx); }catch(e){ continue; }
     const tops=((tx&&tx.actions)||[]).filter(a=>!a.creator_action_ordinal&&a.act), own=tops.filter(a=>(a.act.authorization||[]).length&&(a.act.authorization||[]).every(z=>z.actor===p.to));
     st.opened++; sxlCount('opened',st.opened); if(p.hist&&!own.length){ const by=[...new Set(tops.flatMap(a=>(a.act.authorization||[]).map(z=>z.actor)))].slice(0,2); sxlNote('An earlier return'+(p.hist==='same'?' of your NFT':'')+' to '+p.to+' was sent by '+(by.join(' and ')||c)+' itself ('+[...new Set(tops.map(a=>a.act.name))].slice(0,2).join(', ')+'), so there is nothing '+p.to+' signed to copy'); } else if(p.hist&&own.length) sxlNote('Copying how '+p.to+' '+howOf(p)+' of '+c+': '+own.map(a=>a.act.name).join(' + ')); if(own.length) st.self++; else tops.forEach(a=>(a.act.authorization||[]).forEach(z=>{ if(z.actor!==p.to) st.by.set(z.actor,(st.by.get(z.actor)||0)+1); }));
     own.forEach(a=>{ if(a.act.account===c) st.names.add(String(a.act.name)); });
+    if(!own.length) (await sxAsked(c,p,st)).forEach(e=>{ if(!ex.some(f=>f.tx===e.tx&&f.name===e.name&&(f.account||c)===(e.account||c))) ex.push(e); });
     /* a payout the person paid for (they sent tokens in the same transaction) is a purchase, never a return */
     const paid=((tx&&tx.actions)||[]).some(a=>a.act&&a.act.name==='transfer'&&a.act.data&&a.act.data.from===p.to);
     if(!paid&&p.ids.length) own.filter(a=>a.act.account===c&&!(SX_ACT.test(a.act.name)&&!SX_NOT.test(a.act.name))&&!SX_WIDE_NOT.test(String(a.act.name))&&sxHasIds(a.act.data,p.ids))
-      .forEach(a=>{ if(!ex.some(e=>e.tx===p.tx&&e.name===a.act.name)) ex.push({account:c,name:String(a.act.name),data:a.act.data||{},actor:p.to,ids:p.ids.slice(),q:p.q,sym:p.sym,coll:p.coll,tx:p.tx,at:p.at,match:p.s>=2,how:howOf(p),hist:p.hist||'',wide:true}); });
+      .forEach(a=>{ if(!ex.some(e=>e.tx===p.tx&&e.name===a.act.name)) ex.push({account:c,name:String(a.act.name),data:a.act.data||{},actor:p.to,ids:p.ids.slice(),tpls:(p.tpls||[]).slice(),q:p.q,sym:p.sym,coll:p.coll,tx:p.tx,at:p.at,match:p.s>=2,how:howOf(p),hist:p.hist||'',wide:true}); });
     ((tx&&tx.actions)||[]).filter(a=>!a.creator_action_ordinal&&a.act&&SX_ACT.test(a.act.name)&&!SX_NOT.test(a.act.name)&&a.act.name!=='transfer'&&a.act.account!=='eosio'&&a.act.account!=='eosio.token'&&a.act.account!=='atomicassets'
         &&(a.act.account===c||!SX_SKIP.has(a.act.account))&&(a.act.authorization||[]).length&&(a.act.authorization||[]).every(z=>z.actor===p.to))
-      .forEach(a=>{ if(!ex.some(e=>e.tx===p.tx&&e.name===a.act.name&&e.account===a.act.account)) ex.push({account:String(a.act.account),name:String(a.act.name),data:a.act.data||{},actor:p.to,ids:p.ids.slice(),q:p.q,sym:p.sym,coll:p.coll,tx:p.tx,at:p.at,match:p.s>=2,how:howOf(p),hist:p.hist||''}); }); }
+      .forEach(a=>{ if(!ex.some(e=>e.tx===p.tx&&e.name===a.act.name&&e.account===a.act.account)) ex.push({account:String(a.act.account),name:String(a.act.name),data:a.act.data||{},actor:p.to,ids:p.ids.slice(),tpls:(p.tpls||[]).slice(),q:p.q,sym:p.sym,coll:p.coll,tx:p.tx,at:p.at,match:p.s>=2,how:howOf(p),hist:p.hist||''}); }); }
   { const nm=[...new Set(ex.map(e=>e.name))]; sxlNote(nm.length?'Learned '+nm.length+' way'+(nm.length>1?'s':'')+' people got paid out: '+nm.slice(0,6).join(', ')+(nm.length>6?' and more':''):'No payout showed how it was made'+(st.opened?' ('+st.opened+' opened)':'')); }
   /* nothing learned from payouts: the latest uses of its claim-type actions by anyone, for their own account */
-  if(!ex.length||(want.ids.length&&!ex.some(e=>e.ids&&e.ids.length))) for(const a of (abi.actions||[]).filter(a=>SX_ACT.test(a.name)&&!SX_NOT.test(a.name)).slice(0,4)){
+  if(!ex.length||(want.ids.length&&!ex.some(e=>e.ids&&e.ids.length))) for(const a of (abi.actions||[]).filter(a=>SX_ACT.test(a.name)&&!SX_NOT.test(a.name)).slice(0,sxCap(4,8))){
     try{ const r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(c)+'&filter='+encodeURIComponent(c+':'+a.name)+'&limit=4&sort=desc',15000,1);
       ((r&&r.actions)||[]).forEach(x=>{ const z=(x.act&&x.act.authorization||[])[0]; if(z&&x.act.account===c) ex.push({account:c,name:a.name,data:x.act.data||{},actor:z.actor,ids:sxIdsIn(x.act.data||{}),q:'',sym:'',coll:'',tx:String(x.trx_id||''),at:Date.parse(String(x.timestamp||'').replace(/Z?$/,'Z'))||0,match:false,how:'used '+a.name}); }); }catch(e){} }
+  ex.forEach(e=>{ e.tpl=sxTplHit(e,want); if(e.tpl&&e.hist!=='same') e.how='got '+(e.ids.length>1?e.ids.length+' NFTs':'an NFT')+' of the same template as yours out'; });
   ex.stat=st;
   for(const e of ex.filter(e=>e.tx).filter((e,i,a)=>a.filter(f=>f.name===e.name&&(f.account||c)===(e.account||c)).indexOf(e)<2).slice(0,sxCap(12,40))){ try{ sxlCur('Checking the steps '+e.actor+' took before '+e.name); e.prev=await sxPrev(c,e); }catch(err){ e.prev=[]; } }
   SX.lx.set(key,ex); return ex; }
@@ -12723,7 +12754,7 @@ async function sxPrev(c,e){ const acct=e.account||c, T=s=>Date.parse(String(s||'
 /* copy those earlier steps for you and test-run them: first all the steps together, then the earlier ones alone (the last step may have to wait) */
 async function sxSeq(ab,x,who,want){ const e=x&&x.ex; if(!e||!e.prev||!e.prev.length||!x.act) return null; const pre=[];
   for(const p of e.prev){ const pab=p.account===x.act.account?ab:await sxAbi(p.account); if(!pab) return null; let d=sxSwap(p.data||{},e.actor,who);
-    if(e.ids&&e.ids.length&&want.ids.length) d=sxSwapIds(d,e.ids,want.ids);
+    if(e.ids&&e.ids.length&&want.ids.length) d=sxSwapIds(d,e.ids,sxTplIds(e,want));
     if(!sxMineOnly(d,e,who)||!(await sxNoOthers(d,who,p.account))) return null; const a=sxRaw(p.account,pab,p.name,d); if(!a) return null; pre.push(a); }
   const last=e.prev[e.prev.length-1], gap=e.at&&last.at&&e.at>last.at?e.at-last.at:0;
   const both=await sxRehearse(pre.concat([x.act]),who); if(both.ok===true) return {act:x.act,acts:pre.concat([x.act]),test:both,learned:true,ex:e,gap};
@@ -12742,8 +12773,9 @@ function sxMineOnly(o,e,who,want){ if(!e) return true; const W=new Set(((want&&w
 async function sxNoOthers(o,who,acct){ const N=new Set(); const go=x=>{ if(typeof x==='string'){ if(x!==who&&x!==acct&&/^[a-z1-5.]{3,12}$/.test(x)&&/[a-z]/.test(x)&&waNameOk(x)) N.add(x); } else if(Array.isArray(x)) x.forEach(go); else if(x&&typeof x==='object') Object.values(x).forEach(go); }; go(o);
   for(const n of [...N].slice(0,8)) if((await stIsContract(n))===false) return false; return true; }
 function sxLearnCands(ab,name,L,row,who,want){ const t=waAbiActType(ab,name); if(!t) return []; const F=waAbiFields(ab,t); if(!F.length) return [];
-  const out=[], seen=new Set(), push=(o,e)=>{ const k=JSON.stringify(o); if(!seen.has(k)&&out.length<8&&sxMineOnly(o,e,who,want)){ seen.add(k); out.push({o,e}); } };
-  L.forEach(e=>{ let d=sxSwap(e.data||{},e.actor,who); if(e.ids&&e.ids.length&&want.ids.length) d=sxSwapIds(d,e.ids,want.ids); push(d,e);
+  const out=[], seen=new Set(), push=(o,e)=>{ const k=JSON.stringify(o); if(!seen.has(k)&&out.length<sxCap(8,32)&&sxMineOnly(o,e,who,want)){ seen.add(k); out.push({o,e}); } };
+  L.forEach(e=>{ const same=sxTplOnly(e,want); if(e.ids&&e.ids.length&&same.length&&same.length<want.ids.length) push(sxSwapIds(sxSwap(e.data||{},e.actor,who),e.ids,same),e);
+    let d=sxSwap(e.data||{},e.actor,who); if(e.ids&&e.ids.length&&want.ids.length) d=sxSwapIds(d,e.ids,sxTplIds(e,want)); push(d,e);
     if(want.amts.size) push(sxSwapAmt(d,want.amts),e);
     if(row){ const d2=Object.assign({},d); F.forEach(f=>{ if(row[f.name]!==undefined) d2[f.name]=row[f.name]; }); push(d2,e); } });
   return out; }
@@ -12778,7 +12810,7 @@ async function sxEvery(owner,abi,who,want,rows,tried,onPass){ const out=[], cap=
   const names=(abi.actions||[]).map(a=>String(a.name)).filter(nm=>nm!=='transfer'&&!tried.has(nm)&&!SX_NOT.test(nm)&&(!SX_WIDE_NOT.test(nm)||SX_ACT.test(nm)))
     .sort((a,b)=>(SX_ACT.test(b)?1:0)-(SX_ACT.test(a)?1:0));
   for(const nm of names){ for(const o of sxIdCands(abi,nm,who,owner,want.ids,colls,rows)){ if(++n>cap) return out;
-      if(sxlStop()) return out; const act=sxRaw(owner,abi,nm,o); if(!act) continue; sxlCur('Test run: '+nm+' ('+n+' of up to '+cap+')'); const test=await sxRehearse([act],who); sxlTest(nm,test,null);
+      if(sxlStop()) return out; const act=sxRaw(owner,abi,nm,o); if(!act) continue; sxlCur('Test run: '+nm+' ('+n+(isFinite(cap)?' of up to '+cap:'')+')'); const test=await sxRehearse([act],who); sxlTest(nm,test,null); if(test.ok===false&&test.msg){ SX.evFail=SX.evFail||new Map(); if(!SX.evFail.has(owner)) SX.evFail.set(owner,nm+' failed its test run: “'+String(test.msg).slice(0,160)+'”'); }
       if(test.ok===true&&(test.ids||[]).length){ const cand={act,test,learned:false,ex:null,every:true}; out.push(cand); if(onPass) try{ onPass(cand); }catch(_){} break; } } }
   return out; }
 function sxGets(traces,who){ const got=[]; let nfts=0;
@@ -12795,7 +12827,7 @@ async function sxRehearse(actions,actor){ let info; try{ info=await rpcPost('/v1
       b=b.concat(esrU64(esrName(a.account)),esrU64(esrName(a.name)),esrVar(1),esrU64(esrName(actor)),esrU64(esrName('active')),esrVar(d.length),d); } }catch(e){ return {ok:false,msg:'could not be written out'}; }
   b=b.concat(esrVar(0)); const body=JSON.stringify({transaction:{signatures:[],compression:0,packed_context_free_data:'',packed_trx:sxHex(b)}});
   for(const base of getRpcList().slice(0,4)){ try{ const res=await fetch(base+'/v1/chain/compute_transaction',{method:'POST',headers:{'Content-Type':'application/json'},body});
-      const j=await res.json().catch(()=>null); if(res.ok&&j&&j.processed){ const ex=j.processed.except; return {ok:!ex,tr:ex?[]:(j.processed.action_traces||[]),msg:ex?String(ex.message||''):'',gets:ex?[]:sxGets(j.processed.action_traces,actor),ids:ex?[]:sxGetIds(j.processed.action_traces,actor).ids,sent:ex?0:sxGetIds(j.processed.action_traces,actor).sent}; }
+      const j=await res.json().catch(()=>null); if(res.ok&&j&&j.processed){ const ex=j.processed.except; return {ok:!ex,proc:j.processed,tr:ex?[]:(j.processed.action_traces||[]),msg:ex?String(ex.message||''):'',gets:ex?[]:sxGets(j.processed.action_traces,actor),ids:ex?[]:sxGetIds(j.processed.action_traces,actor).ids,sent:ex?0:sxGetIds(j.processed.action_traces,actor).sent}; }
       if(j&&j.error&&j.error.name!=='unsupported'&&j.error.code!==404){ const m=(j.error.details&&j.error.details[0]&&j.error.details[0].message)||j.error.what||''; return {ok:false,msg:String(m).replace(/^assertion failure with message:\s*/,'')}; } }catch(e){} }
   return {ok:null}; }
 /* try each candidate in a test run on the chain (nothing is sent) until one passes; one that pays you wins.
@@ -12804,9 +12836,9 @@ async function sxTry(c,abi,row,who,examples,cap,want,onPass){ want=want||{syms:n
   /* only lessons where the person acted for their own account alone: their action names no other person's account */
   const own=[]; for(const e of examples){ if(!e.tx||(await sxNoOthers(e.data||{},e.actor,e.account||c))) own.push(e); } examples=own;
   examples.forEach(e=>{ const k=(e.account||c)+'|'+e.name; if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(e); });
-  const G=[...groups.values()].map(L=>L.sort((a,b)=>(b.match?1:0)-(a.match?1:0)||(b.at||0)-(a.at||0))).sort((a,b)=>(b[0].match?1:0)-(a[0].match?1:0)).slice(0,cap||5);
+  const G=[...groups.values()].map(L=>L.sort((a,b)=>(b.tpl?2:0)+(b.match?1:0)-(a.tpl?2:0)-(a.match?1:0)||(b.at||0)-(a.at||0))).sort((a,b)=>(b[0].tpl?2:0)+(b[0].match?1:0)-(a[0].tpl?2:0)-(a[0].match?1:0)).slice(0,cap||5);
   const tryList=async(acct,ab,name,cands,learned)=>{ let best=null, lastFail=null, failPrev=null, tries=0;
-    for(const {o,e} of cands){ if(learned&&!(await sxNoOthers(o,who,acct))) continue; const act=sxRaw(acct,ab,name,o); if(!act) continue; if(++tries>6) break; if(sxlStop()) break; sxlCur('Test run: '+name+(e&&e.actor?', copied from '+e.actor:', filled in from the contract')); const test=await sxRehearse([act],who), cand={act,test,learned,ex:e||null}; sxlTest(name,test,e); if(onPass&&test.ok===true) try{ onPass(cand); }catch(_){}
+    for(const {o,e} of cands){ if(learned&&!(await sxNoOthers(o,who,acct))) continue; const act=sxRaw(acct,ab,name,o); if(!act) continue; if(++tries>sxCap(6,24)) break; if(sxlStop()) break; sxlCur('Test run: '+name+(e&&e.actor?', copied from '+e.actor:', filled in from the contract')); const test=await sxRehearse([act],who), cand={act,test,learned,ex:e||null}; sxlTest(name,test,e); if(onPass&&test.ok===true) try{ onPass(cand); }catch(_){}
       if(test.ok){ if(!best||!best.test.ok||(test.gets&&test.gets.length&&!(best.test.gets||[]).length)) best=cand; if(test.gets&&test.gets.length) break; }
       else if(test.ok===null){ if(!best) best=cand; }
       else { lastFail=cand; if(e&&e.prev&&e.prev.length&&!failPrev) failPrev=cand; } }
@@ -12830,9 +12862,9 @@ function sxTimeVal(abi,f,v){ const k=sxKind(abi,f.type);
   if(k==='time_point_sec'||k==='time_point'||k==='block_timestamp_type'){ const t=Date.parse(String(v||'').replace(/Z?$/,'Z')); return t>86400000?new Date(t).toLocaleString():'not set'; }
   return null; }
 async function sxIdRows(c,abi,who,ids){ const out=[], want=new Set((ids||[]).map(String)); if(!want.size||!abi) return out;
-  for(const t of (abi.tables||[]).slice(0,8)){ const F=waAbiFields(abi,t.type), idf=F.find(f=>/asset/i.test(f.name)&&/^u?int64$/.test(sxKind(abi,f.type))); if(!idf) continue;
+  for(const t of (abi.tables||[]).slice(0,sxCap(8,Infinity))){ const F=waAbiFields(abi,t.type), idf=F.find(f=>/asset/i.test(f.name)&&/^u?int64$/.test(sxKind(abi,f.type))); if(!idf) continue;
     let rows=[]; try{ const r=await tableRows({code:c,table:t.name,scope:who,limit:200},12000); rows=(r&&r.rows)||[]; }catch(e){}
-    if(!rows.some(r=>want.has(String(r[idf.name])))) for(const id of [...want].slice(0,5)){ try{ const r=await tableRows({code:c,table:t.name,scope:c,lower_bound:id,upper_bound:id,limit:1},12000); rows.push(...((r&&r.rows)||[])); }catch(e){} }
+    if(!rows.some(r=>want.has(String(r[idf.name])))) for(const id of [...want].slice(0,sxCap(5,Infinity))){ try{ const r=await tableRows({code:c,table:t.name,scope:c,lower_bound:id,upper_bound:id,limit:1},12000); rows.push(...((r&&r.rows)||[])); }catch(e){} }
     rows.filter(r=>want.has(String(r[idf.name]))).forEach(r=>{ if(!out.some(o=>o.id===String(r[idf.name]))) out.push({id:String(r[idf.name]),table:t.name,row:r,F}); }); if(out.length) break; }
   return out.map(o=>({id:o.id,table:o.table,text:o.F.map(f=>{ const tv=sxTimeVal(abi,f,o.row[f.name]); return tv===null?null:f.name+' '+tv; }).filter(Boolean).join(', ')})); }
 
@@ -12877,20 +12909,27 @@ async function sxContracts(who){ const seen=new Map(), add=(c,how,t)=>{ c=String
 
 /* ---- look in one contract's tables for rows tied to the account ---- */
 async function sxProbe(x,who,onRow){ const tell=(f,c)=>{ if(onRow) try{ onRow(f,c); }catch(_){} }; const abi=await sxAbi(x.c); if(!abi) return []; const found=[], seen=new Set();
-  const tables=(abi.tables||[]).slice(0,SX_MAXT);
-  for(const t of tables){ if(sxlStop()) break; sxlCur('Reading '+x.c+'’s '+t.name+' table'); sxlCount('tables'); const fields=sxStruct(abi,t.type)||[]; if(!fields.length) continue;
+  const tables=(abi.tables||[]), halt=()=>SXL?sxlStop():!!SX.stop, idS=new Set(((x.ids&&x.ids.length)?x.ids:((typeof ST!=='undefined'&&ST.heldBy&&ST.heldBy.get(x.c))||[])).map(String)), full=SX_DEEP||SX.all;
+  for(const t of tables){ if(halt()) break; sxlCur('Reading '+x.c+'’s '+t.name+' table'); sxlCount('tables'); const fields=sxStruct(abi,t.type)||[]; if(!fields.length) continue;
     if((t.name==='accounts'&&fields.length===1&&fields[0].type==='asset')||t.name==='stat') continue;
-    const names=fields.filter(f=>f.type==='name').map(f=>f.name), keep=(row,how)=>{ const k=t.name+'|'+JSON.stringify(row); if(seen.has(k)) return; const val=sxValue(fields,row); if(!val.length) return; seen.add(k); found.push({table:t.name,how,row,fields,val}); };
-    const q=async(extra)=>{ try{ const r=await tableRows(Object.assign({code:x.c,table:t.name,limit:20},extra),12000); return r.rows||[]; }catch(e){ return []; } };
-    (await q({scope:who})).forEach(r=>keep(r,'kept under your account'));
-    if(names.length){ (await q({scope:x.c,lower_bound:who,upper_bound:who,limit:1})).filter(r=>names.some(n=>r[n]===who)).forEach(r=>keep(r,'kept for your account'));
-      for(const pos of [2,3,4]) (await q({scope:x.c,index_position:pos,key_type:'name',lower_bound:who,upper_bound:who,limit:50})).filter(r=>names.some(n=>r[n]===who)).forEach(r=>keep(r,'kept for your account')); } }
-  const wantAll=await sxWant(found), ex=await sxLearn(x.c,abi,wantAll); x.learned=ex.length; x.lessons=new Set(ex.filter(e=>e.tx).map(e=>e.tx)).size; x.same=new Set(ex.filter(e=>e.match).map(e=>e.tx)).size;
-  for(const f of found){ f.sugg=[]; f.live=true; const w=found.length>1?await sxWant([f]):wantAll;
-    const fin=await sxTry(x.c,abi,f.row,who,ex,5,w,c=>{ if(!f.sugg.includes(c)) f.sugg.push(c); tell(f,c); });
+    const names=fields.filter(f=>f.type==='name').map(f=>f.name), keep=(row,how,mine,byId)=>{ const k=t.name+'|'+JSON.stringify(row); if(seen.has(k)) return; let val=sxValue(fields,row), pend=false;
+        if(!val.length){ const N=sxNumsIn(row); if(!N.length) return; pend=true; val=['Numbers that may be your NFTs: #'+N.slice(0,3).join(', #')]; }
+        seen.add(k); found.push({table:t.name,how,row,fields,val,mine:mine!==false&&!byId,byId:!!byId,pend}); };
+    (await sxRowsAll({code:x.c,table:t.name,scope:who,limit:100},halt)).forEach(r=>keep(r,'kept under your account'));
+    if(names.length){ try{ const r=await tableRows({code:x.c,table:t.name,scope:x.c,lower_bound:who,upper_bound:who,limit:1},12000); (r.rows||[]).filter(r=>names.some(n=>r[n]===who)).forEach(r=>keep(r,'kept for your account')); }catch(e){}
+      for(const pos of sxIdxPos(t)){ if(halt()) break; (await sxRowsAll({code:x.c,table:t.name,scope:x.c,index_position:pos,key_type:'name',lower_bound:who,upper_bound:who,limit:100},halt)).filter(r=>names.some(n=>r[n]===who)).forEach(r=>keep(r,'kept for your account')); } }
+    if(full&&!halt()){ const ck=x.c+'|'+t.name+'|'+who+'|'+[...idS].sort().join(','); SX.scanC=SX.scanC||new Map(); let K=SX_DEEP?SX.scanC.get(ck):null;
+      if(!K){ K=[]; const done=await sxScanAll(x.c,t.name,halt,r=>{ if(sxNamesWho(r,who)) K.push([r,'kept for your account (found by reading every row)']); else if(idS.size&&sxNumsIn(r).some(i=>idS.has(i))) K.push([r,'holds your NFT',false,true]); }); if(done&&SX_DEEP) SX.scanC.set(ck,K); }
+      K.forEach(z=>keep(...z)); } }
+  /* a row that only holds numbers counts when AtomicAssets confirms they are your NFTs */
+  { const P=found.filter(f=>f.pend); if(P.length){ const cf=await sxConfirmIds(x.c,who,P.flatMap(f=>sxNumsIn(f.row))), ok=new Set(cf.ids);
+      for(let i=found.length-1;i>=0;i--){ const f=found[i]; if(!f.pend) continue; const m=sxNumsIn(f.row).filter(n=>ok.has(n)); if(!m.length) found.splice(i,1); else f.val=['Your NFT'+(m.length>1?'s':'')+' #'+m.slice(0,3).join(', #')+(m.length>3?' and '+(m.length-3)+' more':'')]; } } }
+  const wantAll=await sxWant(found,x.c,who), ex=await sxLearn(x.c,abi,wantAll); x.learned=ex.length; x.lessons=new Set(ex.filter(e=>e.tx).map(e=>e.tx)).size; x.same=new Set(ex.filter(e=>e.match).map(e=>e.tx)).size;
+  for(const f of found){ f.sugg=[]; f.live=true; const w=found.length>1?await sxWant([f],x.c,who):wantAll;
+    const fin=await sxTry(x.c,abi,f.row,who,ex,sxCap(5,12),w,c=>{ if(!f.sugg.includes(c)) f.sugg.push(c); tell(f,c); });
     fin.forEach(c=>{ if(!f.sugg.includes(c)) f.sugg.push(c); }); f.live=false; tell(f,null); }
   /* nothing visible in its tables: still ask the chain whether the actions others use to get paid would pay this account */
-  if(!found.length&&ex.length){ const s2=(await sxTry(x.c,abi,null,who,ex,3)).filter(s=>s.test.ok&&s.test.gets&&s.test.gets.length);
+  if(!found.length&&ex.length){ const s2=(await sxTry(x.c,abi,null,who,ex,sxCap(3,12))).filter(s=>s.test.ok&&s.test.gets&&s.test.gets.length);
     if(s2.length) found.push({table:'(not in a table this search can read)',how:'the actions other people use to get paid would pay you',row:null,fields:[],val:['Would send you: '+s2[0].test.gets.join(', ')],sugg:s2}); tell(found[found.length-1],null); }
   return found; }
 
@@ -16440,15 +16479,14 @@ async function sxHarvestHist(c,want){ const ids=((want&&want.ids)||[]).map(Strin
   const mine=new Set(ids), m=new Map();
   const take=(L,why)=>L.forEach(x=>{ const tx=String(x.txid||''), to=String(x.recipient_name||''); if(!tx||!to||to===c) return;
     const o=m.get(tx)||{tx,to,at:Number(x.created_at_time)||0,sym:'',q:'',con:'',coll:'',ids:[],hist:why};
-    (x.assets||[]).forEach(a=>{ const i=String(a.asset_id); if(!o.ids.includes(i)) o.ids.push(i); if(!o.coll&&a.collection&&a.collection.collection_name) o.coll=String(a.collection.collection_name); });
+    (x.assets||[]).forEach(a=>{ const i=String(a.asset_id); if(!o.ids.includes(i)) o.ids.push(i); if(!o.coll&&a.collection&&a.collection.collection_name) o.coll=String(a.collection.collection_name); sxTplAdd(o,a); });
     if(o.ids.some(i=>mine.has(i))) o.hist='same'; m.set(tx,o); });
   for(let i=0;i<ids.length;i+=20){ if(sxlStop()) break; const part=ids.slice(i,i+20);
     sxlCur('Checking the history of your NFTs in '+c+' ('+Math.min(i+20,ids.length)+' of '+ids.length+')');
     for(let pg=1;pg<=sxCap(1,3);pg++){ let j=null; try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?sender='+encodeURIComponent(c)+'&asset_id='+part.join(',')+'&page='+pg+'&limit=100&order=desc&sort=created',null,20000); }catch(e){ break; }
       const L=(j&&Array.isArray(j.data))?j.data:[]; take(L,'same'); if(L.length<100) break; } }
   if(who&&!sxlStop()){ sxlCur('Checking earlier returns from '+c+' to '+who); let j=null;
-    try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?sender='+encodeURIComponent(c)+'&recipient='+encodeURIComponent(who)+'&page=1&limit='+sxCap(30,100)+'&order=desc&sort=created',null,20000); }catch(e){}
-    take((j&&Array.isArray(j.data))?j.data:[],'yours'); }
+    for(let pg=1;pg<=sxCap(3,Infinity)&&!sxlStop();pg++){ j=null; try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?sender='+encodeURIComponent(c)+'&recipient='+encodeURIComponent(who)+'&page='+pg+'&limit=100&order=desc&sort=created',null,20000); }catch(e){ break; } const L=(j&&Array.isArray(j.data))?j.data:[]; take(L,'yours'); if(L.length<100) break; } }
   const out=[...m.values()], nS=out.filter(o=>o.hist==='same').length, nY=out.length-nS;
   sxlNote(out.length?'Found '+(nS?nS+' earlier time'+(nS>1?'s':'')+' your NFTs left '+c+(nY?' and ':''):'')+(nY?nY+' earlier return'+(nY>1?'s':'')+' from '+c+' to '+who:'')+'; trying those first':'None of your NFTs left '+c+' before, and it never sent anything back to '+(who||'you')+', so there is no earlier unstake of them to copy');
   SX.lh.set(key,out); return out; }
@@ -16487,12 +16525,409 @@ function sxLive(it,owner,live,ids,x){ if(!it||!x||!x.test||x.test.ok!==true||x.t
   const seq=(x.acts||[x.act]).filter(Boolean); if(!seq.length) return; const k=JSON.stringify(seq.map(a=>[a.account,a.name,a.raw?a.raw.json:a.fields]));
   if(live.some(y=>y.k===k)) return; live.push({k,x});
   const S=live.map(y=>y.x).sort((a,b)=>sxBackOf(b,ids)-sxBackOf(a,ids)||(a.acts||[a.act]).length-(b.acts||[b.act]).length);
-  it.acts=S.slice(0,5).map(y=>(it.acts||[]).find(a=>a.cand===y)||{kind:'other',cand:y,label:sxNm(y)+(y.test.gets&&y.test.gets.length?' ✓ sends you '+y.test.gets.join(' + '):' ✓ test passed'),ready:true,act:y.act,acts:y.acts,retest:true,note:sxLiveHow(y,owner)});
+  it.acts=sxPickWays(S).map(y=>(it.acts||[]).find(a=>a.cand===y)||{kind:'other',cand:y,ids:sxActIds(y),label:sxNm(y)+(y.test.gets&&y.test.gets.length?' ✓ sends you '+y.test.gets.join(' + '):' ✓ test passed'),ready:true,act:y.act,acts:y.acts,retest:true,note:sxLiveHow(y,owner)});
   while(it.lines.length<2) it.lines.push('');
   it.lines[2]=(live.length===1?'One way':live.length+' ways')+' to get your NFTs back from '+owner+' passed a test run, so '+(live.length===1?'its button is':'their buttons are')+' ready now. The page is still checking the other possible transactions and adds a button for each one that passes. Each runs again before your wallet opens.';
   it.live=true; stSoon(); }
 function sxLiveHow(x,owner){ const s=sxStepNote(x);
   return (x.ex?'Learned from how '+x.ex.actor+' '+x.ex.how+' of '+owner+(x.ex.at?' on '+new Date(x.ex.at).toLocaleDateString():'')+', copied with your account and your NFTs.':x.rowOf?'Filled in from '+owner+'’s own description and your row in its '+x.rowOf+' table.':x.every?'Found by test-running '+owner+'’s own '+x.act.name+' action with your account and your NFT IDs. Nobody else’s steps were copied.':'Filled in from '+owner+'’s own description with your account and your NFTs.')+(s?' '+s:''); }
+
+/* ===================== 2026.12.18a: same template first, the logo goes to Wallets, and a test before every signature ===================== */
+function sxTplAdd(o,a){ const t=a&&a.template&&a.template.template_id; if(t==null) return; o.tpls=o.tpls||[]; const k=String(t); if(!o.tpls.includes(k)) o.tpls.push(k); }
+function sxTplHit(p,want){ return !!(p&&want&&want.tpls&&want.tpls.size&&(p.tpls||[]).some(t=>want.tpls.has(String(t)))); }
+/* your NFTs, grouped so the templates you hold most of come first */
+function sxTplSort(L){ const n=new Map(); (L||[]).forEach(x=>{ if(x.tpl) n.set(x.tpl,(n.get(x.tpl)||0)+1); }); return (L||[]).map((x,i)=>({x,i})).sort((a,b)=>(n.get(b.x.tpl)||0)-(n.get(a.x.tpl)||0)||(a.x.tpl<b.x.tpl?-1:a.x.tpl>b.x.tpl?1:0)||a.i-b.i).map(y=>y.x); }
+/* your NFT ids with the ones of the lesson's template first */
+function sxTplOnly(e,want){ if(!e||!want||!want.tplOf||!(e.tpls||[]).length) return []; const T=new Set(e.tpls.map(String)); return (want.ids||[]).map(String).filter(i=>T.has(want.tplOf.get(i))); }
+function sxTplIds(e,want){ const all=((want&&want.ids)||[]).map(String), same=sxTplOnly(e,want); return same.length?same.concat(all.filter(i=>!same.includes(i))):all; }
+function sxTplMerge(a,b){ const m=new Map(); (a||[]).forEach(p=>m.set(p.tx,p)); (b||[]).forEach(p=>{ const o=m.get(p.tx); if(!o) m.set(p.tx,p); else { o.tpls=[...new Set((o.tpls||[]).concat(p.tpls||[]))]; p.ids.forEach(i=>{ if(!o.ids.includes(i)) o.ids.push(i); }); } }); return [...m.values()]; }
+/* NFTs of the same templates as yours that this contract sent out: how those got out is tried first */
+async function sxHarvestTpl(c,want){ const T=[...((want&&want.tpls)||[])].slice(0,sxCap(4,12)); if(!T.length) return [];
+  const key=c+'|'+T.slice().sort().join(',')+'|'+(SX_DEEP?1:0); SX.lt=SX.lt||new Map(); if(SX.lt.has(key)) return SX.lt.get(key);
+  const m=new Map(), TS=new Set(T);
+  for(const t of T) for(let pg=1;pg<=sxCap(2,10);pg++){ if(sxlStop()) break; sxlCur('Reading NFTs of template '+t+' (the same as yours) sent by '+c+', page '+pg); let j=null;
+    try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?sender='+encodeURIComponent(c)+'&template_id='+encodeURIComponent(t)+'&page='+pg+'&limit=100&order=desc&sort=created',null,20000); }catch(e){ break; }
+    const L=(j&&Array.isArray(j.data))?j.data:[];
+    L.forEach(x=>{ const tx=String(x.txid||''), to=String(x.recipient_name||''); if(!tx||!to||to===c) return;
+      if(!(x.assets||[]).some(a=>a&&a.template&&a.template.template_id!=null&&TS.has(String(a.template.template_id)))) return;
+      const o=m.get(tx)||{tx,to,at:Number(x.created_at_time)||0,sym:'',q:'',con:'',coll:'',ids:[],tpls:[]};
+      (x.assets||[]).forEach(a=>{ const i=String(a.asset_id); if(!o.ids.includes(i)) o.ids.push(i); if(!o.coll&&a.collection&&a.collection.collection_name) o.coll=String(a.collection.collection_name); sxTplAdd(o,a); }); m.set(tx,o); });
+    if(L.length<100) break; }
+  const out=[...m.values()]; SX.lt.set(key,out);
+  sxlNote(out.length?'Found '+out.length+' payout'+(out.length===1?'':'s')+' from '+c+' of NFTs with the same template as yours; trying how those were made first':'No payouts from '+c+' of NFTs with the same template as yours were found, so other payouts come next');
+  return out; }
+
+(function xLogoHome(){ const img=document.querySelector('.brand-logo'); if(!img) return;
+  img.setAttribute('role','button'); img.setAttribute('tabindex','0'); img.setAttribute('aria-label','Go to Wallets'); img.classList.add('x-home');
+  const go=()=>{ const ns=document.getElementById('navSheet'); if(ns) ns.classList.remove('open'); activateTab('main'); window.scrollTo({top:0,behavior:'instant'}); };
+  img.addEventListener('click',go);
+  img.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } }); })();
+/* ===================== test transaction: run any review on the chain without signing or sending, and show what would happen ===================== */
+function xSignerFill(v,who){ if(v===WA_SIGNER) return who; if(Array.isArray(v)) return v.map(x=>xSignerFill(x,who)); if(v&&typeof v==='object'&&Object.getPrototypeOf(v)===Object.prototype){ const o={}; for(const k in v) o[k]=xSignerFill(v[k],who); return o; } return v; }
+function xTestActs(A,who){ return A.map(a=>a&&a.raw?a:Object.assign({},a,{fields:(a.fields||[]).map(f=>[f[0],f[1],xSignerFill(f[2],who)])})); }
+function xExMsg(ex){ if(!ex) return ''; const s=(ex.stack||[]).map(z=>z&&z.data&&(z.data.s||z.data.what)||'').find(Boolean); return String(s||ex.message||'').replace(/^assertion failure with message:\s*/,''); }
+function xTraceLine(t){ const a=t.act||{}, d=a.data, w=String(a.account||'')+'::'+String(a.name||'');
+  if(/^log/.test(String(a.name||''))) return '';
+  if(!d||typeof d!=='object') return esc(w);
+  if(a.name==='transfer'&&d.quantity!=null) return 'Send <b>'+esc(d.quantity)+'</b> from '+esc(d.from)+' to '+esc(d.to)+(d.memo?' <span class="bid-dim">memo “'+esc(String(d.memo).slice(0,60))+'”</span>':'');
+  if(a.name==='transfer'&&Array.isArray(d.asset_ids)) return 'Move <b>'+d.asset_ids.length+' NFT'+(d.asset_ids.length===1?'':'s')+'</b> from '+esc(d.from)+' to '+esc(d.to)+' <span class="bid-dim">'+d.asset_ids.slice(0,6).map(x=>'#'+esc(x)).join(', ')+(d.asset_ids.length>6?' and '+(d.asset_ids.length-6)+' more':'')+'</span>';
+  if(a.account==='atomicassets'&&a.name==='mintasset') return 'Mint an NFT'+(d.template_id!=null&&Number(d.template_id)>=0?' of template '+esc(d.template_id):'')+' for '+esc(d.new_asset_owner);
+  if(a.account==='atomicassets'&&a.name==='burnasset') return 'Burn NFT #'+esc(d.asset_id)+' of '+esc(d.asset_owner);
+  let j=''; try{ j=JSON.stringify(d); }catch(e){} return esc(w)+(j&&j!=='{}'?' <span class="bid-dim">'+esc(j.slice(0,140))+(j.length>140?'…':'')+'</span>':''); }
+function xTxOut(r,who){ const no='<p class="meta" style="margin:4px 0 0">Nothing was signed or sent. A test shows the chain as it is right now; it can differ by the time you sign.</p>';
+  if(!r||r.ok===null) return '<p class="wa-warn">No node could run the test right now, so the result is unknown. Try again in a moment, or check every detail in your wallet before you sign.</p>'+no;
+  const P=r.proc||{};
+  if(!r.ok){ const m=xExMsg(P.except)||r.msg||''; return '<p class="anc-err"><b>✗ This would fail now</b>'+(m?': “'+esc(String(m).slice(0,300))+'”':'.')+'</p><p class="meta" style="margin:0">If it is signed as it is, the chain refuses it and nothing changes.</p>'+no; }
+  const T=Array.isArray(P.action_traces)?P.action_traces:[], run=T.filter(t=>!t.receiver||t.receiver===(t.act||{}).account);
+  const lines=run.map(xTraceLine).filter(Boolean), bal=new Map(), nin=[], nout=[];
+  run.forEach(t=>{ const a=t.act||{}, d=a.data; if(a.name!=='transfer'||!d||typeof d!=='object'||d.from===d.to) return;
+    if(Array.isArray(d.asset_ids)){ if(d.to===who) nin.push(...d.asset_ids); if(d.from===who) nout.push(...d.asset_ids); return; }
+    if(d.quantity==null||(d.to!==who&&d.from!==who)) return; let x; try{ x=drAsset(String(d.quantity)); }catch(e){ return; } if(!x||!x.sym) return;
+    const k=String(a.account)+':'+x.sym, o=bal.get(k)||{u:0n,prec:x.prec,sym:x.sym}; o.u+=d.to===who?x.u:-x.u; bal.set(k,o); });
+  run.forEach(t=>{ const a=t.act||{}, d=a.data; if(a.account==='atomicassets'&&d&&typeof d==='object'){ if(a.name==='mintasset'&&d.new_asset_owner===who) nin.push('new'); if(a.name==='burnasset'&&d.asset_owner===who) nout.push(String(d.asset_id)); } });
+  const money=[...bal.values()].filter(o=>o.u!==0n).map(o=>(o.u>0n?'+':'−')+drFmt({u:o.u<0n?-o.u:o.u,prec:o.prec,sym:o.sym}));
+  let ram=0, ramOther=0; T.forEach(t=>(t.account_ram_deltas||[]).forEach(z=>{ const v=Number(z.delta)||0; if(z.account===who) ram+=v; else ramOther+=v; }));
+  const rc=P.receipt||{}, cpu=Number(rc.cpu_usage_us)||0, net=Number(P.net_usage)||(Number(rc.net_usage_words)||0)*8;
+  let h='<p class="x-test-ok"><b>✓ The chain would accept this now</b>, tested as '+esc(who)+'.</p>';
+  if(lines.length) h+='<div class="meta" style="margin:4px 0 2px">What would happen:</div><ul class="dr-rules x-test-l">'+lines.slice(0,25).map(l=>'<li>'+l+'</li>').join('')+(lines.length>25?'<li>and '+(lines.length-25)+' more steps</li>':'')+'</ul>';
+  h+='<table class="anc-t x-test-t"><tr><td>Balance change for '+esc(who)+'</td><td>'+(money.length?esc(money.join(', ')):'No token change')+'</td></tr>'
+    +((nin.length||nout.length)?'<tr><td>NFTs</td><td>'+(nin.length?'+'+nin.length+' coming in':'')+(nin.length&&nout.length?', ':'')+(nout.length?'−'+nout.length+' going out':'')+'</td></tr>':'')
+    +'<tr><td>RAM</td><td>'+(ram>0?esc(ram.toLocaleString())+' bytes more used by '+esc(who):ram<0?esc((-ram).toLocaleString())+' bytes freed for '+esc(who):'No change for '+esc(who))+(ramOther?' <span class="bid-dim">· other accounts '+(ramOther>0?'+':'−')+esc(Math.abs(ramOther).toLocaleString())+' bytes</span>':'')+'</td></tr>'
+    +((cpu||net)?'<tr><td>Resources</td><td>about '+esc(cpu.toLocaleString())+' µs CPU, '+esc(net.toLocaleString())+' bytes NET</td></tr>':'')+'</table>';
+  return h+no; }
+function xTestBox(bd,getActs,actor0){ const acts=bd.querySelector('.modal-actions'); if(!acts) return null;
+  const box=document.createElement('div'); box.className='x-test';
+  const def=actor0||(SIGN&&SIGN.actor)||(typeof stWho==='function'?stWho():'')||'';
+  box.innerHTML='<div class="toolbar x-test-bar"><label class="meta x-test-as">Test as <input type="text" class="x-test-who" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="account name" value="'+esc(def)+'"></label><button type="button" class="secondary" data-x-test>Test transaction</button></div><div class="x-test-out" role="status" aria-live="polite"></div>';
+  acts.parentNode.insertBefore(box,acts);
+  const inp=box.querySelector('.x-test-who'); inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); box.querySelector('[data-x-test]').click(); } });
+  box.addEventListener('click',async e=>{ const b=e.target.closest('[data-x-test]'); if(!b||b.dataset.busy) return; const out=box.querySelector('.x-test-out'), who=String(inp.value||'').trim().toLowerCase();
+    if(!waNameOk(who)){ out.innerHTML='<p class="anc-err">Enter the account to test as. The test runs as if that account signed.</p>'; inp.focus(); return; }
+    let A=null; try{ A=getActs(); }catch(x){ A=null; } if(!Array.isArray(A)||!A.length){ out.innerHTML='<p class="anc-err">Fix the details above first; there is nothing to test yet.</p>'; return; }
+    b.dataset.busy='1'; const l=b.textContent; b.textContent='Testing…'; out.innerHTML='<p class="meta">Running a test on the chain. Nothing is signed or sent.</p>';
+    let r; try{ r=await sxRehearse(xTestActs(A,who),who); }catch(x){ r={ok:false,msg:String(x&&x.message||x)}; } finally{ delete b.dataset.busy; b.textContent=l; }
+    if(out.isConnected) out.innerHTML=xTxOut(r,who); });
+  return box; }
+
+
+/* ===================== 2026.12.18b: Staking & balances reads every row and index, confirms NFT ids with AtomicAssets,
+   follows NFTs that moved on to another contract, searches deeper in passes until each NFT has a way out, and ends with a list per NFT ===================== */
+/* numbers that could be NFT ids: AtomicAssets ids start at 2^40 */
+function sxNumsIn(d){ const o=new Set(); const go=x=>{ if(typeof x==='number'||typeof x==='string'){ String(x).split(/\D+/).forEach(s=>{ if(s.length>=13&&s.length<=16){ const n=Number(s); if(n>=1099511627776&&n<9007199254740992) o.add(String(n)); } }); } else if(Array.isArray(x)) x.forEach(go); else if(x&&typeof x==='object') Object.values(x).forEach(go); }; go(d); return [...o]; }
+/* does this row name the account anywhere, at any depth */
+function sxNamesWho(d,who){ let hit=false; const go=x=>{ if(hit) return; if(x===who){ hit=true; return; } if(Array.isArray(x)) x.forEach(go); else if(x&&typeof x==='object') Object.values(x).forEach(go); }; go(d); return hit; }
+/* every row of one query, page after page */
+async function sxRowsAll(q0,halt){ const out=[]; let lb=null;
+  for(;;){ if(halt&&halt()) break; const q=Object.assign({},q0); if(lb!=null) q.lower_bound=lb; let r; try{ r=await tableRows(q,15000); }catch(e){ break; }
+    const L=(r&&r.rows)||[]; out.push(...L); if(!r.more||!L.length||r.next_key==null||r.next_key==='') break; if(String(r.next_key)===lb) break; lb=String(r.next_key); }
+  return out; }
+/* the index positions to try: every one the contract declares (at least 2 to 4), and all ten in a deeper search */
+function sxIdxPos(t){ const n=((t&&t.key_names)||[]).length, top=(SX_DEEP||SX.all)?10:Math.min(10,Math.max(4,n+1)), o=[]; for(let p=2;p<=top;p++) o.push(p); return o; }
+/* read every row of every scope of a table; true when it got to the end */
+async function sxScanAll(c,t,halt,onRow){ let lbS='', n=0;
+  for(;;){ if(halt()) return false; let r; try{ r=await rpcPost('/v1/chain/get_table_by_scope',{code:c,table:t,limit:1000,lower_bound:lbS},15000); }catch(e){ return false; }
+    for(const sc of ((r&&r.rows)||[])){ if(String(sc.table)!==t) continue; let lb=null;
+      for(;;){ if(halt()) return false; const q={code:c,scope:String(sc.scope),table:t,limit:1000}; if(lb!=null) q.lower_bound=lb; let x; try{ x=await tableRows(q,20000); }catch(e){ break; }
+        const L=(x&&x.rows)||[]; n+=L.length; L.forEach(onRow); sxlCur('Reading every row of '+c+'’s '+t+' table: '+n.toLocaleString()+' so far');
+        if(!x.more||!L.length||x.next_key==null||x.next_key===''||String(x.next_key)===lb) break; lb=String(x.next_key); } }
+    const more=r&&r.more?String(r.more):''; if(!more||more===lbS) break; lbS=more; }
+  return true; }
+/* which numbers are your NFTs: AtomicAssets says you own it, or the contract holds it and you were the one who sent it there */
+async function sxConfirmIds(c,who,nums){ nums=[...new Set((nums||[]).map(String))]; const out={ok:true,ids:[],info:new Map()}; if(!nums.length||!c||!who) return out;
+  SX.cf=SX.cf||new Map(); const K=i=>c+'|'+who+'|'+i, need=nums.filter(i=>!SX.cf.has(K(i)));
+  try{ const held=[];
+    for(let i=0;i<need.length;i+=100){ const part=need.slice(i,i+100), j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+part.join(',')+'&limit=100',null,20000);
+      if(!j||!Array.isArray(j.data)) throw new Error('no answer'); const got=new Map(j.data.map(a=>[String(a.asset_id),a]));
+      part.forEach(id=>{ const a=got.get(id), o=a?String(a.owner||''):''; if(a&&o===who) SX.cf.set(K(id),{why:'yours',a}); else if(a&&o===c) held.push([id,a]); else SX.cf.set(K(id),null); }); }
+    for(let i=0;i<held.length;i+=50){ const part=held.slice(i,i+50), P=new Map(part), seen=new Set();
+      for(let pg=1;;pg++){ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?recipient='+encodeURIComponent(c)+'&asset_id='+part.map(x=>x[0]).join(',')+'&page='+pg+'&limit=100&order=desc&sort=created',null,20000);
+        if(!j||!Array.isArray(j.data)) throw new Error('no answer'); const L=j.data;
+        L.forEach(t=>(t.assets||[]).forEach(a=>{ const id=String(a.asset_id); if(!P.has(id)||seen.has(id)) return; seen.add(id); SX.cf.set(K(id),String(t.sender_name||'')===who?{why:'held',a:P.get(id)}:null); }));
+        if(L.length<100||seen.size>=part.length) break; }
+      part.forEach(x=>{ if(!seen.has(x[0])) SX.cf.set(K(x[0]),null); }); }
+  }catch(e){ out.ok=false; }
+  nums.forEach(i=>{ const v=SX.cf.get(K(i)); if(v){ out.ids.push(i); out.info.set(i,v); } }); return out; }
+/* the NFTs a way gets out: the ones its test run returned, or for step 1 of a longer way, the ones its actions name */
+function sxActIds(x){ if(!x) return []; const o=new Set(); if(x.test&&x.test.ok===true) (x.test.ids||[]).forEach(i=>o.add(String(i)));
+  if(x.step||(x.ex&&x.ex.self)||!o.size) (x.acts||[x.act]).concat(x.step?[x.step.next]:[]).filter(Boolean).forEach(a=>sxIdsIn(a.raw&&a.raw.json?a.raw.json:(a.fields||{})).forEach(i=>o.add(i)));
+  return [...o]; }
+function sxCovAdd(it,x,ids){ if(!it||!x||!x.test||x.test.ok!==true||x.test.sent) return; const g=(x.test.ids||[]).map(String); if(g.some(i=>!ids.has(i))) return; it.cov=it.cov||new Set();
+  g.forEach(i=>it.cov.add(i)); if(x.step||(x.ex&&x.ex.self)) sxActIds(x).forEach(i=>{ if(ids.has(i)) it.cov.add(i); }); }
+/* the first five ways, plus any further way that gets out an NFT none of those do */
+function sxPickWays(S){ const out=[], cov=new Set(); (S||[]).forEach(x=>{ const ids=sxActIds(x); if(out.length<5||ids.some(i=>!cov.has(i))){ out.push(x); ids.forEach(i=>cov.add(i)); } }); return out; }
+function sxActKey(a){ try{ return JSON.stringify((a.acts||[a.act]).filter(Boolean).map(z=>[z.account,z.name,z.raw?z.raw.json:z.fields]),(k,v)=>typeof v==='bigint'?String(v):v)+'|'+(a.step2?2:a.step1?1:0); }catch(e){ return String(a.label); } }
+function sxMergeActs(neu,old){ const out=(neu||[]).slice(), ks=new Set(out.map(sxActKey)); (old||[]).forEach(a=>{ const k=sxActKey(a); if(!ks.has(k)){ ks.add(k); out.push(a); } }); return out; }
+function sxClearOwner(owner){ SX.learn.delete(owner); for(const m of [SX.lx,SX.lc,SX.lh,SX.lt]) if(m) [...m.keys()].forEach(k=>{ if(k.startsWith(owner+'|')) m.delete(k); }); }
+
+/* ---- where each NFT you sent to a contract is now: still there, moved on to another contract, back with you, or gone ---- */
+async function stHeldWhere(who,ids,last,held){ ST.gone=[]; ST.heldBy=new Map(); const moved=[], gone=[];
+  for(let i=0;i<ids.length;i+=100){ if(ST.stop) break; const part=ids.slice(i,i+100), j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+part.join(',')+'&limit=100',null,20000), got=new Set();
+    ((j&&Array.isArray(j.data))?j.data:[]).forEach(a=>{ const id=String(a.asset_id), t=last.get(id), owner=String(a.owner||''); got.add(id); if(!t) return;
+      if(!owner||a.burned_by_account){ gone.push(Object.assign({},t,{id,why:'it was burned'+(a.burned_by_account?' by '+a.burned_by_account:'')})); return; }
+      if(owner===who) return;
+      if(owner===t.to){ if(!held.has(owner)) held.set(owner,[]); held.get(owner).push(Object.assign({id},t)); }
+      else moved.push(Object.assign({},t,{id,now:owner})); });
+    if(j&&Array.isArray(j.data)) part.forEach(id=>{ if(!got.has(id)) gone.push(Object.assign({},last.get(id),{id,why:'AtomicAssets no longer lists it, so it was most likely burned'})); }); }
+  /* an NFT that moved on counts only if every account it went through after you sent it is a contract (not sold or given to a person) */
+  for(let i=0;i<moved.length&&!ST.stop;i+=50){ const part=moved.slice(i,i+50), byId=new Map(part.map(m=>[m.id,m])), path=new Map(part.map(m=>[m.id,[]])), after=Math.min(...part.map(m=>m.at||0));
+    ST.prog[ST_HELD]='following '+moved.length.toLocaleString()+' NFT'+(moved.length>1?'s':'')+' that moved on from where you sent them…'; stSoon();
+    for(let pg=1;!ST.stop;pg++){ let j=null; try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?asset_id='+part.map(m=>m.id).join(',')+(after?'&after='+Math.max(0,after-1):'')+'&page='+pg+'&limit=100&order=asc&sort=created',null,25000); }catch(e){ break; }
+      const L=(j&&Array.isArray(j.data))?j.data:[]; L.forEach(t=>{ const at=Number(t.created_at_time)||0; (t.assets||[]).forEach(a=>{ const id=String(a.asset_id), m=byId.get(id); if(m&&at>m.at) path.get(id).push(String(t.recipient_name||'')); }); });
+      if(L.length<100) break; }
+    for(const m of part){ const P=[...new Set(path.get(m.id).filter(Boolean).concat([m.now]))]; let ok=true; for(const r of P){ if(!(await stIsContract(r))){ ok=false; break; } }
+      if(ok){ if(!held.has(m.now)) held.set(m.now,[]); held.get(m.now).push(Object.assign({},m,{via:m.to})); } } }
+  for(const g of gone){ if(ST.stop) break; if(g.to&&(await stIsContract(g.to))) ST.gone.push(g); } }
+function stHeldNote(it,owner,L){ it.nftOwner=owner; it.nfts=L.map(x=>({id:String(x.id),name:x.name||'',via:x.via||''}));
+  const mv=L.filter(x=>x.via&&x.via!==owner); if(mv.length){ const v=[...new Set(mv.map(x=>x.via))]; it.lines[1]+=' · '+mv.length+' of them moved here from '+v.slice(0,3).join(', ')+(v.length>3?' and others':'')+' after you sent them'; } }
+function stNftAdd(it,owner,id,a){ if(!it) return; it.nftOwner=it.nftOwner||owner; it.nfts=it.nfts||[]; id=String(id); if(it.nfts.some(n=>n.id===id)) return;
+  it.nfts.push({id,name:String((a&&(a.name||(a.data||{}).name))||''),via:'',found:true});
+  if(it.deep&&!it.deep.L.some(x=>String(x.id)===id)) it.deep.L.push({id,tpl:a&&a.template&&a.template.template_id!=null?String(a.template.template_id):''}); }
+
+/* ---- Search deeper: pass after pass, each reading further back, the last with no limits, until every NFT has a way out,
+   the history runs out, or you press Stop ---- */
+async function stDeepPasses(owner,it){ const M=[1,5,25,Infinity]; let prev=null, keep=[], keepLine='';
+  it.cov=new Set(); SX.scanC=new Map(); sxlStart(it,owner);
+  const all=()=>[...new Set((it.nfts||[]).map(x=>String(x.id)).concat((it.deep.L||[]).map(x=>String(x.id))))];
+  try{ for(let i=0;i<M.length;i++){ SX_MULT=M[i]; sxClearOwner(owner);
+      it.lines=it.lines.slice(0,2).concat(['Pass '+(i+1)+': searching '+owner+'’s history and test-running its actions with your NFTs…']); stRender();
+      sxlPhase('Pass '+(i+1)+(M[i]===Infinity?', with no limits':M[i]>1?', reading up to '+M[i]+' times as much':''));
+      await stHeldLearn0(owner,it.deep.L,it.deep.colls,it.deep.who,it);
+      const had=(it.acts||[]).length; keep=sxMergeActs(it.acts||[],keep); if(had) keepLine=it.lines[2]||keepLine; else if(keep.length&&keepLine) it.lines[2]=keepLine; it.acts=keep.slice();
+      const left=all().filter(x=>!it.cov.has(x));
+      if(!left.length){ sxlNote('Every one of your NFTs in '+owner+' has a way out that passed a test run'); break; }
+      if(sxlStop()) break;
+      const ll=it.learnStat; if(M[i]===Infinity||(ll&&prev&&ll.pays===prev.pays&&ll.opened>=ll.pick)){ it.histDone=true; sxlNote('The history ran out: '+left.length+' of your NFTs in '+owner+' still have no way out that passed a test run'); break; }
+      prev=ll; sxlNote(left.length+' of your NFTs in '+owner+' have no way out yet, so the next pass reads further back'); } }
+  finally{ SX_MULT=1; SX.scanC=new Map(); sxlEnd(); } }
+
+/* ---- the closing list: each NFT still in a contract, with its button or the reason it can't come out yet ---- */
+function stNftWhy(it,id){ const o=it.nftOwner||'';
+  if(ST_KNOWN[o]) return 'Its button is '+ST_KNOWN[o]+'.';
+  if(it.deepBusy||(SXL&&SXL.it===it)) return 'Still searching for a way out…';
+  const r=(it.idRows||[]).find(x=>String(x.id)===id), rt=r&&r.text?'In its '+r.table+' table: '+r.text+'. ':'';
+  if(it.failMsg) return rt+'The closest way didn’t pass yet: '+it.failMsg;
+  if(rt) return rt+'No way out passed a test run yet.';
+  if(it.deepDone) return 'Search deeper found no way out'+(it.sxlSum&&it.sxlSum.stopped?' before you stopped it':'')+'. '+String(it.lines[2]||'').slice(0,240);
+  if(ST.busy) return 'Still checking…';
+  return 'No way out passed a test run yet. Tap Search deeper on '+o+'’s card above.'; }
+function stNftList(who){ if(ST.itemsFor!==who) return ''; const H=(ST.items||[]).filter(i=>i.src===ST_HELD&&i.nfts&&i.nfts.length), G=ST.gone||[]; if(!H.length&&!G.length) return '';
+  const n=H.reduce((s,i)=>s+i.nfts.length,0), ok=H.reduce((s,i)=>s+i.nfts.filter(x=>(i.acts||[]).some(a=>a.ready&&(a.ids||[]).includes(x.id))).length,0);
+  let h='<div class="anc-l" style="margin-top:16px" id="stNftHead">Your NFTs still in contracts ('+n.toLocaleString()+')</div><p class="wa-hint" style="margin-top:0">'+(n?ok.toLocaleString()+' of '+n.toLocaleString()+' have a button that passed a test run. ':'')+'Every button test-runs again and opens your wallet to sign.</p><ul class="st-nl">';
+  H.forEach(it=>{ const o=it.nftOwner||''; it.nfts.forEach(x=>{ const id=String(x.id), A=(it.acts||[]).filter(a=>a.ready&&(a.ids||[]).includes(id));
+      h+='<li class="st-n" data-st-nft="'+esc(id)+'"><div><b>#'+esc(id)+'</b>'+(x.name?' '+esc(x.name):'')+' <span class="bid-dim">in '+esc(o)+(x.via&&x.via!==o?', moved there from '+esc(x.via):'')+(x.found?', found in its tables':'')+'</span></div>'
+        +(A.length?'<div class="mk-act" style="flex-wrap:wrap;gap:6px">'+A.map(a=>'<button type="button" class="bid-flt dr-buy" data-st-act="'+stUid(it)+'|'+stUid(a)+'">'+esc(a.label)+'</button>').join('')+'</div>':'<div class="wa-hint">'+esc(stNftWhy(it,id))+'</div>')+'</li>'; }); });
+  h+='</ul>';
+  if(G.length) h+='<details class="sxl-sum"><summary>Sent to contracts but no longer there to take out ('+G.length.toLocaleString()+')</summary><ul class="st-nl">'+G.map(x=>'<li class="st-n"><div><b>#'+esc(x.id)+'</b>'+(x.name?' '+esc(x.name):'')+' <span class="bid-dim">sent to '+esc(x.to||'')+'</span></div><div class="wa-hint">Can’t come out: '+esc(x.why)+'.</div></li>').join('')+'</ul></details>';
+  return h; }
+
+/* ===== 2026.12.18c: Staking & balances reads every token you sent to a contract and every one you took out,
+   copies your own earlier withdrawal with what's left (test run first, your wallet signs), follows contracts that pay out by themselves
+   after a request, remembers step 2 of an unstake-wait-claim across visits, and looks into auctions, offers and other markets ===== */
+const ST_LED_PAGES=50, ST_MK_RX=/market|drop|auct|rizz|hive|shop|store|sale|bazaar|blend|pack|unbox/i, ST_WKEY='wt-wait18c';
+const stTs=s=>Date.parse(String(s||'').replace(/Z?$/,'Z'))||0;
+function stLedRem(m){ return [...m.tok.values()].filter(o=>o.dep>o.wd).map(o=>({con:o.con,sym:o.sym,prec:o.prec,u:o.dep-o.wd})); }
+function stLedSent(m){ return [...m.tok.values()].filter(o=>o.dep>o.wd).map(o=>'You sent it '+drFmt({u:o.dep,prec:o.prec,sym:o.sym})+' and got back '+drFmt({u:o.wd,prec:o.prec,sym:o.sym})).join('; ')+'.'; }
+
+/* every token and NFT transfer in or out of your account, newest first. A transfer where you also got something back in the same
+   transaction (a purchase or a swap) is not a deposit */
+async function stLedRead(who){ const T=new Map(), ev=[], seen=new Set(); let before='', n=0, oldest=0, tries=0, done=false; const maxP=ST.ledPages||ST_LED_PAGES;
+  for(let p=0;p<maxP&&!ST.stop;p++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter='+encodeURIComponent('*:transfer')+'&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),25000,1); tries=0; }catch(e){ if(++tries<4){ p--; await new Promise(z=>setTimeout(z,1500*tries)); continue; } break; }
+    const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
+    L.forEach(a=>{ const k=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(seen.has(k)) return; seen.add(k); fresh++; n++;
+      const act=a.act||{}, d=act.data||{}, t=stTs(a.timestamp), trx=String(a.trx_id||''); if(t) oldest=oldest?Math.min(oldest,t):t;
+      if(act.name!=='transfer') return; const from=String(d.from||''), to=String(d.to||'');
+      if(Array.isArray(d.asset_ids)){ if(from===who&&to&&to!==who) ev.push({trx,t,out:true,ctr:to,nft:d.asset_ids.length}); else if(to===who&&from&&from!==who) ev.push({trx,t,out:false,ctr:from,nft:d.asset_ids.length}); return; }
+      if(typeof d.quantity!=='string') return; const q=drAsset(d.quantity); if(q.sym==='NULL') return;
+      if(from===who&&to&&to!==who) ev.push({trx,t,out:true,ctr:to,con:String(act.account),q}); else if(to===who&&from&&from!==who) ev.push({trx,t,out:false,ctr:from,con:String(act.account),q}); });
+    ST.prog[ST_LED]='read '+n.toLocaleString()+' of your transfers'+(oldest?', back to '+new Date(oldest).toLocaleDateString():'')+'…'; if(p%3===2) stRender();
+    const lastTs=String((L[L.length-1]||{}).timestamp||'');
+    if(L.length<100){ done=true; break; }
+    if(!fresh){ const t1=stTs(lastTs); if(!t1) break; before=new Date(t1-1).toISOString().replace('Z',''); continue; }
+    before=lastTs; if(!before) break; }
+  const outT=new Map(), inT=new Set(); ev.forEach(e=>{ if(e.out){ if(!outT.has(e.trx)) outT.set(e.trx,new Set()); outT.get(e.trx).add(e.ctr); } else inT.add(e.trx); });
+  const M=c=>{ let m=T.get(c); if(!m){ m={c,tok:new Map(),last:0,wdN:0,attr:new Set(),ins:[]}; T.set(c,m); } return m; };
+  ev.forEach(e=>{ const m=M(e.ctr); m.last=Math.max(m.last,e.t); ST.led.ctr.set(e.ctr,Math.max(ST.led.ctr.get(e.ctr)||0,e.t)); if(e.nft||!e.q) return;
+    if(e.out&&inT.has(e.trx)) return; if(!e.out&&outT.has(e.trx)&&outT.get(e.trx).has(e.ctr)) return;
+    const k=e.con+'|'+e.q.sym; let o=m.tok.get(k); if(!o){ o={con:e.con,sym:e.q.sym,prec:e.q.prec,dep:0n,wd:0n}; m.tok.set(k,o); } if(e.q.prec!==o.prec) return;
+    if(e.out) o.dep+=e.q.u; else { o.wd+=e.q.u; m.wdN++; if(m.ins.length<500) m.ins.push({t:e.t,trx:e.trx,sym:e.q.sym,q:e.q}); } });
+  ST.led.n=n; ST.led.more=!done; ST.led.oldest=oldest; return T; }
+
+/* the actions you signed on one contract, newest first */
+async function stLedOwn(c,who,maxP,it){ const out=[], seen=new Set(); let before='';
+  for(let p=0;p<maxP&&!ST.stop&&!(it&&it.ledStop);p++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter='+encodeURIComponent(c+':*')+'&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),20000,1); }catch(e){ break; }
+    const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
+    L.forEach(a=>{ const act=a.act||{}, au=act.authorization||[], k=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(seen.has(k)) return; seen.add(k); fresh++;
+      if(act.account!==c||act.name==='transfer'||!au.length||!au.every(z=>z.actor===who)) return;
+      out.push({name:String(act.name),data:act.data||{},tx:String(a.trx_id||''),at:stTs(a.timestamp)}); });
+    if(it){ it.lines[1]='Reading your history with '+c+'… '+seen.size.toLocaleString()+' actions'; stSoon(); }
+    if(L.length<100||!fresh) break; const lt=String((L[L.length-1]||{}).timestamp||''); if(!lt||lt===before) break; before=lt; }
+  return out; }
+
+/* your own earlier withdrawals from it (a step you signed that paid you, with nothing paid in), and requests it answered by itself */
+async function stLedLearn(c,who,own,m,deep,it){ const ex=[], syms=new Set(stLedRem(m).map(r=>r.sym)), ownTx=new Set(own.map(a=>a.tx));
+  const cand=own.filter(a=>!SX_NOT.test(a.name)&&(SX_ACT.test(a.name)||!SX_WIDE_NOT.test(a.name)));
+  let opened=0, selfN=0; const cap=deep?Infinity:8, W=sxCap(7,30)*86400e3;
+  for(const a of cand){ if(opened>=cap||(it&&it.ledStop)||ST.stop) break; opened++; if(it){ it.lines[1]='Opening your earlier '+a.name+' on '+c+' ('+opened+')…'; stSoon(); }
+    let tx; try{ tx=await getTransaction(a.tx); }catch(e){ continue; } const acts=(tx&&tx.actions)||[], seen=new Set();
+    const tf=acts.filter(z=>{ if(!z.act||z.act.name!=='transfer'||!z.act.data||typeof z.act.data.quantity!=='string') return false; const k=String(z.action_ordinal||'')+'|'+String(z.global_sequence||''); if(seen.has(k)) return false; seen.add(k); return true; });
+    if(tf.some(z=>z.act.data.from===who)) continue; const pays=tf.filter(z=>z.act.data.to===who&&z.act.data.from!==who);
+    if(!pays.length){ /* nothing paid in that transaction: was it a request it answered later, by itself? */
+      if(selfN<3&&(SX_ACT.test(a.name)||/req|ask|queue|start|init|begin/i.test(a.name))){ const hit=m.ins.find(x=>syms.has(x.sym)&&x.t>a.at&&x.t-a.at<=W&&!ownTx.has(x.trx));
+        if(hit&&!ex.some(e=>e.self&&e.name===a.name)){ selfN++; ex.push({account:c,name:a.name,data:a.data,actor:who,ids:[],q:bxQ(hit.q),sym:hit.sym,coll:'',tx:a.tx,at:a.at,match:true,own:true,self:true,selfGap:hit.t-a.at,how:'asked '+c+' with '+a.name+', and '+c+' paid out '+drFmt(hit.q)+' by itself about '+sxHrs(hit.t-a.at)+' later',hist:'yours'}); } }
+      continue; }
+    let hit=false; pays.forEach(z=>{ const q=drAsset(z.act.data.quantity); if(syms.has(q.sym)) hit=true;
+      if(String(z.act.data.from)!==c&&!m.attr.has(a.tx)){ const o=m.tok.get(String(z.act.account)+'|'+q.sym); if(o&&q.prec===o.prec){ o.wd+=q.u; (m.via=m.via||new Set()).add(String(z.act.data.from)); } } });
+    m.attr.add(a.tx); const q0=pays[0].act.data.quantity;
+    if(hit&&!ex.some(e=>!e.self&&e.name===a.name&&JSON.stringify(e.data)===JSON.stringify(a.data))) ex.push({account:c,name:a.name,data:a.data,actor:who,ids:[],q:q0,sym:drAsset(q0).sym,coll:'',tx:a.tx,at:a.at,match:true,own:true,how:'took '+drFmt(drAsset(q0))+' out',hist:'yours'}); }
+  for(const e of ex.filter((e,i,A)=>A.filter(f=>f.name===e.name).indexOf(e)<2).slice(0,sxCap(6,20))){ try{ e.prev=await sxPrev(c,e); }catch(err){ e.prev=[]; } }
+  return ex; }
+
+/* the biggest amount, up to what's left, that your own withdrawal still passes a test run with */
+async function stLedBisect(c,abi,e,r,who,steps,it){ const re=new RegExp('^-?\\d+(?:\\.\\d+)?\\s+'+r.sym+'$'); let has=false;
+  const swap=(v,q)=>{ const go=x=>{ if(typeof x==='string'&&re.test(x.trim())){ has=true; return q; } if(Array.isArray(x)) return x.map(go); if(x&&typeof x==='object'){ const o={}; for(const k in x) o[k]=go(x[k]); return o; } return x; }; return go(v); };
+  swap(e.data,''); if(!has) return null; let lo=1n, hi=r.u-1n, best=null; if(it) it.bisTried=true;
+  for(let i=0;i<steps&&lo<=hi&&!ST.stop&&!(it&&it.ledStop);i++){ const mid=(lo+hi+1n)/2n, q=bxQ({u:mid,prec:r.prec,sym:r.sym}), act=sxRaw(c,abi,e.name,swap(e.data,q)); if(!act) return null;
+    if(it){ it.lines[1]='Trying your own '+e.name+' with '+drFmt({u:mid,prec:r.prec,sym:r.sym})+'…'; stSoon(); }
+    const t=await sxRehearse([act],who); if(t.ok===true&&!t.sent){ best={act,test:t,learned:true,ex:e,u:mid,bis:r}; lo=mid+1n; } else { if(t.ok===null) break; hi=mid-1n; } }
+  return best; }
+
+function stThen(c,st){ const n=st&&st.step&&st.step.next; if(!n) return null; return {c,name:n.name,json:n.raw?n.raw.json:null,gap:st.step.gap||0,ids:sxActIds(st)}; }
+function stLedCard(m,who){ return {src:ST_LED,title:m.c+' may still hold '+stLedRem(m).map(drFmt).join(', '),lines:[stLedSent(m),'Looking for your own withdrawals from '+m.c+'…'],acts:[],ledM:m,who}; }
+
+function stLedActs(it,c,ok,res,R,who){ const left=R.map(r=>drFmt(r)).join(', '), D=x=>x.ex&&x.ex.at?new Date(x.ex.at).toLocaleDateString():'';
+  const how=x=>{ const e=x.ex; let t;
+    if(x.bis) t='Your own '+e.name+' from '+D(x)+', with the amount set to '+drFmt({u:x.u,prec:x.bis.prec,sym:x.bis.sym})+', the most that passed a test run. Your history shows '+drFmt(x.bis)+' not taken out, but '+c+' allowed only this much.';
+    else if(e&&e.actor===who){ const same=e.data0===undefined||JSON.stringify(e.data0)===JSON.stringify(e.data); t='Your own '+e.name+' from '+D(x)+(same?', copied as it was, since it names no amount: '+c+' pays what it holds for you.':', copied with '+left+' in place of what you took out then.'); }
+    else if(e) t='Learned from how '+e.actor+' '+e.how+' of '+c+(e.at?' on '+D(x):'')+', copied with your account and what’s left.';
+    else t='Found by test-running '+c+'’s own '+(x.act?x.act.name:'')+' action with your account.';
+    if(e&&e.self) t+=' '+c+' pays out by itself after the request'+(e.selfGap?', about '+sxHrs(e.selfGap)+' later the last time':'')+'. The request is listed under “'+ST_SRC[ST_WAIT]+'” until then.';
+    const sn=sxStepNote(x); return t+(sn?' '+sn:''); };
+  const pays=ok.filter(x=>!x.step), step=ok.find(x=>x.step);
+  if(pays.length){ it.acts=pays.slice(0,4).map(x=>{ const self=!!(x.ex&&x.ex.self); return {kind:self?'other':'withdraw',label:(self?'Ask '+c+' to pay it out: ':'')+sxNm(x)+(x.test.gets&&x.test.gets.length?' ✓ sends you '+x.test.gets.join(' + '):' ✓ test passed'),ready:true,act:x.act,acts:x.acts,retest:true,selfReq:self?{c,gap:x.ex.selfGap||0}:null,note:how(x)}; });
+    it.lines[1]=(pays.length>1?'These buttons copy ':'This button copies ')+(pays.some(x=>x.ex&&x.ex.actor===who)?'your own earlier withdrawal':'a withdrawal')+' with what’s left. '+(pays.length>1?'Each':'It')+' passed a test run and runs again before your wallet opens.'; return; }
+  if(step){ it.acts=[{kind:'other',step1:true,then:stThen(c,step),label:'Step 1: '+step.acts.map(a=>a.name).join(' + ')+' ✓ test passed',ready:true,act:step.act,acts:step.acts,retest:true,note:how(step)},
+      {kind:'other',step2:true,label:'Step 2: '+step.step.next.name+(step.step.gap?' · after about '+sxHrs(step.step.gap):' · after step 1'),ready:true,act:step.step.next,retest:true,note:''}];
+    it.lines[1]='Taking it out of '+c+' takes two visits: '+step.acts.map(a=>a.name).join(' + ')+' now, then '+step.step.next.name+(step.step.gap?' about '+sxHrs(step.step.gap)+' later':' later')+'. Step 1 passed a test run. After you sign it, step 2 is listed under “'+ST_SRC[ST_WAIT]+'” and test-runs each time you tap Check.'; return; }
+  const f=res.find(x=>x.test&&x.test.ok===false&&x.test.msg); it.acts=[];
+  it.lines[1]=f?((f.ex&&f.ex.actor===who?'Your own '+f.ex.name+' from '+D(f):sxNm(f))+', copied with what’s left, failed its test run: “'+String(f.test.msg).slice(0,160)+'”.'+(it.bisTried?' Smaller amounts failed too, so '+c+' may not hold this for you any more.':'')):'Nothing copied from '+c+' passed a test run for your account yet.'; }
+
+/* work out one contract: your own earlier withdrawals (and, when you search deeper, other people's), copied with what's left and test-run */
+async function stLedWork(it,deep){ const m=it.ledM, c=m.c, who=it.who; if(it.ledBusy) return; it.ledBusy=true; it.ledStop=false; it.bisTried=false; const pD=SX_DEEP, pM=SX_MULT; if(deep){ SX_DEEP=true; SX_MULT=5; }
+  const stopBtn={kind:'other',label:'Stop searching',ready:true,led:m,deep:true};
+  try{ it.acts=deep?[stopBtn]:[]; it.lines[1]=(deep?'Reading all of your history with ':'Looking for your own withdrawals from ')+c+'…'; stSoon();
+    const abi=await sxAbi(c); if(!abi){ it.lines[1]='Could not read '+c+'’s actions from the chain right now. Try again in a moment.'; it.acts=[]; return; }
+    const own=await stLedOwn(c,who,deep?Infinity:1,it), ex=await stLedLearn(c,who,own,m,deep,it), R=stLedRem(m);
+    it.lines[0]=stLedSent(m)||it.lines[0]; it.title=R.length?c+' may still hold '+R.map(drFmt).join(', '):c;
+    if(!R.length){ it.lines[1]='Your withdrawals from '+c+' were paid out by '+(m.via?[...m.via].join(', '):'another account')+', so nothing seems to be left there.'; it.acts=[]; return; }
+    const want={syms:new Set(R.map(r=>r.sym)),amts:new Map(R.map(r=>[r.sym,bxQ(r)])),ids:[],colls:new Set(),who};
+    let E=ex.slice(); if(deep&&!E.some(e=>!e.self)&&!it.ledStop){ it.lines[1]='You haven’t taken tokens out of '+c+' yourself, so this is learning how other people got paid by it…'; stSoon(); try{ E=E.concat((await sxLearn(c,abi,want)).filter(e=>!e.ids||!e.ids.length)); }catch(e){} }
+    if(!E.length){ it.lines[1]=deep?'Nobody’s withdrawal from '+c+' could be found to copy, yours or anyone else’s, so this page can’t build a step for it. Look for a withdraw option on that game’s or site’s own page.':'No withdrawal of yours from '+c+' showed up in your latest 100 actions with it. Search deeper reads all of them and also tries how other people got paid by it.'; it.acts=[]; return; }
+    it.lines[1]='Test-running '+(ex.some(e=>!e.self)?'your own earlier withdrawal':'what it learned')+' with what’s left…'; stSoon();
+    /* your own earlier withdrawal is tried with what's left in place of the amount, before anything else */
+    E.forEach(e=>{ if(e.actor===who&&!e.self&&e.data0===undefined){ e.data0=e.data; e.data=sxSwapAmt(e.data,want.amts); } });
+    let res=[]; try{ res=await sxTry(c,abi,null,who,E,sxCap(4,12),want); }catch(e){}
+    /* a copy that keeps the old amount you took out then is not what's left: only copies with the amount changed, or with no amount at all */
+    const hasAmt=d=>R.some(r=>JSON.stringify(d||{}).match(new RegExp('"-?\\d+(?:\\.\\d+)?\\s+'+r.sym+'"')));
+    const oldAmt=x=>x.ex&&x.ex.actor===who&&!x.ex.self&&x.act&&x.act.raw&&hasAmt(x.ex.data0)&&JSON.stringify(x.act.raw.json)===JSON.stringify(x.ex.data0);
+    const ok=res.filter(x=>x.test&&x.test.ok===true&&!x.test.sent&&!oldAmt(x)&&(x.step||(x.ex&&x.ex.self)||R.some(r=>(x.test.gets||[]).some(g=>String(g).endsWith(' '+r.sym)))));
+    if(!ok.some(x=>!x.step)) for(const r of R){ let b=null; for(const e of ex.filter(e=>!e.self).slice(0,3)){ if(it.ledStop||ST.stop) break; b=await stLedBisect(c,abi,e,r,who,Math.min(64,r.u.toString(2).length+1),it); if(b) break; } if(b) ok.unshift(b); }
+    stLedActs(it,c,ok,res,R,who);
+    const st=ok.find(x=>x.step); if(st&&!ok.some(x=>!x.step)){ const did=await sxDidStep1(c,who,st.acts.map(a=>a.name),st.step.next.name); if(did) await stDidStep(it,c,st,did,who); } }
+  finally{ if(deep){ SX_DEEP=pD; SX_MULT=pM; } it.ledBusy=false; it.acts=it.acts.filter(a=>a!==stopBtn); if(!it.ledM.gone) it.acts.push({kind:'other',label:deep?'Search deeper again':'Search deeper',ready:true,led:m,deep:true}); stSoon(); } }
+
+/* the source: every contract you sent tokens to and didn't get them all back from */
+async function stLedger(who,out){ let done; ST.ledReady=new Promise(r=>{ done=r; }); ST.led={who,ctr:new Map(),n:0,more:false,oldest:0};
+  let T; try{ T=await stLedRead(who); } finally{ done(); }
+  const skip=new Set(ST_BALS.map(b=>b.code)), rows=[];
+  for(const m of [...T.values()].sort((a,b)=>b.last-a.last)){ if(ST.stop) break; const c=m.c; if(c===who||skip.has(c)||SX_SKIP.has(c)||/^eosio/.test(c)||[...m.tok.values()].some(o=>o.con===c)) continue;
+    if(!stLedRem(m).length) continue; if(!(await stIsContract(c))) continue; rows.push(m); }
+  ST.led.rows=rows.length; const solo=rows.filter(m=>m.wdN), rest=rows.filter(m=>!m.wdN);
+  for(const m of solo){ if(ST.stop) break; const it=stLedCard(m,who); out.push(it); stSoon(); try{ await stLedWork(it,false); }catch(e){ it.lines[1]='Could not finish checking '+m.c+' right now. Try again in a moment.'; } }
+  if(rest.length) out.push({src:ST_LED,who,title:'You sent tokens to '+rest.length+' other contract'+(rest.length>1?'s':'')+' and never got any back',
+    lines:rest.slice(0,30).map(m=>m.c+': '+stLedRem(m).map(drFmt).join(', ')).concat(rest.length>30?['and '+(rest.length-30)+' more']:[]).concat(['Many of these may be purchases or fees, which don’t come back. “Look into” reads all of your history with that contract, copies a withdrawal of yours or of other people’s if there is one, and test-runs it with what’s left.']),
+    acts:rest.slice(0,20).map(m=>({kind:'other',label:'Look into '+m.c,ready:true,led:m}))}); }
+function stLedHint(who){ const L=ST.led; if(!L||L.who!==who||!L.n) return '';
+  return '<p class="wa-hint">Tokens sent to contracts: read '+(L.more?esc(who)+'’s latest '+L.n.toLocaleString():'all '+L.n.toLocaleString()+' of '+esc(who)+'’s')+' token and NFT transfers'+(L.oldest?', back to '+esc(new Date(L.oldest).toLocaleDateString()):'')+'.'+(L.more?' <button type="button" class="linkbtn" data-st-ledall>Read all of them</button>':'')+'</p>'; }
+function stLedClick(it,a){ if(it.ledBusy){ it.ledStop=true; toast('Stopping after the current step…'); stRender(); return; }
+  if(a.deep){ stLedWork(it,true); return; }
+  it.acts=it.acts.filter(x=>x!==a); const c2=stLedCard(a.led,it.who); const i=ST.items.indexOf(it); ST.items.splice(i<0?ST.items.length:i,0,c2); stRender(); stLedWork(c2,true); }
+
+/* ---- two visits: did you already run step 1 (an unstake) after your last step 2 (the claim)? ---- */
+async function sxDidStep1(c,who,n1,n2){ ST.did=ST.did||new Map(); const k=c+'|'+who+'|'+n1.join(',')+'|'+n2; if(ST.did.has(k)) return ST.did.get(k); let r, out=null;
+  try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter='+encodeURIComponent(c+':*')+'&limit=50&sort=desc',15000,1); }catch(e){ return null; }
+  for(const a of ((r&&r.actions)||[])){ const act=a.act||{}, au=act.authorization||[]; if(act.account!==c||!au.some(z=>z.actor===who)) continue; if(act.name===n2) break; if(n1.includes(String(act.name))){ out={name:String(act.name),at:stTs(a.timestamp)}; break; } }
+  ST.did.set(k,out); return out; }
+async function stDidStep(it,c,st,did,who){ const s2=it.acts.find(a=>a.step2); if(!s2) return; const t=await sxRehearse([st.step.next],who), at=new Date(did.at).toLocaleString(), gap=st.step.gap||0;
+  if(t.ok===true&&!t.sent){ s2.label='Step 2: '+st.step.next.name+(t.gets&&t.gets.length?' ✓ sends you '+t.gets.join(' + '):' ✓ test passed'); it.lines[2]='You already ran step 1 ('+did.name+') on '+at+'. Step 2 passed a test run now, so its button is first.'; }
+  else { s2.label='Step 2: '+st.step.next.name+' · test runs when you tap'; it.lines[2]='You already ran step 1 ('+did.name+') on '+at+'. Step 2 didn’t pass a test run yet'+(t.msg?' (the chain said “'+String(t.msg).slice(0,140)+'”)':'')+'.'+(gap?' Others ran it about '+sxHrs(gap)+' after step 1, so it should be ready around '+new Date(did.at+gap).toLocaleString()+'.':' It usually needs a wait after step 1.')+' Step 1 is still here if you need to run it again.'; }
+  it.acts=[s2].concat(it.acts.filter(a=>a!==s2)); }
+
+/* ---- what you're waiting for: step 2 after a wait, and contracts that send things back by themselves after you ask. Kept on this device only ---- */
+function stWaitLoad(){ try{ const a=JSON.parse(localStorage.getItem(ST_WKEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function stWaitPut(a){ try{ localStorage.setItem(ST_WKEY,JSON.stringify(a.slice(-50),(k,v)=>typeof v==='bigint'?String(v):v)); }catch(e){} }
+function stWaitDrop(k){ stWaitPut(stWaitLoad().filter(e=>e.k!==k)); }
+function stWaitSave(L,who){ let A=stWaitLoad().filter(e=>Date.now()-(e.at||0)<60*86400e3); const key=()=>'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  (L||[]).forEach(x=>{ const a=x.a||{}; if(a.waitKey) A=A.filter(e=>e.k!==a.waitKey);
+    if(a.then&&a.then.json) A.push({k:key(),who,kind:'cool',c:a.then.c,name:a.then.name,json:a.then.json,gap:a.then.gap||0,ids:a.then.ids||[],at:Date.now()});
+    if(a.selfReq) A.push({k:key(),who,kind:'self',c:a.selfReq.c,name:(a.acts||[a.act]).filter(Boolean).map(z=>z.name).join(' + '),gap:a.selfReq.gap||0,ids:a.ids||[],at:Date.now()}); });
+  stWaitPut(A); }
+async function stIdsBack(ids,who){ try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+ids.slice(0,100).map(encodeURIComponent).join(',')+'&limit=100',null,15000); const L=(j&&Array.isArray(j.data))?j.data:[]; return {all:L.length>0&&L.every(a=>a.owner===who),n:L.filter(a=>a.owner===who).length}; }catch(e){ return {all:false,n:0}; } }
+async function stWait(who,out){ const A=stWaitLoad().filter(e=>e.who===who); if(!A.length) return;
+  for(const e of A){ if(ST.stop) break; const D=new Date(e.at).toLocaleString(), it={src:ST_WAIT,title:e.kind==='self'?'Waiting for '+e.c+' to send things back':'Step 2 at '+e.c+': '+e.name,lines:[],acts:[{kind:'other',label:'Forget this',ready:true,forget:e.k}]};
+    if(e.ids&&e.ids.length){ const back=await stIdsBack(e.ids,who); if(back.all){ stWaitDrop(e.k); it.lines=['Back in your account: #'+e.ids.slice(0,6).join(', #')+(e.ids.length>6?' and '+(e.ids.length-6)+' more':'')+'. This is now off the list.']; it.acts=[]; out.push(it); continue; } }
+    if(e.kind==='self'){ it.lines=['You asked '+e.c+' with '+e.name+' on '+D+'.',e.gap?e.c+' sent things back by itself about '+sxHrs(e.gap)+' after a request the last time, so look again after '+new Date(e.at+e.gap).toLocaleString()+'.':e.c+' sends things back by itself. This list looks again each time you tap Check.']; out.push(it); continue; }
+    const abi=await sxAbi(e.c), act=abi&&sxRaw(e.c,abi,e.name,e.json); if(!act){ it.lines=['Could not rebuild step 2 from '+e.c+'’s description right now. Try again in a moment.']; out.push(it); continue; }
+    const t=await sxRehearse([act],who);
+    if(t.ok===true&&!t.sent){ it.lines=['You ran step 1 on '+D+'. Step 2 passed a test run now.']; it.acts.unshift({kind:'other',label:'Step 2: '+e.name+(t.gets&&t.gets.length?' ✓ sends you '+t.gets.join(' + '):' ✓ test passed'),ready:true,act,retest:true,waitKey:e.k,note:''}); }
+    else { it.lines=['You ran step 1 on '+D+'. Step 2 didn’t pass a test run yet'+(t.msg?' (the chain said “'+String(t.msg).slice(0,140)+'”)':'')+'.',e.gap?'Others ran it about '+sxHrs(e.gap)+' after step 1, so it should be ready around '+new Date(e.at+e.gap).toLocaleString()+'.':'Look again later. This list test-runs it each time you tap Check.']; it.acts.unshift({kind:'other',label:'Step 2: '+e.name+' · test runs when you tap',ready:true,act,retest:true,waitKey:e.k}); }
+    out.push(it); } }
+
+/* ---- a contract that sent things back by itself: the step the person signed with it shortly before ---- */
+async function sxAsked(c,p,st){ if(!p||!p.to||!p.at) return []; st.asked=st.asked||0; if(st.asked>=sxCap(6,40)) return []; st.asked++; let r;
+  try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(p.to)+'&filter='+encodeURIComponent(c+':*')+'&limit=40&sort=desc&before='+encodeURIComponent(new Date(p.at-1000).toISOString().slice(0,19)),15000,1); }catch(e){ return []; }
+  const W=sxCap(7,30)*86400e3, ids=(p.ids||[]).map(String), what=p.q?drFmt(drAsset(p.q)):ids.length+' NFT'+(ids.length>1?'s':''), out=[];
+  for(const a of ((r&&r.actions)||[])){ const act=a.act||{}, au=act.authorization||[], t=stTs(a.timestamp), nm=String(act.name||''); if(!t||p.at-t>W) break;
+    if(act.account!==c||nm==='transfer'||!au.length||!au.every(z=>z.actor===p.to)) continue; if(SX_NOT.test(nm)||(SX_WIDE_NOT.test(nm)&&!SX_ACT.test(nm))) continue;
+    const named=ids.length>0&&sxHasIds(act.data,ids); if(!named&&!SX_ACT.test(nm)) continue;
+    out.push({named,e:{account:c,name:nm,data:act.data||{},actor:p.to,ids:ids.slice(),tpls:(p.tpls||[]).slice(),q:p.q,sym:p.sym,coll:p.coll,tx:String(a.trx_id||''),at:t,match:p.s>=2,hist:p.hist||'',self:true,selfGap:p.at-t,
+      how:'asked '+c+' for '+what+' with '+nm+', and '+c+' sent '+(ids.length>1?'them':'it')+' back by itself about '+sxHrs(p.at-t)+' later'}}); if(named) break; }
+  out.sort((a,b)=>(b.named?1:0)-(a.named?1:0)); const e=out.length?out[0].e:null;
+  if(e){ st.selfReq=(st.selfReq||0)+1; sxlNote(c+' sent '+what+' back to '+p.to+' by itself; copying the '+e.name+' that '+p.to+' signed '+sxHrs(e.selfGap)+' before'); }
+  return e?[e]:[]; }
+function stSelfNote(owner,e){ return owner+' sends them back by itself after the request'+(e.selfGap?', about '+sxHrs(e.selfGap)+' later when this was done before':'')+'. The request is listed under “'+ST_SRC[ST_WAIT]+'” until they arrive.'; }
+
+/* ---- markets: AtomicMarket auctions and buy offers, then any market or drop contract you used ---- */
+function stMkAct(abi,c,name,id,who){ const t=waAbiActType(abi,name); if(!t) return null; const o={};
+  for(const f of waAbiFields(abi,t)){ const k=sxKind(abi,f.type); if(/^u?int64$/.test(k)) o[f.name]=String(id); else if(k==='name') o[f.name]=who; else return null; } return sxRaw(c,abi,name,o); }
+async function stMkPages(path){ const L=[]; for(let pg=1;pg<=20&&!ST.stop;pg++){ let j=null; try{ j=await fetchJSON(ATOMIC+path+'&page='+pg+'&limit=100',null,20000); }catch(e){ break; } const d=(j&&Array.isArray(j.data))?j.data:[]; L.push(...d); if(d.length<100) break; } return L; }
+const stMkPrice=p=>p&&p.amount!=null?drFmt({u:BigInt(String(p.amount).split('.')[0]||'0'),prec:Number(p.token_precision)||0,sym:String(p.token_symbol||'')}):'';
+const stMkNames=L=>(L||[]).slice(0,4).map(x=>'#'+x.asset_id+(x.name?' '+x.name:'')).join(', ')+((L||[]).length>4?' and '+((L||[]).length-4)+' more':'');
+async function stMkPush(out,who,title,why,act,kind,label){ const t=await sxRehearse([act],who);
+  out.push({src:ST_MK,title,lines:[why,t.ok===true?'Passed a test run. It runs again before your wallet opens.':t.ok===false?'Didn’t pass a test run: “'+String(t.msg||'').slice(0,160)+'”':'The test run could not be done right now. It runs again when you tap.'],
+    acts:t.ok===false?[]:[{kind,label:label+(t.ok===true?(t.gets&&t.gets.length?' ✓ sends you '+t.gets.join(' + '):' ✓ test passed'):''),ready:true,act,retest:true,note:''}]}); }
+async function stMarkets(who,out){ await (ST.ledReady||Promise.resolve()); const now=Date.now(), W=s=>new Date(s).toLocaleString();
+  const abi=await sxAbi('atomicmarket');
+  if(abi&&!ST.stop){ ST.prog[ST_MK]='reading your AtomicMarket auctions and offers…'; stRender(); const A=new Map();
+    (await stMkPages('/atomicmarket/v1/auctions?seller='+encodeURIComponent(who)+'&state=0,1,3&order=desc&sort=created')).concat(await stMkPages('/atomicmarket/v1/auctions?buyer='+encodeURIComponent(who)+'&state=1,3&order=desc&sort=created')).forEach(a=>{ if(a&&a.auction_id!=null) A.set(String(a.auction_id),a); });
+    for(const a of A.values()){ if(ST.stop) break; const id=String(a.auction_id), end=Number(a.end_time)||0, ended=!!end&&end<=now, bidder=a.buyer?String(a.buyer):'', price=stMkPrice(a.price), st=Number(a.state), title='AtomicMarket auction '+id+(stMkNames(a.assets)?': '+stMkNames(a.assets):'');
+      let name='', kind='other', label='', why='';
+      if(a.seller===who){ if(st===0){ name='cancelauct'; label='Cancel it'; why='Waiting to start: your NFTs were never sent to it.'; }
+        else if(!bidder&&st!==3){ name='cancelauct'; kind=ended?'withdraw':'other'; label=ended?'Take your NFTs back':'Cancel it and take your NFTs back'; why=ended?'Ended on '+W(end)+' with no bids, so your NFTs are still in AtomicMarket.':'Running until '+W(end)+', with no bids yet.'; }
+        else if(bidder&&ended&&!a.claimed_by_seller){ name='auctclaimsel'; kind='claim'; label='Claim the winning bid'+(price?' of '+price:''); why='Won by '+bidder+' when it ended on '+W(end)+'. Claiming puts the money in your AtomicMarket balance, which shows under Leftover contract balances for withdrawing.'; } }
+      else if(bidder===who&&ended&&!a.claimed_by_buyer){ name='auctclaimbuy'; kind='claim'; label='Claim the NFTs you won'; why='You won it'+(price?' for '+price:'')+' when it ended on '+W(end)+'.'; }
+      if(!name) continue; const act=stMkAct(abi,'atomicmarket',name,id,who); if(act) await stMkPush(out,who,title,why,act,kind,label); }
+    for(const b of await stMkPages('/atomicmarket/v1/buyoffers?buyer='+encodeURIComponent(who)+'&state=0&order=desc&sort=created')){ if(ST.stop) break; const id=String(b.buyoffer_id), act=stMkAct(abi,'atomicmarket','cancelbuyo',id,who); if(!act) continue;
+      await stMkPush(out,who,'AtomicMarket buy offer '+id+(stMkNames(b.assets)?': '+stMkNames(b.assets):''),'Your offer of '+(stMkPrice(b.price)||'tokens')+' to '+String(b.seller||'the owner')+' is still waiting for an answer. Cancelling it puts the money back in your AtomicMarket balance.',act,'other','Cancel the offer'); }
+    const tbN=(abi.actions||[]).map(a=>String(a.name)).find(n=>/^cancel.*tbuyo|^canceltb/.test(n));
+    if(tbN) for(const b of await stMkPages('/atomicmarket/v1/template_buyoffers?buyer='+encodeURIComponent(who)+'&state=0&order=desc&sort=created')){ if(ST.stop) break; const id=String(b.buyoffer_id), act=stMkAct(abi,'atomicmarket',tbN,id,who); if(!act) continue;
+      await stMkPush(out,who,'AtomicMarket template offer '+id+(b.template&&b.template.immutable_data&&b.template.immutable_data.name?': '+b.template.immutable_data.name:''),'Your standing offer of '+(stMkPrice(b.price)||'tokens')+' for any NFT of template '+String((b.template&&b.template.template_id)||'')+' is still open. Cancelling it puts the money back in your AtomicMarket balance.',act,'other','Cancel the offer'); } }
+  /* other markets and drops with a contract of their own that you used: look in their tables for anything kept for you and test-run their actions */
+  const C=[...((ST.led&&ST.led.ctr)||new Map()).entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(c=>c!=='atomicmarket'&&c!==who&&!SX_SKIP.has(c)&&(ST_MK_RX.test(c)||!!MK_EXT[c])).slice(0,ST.ledPages===Infinity?Infinity:12);
+  for(const c of C){ if(ST.stop) break; if(!(await stIsContract(c))) continue; ST.prog[ST_MK]='looking inside '+c+'…'; stRender(); let found=[]; try{ found=await sxProbe({c,how:new Set()},who); }catch(e){} if(!found.length) continue;
+    const ok=[]; found.forEach(f=>(f.sugg||[]).forEach(x=>{ if(x.test&&x.test.ok===true&&!x.test.sent&&!ok.includes(x)) ok.push(x); }));
+    const f0=found.map(f=>(f.sugg||[]).find(x=>x.test&&x.test.ok===false&&x.test.msg)).find(Boolean);
+    out.push({src:ST_MK,title:(MK_EXT[c]&&MK_EXT[c].name?MK_EXT[c].name+' ('+c+')':c)+' keeps something for you',lines:['Found in '+found.slice(0,3).map(f=>f.table+': '+f.val.slice(0,3).join(', ')).join('; ')+'.',ok.length?'Each button passed a test run and runs again before your wallet opens.':'None of its actions passed a test run for your account yet'+(f0?'. The chain said “'+String(f0.test.msg).slice(0,140)+'”':'')+'.'],
+      acts:sxPickWays(ok).slice(0,4).map(x=>({kind:'other',label:sxNm(x)+(x.test.gets&&x.test.gets.length?' ✓ sends you '+x.test.gets.join(' + '):' ✓ test passed'),ready:true,act:x.act,acts:x.acts,retest:true,note:x.ex?'Learned from how '+x.ex.actor+' '+x.ex.how+' of '+c+', copied with your account.':'Filled in from '+c+'’s own description and your row in it.'}))}); } }
 })();
 </script>
 </body>
