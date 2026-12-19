@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qhnbwBb8AketyKEbSfsZJebN4YnfZpxODjghCA77Ry8=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rfqVKZwj4xjok11HibhfoK/kKxa1atMR6fzCZlM+lm4=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -2613,7 +2613,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.19k</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.19o</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -4085,11 +4085,11 @@ function renderWallet(name){
       '</div></div></div>'+
       '<div class="wallet-actions">'+
         '<button type="button" class="secondary icon act-menu" data-act-menu="'+esc(name)+'" aria-haspopup="dialog">Actions ▾</button>'+
-        '<button class="secondary icon" data-pin="'+name+'">'+(pin?'Unpin':'Pin')+'</button>'+
-        '<button class="secondary icon" data-refresh="'+name+'">↻</button>'+
+        '<button class="secondary icon" data-refresh="'+name+'" title="Refresh">↻</button>'+m20Owed(name)+
         '<button class="secondary icon" data-more-actions="'+name+'">More</button>'+
-        '<button class="danger" data-remove="'+name+'">Remove</button>'+
         '<div class="wallet-actions-more">'+
+        '<button class="secondary icon" data-pin="'+name+'">'+(pin?'Unpin':'Pin')+'</button>'+
+        '<button class="danger" data-remove="'+name+'">Remove</button>'+
           '<button class="secondary icon" data-label="'+name+'">Label</button>'+
           '<button class="secondary icon" data-tags="'+name+'">Tags</button>'+
           '<button class="secondary icon" data-folder="'+name+'">Folder</button>'+
@@ -5299,7 +5299,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.19k';
+const APP_VERSION='2026.12.19o';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -17719,14 +17719,14 @@ async function r19Sign(rk){ const R=R19.res.get(rk); if(!R) return; toast('Test-
 function r19Targets(L){ const ids=new Set(), names=[], gets=[]; (L||[]).forEach(x=>{ const a=x.a||{}; (a.acts||[a.act]).filter(Boolean).forEach(z=>{ names.push(z.account+'::'+z.name); JSON.stringify(r19Data(z)).replace(/"(\d{10,})"|\b(\d{12,})\b/g,(m,p,q)=>{ ids.add(p||q); return m; }); }); r19Gets(a.label).forEach(g=>gets.push(g)); }); return {ids:[...ids],names,gets}; }
 async function r19Bal(who){ try{ const j=await xpLight('/api/balances/wax/'+encodeURIComponent(who),12000); return new Map(((j&&j.balances)||[]).map(b=>[b.contract+':'+b.currency,Number(b.amount)||0])); }catch(e){ return null; } }
 function r19Pre(L,who){ const T=r19Targets(L); return {T,bal:r19Bal(who)}; }
-async function r19Post(L,who,pre){ await new Promise(r=>setTimeout(r,2500)); const T=pre?pre.T:r19Targets(L), b0=pre?await pre.bal:null, b1=await r19Bal(who), lines=[]; let state='Confirmed moved';
+async function r19Post(L,who,pre){ await new Promise(r=>setTimeout(r,2500)); const T=pre?pre.T:r19Targets(L), b0=pre?await pre.bal:null, b1=await r19Bal(who), lines=[]; let state='Confirmed moved'; R19.upNow=[];
   if(T.ids.length){ let mine=0; for(const id of T.ids){ try{ const r=await tableRows({code:'atomicassets',scope:who,table:'assets',lower_bound:id,upper_bound:id,limit:1},10000); if(r&&r.rows&&r.rows.length) mine++; }catch(e){} }
     lines.push(mine===T.ids.length?'All '+mine+' NFT'+(mine>1?'s are':' is')+' in '+who+' now.':mine?mine+' of '+T.ids.length+' NFTs are in '+who+' now; the rest are still in the contract (pending).':'The NFTs are still in the contract (pending).'); if(mine<T.ids.length) state=mine?'Still in contract (pending)':'Still in contract (pending)'; }
-  if(b0&&b1){ const up=[]; b1.forEach((v,k)=>{ const d=v-(b0.get(k)||0); if(d>1e-9) up.push('+'+d.toLocaleString(undefined,{maximumFractionDigits:8})+' '+k.split(':')[1]); }); if(up.length) lines.push('Received: '+up.join(', ')+'.');
+  if(b0&&b1){ const up=[]; b1.forEach((v,k)=>{ const d=v-(b0.get(k)||0); if(d>1e-9) up.push('+'+d.toLocaleString(undefined,{maximumFractionDigits:8})+' '+k.split(':')[1]); }); if(up.length) lines.push('Received: '+up.join(', ')+'.'); b1.forEach((v,k)=>{ const d=v-(b0.get(k)||0); if(d>1e-9) R19.upNow.push({c:k.split(':')[0],s:k.split(':')[1],amt:d}); });
     T.gets.forEach(g=>{ const got=[...b1.entries()].filter(([k])=>k.split(':')[1]===g.sym).reduce((s,[k,v])=>s+v-(b0.get(k)||0),0); if(got+1e-9<swNum(g.u,g.prec)){ lines.push('Expected '+waFmt(g.u,g.prec,g.sym)+' but '+(got>0?'only '+got+' '+g.sym+' arrived':'none arrived yet')+'.'); state='Mismatch'; } });
     if(!up.length&&!T.ids.length&&T.names.some(n=>ST_STEP1.test(n.split('::')[1]))){ state='Cooldown started'; const c=T.names[0].split('::')[0], eta=await r19Eta(c,who,'',0); lines.push(eta?'Unlock ETA: '+new Date(eta.at).toLocaleString()+' (from '+eta.src+').':'The unlock time isn\u2019t known yet.'); } }
   else lines.push('Balances could not be read just now.');
-  R19.last={who,state,lines,at:Date.now(),names:T.names}; r19TxCard(); toast(state+': '+lines.join(' ').slice(0,160)); }
+  R19.last={who,state,lines,at:Date.now(),names:T.names,up:(R19.upNow||[]).slice()}; r19TxCard(); toast(state+': '+lines.join(' ').slice(0,160)); }
 function r19TxCard(){ const L=R19.last; if(!L||!ST.items||ST.itemsFor!==L.who) return; ST.items=ST.items.filter(i=>i.src!==ST_TX); ST.items.push({src:ST_TX,title:L.state+' · '+new Date(L.at).toLocaleTimeString(),lines:[L.names.join(' then ')].concat(L.lines),acts:[]}); stRender(); }
 /* ---------- recovery to swap, as a separate second step ---------- */
 async function r19SwapFrom(sym,amt){ activateTab('swap'); await swLoadTokens().catch(()=>{}); await swLoadBal().catch(()=>{}); const C=SW.tokens.filter(t=>t.s===sym&&!t.scam).sort((a,b)=>(swBal(b)?1:0)-(swBal(a)?1:0)||(b.trusted?1:0)-(a.trusted?1:0)||b.score-a.score);
@@ -18643,7 +18643,7 @@ function k19RescueGo(){ const R=K19.rescue; if(!R) return; const v=k19RescueVals
   if(v.ram){ actions.push({account:'eosio',name:'buyrambytes',fields:[['payer','name',v.from],['receiver','name',R.name],['bytes','uint32',v.ram]]}); rows.push(['Buy RAM',v.ram.toLocaleString()+' bytes'+(R.px?' ≈ '+esc(k19Fix(v.ram*R.px*1.005,4))+' WAX':'')]); }
   rows.push(['Why','CPU '+R.need.r.cpu+'% · NET '+R.need.r.net+'% · RAM '+R.need.r.ram+'%']);
   const bd=document.getElementById('k19RescueBd'); if(bd) bd.remove();
-  waSignOpen({title:'Rescue resources for '+R.name,actor:v.from,rows,actions,onDone:()=>{ try{ setTimeout(()=>refreshWallet&&refreshWallet(R.name),2500); }catch(e){} return {msg:'Sent. '+R.name+'’s resources update after the next refresh.'}; }}); }
+  waSignOpen({title:'Rescue resources for '+R.name,actor:v.from,rows,actions,onDone:()=>{ try{ setTimeout(()=>refreshOne(R.name),2500); }catch(e){} return {msg:'Sent. '+R.name+'’s resources update after the next refresh.'}; }}); }
 
 /* ---------- 2. tax: link multi-hop and split swaps, and an unpriced queue with bulk overrides ---------- */
 function k19TaxRoutes(ev,mine){ const isWax=e=>e.sym==='WAX'&&e.contract==='eosio.token', grp=new Map(), out=[];
@@ -18991,6 +18991,351 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) retu
 document.addEventListener('input',e=>{ const t=e.target; if(t&&t.closest&&t.closest('#k19RescueBd')) k19RescueSum(); });
 document.addEventListener('change',e=>{ const t=e.target; if(!t) return; if(t.closest&&t.closest('#k19RescueBd')) k19RescueSum();
   if(t.id==='k19CsvFile'&&t.files&&t.files[0]){ const f=t.files[0]; if(f.size>2000000){ toast('That file is over 2 MB.'); return; } f.text().then(txt=>{ const air=CR.mode==='airdrop', id=air?'cr-air-list':'cr-k19-csv'; CR.v[id]=txt; crRender(); toast('Loaded '+txt.split(/\r?\n/).filter(x=>x.trim()).length+' lines. Tap Check every line.'); }).catch(()=>toast('That file couldn’t be read.')); } });
+
+/* ===== 2026.12.19l (streamlining pass 1): Settings in 5 groups, Creator Studio in 5 task modes plus a Wallet tools group,
+   and a per-feature verification list under Diagnostics. Only layout changes: every setting, tool, id and link stays the same ===== */
+(function(){ const s=document.createElement('style'); s.textContent='.l19bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.l19bar button{min-height:38px}.l19bar .l19n{opacity:.65;font-size:.75rem;margin-left:4px}'
+  +'#panel-settings[data-l19b] details.settings-group.l19off{display:none!important}.l19bh{margin:2px 0 8px;font-size:.84rem;opacity:.85}'
+  +'#crMode .mk-chip.l19off{display:none!important}.l19sep{display:inline-block;width:1px;align-self:stretch;background:rgba(255,255,255,.18);margin:0 4px}'
+  +'.l19v{padding:6px 0;border-top:1px solid rgba(255,255,255,.07);display:flex;gap:8px;align-items:flex-start;justify-content:space-between}.l19v:first-of-type{border-top:0}.l19st{font-size:.72rem;padding:1px 7px;border-radius:8px;white-space:nowrap;background:rgba(255,190,90,.22)}.l19st.ok{background:rgba(120,220,150,.22)}';
+  document.head.appendChild(s); })();
+
+/* ---------- 1. Settings: five groups ---------- */
+const L19_BUCKETS=[['safety','Safety & Privacy','Alerts, rules, hide-lists, address book, bridge labels, safety checks and backups'],
+  ['views','Wallets & Views','Workspaces, display, sections, activity badges, watchlists and the refunds queue'],
+  ['chain','Chain & Data','Endpoints and node comparison, WAX price, auto-refresh, saved lookups and storage'],
+  ['ext','Extensions & Sharing','Protocol adapters, sharing a summary, read me and about'],
+  ['diag','Diagnostics','Self-test, shortcuts and which features have been tested on live WAX']];
+const L19_MAP={'Alerts':'safety','Alert rules':'safety','Spam hide-list':'safety','Address book':'safety','Bridge labels':'safety','Safety checks':'safety','Backup':'safety',
+  'Workspaces':'views','Display':'views','Sections':'views','Activity':'views','Token watchlist':'views','NFT collection watchlist':'views','Refunds queue':'views',
+  'Endpoints and failover':'chain','WAX price':'chain','Auto-refresh':'chain','Saved lookups':'chain','Storage':'chain',
+  'Protocol adapters':'ext','Share a summary':'ext','Read me':'ext','About':'ext',
+  'Self-test':'diag','Shortcuts':'diag','Verification status':'diag'};
+function l19Title(d){ const sm=d.querySelector(':scope>summary'); if(!sm) return ''; const c=sm.cloneNode(true); c.querySelectorAll('small').forEach(x=>x.remove()); return c.textContent.trim(); }
+function l19Bucket(d){ return L19_MAP[l19Title(d)]||'views'; }
+function l19Cur(){ const b=ui&&ui.l19b; return L19_BUCKETS.some(x=>x[0]===b)?b:'safety'; }
+function l19Paint(){ const p=document.getElementById('panel-settings'); if(!p) return; const cur=l19Cur(); p.setAttribute('data-l19b',cur);
+  const G=[...p.querySelectorAll('details.settings-group')], n={}; G.forEach(d=>{ const b=l19Bucket(d); d.setAttribute('data-l19b',b); n[b]=(n[b]||0)+1; d.classList.toggle('l19off',b!==cur); });
+  let bar=document.getElementById('l19SetBar'); if(!bar){ bar=document.createElement('div'); bar.id='l19SetBar'; const first=G[0]; if(!first) return; first.insertAdjacentElement('beforebegin',bar); }
+  const B=L19_BUCKETS.find(x=>x[0]===cur);
+  bar.innerHTML='<div class="l19bar mk-chips" role="group" aria-label="Settings group">'+L19_BUCKETS.map(x=>'<button type="button" class="mk-chip'+(x[0]===cur?' on':'')+'" data-l19-b="'+x[0]+'" aria-pressed="'+(x[0]===cur)+'">'+esc(x[1])+'<span class="l19n">'+(n[x[0]]||0)+'</span></button>').join('')+'</div><div class="l19bh">'+esc(B[2])+'.</div>'; }
+function l19SetB(b,keep){ if(!L19_BUCKETS.some(x=>x[0]===b)) return; if(!ui) return; if(ui.l19b!==b){ ui.l19b=b; try{ saveUi(); }catch(e){} }
+  if(!keep) document.querySelectorAll('#panel-settings details.settings-group[open]').forEach(d=>{ if(d.getAttribute('data-l19b')!==b) d.open=false; }); l19Paint(); }
+/* opening a section from search, a link or code shows its group first */
+document.addEventListener('toggle',e=>{ const d=e.target; if(!d||!d.matches||!d.matches('#panel-settings details.settings-group')||!d.open) return; const b=l19Bucket(d); if(b!==l19Cur()) l19SetB(b,true); },true);
+
+/* ---------- 2. Verification status, under Diagnostics ---------- */
+const L19_FEATS=[['track','Tracked wallets, balances and resources','core'],['activity','Activity and transaction details','core'],['nfts','NFTs and collections','core'],['sign','Signing window with a test run first','core'],
+  ['swap','Swap across Alcor, Defibox and Taco','19a'],['tokinfo','Token info sections on Swap','19a'],['recover','Deep contract scan and recovery','19c'],['backup','Locked backups and node comparison','19d'],['timeline','Unlocks and claims timeline','19d'],
+  ['keyforms','Both public key forms on key pages','19e'],['refusal','Contract refusal reasons and Show details','19f'],['split','Split-swap fallback and lost bid refunds','19g'],['labels','Deep dive labels and blend ingredient finder','19g'],
+  ['msig','Propose as multisig','19h'],['packs','Unsigned packs with a checksum','19i'],['ics','Drop calendar files and graph comparison','19i'],['nav','One Back button and tap outside to close','19j'],['crcal','Creator drop calendar','19j'],
+  ['rescue','Resource rescue','19k'],['tax','Swap cost basis and the unpriced queue','19k'],['tree','Child account tree','19k'],['floors','Floors across markets','19k'],['ready','Drop readiness check','19k'],['packev','Pack value and odds','19k'],
+  ['target','Target-price swaps','19k'],['csv','CSV check for mints and airdrops','19k'],['chealth','Collection health','19k'],['clone','Drop clone with key and whitelist checks','19k'],['abidiff','Contract changes','19k'],
+  ['l19','Settings groups and Creator Studio modes','19l']];
+function l19Ok(){ const o=ui&&ui.l19ok; return o&&typeof o==='object'?o:{}; }
+function l19VerHtml(){ const ok=l19Ok(), n=L19_FEATS.filter(f=>ok[f[0]]).length;
+  return '<div class="meta" style="margin-bottom:6px">Every feature was checked against simulated chain data before release. “Code only” means it hasn’t been confirmed on live WAX yet. When something works for you on the live chain, mark it here; this list is kept on this device. '+n+' of '+L19_FEATS.length+' marked as tested on live WAX.</div>'
+    +L19_FEATS.map(f=>{ const t=ok[f[0]]; return '<div class="l19v"><span>'+esc(f[1])+' <span class="meta">'+(f[2]==='core'?'':esc(f[2]))+'</span></span><span style="display:flex;gap:6px;align-items:center"><span class="l19st'+(t?' ok':'')+'">'+(t?'Tested on live WAX · '+esc(new Date(t).toLocaleDateString()):'Code only')+'</span><button type="button" class="linkbtn" data-l19-ok="'+f[0]+'">'+(t?'Undo':'It works live')+'</button></span></div>'; }).join(''); }
+function l19VerInit(){ const p=document.getElementById('panel-settings'); if(!p||document.getElementById('l19Ver')) return; const st=[...p.querySelectorAll('details.settings-group')].find(d=>l19Title(d)==='Self-test');
+  const d=document.createElement('details'); d.className='settings-group'; d.id='l19Ver'; d.innerHTML='<summary>Verification status</summary><div class="panel-card-body" id="l19VerBody">'+l19VerHtml()+'</div>';
+  if(st) st.insertAdjacentElement('afterend',d); else p.appendChild(d); }
+try{ l19VerInit(); l19Paint(); }catch(e){}
+
+/* ---------- 3. Creator Studio: five task modes and a Wallet tools group ---------- */
+const L19_CR=[['setup','Setup',['collections','console','blueprints','ram']],['mint','Mint & Airdrop',['batch','airdrop']],['aud','Audience',['holders','allowlist','analytics']],['drops','Drops',['drops']],['prov','Provenance',['media']],
+  ['tools','Wallet tools',['newtoken','newaccount','keygen','multisend']]];
+function l19CrGroup(mode){ const g=L19_CR.find(x=>x[2].includes(mode)); return g?g[0]:'setup'; }
+function l19CrPaint(){ const row=document.getElementById('crMode'); if(!row) return; const g=l19CrGroup(CR.mode), G=L19_CR.find(x=>x[0]===g);
+  let bar=document.getElementById('l19CrBar'); if(!bar){ bar=document.createElement('div'); bar.id='l19CrBar'; row.insertAdjacentElement('beforebegin',bar); }
+  bar.innerHTML='<div class="l19bar mk-chips" role="group" aria-label="Creator Studio mode">'+L19_CR.map(x=>(x[0]==='tools'?'<span class="l19sep" aria-hidden="true"></span>':'')+'<button type="button" class="mk-chip'+(x[0]===g?' on':'')+'" data-l19-cr="'+x[0]+'" aria-pressed="'+(x[0]===g)+'"'+(x[0]==='tools'?' title="One-time setup: create a token or account, make a key pair, send to many"':'')+'>'+esc(x[1])+'</button>').join('')+'</div>';
+  row.querySelectorAll('[data-cr-mode]').forEach(b=>b.classList.toggle('l19off',!G[2].includes(b.getAttribute('data-cr-mode'))));
+  row.hidden=G[2].length<2; }
+{ const _cr=crRender; crRender=function(){ const r=_cr.apply(this,arguments); try{ l19CrPaint(); }catch(e){} return r; }; }
+const L19_LAST={};
+try{ l19CrPaint(); }catch(e){}
+
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b;
+  if((b=t.closest('[data-l19-b]'))){ l19SetB(b.getAttribute('data-l19-b')); return; }
+  if((b=t.closest('[data-l19-ok]'))){ const k=b.getAttribute('data-l19-ok'), o=Object.assign({},l19Ok()); if(o[k]) delete o[k]; else o[k]=Date.now(); ui.l19ok=o; try{ saveUi(); }catch(err){} const bd=document.getElementById('l19VerBody'); if(bd) bd.innerHTML=l19VerHtml(); return; }
+  if((b=t.closest('[data-l19-cr]'))){ const g=b.getAttribute('data-l19-cr'), G=L19_CR.find(x=>x[0]===g); if(!G) return; L19_LAST[l19CrGroup(CR.mode)]=CR.mode;
+    const m=L19_LAST[g]&&G[2].includes(L19_LAST[g])?L19_LAST[g]:G[2][0]; const chip=document.querySelector('#crMode [data-cr-mode="'+m+'"]'); if(chip) chip.click(); else { CR.mode=m; crRender(); } return; }
+});
+/* each Creator Studio tool is in the site search under its mode */
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ document.querySelectorAll('#crMode [data-cr-mode]').forEach(b=>{ const m=b.getAttribute('data-cr-mode'), lab=b.textContent.trim(), G=L19_CR.find(x=>x[2].includes(m));
+      if(!lab||out.some(x=>x.label===lab&&/Creator/.test(x.where||''))) return; out.push({label:lab,where:'Creator Studio › '+(G?G[1]:''),kind:'Tool',kw:'creator studio '+(G?G[1]:'')+' '+m,run:()=>{ activateTab('creator'); const c=document.querySelector('#crMode [data-cr-mode="'+m+'"]'); if(c) c.click(); }}); }); }catch(e){} return out; }; }
+
+/* ===== 2026.12.19m (streamlining pass 2): Wallet actions in three lanes, Recent and Pinned in the search bar,
+   fewer buttons on wallet cards, and hand-offs to Swap that fill in the account without locking anything.
+   No signing path changes: every action still opens the signing window, which test-runs first ===== */
+(function(){ const s=document.createElement('style'); s.textContent='.m20lane{margin:0 0 8px}.m20lane .wa-gl small{font-weight:400;opacity:.7;margin-left:6px}.m20go{border-style:dashed!important}'
+  +'.m20ss-h{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;opacity:.65;padding:6px 10px 2px}.m20pin{margin-left:auto;padding:0 6px;opacity:.55;cursor:pointer}.m20pin.on{opacity:1;color:var(--warning,#f0b050)}'
+  +'.m20hand{margin:0 0 8px;padding:6px 10px;border:1px dashed rgba(122,162,255,.5);border-radius:10px;font-size:.84rem}';
+  document.head.appendChild(s); })();
+
+/* ---------- 1. Wallet actions in three lanes ---------- */
+const M20_LANES=[['Trade & Move','send tokens and NFTs, trade, swap',[['send','Send tokens'],['nftsend','Send NFTs'],['offers','Trade offers'],['nftburn','Burn NFTs']]],
+  ['Account & Chain','resources, balances, votes, keys',[['stake','Stake / unstake'],['refund','Claim refund'],['ram','Buy / sell RAM'],['tokbal','Open / close balance'],['voteprod','Vote'],['vote','Claim vote rewards'],['perms','Permission builder'],['keyrot','Key rotation'],['ret','Return received'],['custom','Custom action']]],
+  ['Auctions','names you won or bid on',[['claim','Claim a won name'],['bidref','Bid refund']]]];
+(function(){ const have=new Set(WA_GROUPS.flatMap(g=>g[1].map(x=>x[0]))), lanes=new Set(M20_LANES.flatMap(l=>l[2].map(x=>x[0])));
+  const extra=[...have].filter(a=>!lanes.has(a)); if(extra.length){ const L=WA_GROUPS.flatMap(g=>g[1]); M20_LANES[1][2].push(...L.filter(x=>extra.includes(x[0]))); }
+  WA_GROUPS.length=0; M20_LANES.forEach(l=>WA_GROUPS.push([l[0],l[2]])); })();
+function m20Lanes(){ const c=document.getElementById('waChips'); if(!c) return; const G=[...c.querySelectorAll(':scope>.wa-grp')];
+  G.forEach((g,i)=>{ g.classList.add('m20lane'); const gl=g.querySelector('.wa-gl'); if(gl&&M20_LANES[i]&&!gl.querySelector('small')) gl.insertAdjacentHTML('beforeend','<small>'+esc(M20_LANES[i][1])+'</small>'); });
+  const a=G[0]&&G[0].querySelector('.bid-acts'), cc=G[2]&&G[2].querySelector('.bid-acts');
+  if(a&&!a.querySelector('[data-m20-go]')){ a.insertAdjacentHTML('afterbegin','<button type="button" class="bid-flt m20go" data-m20-go="swap" title="Opens the Swap page">Swap ↗</button>'); a.insertAdjacentHTML('beforeend','<button type="button" class="bid-flt m20go" data-m20-tool="multisend" title="Opens Send to many in Creator Studio, Wallet tools">Send to many ↗</button>'); }
+  if(cc&&!cc.querySelector('[data-m20-go]')) cc.insertAdjacentHTML('beforeend','<button type="button" class="bid-flt m20go" data-m20-go="bids" title="Opens Name bids: active bids, your list, unclaimed wins and all won">Name bids ↗</button><button type="button" class="bid-flt m20go" data-m20-lost title="Opens Name bids and checks every lost bid for refunds">Check all my lost bids ↗</button>'); }
+{ const _wr=waRender; waRender=function(){ const r=_wr.apply(this,arguments); try{ m20Lanes(); }catch(e){} return r; }; }
+try{ waRender(); }catch(e){}
+
+/* ---------- 2. Recent and Pinned in the site search ---------- */
+function m20List(k){ const L=ui&&ui[k]; return Array.isArray(L)?L.filter(x=>x&&x.label):[]; }
+function m20Key(it){ return (it.label||'')+'|'+(it.where||''); }
+function m20Find(x){ if(!SS.items.length||Date.now()-SS.t>30000){ SS.items=ssIndex(); SS.t=Date.now(); } return SS.items.find(it=>it.label===x.label&&(it.where||'')===(x.where||''))||null; }
+function m20Pinned(it){ return m20List('m20pin').some(x=>m20Key(x)===m20Key(it)); }
+function m20Empty(){ const box=$('siteSug'), q=$('siteQ'); if(!box||!q||q.value.trim()) return false;
+  const P=m20List('m20pin').map(m20Find).filter(Boolean), Rc=m20List('m20recent').map(m20Find).filter(Boolean).filter(it=>!P.some(p=>m20Key(p)===m20Key(it))).slice(0,6);
+  if(!P.length&&!Rc.length){ box.hidden=true; return false; }
+  const R=P.concat(Rc); SS.res=R; SS.on=0; let i=0; const row=it=>{ const k=i++; return '<button type="button" class="ss-i'+(k===0?' on':'')+'" role="option" id="ssO'+k+'" aria-selected="'+(k===0)+'" data-ss="'+k+'"><span class="ss-l"><b>'+esc(it.label)+'</b>'+(it.where?'<span class="ss-w">'+esc(it.where)+'</span>':'')+'</span><span class="m20pin'+(m20Pinned(it)?' on':'')+'" role="button" aria-label="'+(m20Pinned(it)?'Unpin ':'Pin ')+esc(it.label)+'" data-m20-pin="'+esc(m20Key(it))+'">★</span></button>'; };
+  box.innerHTML=(P.length?'<div class="m20ss-h">Pinned</div>'+P.map(row).join(''):'')+(Rc.length?'<div class="m20ss-h">Recent</div>'+Rc.map(row).join(''):'');
+  box.hidden=false; q.setAttribute('aria-expanded','true'); q.setAttribute('aria-activedescendant','ssO0'); return true; }
+{ const _sp=ssPaint; ssPaint=function(){ const q=$('siteQ'); if(q&&!q.value.trim()){ if(m20Empty()) return; } const r=_sp.apply(this,arguments);
+    try{ (SS.res||[]).forEach((it,k)=>{ const b=document.getElementById('ssO'+k); if(b&&!b.querySelector('.m20pin')&&it.kind!=='Account'&&it.kind!=='Explorer') b.insertAdjacentHTML('beforeend','<span class="m20pin'+(m20Pinned(it)?' on':'')+'" role="button" aria-label="'+(m20Pinned(it)?'Unpin ':'Pin ')+esc(it.label)+'" data-m20-pin="'+esc(m20Key(it))+'">★</span>'); }); }catch(e){} return r; }; }
+{ const _sg=ssGo; ssGo=function(i){ const it=(SS.res||[])[i]; try{ if(it&&it.kind!=='Account'&&it.kind!=='Explorer'&&it.label){ const L=m20List('m20recent').filter(x=>m20Key(x)!==m20Key(it)); L.unshift({label:it.label,where:it.where||'',kind:it.kind||''}); ui.m20recent=L.slice(0,12); saveUi(); } }catch(e){} return _sg.apply(this,arguments); }; }
+function m20PinToggle(key){ const it=(SS.res||[]).find(x=>m20Key(x)===key); const L=m20List('m20pin'), on=L.some(x=>m20Key(x)===key);
+  ui.m20pin=on?L.filter(x=>m20Key(x)!==key):(it?[{label:it.label,where:it.where||'',kind:it.kind||''}].concat(L).slice(0,12):L); try{ saveUi(); }catch(e){}
+  toast(on?'Unpinned.':'Pinned. It shows when you tap the empty search box.'); ssPaint(); }
+try{ const q=$('siteQ'), box=$('siteSug');
+  if(q) q.addEventListener('focus',()=>{ if(!q.value.trim()) setTimeout(()=>{ try{ m20Empty(); }catch(e){} },0); });
+  if(box) box.addEventListener('click',e=>{ const p=e.target.closest&&e.target.closest('[data-m20-pin]'); if(!p) return; e.stopPropagation(); e.preventDefault(); m20PinToggle(p.getAttribute('data-m20-pin')); },true); }catch(e){}
+
+/* ---------- 3. wallet cards: Refresh, More, and Claim refund when one is ready; the rest under More ---------- */
+function m20Owed(name){ try{ const d=dataCache[name], rr=d&&d.account&&d.account.refund_request; if(!rr||!rr.request_time) return '';
+    const t=Date.parse(String(rr.request_time).replace(/Z?$/,'Z')); if(!(t>0)||Date.now()<t+3*86400000) return '';
+    if(state.watchOnly&&state.watchOnly[name]) return ''; return '<button class="secondary icon" data-m20-claim="'+esc(name)+'">Claim refund</button>'; }catch(e){ return ''; } }
+function m20Claim(name){ const d=dataCache[name], rr=d&&d.account&&d.account.refund_request; if(!rr){ toast('No refund is waiting for '+name+'.'); return; }
+  waSignOpen({title:'Claim refund for '+name,actor:name,rows:[['Account','<b>'+esc(name)+'</b>'],['Refund',esc(String(rr.cpu_amount||'0'))+' CPU · '+esc(String(rr.net_amount||'0'))+' NET'],['What it does','Moves the WAX you unstaked 3 days ago back to the liquid balance of '+esc(name)+'.']],
+    actions:[{account:'eosio',name:'refund',fields:[['owner','name',name]]}],onDone:()=>{ try{ setTimeout(()=>refreshOne(name),2500); }catch(e){} return {msg:'Refund claimed. The balance updates on the next refresh.'}; }}); }
+
+/* ---------- 4. hand-offs to Swap: the account is filled in, never locked ---------- */
+function m20Hand(acct,from){ try{ const a=$('swAcct'); if(a&&acct&&waNameOk(acct)&&a.value!==acct){ a.value=acct; a.dispatchEvent(new Event('change',{bubbles:true})); }
+    let n=document.getElementById('m20Hand'); const host=document.getElementById('swDetails')||document.querySelector('#panel-swap .sw-card'); if(!host) return;
+    if(!n){ n=document.createElement('div'); n.id='m20Hand'; n.className='m20hand'; host.insertAdjacentElement('beforebegin',n); }
+    n.innerHTML='Filled in from '+esc(from)+(acct?' for <b>'+esc(acct)+'</b>':'')+'. The account and tokens are only a starting point: change either one freely. <button type="button" class="linkbtn" data-m20-handx>Dismiss</button>'; }catch(e){} }
+{ const _rs=r19SwapFrom; r19SwapFrom=async function(sym,amt){ const r=await _rs.apply(this,arguments); m20Hand(typeof ST==='object'&&ST?ST.who:'','recovery'); return r; }; }
+{ const _gs=g19ToSwap; g19ToSwap=async function(v){ const r=await _gs.apply(this,arguments); let w=''; try{ w=blWho(); }catch(e){} m20Hand(w,'Blends'); return r; }; }
+
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b;
+  if((b=t.closest('[data-m20-go]'))){ activateTab(b.getAttribute('data-m20-go')); return; }
+  if((b=t.closest('[data-m20-tool]'))){ xpGo(b.getAttribute('data-m20-tool'),''); return; }
+  if(t.closest('[data-m20-lost]')){ activateTab('bids'); setTimeout(()=>{ const g=document.getElementById('g19BidBtn'); if(g) g.click(); else toast('Open Name bids and tap Check all my lost bids.'); },120); return; }
+  if((b=t.closest('[data-m20-claim]'))){ e.stopPropagation(); m20Claim(b.getAttribute('data-m20-claim')); return; }
+  if(t.closest('[data-m20-handx]')){ const n=document.getElementById('m20Hand'); if(n) n.remove(); return; }
+});
+
+/* ===== 2026.12.19n (streamlining pass 3): Health and Compare become views of Tracked, Changes a view of Tokens,
+   and one Pending & Recovery page gathers what's owed or waiting. Nothing is removed: every old page, link, search entry,
+   saved section and workspace still opens the same place, now shown as a view of its new parent ===== */
+(function(){ const s=document.createElement('style'); s.textContent='.n21bar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.n21bar button{min-height:36px}'
+  +'.tabs .tab[data-tab="health"],.tabs .tab[data-tab="compare"],.tabs .tab[data-tab="snapshots"]{display:none!important}'
+  +'.n21sec{margin:0 0 12px}.n21sec h4{margin:0 0 4px;font-size:.92rem}.n21row{padding:6px 0;border-top:1px solid rgba(255,255,255,.07)}.n21row:first-of-type{border-top:0}.n21acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.n21cnt{display:inline-block;min-width:18px;padding:0 6px;border-radius:9px;background:rgba(122,162,255,.25);font-size:.72rem;margin-left:6px;text-align:center}';
+  document.head.appendChild(s); })();
+const N21_PARENT={health:'main',compare:'main',snapshots:'portfolio'};
+
+/* ---------- sections: Pending & Recovery joins Wallets; Health, Compare and Changes stay reachable as views ---------- */
+{ const _sl=secList; secList=function(){ const L=_sl.apply(this,arguments).map(s=>[s[0],s[1],s[2],s[3].slice()]); const w=L.find(s=>s[0]==='wallets'); if(w&&!w[3].includes('pending')) w[3].splice(1,0,'pending'); return L; }; }
+{ const _sb=secSubLabel; secSubLabel=function(t){ return t==='pending'?'Pending & Recovery':_sb.apply(this,arguments); }; }
+(function(){ const tabs=document.querySelector('.tabs'); if(!tabs||document.querySelector('.tab[data-tab="pending"]')) return;
+  const b=document.createElement('button'); b.type='button'; b.className='tab'; b.setAttribute('data-tab','pending'); b.setAttribute('role','tab'); b.textContent='Pending & Recovery';
+  const after=tabs.querySelector('.tab[data-tab="main"]'); if(after) after.insertAdjacentElement('afterend',b); else tabs.appendChild(b);
+  b.addEventListener('click',()=>activateTab('pending'));
+  const p=document.createElement('div'); p.className='tab-panel'; p.id='panel-pending'; p.setAttribute('role','tabpanel');
+  p.innerHTML='<div class="panel-card"><div class="panel-card-header"><strong>Pending &amp; Recovery</strong><span class="meta" id="n21Upd"></span></div><div class="panel-card-body" id="n21Body"><div class="meta">Loading…</div></div></div>';
+  const pm=document.getElementById('panel-main'); if(pm) pm.insertAdjacentElement('afterend',p); else document.body.appendChild(p);
+  try{ if(!NAV_TABS.some(t=>t[0]==='pending')) NAV_TABS.splice(1,0,['pending','⏳','Pending & Recovery']); }catch(e){} })();
+
+/* the page row shows the parent page as current while one of its views is open */
+{ const _ss=secSync; secSync=function(name){ const r=_ss.apply(this,arguments); try{ const par=N21_PARENT[name]; document.querySelectorAll('.tabs .tab[data-tab]').forEach(t=>t.classList.toggle('n21-par',!!par&&t.getAttribute('data-tab')===par)); if(par){ const t=document.querySelector('.tabs .tab[data-tab="'+par+'"]'); if(t) t.classList.add('active'); } n21Bars(name); }catch(e){} return r; }; }
+
+/* ---------- view chips: Tracked (All, Health 70/80/90%, Compare) and Tokens (Balances & P&L, Changes & snapshots) ---------- */
+function n21Bar(kind,cur){ if(kind==='main'){ const th=String(($('healthThreshold')||{}).value||'70');
+    const B=[['main','','All wallets'],['health','70','Health ≥ 70%'],['health','80','≥ 80%'],['health','90','≥ 90%'],['compare','','Compare two']];
+    return '<div class="n21bar mk-chips" role="group" aria-label="Tracked views">'+B.map(b=>{ const on=b[0]===cur&&(b[0]!=='health'||b[1]===th); return '<button type="button" class="mk-chip'+(on?' on':'')+'" data-n21-view="'+b[0]+'" data-n21-th="'+b[1]+'" aria-pressed="'+on+'">'+esc(b[2])+'</button>'; }).join('')+'</div>'; }
+  const B=[['portfolio','Balances & P&L'],['snapshots','Changes & snapshots']];
+  return '<div class="n21bar mk-chips" role="group" aria-label="Tokens views">'+B.map(b=>'<button type="button" class="mk-chip'+(b[0]===cur?' on':'')+'" data-n21-view="'+b[0]+'" aria-pressed="'+(b[0]===cur)+'">'+esc(b[1])+'</button>').join('')+'</div>'; }
+function n21Bars(name){ [['main','main'],['health','main'],['compare','main'],['portfolio','tok'],['snapshots','tok']].forEach(([id,kind])=>{ const p=document.getElementById('panel-'+id); if(!p) return;
+    let el=p.querySelector(':scope>.n21v'); if(!el){ el=document.createElement('div'); el.className='n21v'; p.insertBefore(el,p.firstChild); } if(name===id||!el.innerHTML) el.innerHTML=n21Bar(kind,id); }); }
+function n21Go(view,th){ if(view==='health'&&th){ const s=$('healthThreshold'); if(s){ s.value=th; } } activateTab(view); if(view==='health'){ try{ renderHealth(); }catch(e){} } n21Bars(view); }
+
+/* ---------- Pending & Recovery: one queue of what's owed to you or waiting to be signed ---------- */
+const N21={busy:false,at:0};
+function n21Eta(ms){ try{ return d19In(ms); }catch(e){ return Math.round(ms/60000)+' min'; } }
+async function n21Render(){ const body=document.getElementById('n21Body'); if(!body||N21.busy) return; N21.busy=true; const now=Date.now(), sec=[];
+  try{
+    /* 1 and 2. claims that are ready, then everything still counting down (refunds, voting rewards, step 2 after a cooldown, things expected back) */
+    let T=[]; try{ T=d19TlItems(); }catch(e){} const ready=T.filter(x=>x.at&&x.at<=now), later=T.filter(x=>!(x.at&&x.at<=now));
+    const tl=x=>'<div class="n21row"><b>'+esc(x.title)+'</b> <span class="meta">'+(x.at?(x.at<=now?'ready now':'ready '+esc(n21Eta(x.at-now))+' · '+esc(new Date(x.at).toLocaleString())):'time not known yet')+'</span><div class="meta">'+esc(x.detail||'')+'</div>'
+      +(x.act&&((x.at&&x.at<=now)||(x.kind!=='refund'&&x.kind!=='vote'))?'<div class="n21acts">'+x.act+'</div>':'')+'</div>';
+    sec.push({id:'ready',t:'Ready to claim',n:ready.length,act:1,h:ready.length?ready.map(tl).join(''):'<div class="meta">Nothing is ready to claim for your tracked wallets right now.</div>'});
+    sec.push({id:'wait',t:'Counting down',n:later.length,act:0,h:later.length?later.map(tl).join(''):'<div class="meta">No unstaking refunds, step 2 actions or voting rewards are counting down.</div>'});
+    /* 3. recovery cards from the last deep scan */
+    let R=[]; try{ R=(Array.isArray(ST.items)?ST.items:[]).filter(it=>it&&Array.isArray(it.acts)&&it.acts.length); }catch(e){}
+    sec.push({id:'rec',t:'Found by the last recovery scan',n:R.length,act:1,h:R.length?'<div class="meta">From the scan of <b>'+esc(ST.itemsFor||'')+'</b>. Each one opens with its test run in Staking &amp; balances.</div>'+R.slice(0,30).map(it=>'<div class="n21row"><b>'+esc(it.title||'')+'</b>'+(it.lines&&it.lines[0]?'<div class="meta">'+esc(String(it.lines[0]).replace(/<[^>]+>/g,'').slice(0,160))+'</div>':'')+'</div>').join('')+'<div class="n21acts"><button type="button" class="secondary" data-n21-go="stakes">Open the recovery cards</button></div>'
+      :'<div class="meta">No recovery cards yet. A deep scan in Staking &amp; balances looks for things contracts hold for you.</div><div class="n21acts"><button type="button" class="secondary" data-n21-go="stakes">Go to Staking &amp; balances</button></div>'});
+    /* 4. queued requests and unsigned packs */
+    let Q=[]; try{ Q=(await xGetAll('queue')).filter(q=>q&&(!q.exp||q.exp>=now)).sort((a,b)=>(a.ts||0)-(b.ts||0)); }catch(e){}
+    sec.push({id:'queue',t:'Queued to sign',n:Q.length,act:1,h:(Q.length?Q.map(q=>'<div class="n21row"><b>'+esc(q.title||'Signing request')+'</b> <span class="meta">'+(q.actor?esc(q.actor)+' · ':'')+(q.exp?'expires '+esc(new Date(q.exp).toLocaleString()):'')+'</span></div>').join('')
+      :'<div class="meta">Nothing is queued. Every signing window has Queue for later and Save unsigned pack.</div>')+'<div class="n21acts">'+(Q.length?'<button type="button" class="secondary" data-n21-queue>Review the queue</button>':'')+'<button type="button" class="secondary" data-n21-pack>Open an unsigned pack…</button></div>'});
+  }catch(e){}
+  const tot=sec.reduce((s,x)=>s+(x.act?x.n:0),0);
+  body.innerHTML='<div class="meta" style="margin-bottom:8px">What’s owed to your tracked wallets, what’s still counting down, and what’s waiting to be signed. Every claim still opens the usual signing window, which test-runs first. <button type="button" class="linkbtn" data-n21-refunds>Refunds queue settings</button></div>'
+    +sec.map(x=>'<div class="n21sec" id="n21-'+x.id+'"><h4>'+esc(x.t)+'<span class="n21cnt">'+x.n+'</span></h4>'+x.h+'</div>').join('');
+  const u=document.getElementById('n21Upd'); if(u) u.textContent=tot?tot+' to act on':'nothing to act on'; N21.at=Date.now(); N21.busy=false;
+  const t=document.querySelector('.tabs .tab[data-tab="pending"]'); if(t) t.textContent='Pending & Recovery'+(tot?' ('+tot+')':''); }
+{ const _wr=waRender; waRender=function(){ const r=_wr.apply(this,arguments); try{ const G=document.querySelectorAll('#waChips>.wa-grp'), a=G[1]&&G[1].querySelector('.bid-acts'); if(a&&!a.querySelector('[data-m20-go="pending"]')) a.insertAdjacentHTML('beforeend','<button type="button" class="bid-flt m20go" data-m20-go="pending" title="Opens Pending & Recovery: claims, countdowns, recovery cards and queued requests">Pending &amp; Recovery ↗</button>'); }catch(e){} return r; }; }
+{ const _at=activateTab; activateTab=function(name){ const r=_at.apply(this,arguments); try{ if(name==='pending') n21Render(); }catch(e){} return r; }; }
+try{ n21Bars(curTabName()); }catch(e){}
+
+/* ---------- search: the moved pages say where they live now ---------- */
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ const W={health:'Tracked · view',compare:'Tracked · view',snapshots:'Tokens · view'}; out.forEach(it=>{ if(it.kind==='Page'){ const id=Object.keys(W).find(k=>secSubLabel(k)===it.label); if(id) it.where='Wallets › '+W[id]; } });
+    if(!out.some(x=>x.label==='Pending & Recovery')) out.push({label:'Pending & Recovery',where:'Wallets',kind:'Page',kw:'pending recovery queue claims refunds unlocks cooldown step 2 owed unsigned packs queue',run:()=>activateTab('pending')}); }catch(e){} return out; }; }
+
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b;
+  if((b=t.closest('[data-n21-view]'))){ n21Go(b.getAttribute('data-n21-view'),b.getAttribute('data-n21-th')); return; }
+  if(t.closest('[data-n21-queue]')){ activateTab('actions'); setTimeout(()=>{ const q=$('xQueueOut'); if(q){ try{ xQueueRender(); }catch(e){} q.scrollIntoView({block:'center'}); } },50); return; }
+  if(t.closest('[data-n21-pack]')){ activateTab('actions'); const b2=$('xPackOpen'); if(b2) b2.click(); return; }
+  if((b=t.closest('[data-n21-go]'))){ activateTab(b.getAttribute('data-n21-go')); return; }
+  if(t.closest('[data-n21-refunds]')){ xOpenSettings('Refunds queue'); return; }
+});
+/* claiming from this page refreshes it afterwards */
+setInterval(()=>{ try{ if(curTabName()==='pending'&&!document.hidden&&Date.now()-N21.at>60000) n21Render(); }catch(e){} },15000);
+
+/* ===== 2026.12.19o (polish): old names listed as views, a one-line note when an old way in opens a merged view,
+   Pending & Recovery filters with already-queued protection, clearer pinned cards and Undo, Look up recents,
+   Diagnostics links and reset, and a Swap button on a recovery that finished and checked out ===== */
+(function(){ const s=document.createElement('style'); s.textContent=''
+  +'.wallet-card.pinned{box-shadow:inset 4px 0 0 var(--pin,#f5b94a)}.wallet-card.pinned .pin-badge{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:9px;background:rgba(245,185,74,.16);font-size:.72rem;font-weight:600}.wallet-card.pinned .pin-badge::after{content:"Pinned"}'
+  +'#toast.show.o22undo{border:1px solid var(--accent,#7aa2ff);box-shadow:0 6px 24px rgba(0,0,0,.45);font-size:.95rem;padding:12px 14px}#toast.o22undo #toastBtn{font-weight:700;min-height:36px;padding:6px 14px}'
+  +'.o22note{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:7px 10px;border-radius:8px;background:rgba(122,162,255,.12);font-size:.86rem}'
+  +'.o22tag{display:inline-block;padding:0 6px;border-radius:8px;background:rgba(245,185,74,.2);font-size:.72rem;margin-left:6px}.o22q{opacity:.7}'
+  +'#o22Recent{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}#o22Recent .mk-chip{min-height:32px}#o22Recent .o22k{font-size:.7rem;opacity:.75;margin-right:3px}';
+  document.head.appendChild(s); })();
+const O22={viaChip:false};
+const O22_OLD={health:['Resource health','Tracked','main'],compare:['Compare','Tracked','main'],snapshots:['Changes','Tokens','portfolio']};
+
+/* ---------- search and Ctrl+K: old names become views, listed below the main pages ---------- */
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ const old=new Set(Object.keys(O22_OLD).map(secSubLabel));
+    out.forEach(it=>{ if(it.kind==='Page'&&old.has(it.label)){ it.kind='View'; it.alias=true; }
+      if(it.kind==='Setting'&&it.label==='Refunds queue'){ it.kind='Alias'; it.alias=true; it.kw=(it.kw||'')+' pending recovery'; }
+      if(it.kind==='Page'&&it.label===secSubLabel('main')) it.kw=(it.kw||'')+' health resource compare';
+      if(it.kind==='Page'&&it.label===secSubLabel('portfolio')) it.kw=(it.kw||'')+' changes snapshots';
+      if(it.kind==='Page'&&it.label==='Pending & Recovery') it.kw=(it.kw||'')+' refunds queue'; }); }catch(e){} return out; }; }
+{ const _sf=ssFind; ssFind=function(){ const R=_sf.apply(this,arguments); try{ if(!R.some(x=>x.alias)) return R; const A=R.filter(x=>x.alias), B=R.filter(x=>!x.alias);
+    let k=-1; B.forEach((x,i)=>{ if(x.kind==='Page'||x.kind==='Section') k=i; }); return B.slice(0,k+1).concat(A,B.slice(k+1)); }catch(e){ return R; } }; }
+{ const _ci=cmdItems; cmdItems=function(){ const L=_ci.apply(this,arguments); try{ const lab={'tab-health':'Resource health (a view of Tracked)','tab-compare':'Compare (a view of Tracked)','tab-snapshots':'Changes & snapshots (a view of Tokens)'};
+    L.forEach(it=>{ if(lab[it.id]){ it.label=lab[it.id]; it.kind='View'; it.alias=true; } });
+    if(!L.some(it=>it.id==='tab-pending')){ const i=L.findIndex(it=>it.id==='tab-main'); const q=String(arguments[0]||'').trim().toLowerCase(); const it={id:'tab-pending',label:'Go to Pending & Recovery (claims, countdowns, queue)',run:()=>activateTab('pending')};
+      if(!q||xFuzzy(q,it.label)>0||/pend|recov|claim|refund|queue/.test(q)) L.splice(i>=0?i+1:L.length,0,it); }
+    return L.filter(x=>!x.alias).concat(L.filter(x=>x.alias)); }catch(e){ return L; } }; }
+
+/* ---------- a one-line note when an old way in (search, a saved section, a workspace, a bookmark) opens a merged view ---------- */
+{ const _g=n21Go; n21Go=function(){ O22.viaChip=true; try{ return _g.apply(this,arguments); }finally{ O22.viaChip=false; } }; }
+function o22Note(name){ document.querySelectorAll('.o22note').forEach(n=>n.remove()); const o=O22_OLD[name]; if(!o) return; const seen=(ui&&ui.o22seen)||{}; if(seen[name]) return;
+  const p=document.getElementById('panel-'+name); if(!p) return; const bar=p.querySelector(':scope>.n21v'); const d=document.createElement('div'); d.className='o22note'; d.setAttribute('role','status');
+  d.innerHTML='<span>'+esc(o[0])+' is now a view of <b>'+esc(o[1])+'</b>, with the chips above.</span><button type="button" class="linkbtn" data-o22-home="'+o[2]+'">Open '+esc(o[1])+'</button><button type="button" class="linkbtn" data-o22-gotit="'+name+'">Got it</button>';
+  if(bar) bar.insertAdjacentElement('afterend',d); else p.insertBefore(d,p.firstChild); }
+{ const _at=activateTab; activateTab=function(name){ const r=_at.apply(this,arguments); try{ if(O22_OLD[name]&&!O22.viaChip) o22Note(name); else document.querySelectorAll('.o22note').forEach(n=>n.remove()); if(name==='lookup') o22RecPaint(); }catch(e){} return r; }; }
+/* page names after # in a bookmark also work: #tracked, #tokens, #pending, #health, #compare, #changes */
+const O22_HASH={tracked:'main',tokens:'portfolio',pending:'pending',health:'health',compare:'compare',changes:'snapshots',snapshots:'snapshots'};
+function o22Hash(){ const m=/^#([a-z]+)$/.exec(location.hash||''); if(!m||!O22_HASH[m[1]]) return false; try{ if(xpParseHash(location.hash)) return false; }catch(e){} activateTab(O22_HASH[m[1]]); return true; }
+window.addEventListener('hashchange',()=>{ try{ o22Hash(); }catch(e){} });
+setTimeout(()=>{ try{ o22Hash(); }catch(e){} },500);
+
+/* ---------- Pending & Recovery: filters, and nothing claimed twice ---------- */
+async function o22QueueList(){ try{ const now=Date.now(); return (await xGetAll('queue')).filter(q=>q&&(!q.exp||q.exp>=now)).sort((a,b)=>(a.ts||0)-(b.ts||0)); }catch(e){ return []; } }
+function o22InQueue(Q,who,acc,name){ return (Q||[]).some(q=>(!who||!q.actor||q.actor===who)&&Array.isArray(q.actions)&&q.actions.some(a=>a&&a.account===acc&&(!name||a.name===name)&&(!who||JSON.stringify(a).indexOf('"'+who+'"')>=0||q.actor===who))); }
+function o22TlQueued(Q,x){ if(x.kind==='refund') return o22InQueue(Q,x.who,'eosio','refund'); if(x.kind==='vote') return o22InQueue(Q,x.who,'eosio','claimgbmvote');
+  if(/^wait:/.test(x.key||'')){ let W=[]; try{ W=stWaitLoad(); }catch(e){} const e=W.find(w=>w&&'wait:'+w.k===x.key); return !!e&&!!e.c&&o22InQueue(Q,e.who||x.who,e.c,''); } return false; }
+function o22ItQueued(Q,it){ const a=it.acts&&it.acts[0]; const z=a&&((a.acts&&a.acts[0])||a.act); return !!z&&!!z.account&&o22InQueue(Q,ST.itemsFor,z.account,z.name||''); }
+const O22_PF=[['all','All'],['ready','Ready now'],['wait','Cooling down'],['rec','Needs review'],['queue','Queued packs']];
+async function o22Render(){ const body=document.getElementById('n21Body'); if(!body||N21.busy) return; N21.busy=true; const now=Date.now(), sec=[];
+  const f=(ui&&ui.o22pf)||'all', hideQ=!!(ui&&ui.o22hideq); let Q=[];
+  try{ Q=await o22QueueList();
+    let T=[]; try{ T=d19TlItems(); }catch(e){}
+    const mark=x=>{ x._q=o22TlQueued(Q,x); return x; }; T=T.map(mark);
+    const keep=x=>!(hideQ&&x._q), ready=T.filter(x=>x.at&&x.at<=now), later=T.filter(x=>!(x.at&&x.at<=now));
+    const tl=x=>'<div class="n21row'+(x._q?' o22q':'')+'"><b>'+esc(x.title)+'</b>'+(x._q?'<span class="o22tag">Already in your queue</span>':'')+' <span class="meta">'+(x.at?(x.at<=now?'ready now':'ready '+esc(n21Eta(x.at-now))+' · '+esc(new Date(x.at).toLocaleString())):'time not known yet')+'</span><div class="meta">'+esc(x.detail||'')+'</div>'
+      +(!x._q&&x.act&&((x.at&&x.at<=now)||(x.kind!=='refund'&&x.kind!=='vote'))?'<div class="n21acts">'+x.act+'</div>':'')+(x._q?'<div class="meta">This one is already waiting in your queue, so its claim button is hidden here. Sign or remove it from the queue first.</div>':'')+'</div>';
+    const rv=ready.filter(keep), lv=later.filter(keep);
+    sec.push({id:'ready',t:'Ready to claim',n:rv.length,act:1,hid:ready.length-rv.length,h:rv.length?rv.map(tl).join(''):'<div class="meta">Nothing is ready to claim for your tracked wallets right now.</div>'});
+    sec.push({id:'wait',t:'Cooling down',n:lv.length,act:0,hid:later.length-lv.length,h:lv.length?lv.map(tl).join(''):'<div class="meta">No unstaking refunds, step 2 actions or voting rewards are counting down.</div>'});
+    let R=[]; try{ R=(Array.isArray(ST.items)?ST.items:[]).filter(it=>it&&Array.isArray(it.acts)&&it.acts.length); }catch(e){} R.forEach(it=>{ it._q=o22ItQueued(Q,it); }); const rr=R.filter(keep);
+    sec.push({id:'rec',t:'Needs review: found by the last recovery scan',n:rr.length,act:1,hid:R.length-rr.length,h:rr.length?'<div class="meta">From the scan of <b>'+esc(ST.itemsFor||'')+'</b>. Each one opens with its test run in Staking &amp; balances.</div>'+rr.slice(0,30).map(it=>'<div class="n21row'+(it._q?' o22q':'')+'"><b>'+esc(it.title||'')+'</b>'+(it._q?'<span class="o22tag">Already in your queue</span>':'')+(it.lines&&it.lines[0]?'<div class="meta">'+esc(String(it.lines[0]).replace(/<[^>]+>/g,'').slice(0,160))+'</div>':'')+'</div>').join('')+'<div class="n21acts"><button type="button" class="secondary" data-n21-go="stakes">Open the recovery cards</button></div>'
+      :'<div class="meta">No recovery cards'+(R.length?' left to show':' yet')+'. A deep scan in Staking &amp; balances looks for things contracts hold for you.</div><div class="n21acts"><button type="button" class="secondary" data-n21-go="stakes">Go to Staking &amp; balances</button></div>'});
+    sec.push({id:'queue',t:'Queued to sign',n:Q.length,act:1,h:(Q.length?Q.map(q=>'<div class="n21row"><b>'+esc(q.title||'Signing request')+'</b> <span class="meta">'+(q.actor?esc(q.actor)+' · ':'')+(q.exp?'expires '+esc(new Date(q.exp).toLocaleString()):'')+'</span></div>').join('')
+      :'<div class="meta">Nothing is queued. Every signing window has Queue for later and Save unsigned pack.</div>')+'<div class="n21acts">'+(Q.length?'<button type="button" class="secondary" data-n21-queue>Review the queue</button>':'')+'<button type="button" class="secondary" data-n21-pack>Open an unsigned pack…</button></div>'});
+    /* the last claim or recovery you signed, once its check after signing passed */
+    const L=R19&&R19.last; if(L&&now-L.at<86400000){ sec.unshift({id:'done',t:'Just finished',n:1,act:0,only:'all',h:'<div class="n21row"><b>'+esc(L.state)+'</b> <span class="meta">'+esc(L.who)+' · '+esc(new Date(L.at).toLocaleTimeString())+'</span>'+(L.lines||[]).map(l=>'<div class="meta">'+esc(l)+'</div>').join('')+o22SwapBtns(L)+'</div>'}); }
+  }catch(e){}
+  const tot=sec.reduce((s,x)=>s+(x.act?x.n:0),0), cnt=id=>{ const x=sec.find(s=>s.id===id); return x?x.n:0; };
+  const chips='<div class="n21bar mk-chips" role="group" aria-label="Show">'+O22_PF.map(p=>'<button type="button" class="mk-chip'+(p[0]===f?' on':'')+'" data-o22-pf="'+p[0]+'" aria-pressed="'+(p[0]===f)+'">'+esc(p[1])+(p[0]==='all'?'':' ('+cnt(p[0])+')')+'</button>').join('')+'</div>'
+    +'<label class="toggle-row" style="margin:0 0 8px"><input type="checkbox" data-o22-hideq'+(hideQ?' checked':'')+'> Hide already queued</label>';
+  const shown=sec.filter(x=>f==='all'?true:x.id===f&&!x.only);
+  body.innerHTML='<div class="meta" style="margin-bottom:8px">What’s owed to your tracked wallets, what’s still counting down, and what’s waiting to be signed. Every claim still opens the usual signing window, which test-runs first. <button type="button" class="linkbtn" data-n21-refunds>Refunds queue settings</button></div>'+chips
+    +shown.map(x=>'<div class="n21sec" id="n21-'+x.id+'"><h4>'+esc(x.t)+'<span class="n21cnt">'+x.n+'</span></h4>'+x.h+(x.hid?'<div class="meta">'+x.hid+' already queued and hidden.</div>':'')+'</div>').join('');
+  const u=document.getElementById('n21Upd'); if(u) u.textContent=tot?tot+' to act on':'nothing to act on'; N21.at=Date.now(); N21.busy=false;
+  const t=document.querySelector('.tabs .tab[data-tab="pending"]'); if(t) t.textContent='Pending & Recovery'+(tot?' ('+tot+')':''); }
+n21Render=o22Render;
+
+/* ---------- after a claim or recovery checks out, offer Swap for what arrived ---------- */
+function o22SwapBtns(L){ if(!L||L.state!=='Confirmed moved'||!Array.isArray(L.up)||!L.up.length) return '';
+  return '<div class="n21acts o22sw">'+L.up.filter(u=>u&&u.s&&u.amt>0).slice(0,4).map(u=>'<button type="button" class="secondary" data-r19-swap="'+esc(u.s+'|'+String(+u.amt.toFixed(8)))+'" title="Opens Swap with this account and token filled in. You can change both, and the swap has its own test run and signing window.">Swap '+esc(u.s)+' ↗</button>').join('')+'</div>'; }
+{ const _sr=stRender; stRender=function(){ const r=_sr.apply(this,arguments); try{ const L=R19&&R19.last, it=L&&ST.items&&ST.itemsFor===L.who&&ST.items.find(i=>i.src===ST_TX); if(it){ const c=document.querySelector('[data-st-card="'+stUid(it)+'"]'); if(c&&!c.querySelector('.o22sw')){ const h=o22SwapBtns(L); if(h) c.insertAdjacentHTML('beforeend',h); } } }catch(e){} return r; }; }
+{ const _tc=r19TxCard; r19TxCard=function(){ const r=_tc.apply(this,arguments); try{ if(curTabName()==='pending') n21Render(); }catch(e){} return r; }; }
+
+/* ---------- Look up: recent items, one tap to go back ---------- */
+const O22_RK={account:'Account',contract:'Contract',table:'Table',msig:'Multisig',key:'Key',block:'Block',producer:'Producer',tx:'Transaction'};
+function o22RecList(){ const L=ui&&ui.o22rec; return Array.isArray(L)?L.filter(x=>x&&O22_RK[x.k]&&x.a):[]; }
+function o22RecAdd(k,a){ a=String(a||'').trim(); if(!O22_RK[k]||!a||a.length>200) return; const L=o22RecList().filter(x=>!(x.k===k&&x.a===a)); L.unshift({k,a,t:Date.now()}); ui.o22rec=L.slice(0,16); try{ saveUi(); }catch(e){} o22RecPaint(); }
+function o22RecPaint(){ const host=document.getElementById('acctBackdrop'); if(!host) return; let el=document.getElementById('o22Recent');
+  const L=o22RecList(); if(!L.length){ if(el) el.remove(); return; }
+  if(!el){ el=document.createElement('div'); el.id='o22Recent'; el.setAttribute('aria-label','Recent lookups'); const tb=host.querySelector(':scope>.toolbar'); if(tb) tb.insertAdjacentElement('afterend',el); else host.insertBefore(el,host.firstChild); }
+  const kf=O22.rk||'', kinds=[...new Set(L.map(x=>x.k))];
+  el.innerHTML='<span class="meta">Recent:</span>'+(kinds.length>1?[''].concat(kinds).map(k=>'<button type="button" class="mk-chip'+(k===kf?' on':'')+'" data-o22-rk="'+k+'" aria-pressed="'+(k===kf)+'">'+(k?esc(O22_RK[k]):'All')+'</button>').join(''):'')
+    +L.filter(x=>!kf||x.k===kf).slice(0,10).map((x,i)=>'<button type="button" class="mk-chip" data-o22-ri="'+L.indexOf(x)+'" title="'+esc(O22_RK[x.k]+': '+x.a)+'"><span class="o22k">'+esc(O22_RK[x.k])+'</span>'+esc(xpShort?xpShort(x.a,22):x.a)+'</button>').join('')
+    +'<button type="button" class="linkbtn" data-o22-rclear>Clear</button>'; }
+{ const _xg=xpGo; xpGo=function(kind,arg){ const r=_xg.apply(this,arguments); try{ if(kind!=='account') o22RecAdd(String(kind||''),arg); }catch(e){} return r; }; }
+{ const _oa=openAcct; openAcct=function(name){ const r=_oa.apply(this,arguments); try{ if(curTabName()==='lookup'||O22.inRec) o22RecAdd('account',name); }catch(e){} return r; }; }
+
+/* ---------- Diagnostics: open each screen from its line, and start the checks over ---------- */
+try{ [['m20','Wallet action lanes and Recent and Pinned search','19m'],['n21','Tracked and Tokens views, Pending & Recovery','19n'],['o22','Pending filters, Look up recents and these links','19o'],['o22sw','Swap after a recovery that checked out','19o']].forEach(f=>{ if(!L19_FEATS.some(x=>x[0]===f[0])) L19_FEATS.push(f); }); }catch(e){}
+function o22Cr(m){ return ()=>{ activateTab('creator'); const c=document.querySelector('#crMode [data-cr-mode="'+m+'"]'); if(c) c.click(); else { CR.mode=m; crRender(); } }; }
+const O22_OPEN={track:'main',activity:'activity',nfts:'nfts',sign:'actions',swap:'swap',tokinfo:'swap',recover:'stakes',backup:()=>xOpenSettings('Backup'),timeline:'pending',keyforms:'lookup',refusal:'actions',split:'swap',
+  labels:'dive',msig:'actions',packs:()=>{ activateTab('actions'); const q=$('xQueueOut'); if(q) q.scrollIntoView({block:'center'}); },ics:'drops',nav:'settings',crcal:o22Cr('drops'),rescue:'health',tax:'portfolio',tree:'children',floors:'market',ready:'drops',
+  packev:()=>{ try{ BL.src='packs'; blSave(); }catch(e){} activateTab('blends'); },target:'swap',csv:o22Cr('batch'),chealth:o22Cr('analytics'),clone:o22Cr('drops'),abidiff:'lookup',l19:'settings',m20:'actions',n21:'pending',o22:'pending',o22sw:'stakes'};
+function o22Open(k){ const o=O22_OPEN[k]; if(!o) return; if(typeof o==='function') o(); else activateTab(o); }
+{ const _vh=l19VerHtml; l19VerHtml=function(){ let h=_vh.apply(this,arguments);
+    h=h.replace(/<button type="button" class="linkbtn" data-l19-ok="([a-z0-9]+)">/g,(m,k)=>(O22_OPEN[k]?'<button type="button" class="linkbtn" data-o22-open="'+k+'" title="Opens that screen so you can try it">Open</button>':'')+m);
+    const i=h.indexOf('<div class="l19v">'); const tools='<div class="n21acts" style="margin:0 0 8px"><button type="button" class="secondary" data-o22-reset>Reset checks</button><span class="meta">Clears every “Tested on live WAX” mark, for example after an update, so you can check each screen again.</span></div>';
+    return i>=0?h.slice(0,i)+tools+h.slice(i):h+tools; }; }
+function o22VerRepaint(){ const bd=document.getElementById('l19VerBody'); if(bd) bd.innerHTML=l19VerHtml(); }
+
+/* ---------- Undo after removing a wallet stands out ---------- */
+(function(){ const t=document.getElementById('toast'), b=document.getElementById('toastBtn'); if(!t||!b||typeof MutationObserver==='undefined') return;
+  const sync=()=>{ t.classList.toggle('o22undo',t.classList.contains('show')&&b.style.display!=='none'&&!!b.textContent); };
+  new MutationObserver(sync).observe(t,{attributes:true,attributeFilter:['class']}); new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['style'],childList:true}); })();
+
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b;
+  if((b=t.closest('[data-o22-home]'))){ n21Go(b.getAttribute('data-o22-home')); return; }
+  if((b=t.closest('[data-o22-gotit]'))){ ui.o22seen=Object.assign({},ui.o22seen||{},{[b.getAttribute('data-o22-gotit')]:Date.now()}); try{ saveUi(); }catch(err){} const n=b.closest('.o22note'); if(n) n.remove(); return; }
+  if((b=t.closest('[data-o22-pf]'))){ ui.o22pf=b.getAttribute('data-o22-pf'); try{ saveUi(); }catch(err){} n21Render(); return; }
+  if((b=t.closest('[data-o22-rk]'))){ O22.rk=b.getAttribute('data-o22-rk'); o22RecPaint(); return; }
+  if((b=t.closest('[data-o22-ri]'))){ const x=o22RecList()[+b.getAttribute('data-o22-ri')]; if(!x) return; if(x.k==='account'){ O22.inRec=true; try{ xpGo('account',x.a); }finally{ O22.inRec=false; } } else xpGo(x.k,x.a); return; }
+  if(t.closest('[data-o22-rclear]')){ ui.o22rec=[]; try{ saveUi(); }catch(err){} o22RecPaint(); return; }
+  if((b=t.closest('[data-o22-open]'))){ o22Open(b.getAttribute('data-o22-open')); return; }
+  if(t.closest('[data-o22-reset]')){ const old=Object.assign({},(ui&&ui.l19ok)||{}); if(!Object.keys(old).length){ toast('No checks to reset.'); return; } ui.l19ok={}; try{ saveUi(); }catch(err){} o22VerRepaint();
+    toast('Cleared '+Object.keys(old).length+' live check'+(Object.keys(old).length===1?'':'s')+'.','Undo',()=>{ ui.l19ok=old; try{ saveUi(); }catch(err){} o22VerRepaint(); }); return; }
+});
+document.addEventListener('change',e=>{ const t=e.target; if(t&&t.matches&&t.matches('[data-o22-hideq]')){ ui.o22hideq=!!t.checked; try{ saveUi(); }catch(err){} n21Render(); } });
 })();
 </script>
 </body>
