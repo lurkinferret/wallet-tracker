@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R2vdXkXzNIP3mp7noPoFpoO+pQc1m7ri+awKCv0HGSo=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qhnbwBb8AketyKEbSfsZJebN4YnfZpxODjghCA77Ry8=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -2613,7 +2613,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.19i</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.19k</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5299,7 +5299,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.19i';
+const APP_VERSION='2026.12.19k';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -5418,7 +5418,7 @@ const TOUR=[
 let tourStep=0;
 function renderTour(){
   const bd=$('tourBackdrop'); if(!bd) return; const s=TOUR[tourStep];
-  bd.querySelector('.modal').innerHTML='<h3>'+esc(s[0])+'</h3><p style="font-size:.92rem">'+esc(s[1])+'</p><div class="tour-dots" aria-hidden="true">'+TOUR.map((_,i)=>'<i'+(i===tourStep?' class="on"':'')+'></i>').join('')+'</div><div class="modal-actions"><button type="button" class="secondary" id="tourSkip">'+(tourStep===TOUR.length-1?'Close':'Skip')+'</button>'+(tourStep>0?'<button type="button" class="secondary" id="tourBack">Back</button>':'')+'<button type="button" id="tourNext">'+(tourStep===TOUR.length-1?'Done':'Next')+'</button></div>';
+  bd.querySelector('.modal').innerHTML='<h3>'+esc(s[0])+'</h3><p style="font-size:.92rem">'+esc(s[1])+'</p><div class="tour-dots" aria-hidden="true">'+TOUR.map((_,i)=>'<i'+(i===tourStep?' class="on"':'')+'></i>').join('')+'</div><div class="modal-actions"><button type="button" class="secondary" id="tourSkip">'+(tourStep===TOUR.length-1?'Close':'Skip')+'</button>'+(tourStep>0?'<button type="button" class="secondary" id="tourBack">‹ Previous</button>':'')+'<button type="button" id="tourNext">'+(tourStep===TOUR.length-1?'Done':'Next')+'</button></div>';
 }
 function openTour(){ tourStep=0; renderTour(); const bd=$('tourBackdrop'); if(bd) bd.classList.add('open'); }
 function closeTour(){ const bd=$('tourBackdrop'); if(bd) bd.classList.remove('open'); ui.tourDone=true; saveUi(); }
@@ -7266,7 +7266,7 @@ function webSideHtml(){
     let h='<h4>'+esc(webName(e.a))+' ↔ '+esc(webName(e.b))+'</h4><div class="ws-sub">'+e.n+' transfer'+(e.n===1?'':'s')+' · last '+esc(actTime(e.last))+'</div><div class="ws-h">Totals</div>';
     e.tok.forEach((t,s)=>{ h+='<div class="ws-kv"><span>'+esc(s)+'</span><span>'+(t.nab?'<span class="ws-out">'+esc(webName(e.a))+' → '+formatNum(t.ab,4)+webUsd(s,t.ab)+'</span> ':'')+(t.nba?'<span class="ws-in">'+esc(webName(e.b))+' → '+formatNum(t.ba,4)+webUsd(s,t.ba)+'</span>':'')+'</span></div>'; });
     h+='<div class="ws-h">Latest</div>'; for(const r of rows) h+='<div class="ws-tx"><b>'+esc(r.q)+'</b><span class="meta">'+esc(r.from)+' → '+esc(r.to)+' · '+esc(actTime(r.time))+(r.memo?' · '+esc(r.memo):'')+'</span></div>';
-    h+='<div class="ws-actions"><button type="button" class="secondary" data-ws="clear">← Back</button></div>'; return h;
+    h+='<div class="ws-actions"><button type="button" class="secondary" data-ws="clear">✕ Close</button></div>'; return h;
   }
   if(WEB.sel&&WEB.byId.get(WEB.sel)){
     const n=WEB.byId.get(WEB.sel), nbs=n.nb.slice().sort((a,b)=>b.e.n-a.e.n);
@@ -10598,7 +10598,7 @@ function drCard(d,pinned){ const now=drNow(), st=drStatus(d,now), open=DR.open.h
     +'<div class="mk-price">'+esc(d.free?'Free':d.pu?'Price on '+(DR_SRC[d.src]||{site:''}).site:drFmt(d.price))+(d.free?'':(()=>{ const c=drUnitCost(d); return c&&c.oracle?'<span class="wa-nd">≈ '+esc(drFmt(c))+'</span>':''; })())+'</div></div>'
     +'<div class="dr-time"><span data-dr-t="'+esc(d.id)+'">'+esc(drTimer(d,now))+'</span>'+(d.max?' · '+d.claimed.toLocaleString()+' of '+d.max.toLocaleString()+' claimed':' · '+d.claimed.toLocaleString()+' claimed')+'</div>'
     +(d.max?'<div class="dr-bar" role="img" aria-label="'+pct+'% claimed"><i style="width:'+pct+'%"></i></div>':'')
-    +'<div class="mk-act"><button type="button" class="bid-flt" data-dr-exp aria-expanded="'+open+'">'+(open?'▴ Less':'▾ Details')+'</button>'
+    +'<div class="mk-act"><button type="button" class="bid-flt" data-dr-exp aria-expanded="'+open+'">'+(open?'▴ Less':'▾ Details')+'</button>'+k19ReadyBtn(d,st)
     +(st==='live'&&d.ro?(d.pu?'<span class="wa-nd">Price only on '+esc((DR_SRC[d.src]||{site:''}).site)+'</span>':'<button type="button" class="bid-flt dr-buy" data-bx-dr="'+esc(d.id)+'">'+(d.free?'Claim':'Buy')+'</button>'):'')+(st==='live'&&!d.ro?'<button type="button" class="bid-flt dr-buy" data-dr-buy="'+esc(d.id)+'"'+(way.act?'':' aria-disabled="true"')+'>'+(d.free?'Claim':'Buy')+(way.act?'':' (locked)')+'</button>':'')
     +'<span class="wa-nd" style="margin-left:auto">'+i19IcsBtn(d)+'#'+esc(d.num||d.id)+'</span></div>';
   if(open){
@@ -12376,7 +12376,7 @@ function pkRender(){ const who=pkWho(), now=blNow();
       h+='<div class="mk-r dr-r" data-pk-key="'+esc(m.key)+'"><div class="mk-main"><div class="mk-l"><span class="wa-nd">'+esc(p.coll)+' · '+PK_NAME[p.c]+'</span><div class="dr-name">'+esc(p.name||blTplName(p.tpl))+'</div>'
         +'<div class="dr-tags"><span class="dr-tag">'+m.count+' held</span>'+(locked?'<span class="dr-tag">Unlocks in '+esc(drSpan(p.unlock-now))+'</span>':'')+'</div></div></div>'
         +(locked?'':'<div class="dr-qty" style="margin-top:8px"><button type="button" class="secondary" data-pk-q="-1" aria-label="One fewer"'+(q<=1?' disabled':'')+'>−</button><input type="text" inputmode="numeric" maxlength="2" data-pk-qin value="'+q+'" aria-label="Packs to open" autocomplete="off"><button type="button" class="secondary" data-pk-q="1" aria-label="One more"'+(q>=cap?' disabled':'')+'>+</button><button type="button" class="secondary" data-pk-qmax>Max '+cap+'</button></div>'
-        +'<button type="button" class="dr-go" data-pk-open>Open '+q+' · review in wallet</button>'+xPkRamLine(m.key,q))+'</div>'; }); }
+        +'<button type="button" class="dr-go" data-pk-open>Open '+q+' · review in wallet</button>'+xPkRamLine(m.key,q)+k19PackBtn(m.key))+'</div>'; }); }
   h+='</div><div class="dr-auth"><div class="anc-l">Unclaimed packs</div><p class="wa-hint" style="margin-top:0">Packs that were opened but whose contents were never claimed, on NeftyBlocks and Atomic Packs. Only the account that opened a pack can claim it.</p>';
   if(!PK.pendLoaded&&!PK.pendBusy) h+='<button type="button" class="secondary" data-pk-pend style="width:100%">Find all unclaimed packs</button>';
   if(PK.pendBusy) h+='<p class="wa-hint" role="status">Reading unclaimed packs… '+PK.pendN.toLocaleString()+'</p>';
@@ -14561,7 +14561,7 @@ async function xTaxCompute(){
   ev=ev.filter(e=>mine.has(e.wallet));
   /* one record per action: an internal move appears under both wallets; keep one and skip it as a move */
   const seen=new Set(); ev=ev.filter(e=>{ const base=e.id.split('|')[0]; if(seen.has(base)) return false; seen.add(base); return true; });
-  ev.sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1));
+  ev.sort((a,b)=>a.ts-b.ts||(a.id<b.id?-1:1)); ev=k19TaxRoutes(ev,mine); const K19C=new Map();
   /* WAX legs per transaction and wallet give the price of the other token legs */
   const waxLeg=new Map();
   ev.forEach(e=>{ if(e.kind!=='tok'||e.sym!=='WAX'||e.contract!=='eosio.token'||!e.trx) return; if(mine.has(e.from)&&mine.has(e.to)) return; const k=e.trx+'|'+(mine.has(e.from)?e.from:e.to); const o=waxLeg.get(k)||{out:0,in:0}; if(mine.has(e.from)) o.out+=e.amt; else o.in+=e.amt; waxLeg.set(k,o); });
@@ -14577,8 +14577,10 @@ async function xTaxCompute(){
       let val=null, src='';
       if(over[e.trx]!=null&&Number.isFinite(Number(over[e.trx]))){ val=Number(over[e.trx]); src='override'; }
       else if(leg&&n===1){ const v=out?leg.in:leg.out; if(v>0){ val=v; src='WAX leg'; } }
+      if(!out&&val==null&&e.k19hop&&K19C.has(e.trx+'|'+w)){ val=K19C.get(e.trx+'|'+w).cost; src='swap route'; }
       if(!out){ (lots[key]=lots[key]||[]).push({amt:e.amt,cost:val==null?0:val,ts:e.ts}); if(val==null&&e.ts>=fromT&&e.ts<=toT&&(!wf||w===wf)) unpriced.push({ts:e.ts,wallet:w,what:e.amt+' '+e.sym,side:'in',trx:e.trx}); }
-      else { const t=take(key,e.amt); if(e.ts<fromT||e.ts>toT||(wf&&w!==wf)) continue;
+      else { const t=take(key,e.amt); if(e.k19hop) K19C.set(e.trx+'|'+w,t); if(e.ts<fromT||e.ts>toT||(wf&&w!==wf)) continue;
+        if(val==null&&e.k19hop){ val=t.cost; src='swap route (cost carried over)'; }
         if(val==null){ unpriced.push({ts:e.ts,wallet:w,what:e.amt+' '+e.sym,side:'out',trx:e.trx}); continue; }
         closed.push({ts:e.ts,wallet:w,asset:e.sym+' ('+e.contract+')',amt:e.amt,cost:t.cost,proceeds:val,pnl:val-t.cost,basisKnown:t.known,priceFrom:src,trx:e.trx}); } }
     else if(e.kind==='nft'){ const w=e.wallet;
@@ -15518,7 +15520,7 @@ async function xpContractPage(c){
   let h=xpHead('contract',c,c,noCode?'No contract code on this account.':'')+
     xpKv('Account',xpAcctLink(c))+xpKv('Code fingerprint',noCode?'<span class="meta">none</span>':'<span class="mono" style="word-break:break-all">'+esc(hash)+'</span> <button type="button" class="cp" data-cp="'+esc(hash)+'" aria-label="Copy" title="Copy">⧉</button>')+
     xpKv('Last code change',lcu?xpTime(lcu):(noCode?'—':'<span class="meta">not reported</span>'))+(sc&&sc.trx_id?xpKv('Last setcode','<a href="#tx='+esc(sc.trx_id)+'" class="xp-a" data-xp="tx" data-xp-arg="'+esc(sc.trx_id)+'">'+esc(sc.trx_id.slice(0,16))+'…</a> <span class="meta">'+xpTime(sc['@timestamp']||sc.timestamp)+'</span>'):'')+
-    (abi?xpKv('ABI version',esc(abi.version||'?')):'');
+    (abi?xpKv('ABI version',esc(abi.version||'?')):'')+k19AbiDiff(c,abi,hash);
   if(!abi||!(abi.actions||abi.structs||abi.tables)) return h+'<div class="empty" style="padding:10px 0">This account has no ABI, so there are no actions or tables to show.</div>';
   const S=new Map((abi.structs||[]).map(s=>[s.name,s])), fld=t=>{ const s=S.get(t); return s?(s.base?['<span class="meta">extends '+esc(s.base)+'</span>']:[]).concat((s.fields||[]).map(f=>'<span class="mono">'+esc(f.name)+'</span> <span class="meta">'+esc(f.type)+'</span>')).join(', '):'<span class="meta">'+esc(t)+'</span>'; };
   const acts=(abi.actions||[]).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));
@@ -18400,6 +18402,595 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) retu
   if((b=t.closest('[data-i19-ics]'))){ e.stopPropagation(); const d=DR.rows.get(b.getAttribute('data-i19-ics')); if(d) i19IcsSave(i19DropEvents([d]),'wax-drop-'+(d.num||d.id)+'.ics'); return; }
   if(t.closest('#i19GCmp')){ i19Compare(); return; } },true);
 (function i19Init(){ try{ const dl=$('drList'); if(dl&&!$('i19DrIcs')) dl.insertAdjacentHTML('beforebegin','<div class="toolbar" style="margin:6px 0"><button type="button" class="secondary icon" id="i19DrIcs">Export calendar (.ics)</button><span class="meta">Upcoming drops, and live ones with an end time, from this list, with a reminder before each.</span></div>'); }catch(e){} })();
+
+/* ===== 2026.12.19j: one Back button, tap outside to close, and a drop calendar for your own collections.
+   The calendar only reads drop tables and AtomicAssets collection lists. Nothing here signs or sends anything ===== */
+(function(){ const s=document.createElement('style'); s.textContent='.j19cal{margin-top:10px}.j19cal .meta{white-space:normal}'
+  +'.j19nav{display:flex;align-items:center;gap:6px;margin:10px 0 6px}.j19nav b{flex:1;text-align:center}.j19nav button{min-width:40px;min-height:36px}'
+  +'.j19grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.j19wd{font-size:.68rem;text-align:center;opacity:.7;padding:2px 0}'
+  +'.j19d{min-height:44px;padding:3px 2px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:transparent;color:inherit;font:inherit;font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}'
+  +'.j19d.out{opacity:.35}.j19d.today{border-color:var(--accent,#7aa2ff)}.j19d.sel{background:rgba(122,162,255,.22)}.j19d i{font-style:normal;font-size:.62rem;line-height:1.2;padding:0 4px;border-radius:6px}'
+  +'.j19d i.s{background:rgba(120,220,150,.25)}.j19d i.e{background:rgba(255,190,90,.25)}'
+  +'.j19ev{padding:7px 0;border-top:1px solid rgba(255,255,255,.08)}.j19ev:first-child{border-top:0}.j19pill{display:inline-block;font-size:.68rem;padding:1px 6px;border-radius:8px;margin-right:4px;background:rgba(122,162,255,.2)}'
+  +'.j19pill.s{background:rgba(120,220,150,.25)}.j19pill.e{background:rgba(255,190,90,.25)}.j19acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.j19acts button{min-height:34px}';
+  document.head.appendChild(s); })();
+
+/* ---------- 1. one Back button: Settings used to add its own on top of the site-wide one ---------- */
+function j19HideSettingsBack(){ const b=document.getElementById('settingsBack'); if(b){ b.hidden=true; b.style.display='none'; } }
+{ const _sb=syncSettingsBack; syncSettingsBack=function(){ const r=_sb.apply(this,arguments); j19HideSettingsBack(); try{ navPaint(); }catch(e){} return r; }; }
+{ const _np=navPaint; navPaint=function(){ const r=_np.apply(this,arguments);
+    const w=document.getElementById('navBack'), b=document.getElementById('navBackBtn'); j19HideSettingsBack(); if(!w||!b) return r;
+    const top=NAV.stack[NAV.stack.length-1];
+    /* Settings opened without a tap the site-wide Back saw: it still offers the way back to where you were */
+    if(!top&&curTabName()==='settings'&&setPrev){ w.hidden=false; b.textContent='← Back to '+settingsBackLabel(); b.setAttribute('data-j19-back','settings'); }
+    else b.removeAttribute('data-j19-back');
+    return r; }; }
+{ const _nb=navBackBtn; navBackBtn=function(){ const b=document.getElementById('navBackBtn');
+    if(b&&b.getAttribute('data-j19-back')==='settings'&&curTabName()==='settings'&&setPrev){ settingsBack(); try{ navPaint(); }catch(e){} return; }
+    return _nb.apply(this,arguments); }; }
+try{ j19HideSettingsBack(); navPaint(); }catch(e){}
+
+/* ---------- 2. tap outside an open card, sheet, menu or fold to close or collapse it ---------- */
+const J19={dirty:new WeakSet(),warnBd:null,warnAt:0};
+const J19_CARD='.tx-row,.mk-r,[data-dr-row],[data-bl-row],.bid-card,.xs-box,.wa-pick-r,.toolbar,li,tr,.panel-card,.wallet-card,.j19ev';
+const J19_SKIP='[data-csec],[data-toggle],[data-daily-toggle],[role="combobox"],[aria-haspopup],input,select,textarea';
+function j19Overlay(el){ return el&&el.closest?el.closest('.modal-backdrop,.cmd-backdrop'):null; }
+/* only what you can see: the open tab, an open window, or the header around them */
+function j19Live(el,scope){ if(j19Overlay(el)!==scope) return false; if(scope) return true; const p=el.closest('.tab-panel'); return !p||p.classList.contains('active'); }
+function j19Sig(el){ if(!el||!el.attributes) return ''; return [...el.attributes].filter(a=>/^data-/.test(a.name)&&a.name!=='data-loaded').map(a=>'['+a.name+'="'+CSS.escape(a.value)+'"]').join(''); }
+function j19Card(tg){ if(tg.hasAttribute('data-nft-exp')) return tg.parentElement; return tg.closest(J19_CARD)||tg.parentElement; }
+function j19Outside(bd,t){ if(t===bd) return true; return bd.contains(t)&&!t.closest('.modal,.cmd-palette,[role="dialog"],[role="alertdialog"]'); }
+function j19Busy(bd){ return !!(bd.dataset.busy||bd.querySelector('[data-busy]')); }
+function j19Guard(bd){
+  if(j19Busy(bd)) return 'This is still working, so it stays open until it finishes.';
+  if(J19.dirty.has(bd)){ if(J19.warnBd===bd&&Date.now()-J19.warnAt<5000){ J19.warnBd=null; return ''; }
+    J19.warnBd=bd; J19.warnAt=Date.now(); return 'Tap outside again to close. What you typed here will be lost.'; }
+  return ''; }
+function j19Plan(t){ const scope=j19Overlay(t), plan={t,scope,close:null,details:[],exps:[],pops:[]};
+  if(scope&&scope.classList.contains('open')&&j19Outside(scope,t)) plan.close=scope;
+  document.querySelectorAll('details[open]').forEach(d=>{ if(!d.contains(t)&&j19Live(d,scope)) plan.details.push(d); });
+  document.querySelectorAll('[aria-expanded="true"]').forEach(tg=>{ if(tg.matches(J19_SKIP)||!(tg.tagName==='BUTTON'||tg.getAttribute('role')==='button')) return;
+    if(!j19Live(tg,scope)) return; const card=j19Card(tg); if(!card||card.contains(t)) return;
+    const ts=j19Sig(tg), cs=j19Sig(card); plan.exps.push({el:tg,sel:(cs?card.tagName.toLowerCase()+cs+' ':'')+tg.tagName.toLowerCase()+ts}); });
+  return plan; }
+function j19Close(bd){ if(!bd||!bd.isConnected||!bd.classList.contains('open')) return;
+  if(bd.id==='cmdBackdrop'&&typeof closeCommandPalette==='function'){ closeCommandPalette(); return; }
+  if(bd.id==='tourBackdrop'&&typeof closeTour==='function'){ closeTour(); return; }
+  const m=bd.querySelector('.modal')||bd, bs=[...m.querySelectorAll('button')].filter(b=>!b.disabled);
+  const c=m.querySelector('[data-close]:not([disabled]),[data-x-close]:not([disabled])')||bs.find(b=>/(Close|Cancel)$/.test(b.id||''))||bs.find(b=>/^(✕|×|Close|Cancel|Not now)$/i.test((b.textContent||'').trim()));
+  if(c){ c.click(); if(!bd.isConnected||!bd.classList.contains('open')) return; }
+  bd.classList.remove('open'); if(!bd.id) setTimeout(()=>{ if(!bd.classList.contains('open')) bd.remove(); },200); }
+function j19Apply(plan){
+  plan.details.forEach(d=>{ if(d.isConnected&&d.open) d.open=false; });
+  plan.exps.forEach(x=>{ let el=x.el; if(!el.isConnected){ let L=[]; try{ L=[...document.querySelectorAll(x.sel)]; }catch(e){} el=L.length===1?L[0]:null; }
+    if(el&&el.getAttribute('aria-expanded')==='true') el.click(); });
+  const t=plan.t, inside=(id,extra)=>{ const el=document.getElementById(id); return !!(el&&(el.contains(t)||(extra&&t.closest&&t.closest(extra)))); };
+  const pop=document.getElementById('d19FreshPop'); if(pop&&!inside('d19FreshPop','#d19Fresh')) pop.remove();
+  [['headerMoreBar','#moreHeaderBtn'],['toolbarMoreBar','#toolbarMoreBtn']].forEach(([id,btn])=>{ const b=document.getElementById(id); if(b&&b.classList.contains('open')&&!inside(id,btn)) b.classList.remove('open'); });
+  const ss=document.getElementById('siteSug'); if(ss&&!ss.hidden&&!(ss.parentElement&&ss.parentElement.contains(t))&&typeof ssClose==='function') ssClose();
+  const ws=document.getElementById('waSug'); if(ws&&!ws.contains(t)&&!(t.closest&&t.closest('[aria-controls="waSug"],#'+CSS.escape(ws.getAttribute('data-for')||'x')))&&typeof waSugHide==='function') waSugHide();
+  if(plan.close) j19Close(plan.close); }
+document.addEventListener('click',e=>{ if(!(e.detail>=1)) return; const t=e.target; if(!t||!t.closest) return;
+  const bd=j19Overlay(t);
+  if(bd&&bd.classList.contains('open')&&j19Outside(bd,t)){ const why=j19Guard(bd); if(why){ e.stopPropagation(); e.preventDefault(); toast(why); return; } }
+  let plan=null; try{ plan=j19Plan(t); }catch(err){ return; }
+  setTimeout(()=>{ try{ j19Apply(plan); }catch(err){} },0); },true);
+function j19Dirty(e){ const t=e.target; if(!t||!t.closest||t.type==='search'||t.type==='hidden'||t.id==='cmdInput') return; const bd=t.closest('.modal-backdrop'); if(bd) J19.dirty.add(bd); }
+document.addEventListener('input',j19Dirty,true); document.addEventListener('change',j19Dirty,true);
+/* a window that closes forgets that it was typed in, so it opens clean next time */
+try{ new MutationObserver(ms=>{ for(const m of ms){ const el=m.target; if(el.classList&&el.classList.contains('modal-backdrop')&&!el.classList.contains('open')) J19.dirty.delete(el); } }).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true}); }catch(e){}
+
+/* ---------- 3. Creator Studio: a drop calendar for the collections you're a creator on ---------- */
+const J19C={who:'',colls:[],drops:[],notes:[],busy:false,stop:false,prog:'',err:'',month:null,day:'',idx:new Map(),field:new Map(),at:0};
+function j19Ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function j19Events(){ const ev=[]; J19C.drops.forEach(d=>{ if(d.start) ev.push({t:d.start,k:'s',d}); if(d.end) ev.push({t:d.end,k:'e',d}); }); return ev.sort((a,b)=>a.t-b.t||(a.k===b.k?0:a.k==='s'?-1:1)); }
+function j19When(sec){ return new Date(sec*1000).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}); }
+function j19EvRow(x){ const d=x.d, st=drStatus(d), nm=d.name||('Drop #'+(d.num||d.id)), price=d.free?'Free':d.pu?'Price on '+((DR_SRC[d.src]||{}).site||'its site'):drFmt(d.price);
+  return '<div class="j19ev"><div><span class="j19pill '+x.k+'">'+(x.k==='s'?'Starts':'Ends')+'</span><b>'+esc(j19When(x.t))+'</b></div>'
+    +'<div><b>'+esc(d.coll)+'</b> · '+esc(nm)+'</div>'
+    +'<div class="meta">'+esc(drTag(d))+' · '+esc(price)+' · '+esc(DR_STATUS[st]||st)+(d.max?' · '+d.claimed.toLocaleString()+' of '+d.max.toLocaleString()+' claimed':'')+(d.hidden?' · hidden drop':'')+'</div>'
+    +'<div class="j19acts"><button type="button" class="secondary" data-j19-open="'+esc(d.id)+'">Open in Drops</button>'
+    +((st==='upcoming'||st==='live')&&typeof i19IcsSave==='function'?'<button type="button" class="secondary" data-j19-ics="'+esc(d.id)+'">Add to calendar</button>':'')+'</div></div>'; }
+function j19Grid(){ const m=J19C.month||new Date(), y=m.getFullYear(), mo=m.getMonth(), first=new Date(y,mo,1), lead=(first.getDay()+6)%7, today=j19Ymd(new Date());
+  const by=new Map(); j19Events().forEach(x=>{ const k=j19Ymd(new Date(x.t*1000)); const o=by.get(k)||{s:0,e:0}; o[x.k]++; by.set(k,o); });
+  let h='<div class="j19nav"><button type="button" class="secondary" id="j19Prev" aria-label="Previous month">‹</button><b>'+esc(first.toLocaleString([], {month:'long',year:'numeric'}))+'</b>'
+    +'<button type="button" class="secondary" id="j19Next" aria-label="Next month">›</button><button type="button" class="secondary" id="j19Today">Today</button></div>';
+  h+='<div class="j19grid" role="grid" aria-label="Drop calendar">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>'<div class="j19wd">'+w+'</div>').join('');
+  for(let i=0;i<42;i++){ const d=new Date(y,mo,1-lead+i), k=j19Ymd(d), o=by.get(k), out=d.getMonth()!==mo; if(i>=35&&out&&d.getDate()>7) break;
+    h+='<button type="button" class="j19d'+(out?' out':'')+(k===today?' today':'')+(k===J19C.day?' sel':'')+'" data-j19-day="'+k+'" aria-label="'+esc(d.toDateString())+(o?', '+(o.s?o.s+' start'+(o.s===1?'':'s'):'')+(o.s&&o.e?', ':'')+(o.e?o.e+' end'+(o.e===1?'':'s'):''):'')+'"><span>'+d.getDate()+'</span>'
+      +(o&&o.s?'<i class="s">▲'+o.s+'</i>':'')+(o&&o.e?'<i class="e">▼'+o.e+'</i>':'')+'</button>'; }
+  return h+'</div>'; }
+function j19List(){ const ev=j19Events(), now=Math.floor(Date.now()/1000);
+  if(J19C.day){ const L=ev.filter(x=>j19Ymd(new Date(x.t*1000))===J19C.day);
+    return '<div class="meta" style="margin:10px 0 4px">'+esc(new Date(J19C.day+'T00:00:00').toDateString())+' · <button type="button" class="linkbtn" id="j19All">Show everything coming up</button></div>'
+      +(L.length?L.map(j19EvRow).join(''):'<div class="wa-hint">Nothing starts or ends on this day.</div>'); }
+  const live=J19C.drops.filter(d=>drStatus(d)==='live'), up=ev.filter(x=>x.t>=now).slice(0,40);
+  let h='';
+  if(live.length) h+='<div class="meta" style="margin:10px 0 4px"><b>Live now · '+live.length+'</b></div>'+live.slice(0,20).map(d=>j19EvRow({t:d.end||d.start,k:d.end?'e':'s',d})).join('');
+  h+='<div class="meta" style="margin:10px 0 4px"><b>Coming up</b></div>'+(up.length?up.map(j19EvRow).join(''):'<div class="wa-hint">No upcoming starts or ends. Tap a day to see past ones.</div>');
+  return h; }
+function j19CalInner(){ const who=crWho();
+  let h='<p class="wa-hint">Every drop for the collections where <b>'+(who?esc(who):'your account')+'</b> is the author or an authorized account, on NeftyBlocks, AtomicDrops, NFTHive and WaxDAO, laid out by the day it starts and ends. It only reads public data. Times are in your own time zone.</p>';
+  if(!who) return h+'<div class="wa-hint">Enter your creator account above first.</div>';
+  h+='<div class="toolbar" style="margin:6px 0"><button type="button" id="j19Go"'+(J19C.busy?' disabled':'')+'>'+(J19C.who===who&&J19C.at?'Refresh my drops':'Find my drops')+'</button>'
+    +(J19C.busy?'<button type="button" class="secondary" id="j19Stop">Stop</button>':'')
+    +(J19C.who===who&&J19C.drops.length&&typeof i19IcsSave==='function'?'<button type="button" class="secondary" id="j19IcsAll">Save upcoming as calendar file (.ics)</button>':'')+'</div>';
+  h+='<div id="j19Prog" class="meta" role="status">'+esc(J19C.busy?J19C.prog:J19C.err)+'</div>';
+  if(J19C.who!==who||!J19C.at) return h;
+  h+='<div class="meta" style="margin:6px 0">'+(J19C.colls.length?J19C.colls.length+' collection'+(J19C.colls.length===1?'':'s')+': '+J19C.colls.slice(0,12).map(esc).join(', ')+(J19C.colls.length>12?' and '+(J19C.colls.length-12)+' more':''):'No collections found where '+esc(who)+' is the author or authorized.')
+    +' · '+J19C.drops.length+' drop'+(J19C.drops.length===1?'':'s')+' found.</div>';
+  if(J19C.notes.length) h+='<div class="meta" style="margin:0 0 6px">'+J19C.notes.map(esc).join('<br>')+'</div>';
+  return h+j19Grid()+j19List(); }
+function j19CalHtml(){ return '<div class="j19cal" id="j19Cal">'+j19CalInner()+'</div>'; }
+function j19CalPaint(){ const el=document.getElementById('j19Cal'); if(el) el.innerHTML=j19CalInner(); }
+async function j19MyColls(who){ const out=[], seen=new Set();
+  for(const key of ['author','authorized_account']){ for(let page=1;page<=10&&!J19C.stop;page++){
+      const j=await fetchJSON(ATOMIC+'/atomicassets/v1/collections?'+key+'='+encodeURIComponent(who)+'&page='+page+'&limit=100&order=desc&sort=created',null,20000);
+      const rows=(j&&j.data)||[]; rows.forEach(c=>{ const n=String(c.collection_name||''); if(n&&!seen.has(n)){ seen.add(n); out.push(n); } }); if(rows.length<100) break; } }
+  return out.sort(); }
+async function j19Field(c){ if(DR_SRC[c].buy) return 'collection_name'; if(J19C.field.has(c)) return J19C.field.get(c);
+  const r=await drRows({table:'drops',limit:1},c), x=(r.rows||[])[0]; const f=x?['collection_name','collection','author'].find(k=>x[k]!=null&&x[k]!==''):''; J19C.field.set(c,f||''); return f||''; }
+async function j19Idx(c,f){ const k=c+'|'+f; if(!J19C.idx.has(k)) J19C.idx.set(k,await stProbe(c,'drops',f)); return J19C.idx.get(k); }
+async function j19CalLoad(){ const who=crWho(); if(!who||J19C.busy) return;
+  J19C.busy=true; J19C.stop=false; J19C.err=''; J19C.notes=[]; J19C.prog='Finding your collections…'; j19CalPaint();
+  const found=new Map(), notes=[];
+  try{
+    const colls=await j19MyColls(who), set=new Set(colls); J19C.colls=colls;
+    if(colls.length){
+      DR.rows.forEach(d=>{ if(set.has(d.coll)) found.set(d.id,d); });
+      for(const c of DR_SRCS){ if(J19C.stop) break; J19C.prog='Reading '+drSrcName(c)+' drops…'; j19CalPaint();
+        try{
+          if(!DR_SRC[c].buy&&!(await drReadable(c))){ notes.push(drSrcName(c)+': could not read its drops table right now.'); continue; }
+          const f=await j19Field(c); if(!f){ notes.push(drSrcName(c)+': its drops don’t say which collection they belong to.'); continue; }
+          const ix=await j19Idx(c,f);
+          if(ix){ for(const col of colls){ if(J19C.stop) break; let lo=col;
+              for(let p=0;p<5;p++){ const r=await drRows({table:'drops',index_position:ix,key_type:'name',lower_bound:lo,upper_bound:col,limit:100},c), L=r.rows||[];
+                L.forEach(x=>{ const d=drMap(x,c); if(d&&d.coll===col) found.set(d.id,d); });
+                if(!L.length||!r.more||!r.next_key||String(r.next_key)===lo) break; lo=String(r.next_key); } } }
+          else { let upper=null, n=0;
+            for(let p=0;p<10&&!J19C.stop;p++){ const q={table:'drops',reverse:true,limit:100}; if(upper) q.upper_bound=upper;
+              const r=await drRows(q,c), L=r.rows||[]; let last=null; L.forEach(x=>{ const d=drMap(x,c); if(!d) return; last=d.num; if(set.has(d.coll)) found.set(d.id,d); });
+              n+=L.length; if(!L.length||!r.more||last===null) break; upper=String(BigInt(last)-1n); }
+            notes.push(drSrcName(c)+': it has no way to look drops up by collection, so only its newest '+n.toLocaleString()+' drops were checked.'); }
+        }catch(e){ notes.push(drSrcName(c)+': could not read its drops right now.'); } } }
+    if(J19C.stop) notes.push('Stopped before every source was read.');
+  }catch(e){ J19C.err='Could not look up your collections right now. Check your connection or the AtomicAssets endpoint in Settings.'; }
+  J19C.drops=[...found.values()]; J19C.notes=notes; J19C.who=who; J19C.at=Date.now(); J19C.busy=false; J19C.prog='';
+  if(!J19C.month){ const up=j19Events().find(x=>x.t>=Math.floor(Date.now()/1000)); J19C.month=up?new Date(up.t*1000):new Date(); J19C.month.setDate(1); }
+  j19CalPaint(); }
+{ const _da=crHtmlDropAdmin; crHtmlDropAdmin=function(){ let h=_da.apply(this,arguments); const sub=crVal('cr-dr-sub','create'), mark='<div class="mk-chips" role="group" aria-label="Drop admin section">', i=h.indexOf(mark); if(i<0) return h;
+    h=h.slice(0,i+mark.length)+'<button type="button" class="mk-chip'+(sub==='cal'?' on':'')+'" data-cr-dr-sub="cal">📅 Calendar</button>'+h.slice(i+mark.length);
+    if(sub==='cal'){ const j=h.indexOf('</div>',i); h=h.slice(0,j+6)+j19CalHtml(); }
+    return h; }; }
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest||!t.closest('#j19Cal')) return; let b;
+  if(t.closest('#j19Go')){ j19CalLoad(); return; }
+  if(t.closest('#j19Stop')){ J19C.stop=true; J19C.prog='Stopping…'; j19CalPaint(); return; }
+  if(t.closest('#j19Prev')||t.closest('#j19Next')){ const m=J19C.month||new Date(); J19C.month=new Date(m.getFullYear(),m.getMonth()+(t.closest('#j19Prev')?-1:1),1); j19CalPaint(); return; }
+  if(t.closest('#j19Today')){ const n=new Date(); J19C.month=new Date(n.getFullYear(),n.getMonth(),1); J19C.day=j19Ymd(n); j19CalPaint(); return; }
+  if(t.closest('#j19All')){ J19C.day=''; j19CalPaint(); return; }
+  if((b=t.closest('[data-j19-day]'))){ const k=b.getAttribute('data-j19-day'); J19C.day=J19C.day===k?'':k; j19CalPaint(); return; }
+  if(t.closest('#j19IcsAll')){ i19IcsSave(i19DropEvents(J19C.drops),'wax-my-drops.ics'); return; }
+  if((b=t.closest('[data-j19-ics]'))){ const d=J19C.drops.find(x=>x.id===b.getAttribute('data-j19-ics')); if(d) i19IcsSave(i19DropEvents([d]),'wax-drop-'+(d.num||d.id)+'.ics'); return; }
+  if((b=t.closest('[data-j19-open]'))){ const id=b.getAttribute('data-j19-open'), inp=document.getElementById('drLink'); if(!inp) return; inp.value=id; activateTab('drops'); try{ drOpenLink(); }catch(err){} return; }
+});
+
+/* ===== 2026.12.19k: the last 11 backlog items. Resource rescue, swap-route cost basis and an unpriced queue, a child account tree,
+   floors across markets, a drop readiness check, pack value preview, target-price swaps, a CSV check for mints and airdrops,
+   collection health, drop cloning with local key and whitelist checks, and contract changes.
+   Everything here reads, compares or fills in a form. Anything that would change the chain opens the usual signing window,
+   which test-runs first; nothing signs by itself ===== */
+(function(){ const s=document.createElement('style'); s.textContent='.k19p{margin:8px 0;padding:8px 10px;border:1px solid rgba(255,255,255,.14);border-radius:10px;font-size:.86rem}.k19p h4{margin:0 0 6px;font-size:.92rem}.k19p .meta{white-space:normal}'
+  +'.k19row{padding:5px 0;border-top:1px solid rgba(255,255,255,.07)}.k19row:first-of-type{border-top:0}.k19acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.k19acts button{min-height:34px}'
+  +'.k19ok{color:var(--success,#5fd08a)}.k19bad{color:var(--danger,#ff7a7a)}.k19mid{color:var(--warning,#f0b050)}.k19tag{display:inline-block;font-size:.68rem;padding:1px 6px;border-radius:8px;margin:2px 4px 0 0;background:rgba(122,162,255,.2)}.k19tag.bad{background:rgba(255,122,122,.25)}'
+  +'.k19tree,.k19tree ul{list-style:none;margin:0;padding-left:14px}.k19tree{padding-left:0}.k19tree li{margin:4px 0}.k19node{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}.k19node button{min-height:30px}'
+  +'.k19t{width:100%;border-collapse:collapse;font-size:.8rem}.k19t th,.k19t td{padding:4px 5px;border-top:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}.k19t td.n{text-align:right;white-space:nowrap}'
+  +'.k19bars{display:flex;align-items:flex-end;gap:2px;height:64px;margin:4px 0}.k19bars i{flex:1;background:rgba(122,162,255,.55);min-height:1px;border-radius:2px 2px 0 0}.k19bars.b i{background:rgba(255,140,100,.6)}.k19kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;margin:6px 0}.k19kpi div{padding:6px;border:1px solid rgba(255,255,255,.1);border-radius:8px}.k19kpi b{display:block;font-size:1rem}';
+  document.head.appendChild(s); })();
+const K19={rescue:null,ram:null,ramAt:0,treeOn:false,open:new Set(),acc:new Map(),fl:{busy:false,stop:false,rows:[],coll:'',err:''},clone:null,csv:null};
+const K19_NFT_BYTES=151;
+const k19Hex=b=>b.map(x=>x.toString(16).padStart(2,'0')).join('');
+const k19Hash=str=>k19Hex(waSha256(i19Utf8(String(str))));
+const k19Wax=n=>({u:BigInt(Math.round(Math.max(0,n)*1e8)),prec:8,sym:'WAX'});
+const k19Fix=(n,d)=>Number.isFinite(n)?n.toLocaleString(undefined,{maximumFractionDigits:d==null?4:d}):'?';
+function k19Modal(id,title,body){ let bd=document.getElementById(id); if(bd) bd.remove(); bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id=id;
+  bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="'+id+'T"><h3 id="'+id+'T">'+esc(title)+'</h3><div data-k19-body>'+body+'</div><div class="modal-actions"><button type="button" class="secondary" data-close id="'+id+'Close">Close</button></div></div>';
+  document.body.appendChild(bd); bd.addEventListener('click',e=>{ if(e.target===bd||(e.target.closest&&e.target.closest('[data-close]'))){ bd.classList.remove('open'); setTimeout(()=>bd.remove(),150); } });
+  requestAnimationFrame(()=>bd.classList.add('open')); bd.classList.add('open'); return bd; }
+function k19Body(id,html){ const bd=document.getElementById(id), b=bd&&bd.querySelector('[data-k19-body]'); if(b) b.innerHTML=html; }
+async function k19Floor(tpl){ const j=await fetchJSON(ATOMIC+'/atomicmarket/v1/sales?state=1&template_id='+encodeURIComponent(tpl)+'&symbol=WAX&sort=price&order=asc&page=1&limit=1',null,15000), x=(j&&Array.isArray(j.data)?j.data:[])[0];
+  if(!x||!x.price) return null; return Number(x.price.amount)/10**(Number(x.price.token_precision)||8); }
+async function k19Median(tpl){ const j=await fetchJSON(ATOMIC+'/atomicmarket/v1/sales?state=3&template_id='+encodeURIComponent(tpl)+'&symbol=WAX&sort=updated&order=desc&page=1&limit=20',null,15000);
+  const L=(j&&Array.isArray(j.data)?j.data:[]).map(x=>x&&x.price?Number(x.price.amount)/10**(Number(x.price.token_precision)||8):NaN).filter(Number.isFinite).sort((a,b)=>a-b);
+  if(!L.length) return {median:null,n:0}; const m=L.length>>1; return {median:L.length%2?L[m]:(L[m-1]+L[m])/2,n:L.length}; }
+
+/* ---------- 1. resource rescue: stake or buy RAM for a wallet over 90%, paid by another tracked wallet ---------- */
+function k19Need(name){ const d=dataCache[name]; if(!d||!d.account) return null; const a=d.account, r=walletResource(name); if(!r) return null;
+  const tr=a.total_resources||{}, T=0.7, need={name,r,cpu:0,net:0,ram:0};
+  const stake=(lim,w)=>{ if(!lim||!(lim.max>0)) return 0; const f=lim.used/(lim.max*T); if(f<=1) return 0; return Math.min(5000,Math.max(1,Math.ceil(Math.max(w,1)*(f-1)*10)/10)); };
+  if(r.cpu>=90) need.cpu=stake(a.cpu_limit,parseWaxAmount(tr.cpu_weight));
+  if(r.net>=90) need.net=stake(a.net_limit,parseWaxAmount(tr.net_weight));
+  if(r.ram>=90&&a.ram_quota>0) need.ram=Math.max(1024,Math.ceil(a.ram_usage/T-a.ram_quota));
+  return need; }
+function k19Donors(name){ return (state.wallets||[]).filter(n=>n!==name&&dataCache[n]&&dataCache[n].account).map(n=>({n,liq:accountStats(dataCache[n].account).liquid})).filter(x=>x.liq>0).sort((a,b)=>b.liq-a.liq); }
+async function k19RamPrice(){ if(K19.ram&&Date.now()-K19.ramAt<120000) return K19.ram;
+  try{ const r=await tableRows({code:'eosio',scope:'eosio',table:'rammarket',limit:1},12000), x=(r.rows||[])[0]; const b=parseFloat(x.base.balance), q=parseFloat(x.quote.balance); if(b>0&&q>0){ K19.ram=q/b; K19.ramAt=Date.now(); } }catch(e){} return K19.ram; }
+function k19RescueBtns(){ const L=document.getElementById('healthList'); if(!L) return;
+  L.querySelectorAll('.health-row').forEach(row=>{ if(row.querySelector('[data-k19-rescue]')) return; const nm=row.querySelector('.name'); const n=nm&&nm.textContent.trim(); const r=n&&walletResource(n); if(!r||Math.max(r.cpu,r.net,r.ram)<90) return;
+    const div=document.createElement('div'); div.className='k19acts'; div.innerHTML='<button type="button" class="secondary" data-k19-rescue="'+esc(n)+'">Rescue resources</button>'; (row.firstElementChild||row).appendChild(div); }); }
+try{ const hl=document.getElementById('healthList'); if(hl) new MutationObserver(()=>k19RescueBtns()).observe(hl,{childList:true}); k19RescueBtns(); }catch(e){}
+async function k19RescueOpen(name){ const need=k19Need(name); if(!need){ toast('Refresh '+name+' first, so its resources are known.'); return; }
+  const D=k19Donors(name); const px=await k19RamPrice();
+  K19.rescue={name,need,px};
+  const r=need.r, opt=D.map(x=>'<option value="'+esc(x.n)+'">'+esc(x.n)+' · '+k19Fix(x.liq,2)+' WAX free</option>').join('');
+  let h='<p class="wa-hint">'+esc(name)+' is at CPU '+r.cpu+'%, NET '+r.net+'% and RAM '+r.ram+'%. These amounts bring each one under about 70%. Another of your wallets pays; you review and sign in your wallet, after a test run.</p>';
+  if(!D.length) h+='<div class="wa-hint k19bad">None of your other tracked wallets has free WAX to pay with. Refresh them, or add the wallet that will pay.</div>';
+  else h+='<div class="wa-f"><label class="anc-l" for="k19RsFrom">Pay from</label><select id="k19RsFrom" class="wa-in">'+opt+'</select></div>'
+    +'<div class="wa-two"><div class="wa-f"><label class="anc-l" for="k19RsCpu">Stake for CPU (WAX)</label><input id="k19RsCpu" class="wa-in" inputmode="decimal" value="'+need.cpu+'"></div><div class="wa-f"><label class="anc-l" for="k19RsNet">Stake for NET (WAX)</label><input id="k19RsNet" class="wa-in" inputmode="decimal" value="'+need.net+'"></div></div>'
+    +'<div class="wa-f"><label class="anc-l" for="k19RsRam">RAM to buy (bytes)</label><input id="k19RsRam" class="wa-in" inputmode="numeric" value="'+need.ram+'"></div>'
+    +'<label class="toggle-row"><input type="checkbox" id="k19RsGive"> Give the staked WAX to '+esc(name)+' (otherwise it stays yours and can be unstaked later)</label>'
+    +'<div class="meta" id="k19RsSum"></div><div class="modal-actions" style="margin-top:8px"><button type="button" id="k19RsGo">Review and sign…</button></div>';
+  k19Modal('k19RescueBd','Rescue resources for '+name,h); k19RescueSum(); }
+function k19RescueVals(){ const g=id=>{ const el=document.getElementById(id); return el?el.value:''; };
+  return {from:g('k19RsFrom'),cpu:Math.max(0,Number(g('k19RsCpu'))||0),net:Math.max(0,Number(g('k19RsNet'))||0),ram:Math.max(0,Math.floor(Number(g('k19RsRam'))||0)),give:!!(document.getElementById('k19RsGive')||{}).checked}; }
+function k19RescueSum(){ const el=document.getElementById('k19RsSum'), R=K19.rescue; if(!el||!R) return; const v=k19RescueVals(), ramW=R.px?v.ram*R.px*1.005:null, tot=v.cpu+v.net+(ramW||0);
+  const d=v.from&&dataCache[v.from]&&dataCache[v.from].account?accountStats(dataCache[v.from].account).liquid:0;
+  el.innerHTML='About <b>'+k19Fix(tot,4)+' WAX</b> in all'+(ramW!=null&&v.ram?' (RAM ≈ '+k19Fix(ramW,4)+' WAX at today’s price)':'')+'.'+(v.from&&tot>d?' <span class="k19bad">'+esc(v.from)+' has only '+k19Fix(d,4)+' WAX free.</span>':''); }
+function k19RescueGo(){ const R=K19.rescue; if(!R) return; const v=k19RescueVals(); if(!waNameOk(v.from)){ toast('Pick the wallet that pays.'); return; }
+  if(!(v.cpu+v.net>0)&&!v.ram){ toast('Nothing to stake or buy.'); return; }
+  const actions=[], rows=[['For','<b>'+esc(R.name)+'</b>'],['Paid from','<b>'+esc(v.from)+'</b>']];
+  if(v.cpu+v.net>0){ actions.push({account:'eosio',name:'delegatebw',fields:[['from','name',v.from],['receiver','name',R.name],['stake_net_quantity','asset',k19Wax(v.net)],['stake_cpu_quantity','asset',k19Wax(v.cpu)],['transfer','bool',v.give]]});
+    rows.push(['Stake',esc(k19Fix(v.cpu,8))+' WAX CPU · '+esc(k19Fix(v.net,8))+' WAX NET'],['Transfer',v.give?'<b>Yes, the WAX becomes '+esc(R.name)+'’s</b>':'No, '+esc(v.from)+' can unstake it later']); }
+  if(v.ram){ actions.push({account:'eosio',name:'buyrambytes',fields:[['payer','name',v.from],['receiver','name',R.name],['bytes','uint32',v.ram]]}); rows.push(['Buy RAM',v.ram.toLocaleString()+' bytes'+(R.px?' ≈ '+esc(k19Fix(v.ram*R.px*1.005,4))+' WAX':'')]); }
+  rows.push(['Why','CPU '+R.need.r.cpu+'% · NET '+R.need.r.net+'% · RAM '+R.need.r.ram+'%']);
+  const bd=document.getElementById('k19RescueBd'); if(bd) bd.remove();
+  waSignOpen({title:'Rescue resources for '+R.name,actor:v.from,rows,actions,onDone:()=>{ try{ setTimeout(()=>refreshWallet&&refreshWallet(R.name),2500); }catch(e){} return {msg:'Sent. '+R.name+'’s resources update after the next refresh.'}; }}); }
+
+/* ---------- 2. tax: link multi-hop and split swaps, and an unpriced queue with bulk overrides ---------- */
+function k19TaxRoutes(ev,mine){ const isWax=e=>e.sym==='WAX'&&e.contract==='eosio.token', grp=new Map(), out=[];
+  ev.forEach(e=>{ if(e.kind!=='tok'||!e.trx||(mine.has(e.from)&&mine.has(e.to))){ out.push(e); return; }
+    const o=mine.has(e.from), w=o?e.from:e.to, k=e.trx+'|'+w+'|'+(o?'o':'i')+'|'+e.contract+':'+e.sym, g=grp.get(k);
+    if(g){ g.amt+=e.amt; g.k19legs=(g.k19legs||1)+1; return; } const c=Object.assign({},e); grp.set(k,c); out.push(c); });
+  const by=new Map(); out.forEach(e=>{ if(e.kind!=='tok'||!e.trx||(mine.has(e.from)&&mine.has(e.to))) return; const o=mine.has(e.from), k=e.trx+'|'+(o?e.from:e.to); const b=by.get(k)||{o:[],i:[],wax:false}; if(isWax(e)) b.wax=true; else b[o?'o':'i'].push(e); by.set(k,b); });
+  by.forEach(b=>{ if(!b.wax&&b.o.length===1&&b.i.length===1&&(b.o[0].contract+b.o[0].sym)!==(b.i[0].contract+b.i[0].sym)){ b.o[0].k19hop=true; b.i[0].k19hop=true; } });
+  const rank=e=>e.kind==='tok'&&e.trx&&mine.has(e.from)?0:1;
+  return out.sort((a,b)=>a.ts-b.ts||(a.trx&&a.trx===b.trx?rank(a)-rank(b):0)||(a.id<b.id?-1:a.id>b.id?1:0)); }
+{ const _tb=xTaxBuild; xTaxBuild=async function(){ const r=await _tb.apply(this,arguments); try{ k19UnpPaint(); }catch(e){} return r; }; }
+function k19UnpPaint(){ const out=document.getElementById('taxOut'); if(!out||!X_TAX) return; let box=document.getElementById('k19Unp'); if(!box){ box=document.createElement('div'); box.id='k19Unp'; box.className='k19p'; out.insertAdjacentElement('afterend',box); }
+  const linked=X_TAX.closed.filter(c=>/^swap route/.test(c.priceFrom)).length, seen=new Set(), L=[];
+  X_TAX.unpriced.slice().reverse().forEach(u=>{ if(!u.trx||seen.has(u.trx)) return; seen.add(u.trx); L.push(u); });
+  let h='<h4>Unpriced transactions · '+L.length+'</h4><div class="meta">'+(linked?linked+' swap'+(linked===1?'':'s')+' with no WAX leg '+(linked===1?'was':'were')+' linked through their route, so the token you received carries the cost of the one you gave. ':'')
+    +'Give a WAX value to each line below, or tick several and give them one value, then save. Values are saved as overrides on this device.</div>';
+  if(!L.length){ box.innerHTML=h+'<div class="meta" style="margin-top:6px">Every line in this range has a WAX price.</div>'; return; }
+  h+='<div class="k19acts"><button type="button" class="secondary" id="k19UnpAll">Tick all</button><input id="k19UnpBulk" class="wa-in" inputmode="decimal" placeholder="WAX value" style="max-width:120px"><button type="button" class="secondary" id="k19UnpApply">Use for ticked</button><button type="button" id="k19UnpSave">Save values and rebuild</button></div>';
+  h+='<div class="dd-scroll" style="max-height:260px;margin-top:6px"><table class="k19t"><tr><th></th><th>Date</th><th>Wallet</th><th>Line</th><th>WAX value</th></tr>'
+    +L.slice(0,300).map(u=>'<tr><td><input type="checkbox" data-k19-unp="'+esc(u.trx)+'" aria-label="Tick '+esc(u.what)+'"></td><td>'+esc(xDay(u.ts))+'</td><td>'+esc(u.wallet)+'</td><td>'+esc(u.side==='in'?'received ':'sent ')+esc(u.what)+'</td><td><input class="wa-in" inputmode="decimal" style="max-width:100px" data-k19-unpv="'+esc(u.trx)+'"></td></tr>').join('')+'</table></div>';
+  box.innerHTML=h; }
+function k19UnpSave(){ const o=xTaxOver(); let n=0, bad=0; document.querySelectorAll('[data-k19-unpv]').forEach(i=>{ const v=String(i.value||'').trim(); if(!v) return; const x=Number(v); if(!Number.isFinite(x)||x<0){ bad++; return; } o[i.getAttribute('data-k19-unpv').toLowerCase()]=x; n++; });
+  if(!n){ toast(bad?'Values must be numbers of WAX.':'Type a WAX value first.'); return; }
+  try{ localStorage.setItem(XTAXKEY,JSON.stringify(o)); }catch(e){} const t=document.getElementById('xTaxOver'); if(t) t.value=Object.keys(o).map(k=>k+' = '+o[k]).join('\n'); X_TAX=null;
+  toast('Saved '+n+' value'+(n===1?'':'s')+(bad?' · '+bad+' skipped':'')+'. Rebuilding…'); xTaxBuild(); }
+
+/* ---------- 3. child account tree ---------- */
+function k19TrackedKeys(){ const keys=new Set(), accts=new Set(state.wallets||[]);
+  (state.wallets||[]).forEach(n=>{ const a=dataCache[n]&&dataCache[n].account; (a&&a.permissions||[]).forEach(p=>((p.required_auth||{}).keys||[]).forEach(k=>{ const f=xpKeyForms(k.key); keys.add(f?f.k1:k.key); })); }); return {keys,accts}; }
+function k19Acct(n){ return (dataCache[n]&&dataCache[n].account)||K19.acc.get(n)||null; }
+function k19Orphan(a,T){ const P=(a.permissions||[]).filter(p=>p.perm_name==='owner'||p.perm_name==='active'); if(!P.length) return null;
+  return !P.some(p=>{ const ra=p.required_auth||{}; return (ra.keys||[]).some(k=>{ const f=xpKeyForms(k.key); return T.keys.has(f?f.k1:k.key); })||(ra.accounts||[]).some(x=>x.permission&&T.accts.has(x.permission.actor)); }); }
+function k19Kids(n){ const c=childCache[n]; return c&&Array.isArray(c.list)?c.list.map(k=>k.name):[]; }
+function k19Sum(n,seen){ if(seen.has(n)) return {wax:0,n:0,known:0}; seen.add(n); const a=k19Acct(n), s=a?accountStats(a):null; let r={wax:s?s.liquid+s.staked:0,n:1,known:a?1:0};
+  k19Kids(n).forEach(k=>{ const x=k19Sum(k,seen); r.wax+=x.wax; r.n+=x.n; r.known+=x.known; }); return r; }
+function k19Node(n,T,seen,depth){ if(seen.has(n)||depth>6) return ''; seen.add(n); const a=k19Acct(n), kids=k19Kids(n), tracked=(state.wallets||[]).includes(n), open=K19.open.has(n)||(depth===0&&!K19.open.has('!'+n));
+  const s=a?accountStats(a):null, res=a&&a.cpu_limit?[pct(a.cpu_limit.used,a.cpu_limit.max),pct(a.net_limit&&a.net_limit.used,a.net_limit&&a.net_limit.max),pct(a.ram_usage,a.ram_quota)]:null, worst=res?Math.max(...res):0, orph=a&&!tracked?k19Orphan(a,T):false;
+  let h='<li data-k19-node="'+esc(n)+'"><div class="k19node">'+(kids.length?'<button type="button" class="secondary icon" data-k19-tree="'+esc(n)+'" aria-expanded="'+open+'" aria-label="'+(open?'Hide':'Show')+' children of '+esc(n)+'">'+(open?'▾':'▸')+'</button>':'<span style="width:30px"></span>')
+    +'<div><b>'+esc(n)+'</b> '+(tracked?'<span class="k19tag">tracked</span>':'')+(orph?'<span class="k19tag bad">orphaned: no tracked key or account controls it</span>':'')
+    +'<div class="meta">'+(s?k19Fix(s.liquid,2)+' WAX liquid · '+k19Fix(s.staked,2)+' staked'+(res?' · CPU '+res[0]+'% NET '+res[1]+'% RAM '+res[2]+'%'+(worst>=90?' <span class="k19bad">needs resources</span>':''):''):'<button type="button" class="linkbtn" data-k19-load="'+esc(n)+'">Load balances and keys</button>')
+    +(kids.length?' · '+kids.length+' child'+(kids.length===1?'':'ren'):'')+'</div>';
+  if(kids.length){ const S=k19Sum(n,new Set()); h+='<div class="meta">Branch total: <b>'+k19Fix(S.wax,2)+' WAX</b> across '+S.known+' of '+S.n+' account'+(S.n===1?'':'s')+(S.known<S.n?' (load the rest for a full total)':'')+'</div>'; }
+  else if(!tracked&&!childCache[n]) h+='<div class="meta">Track it to see the accounts it created.</div>';
+  h+='</div></div>'; if(kids.length&&open) h+='<ul>'+kids.slice(0,200).map(k=>k19Node(k,T,seen,depth+1)).join('')+'</ul>'; return h+'</li>'; }
+function k19TreePaint(){ const box=document.getElementById('k19Tree'); if(!box) return; const T=k19TrackedKeys();
+  let h='<div class="k19acts" style="margin-top:0"><button type="button" class="secondary" id="k19TreeTog">'+(K19.treeOn?'Show as a list':'Show as a tree')+'</button>'+(K19.treeOn?'<button type="button" class="secondary" id="k19TreeLoad">Load all (up to 60)</button>':'')+'</div>';
+  if(K19.treeOn){ const all=new Set(state.wallets||[]), kid=new Set(); all.forEach(p=>k19Kids(p).forEach(k=>kid.add(k))); const roots=[...all].filter(n=>!kid.has(n)), seen=new Set();
+    h+='<p class="meta">Parent → child → grandchild. Grandchildren show for children you track. Orphaned means neither owner nor active is controlled by a key or account you track.</p><ul class="k19tree">'+(roots.length?roots:[...all]).map(n=>k19Node(n,T,seen,0)).join('')+'</ul>'; }
+  box.innerHTML=h; const L=document.getElementById('childList'); if(L) L.hidden=K19.treeOn; }
+async function k19TreeLoad(names){ for(const n of names.slice(0,60)){ if(k19Acct(n)) continue; const a=await accountOrNull(n); if(a) K19.acc.set(n,a); } k19TreePaint(); }
+function k19TreeAll(){ const out=[], seen=new Set(), walk=n=>{ if(seen.has(n)) return; seen.add(n); if(!k19Acct(n)) out.push(n); k19Kids(n).forEach(walk); }; (state.wallets||[]).forEach(walk); return out; }
+try{ const cl=document.getElementById('childList'); if(cl&&!document.getElementById('k19Tree')){ cl.insertAdjacentHTML('beforebegin','<div id="k19Tree"></div>'); k19TreePaint(); } }catch(e){}
+{ const _rc=renderChildren; renderChildren=function(){ const r=_rc.apply(this,arguments); try{ k19TreePaint(); }catch(e){} return r; }; }
+
+/* ---------- 4. floors across markets ---------- */
+function k19FlPaint(){ const box=document.getElementById('k19Fl'); if(!box) return; const F=K19.fl, coll=MK.coll&&MK.coll!==MK_ALL?MK.coll:'';
+  let h='<div class="k19acts" style="margin-top:0"><button type="button" class="secondary" id="k19FlGo"'+(F.busy||!coll?' disabled':'')+'>Compare floors across markets</button>'+(F.busy?'<button type="button" class="secondary" id="k19FlStop">Stop</button>':'')+'</div>';
+  if(!coll) h+='<div class="meta">Pick one collection to compare its templates across AtomicMarket, Rizz Market and the other markets here.</div>';
+  if(F.err) h+='<div class="meta k19bad">'+esc(F.err)+'</div>';
+  if(F.busy) h+='<div class="meta">'+esc(F.prog||'Reading…')+'</div>';
+  if(F.rows.length&&F.coll===coll){ h+='<div class="meta" style="margin:6px 0">For each template: the cheapest listing on each market, the median of its last sales, and what reselling at that median leaves after the '+(F.fee*100).toFixed(1)+'% collection fee and about 2% AtomicMarket fees, minus the cheapest price. WAX prices only, read '+esc(new Date(F.at).toLocaleTimeString())+'.</div>'
+      +'<div class="dd-scroll" style="max-height:340px"><table class="k19t"><tr><th>Template</th><th>AtomicMarket</th><th>Other markets</th><th>Median sale</th><th>After fees − cheapest</th></tr>'
+      +F.rows.map(r=>'<tr><td>'+esc(r.name)+' <span class="meta">#'+esc(r.tpl)+'</span></td><td class="n">'+(r.am!=null?k19Fix(r.am):'—')+'</td><td class="n">'+(r.ox!=null?k19Fix(r.ox)+' <span class="meta">'+esc(r.oxName)+'</span>':'—')+'</td><td class="n">'+(r.med!=null?k19Fix(r.med)+' <span class="meta">('+r.n+')</span>':'—')+'</td><td class="n '+(r.spread>0?'k19ok':'')+'">'+(r.spread!=null?(r.spread>0?'+':'')+k19Fix(r.spread):'—')+'</td></tr>').join('')+'</table></div>'
+      +'<div class="meta">A positive number is not a promise: listings sell out and sales prices move. Buying still opens your wallet with a test run first.</div>'; }
+  box.innerHTML=h; }
+async function k19FlRun(){ const F=K19.fl, coll=MK.coll; if(F.busy||!coll||coll===MK_ALL) return; F.busy=true; F.stop=false; F.err=''; F.rows=[]; F.coll=coll; F.prog='Reading the collection…'; k19FlPaint();
+  try{ let fee=0; try{ const c=await crCollInfo(coll); fee=Number(c&&c.market_fee)||0; }catch(e){} F.fee=fee;
+    const tp=new Map(), add=(a,src)=>{ if(!a||!a.tpl||String(a.tpl)==='-1') return; const k=String(a.tpl); const o=tp.get(k)||{tpl:k,name:a.name||('Template '+k),n:0}; o.n++; tp.set(k,o); };
+    (MK.rows||[]).forEach(r=>(r.assets||[]).forEach(a=>add(a))); (MKX.rows||[]).forEach(r=>(r.assets||[]).forEach(a=>add(a)));
+    const T=[...tp.values()].sort((a,b)=>b.n-a.n).slice(0,20); if(!T.length){ F.err='No listings with templates are loaded for '+coll+' yet. Load its listings first.'; }
+    for(const t of T){ if(F.stop) break; F.prog='Checking '+t.name+'…'; k19FlPaint();
+      let am=null, md={median:null,n:0}; try{ am=await k19Floor(t.tpl); }catch(e){} try{ md=await k19Median(t.tpl); }catch(e){}
+      let ox=null, oxName=''; (MKX.rows||[]).forEach(r=>{ if(!r.listing||r.listing.sym!=='WAX'||(r.assets||[]).length!==1||String(r.assets[0].tpl)!==t.tpl) return; const p=Number(r.listing.u)/10**(Number(r.listing.prec)||8); if(p>0&&(ox==null||p<ox)){ ox=p; oxName=mkxName(r.ext); } });
+      const cheap=[am,ox].filter(x=>x!=null).sort((a,b)=>a-b)[0], spread=md.median!=null&&cheap!=null?md.median*(1-fee-0.02)-cheap:null;
+      F.rows.push({tpl:t.tpl,name:t.name,am,ox,oxName,med:md.median,n:md.n,spread}); }
+    F.rows.sort((a,b)=>(b.spread==null?-1e18:b.spread)-(a.spread==null?-1e18:a.spread)); F.at=Date.now();
+  }catch(e){ F.err='Could not read market prices right now. Try again in a moment.'; }
+  F.busy=false; k19FlPaint(); }
+try{ const mc=document.getElementById('mkColls'); if(mc&&!document.getElementById('k19Fl')){ mc.insertAdjacentHTML('afterend','<div id="k19Fl" class="k19p"></div>'); k19FlPaint(); } }catch(e){}
+{ const _mr=mkRender; mkRender=function(){ const r=_mr.apply(this,arguments); try{ if(!K19.fl.busy) k19FlPaint(); }catch(e){} return r; }; }
+
+/* ---------- 5. drop readiness check ---------- */
+function k19ReadyBtn(d,st){ return (st==='upcoming'||st==='live')&&!d.ro?'<button type="button" class="bid-flt" data-k19-ready="'+esc(d.id)+'">Readiness check</button>':''; }
+async function k19Ready(id){ const d=DR.rows.get(id); if(!d) return; const who=drClaimer();
+  k19Modal('k19ReadyBd','Readiness check · '+(d.name||drTag(d)),'<div class="meta">Checking…</div>');
+  if(!who){ k19Body('k19ReadyBd','<div class="wa-hint">Enter the account to claim as at the top of Drops, then run the check again.</div>'); return; }
+  const now=drNow(), st=drStatus(d,now), L=[], add=(ok,t)=>L.push('<div class="k19row"><span class="'+(ok===true?'k19ok':ok===false?'k19bad':'k19mid')+'">'+(ok===true?'✓':ok===false?'✗':'•')+'</span> '+t+'</div>');
+  add(st==='live'||st==='upcoming'?true:false,st==='upcoming'?'Starts in <b>'+esc(drSpan(d.start-now))+'</b>'+(d.end?', ends '+esc(new Date(d.end*1000).toLocaleString()):''):st==='live'?'Live now'+(d.end?', ends in '+esc(drSpan(d.end-now)):''):'This drop is '+esc(DR_STATUS[st]||st).toLowerCase()+'.');
+  const left=drLeft(d); add(left>0,left===Infinity?'No supply cap':'<b>'+left.toLocaleString()+'</b> left of '+d.max.toLocaleString());
+  try{ await drCheckAuth(id); }catch(e){}
+  const g=DR.proof.get(id); if(g){ let sat=DR.proofSat.get(id+'|'+who); for(let i=0;i<40&&sat&&sat.busy;i++){ await new Promise(r=>setTimeout(r,100)); sat=DR.proofSat.get(id+'|'+who); }
+    add(sat&&sat.ok?true:sat&&sat.err?null:false,'Holder rule: '+(sat&&sat.ok?esc(who)+' meets it':sat&&sat.err?'could not be checked right now':esc(who)+' does not meet it yet')+' <span class="meta">('+g.filters.map(drFilterTxt).map(esc).join(g.any?' or ':' and ')+')</span>'); }
+  else add(true,'No holder rule');
+  if(d.auth){ const key=DR.keys.get(id), ki=DR.keyInfo.get(id), wl=DR.wl.get(id+'|'+who);
+    if(key&&ki&&ki.ok) add(true,'Your claim key is registered on this drop'+(ki.limit?' ('+Math.max(0,ki.limit-ki.count)+' claims left on it)':''));
+    else if(wl===true) add(true,esc(who)+' is on the whitelist');
+    else add(false,key?'The claim key you added is not registered on this drop':esc(who)+' is not on the whitelist, and no claim key was added. Paste a claim link or key on the drop to check it.'); }
+  else add(true,'No key or whitelist needed');
+  try{ await drCheckAccount(id); }catch(e){} const mine=drMine(d); add(mine>0,mine===Infinity?'No per-account limit':esc(who)+' may claim <b>'+mine+'</b> more'+(d.cool?' (cooldown '+esc(drSpan(d.cool))+')':''));
+  const unit=drUnitCost(d);
+  if(d.free) add(true,'Free to claim');
+  else if(!unit) add(null,'Price could not be worked out in '+esc(d.settle.sym)+' right now');
+  else { const contract=drTokenContract(d.settle.sym,drC(id)); let have=null;
+    try{ const b=await rpcPost('/v1/chain/get_currency_balance',{code:contract,account:who,symbol:unit.sym},12000); have=(Array.isArray(b)?b:[]).map(drAsset).reduce((s,a)=>s+(a.sym===unit.sym?a.u*10n**BigInt(Math.max(0,unit.prec-a.prec)):0n),0n); }catch(e){}
+    const dep=(DR.bal.get(drC(id)+'|'+who)||[]).filter(a=>a.sym===unit.sym).reduce((s,a)=>s+a.u,0n);
+    if(have==null) add(null,'Balance of '+esc(unit.sym)+' could not be read right now');
+    else add(have+dep>=unit.u,'One claim costs <b>'+esc(drFmt(unit))+'</b>; '+esc(who)+' has '+esc(drFmt({u:have,prec:unit.prec,sym:unit.sym}))+(dep>0n?' plus '+esc(drFmt({u:dep,prec:unit.prec,sym:unit.sym}))+' deposited':'')); }
+  try{ const a=await accountOrNull(who); if(a){ const free=Math.max(0,(a.ram_quota||0)-(a.ram_usage||0)), nfts=Math.max(1,d.tpls.length), need=nfts*K19_NFT_BYTES, cpu=pct(a.cpu_limit&&a.cpu_limit.used,a.cpu_limit&&a.cpu_limit.max);
+      add(free>=need*2?true:null,'RAM: '+free.toLocaleString()+' bytes free. If this drop makes the claimer pay for RAM, each NFT needs about '+K19_NFT_BYTES+' bytes ('+need+' for one claim).');
+      add(cpu<90,'CPU at '+cpu+'%'+(cpu>=90?': stake more before the drop, or the claim may fail':'')); } else add(false,esc(who)+' was not found on WAX'); }catch(e){ add(null,'Account resources could not be read right now'); }
+  const bad=L.filter(x=>x.includes('k19bad')).length;
+  let h='<div class="meta">For <b>'+esc(who)+'</b> on '+esc(drTag(d))+'. Read just now; the drop and balances can change before it starts.</div>'+L.join('')
+    +'<div class="wa-hint" style="margin-top:8px">'+(bad?bad+' thing'+(bad===1?'':'s')+' to fix before the countdown ends.':'Everything checked looks ready.')+'</div>';
+  if(st==='live') h+='<div class="modal-actions" style="margin-top:6px"><button type="button" data-k19-ready-test="'+esc(id)+'">Test-run the claim…</button></div><div class="meta">This opens the signing window, which test-runs the claim first. Nothing is sent unless you sign.</div>';
+  else h+='<div class="meta" style="margin-top:6px">The claim itself can be test-run once the drop is live.</div>';
+  k19Body('k19ReadyBd',h); }
+
+/* ---------- 6. pack value and contents preview ---------- */
+function k19PackBtn(key){ return '<button type="button" class="secondary" style="margin-top:6px" data-k19-pack="'+esc(key)+'">Value and odds</button>'; }
+function k19Tpls(o,out){ if(Array.isArray(o)){ o.forEach(x=>k19Tpls(x,out)); return out; } if(o&&typeof o==='object'){ Object.keys(o).forEach(k=>{ const v=o[k]; if(k==='template_id'&&v!=null&&/^\d+$/.test(String(v))&&String(v)!=='0') out.push(String(v)); else if(typeof v==='object') k19Tpls(v,out); }); } return out; }
+function k19RollsOf(L){ const R=[]; (L||[]).forEach(r=>{ if(!r||!Array.isArray(r.outcomes)) return; const outs=r.outcomes.map(o=>({odds:Number(o.odds)||0,tpls:k19Tpls(o,[])})); const tot=Number(r.total_odds)||outs.reduce((s,o)=>s+o.odds,0); if(tot>0) R.push({tot,outs}); }); return R; }
+async function k19Pack(key){ const p=PK.packs.get(key); if(!p) return; const title=p.name||blTplName(p.tpl);
+  k19Modal('k19PackBd','Value and odds · '+title,'<div class="meta">Reading the pack’s odds and current prices…</div>');
+  let rolls=[]; try{ if(p.c===PK_AH){ const r=await tableRows({code:PK_AH,scope:p.packId,table:'packrolls',limit:100},15000); rolls=k19RollsOf(r.rows||[]); }
+    else { const r=await tableRows({code:p.c,scope:p.c,table:'packs',lower_bound:p.packId,upper_bound:p.packId,limit:1},15000), x=(r.rows||[])[0]; rolls=k19RollsOf(x&&(x.rolls||x.roll||[])); } }catch(e){}
+  if(!rolls.length){ k19Body('k19PackBd','<div class="wa-hint">This pack’s odds aren’t published on-chain in a form this page can read, so its value can’t be estimated here.</div>'); return; }
+  const ids=[...new Set(rolls.flatMap(r=>r.outs.flatMap(o=>o.tpls)))].slice(0,40), fl=new Map();
+  try{ blTplNames(ids.concat([p.tpl])); }catch(e){}
+  for(const t of ids){ try{ fl.set(t,await k19Floor(t)); }catch(e){ fl.set(t,null); } }
+  let packFloor=null; try{ packFloor=await k19Floor(p.tpl); }catch(e){}
+  let ev=0, unknown=0; const H=rolls.map((r,i)=>{ let rv=0; const rows=r.outs.map(o=>{ const ch=o.odds/r.tot, v=o.tpls.reduce((s,t)=>{ const f=fl.get(t); if(f==null){ unknown++; return s; } return s+f; },0); rv+=ch*v;
+      return '<tr><td>'+(ch*100).toFixed(ch<0.01?3:2)+'%</td><td>'+(o.tpls.length?o.tpls.map(t=>esc(blTplName(t))+' <span class="meta">#'+esc(t)+'</span>').join(', '):'<span class="meta">nothing</span>')+'</td><td class="n">'+(o.tpls.length?o.tpls.map(t=>fl.get(t)!=null?k19Fix(fl.get(t)):'—').join(' + '):'0')+'</td></tr>'; }).join('');
+    ev+=rv; return '<div class="k19row"><b>Pull '+(i+1)+'</b> <span class="meta">worth about '+k19Fix(rv)+' WAX on average</span><table class="k19t"><tr><th>Chance</th><th>NFT</th><th>Floor (WAX)</th></tr>'+rows+'</table></div>'; });
+  let h='<div class="k19kpi"><div><span class="meta">Expected value per pack</span><b>'+k19Fix(ev)+' WAX</b></div><div><span class="meta">The pack itself sells for</span><b>'+(packFloor!=null?k19Fix(packFloor)+' WAX':'—')+'</b></div><div><span class="meta">NFTs per pack</span><b>'+rolls.length+'</b></div></div>'
+    +(unknown?'<div class="meta k19mid">'+unknown+' possible pull'+(unknown===1?' has':'s have')+' no listing right now and count as 0.</div>':'')+H.join('');
+  try{ h+='<div class="k19row"><b>RAM</b> <span class="meta">Each NFT drawn costs about '+K19_NFT_BYTES+' bytes, '+(rolls.length*K19_NFT_BYTES)+' per pack. '+(typeof xPkRamSummary==='function'?xPkRamSummary(key,1):'')+'</span></div>'; }catch(e){}
+  h+='<div class="meta" style="margin-top:6px">Estimated from the odds on the chain and the cheapest AtomicMarket listings right now. Prices move, and opening still goes through your wallet with a test run first.</div>';
+  k19Body('k19PackBd',h); }
+
+/* ---------- 7. target-price swaps: watched while the page is open, then one tap fills in Swap ---------- */
+function k19Tg(){ const L=swUi('targets',null); return Array.isArray(L)?L:[]; }
+async function k19BestOut(from,to,inU){ const slip=Number(swUi('slip',0.5))||0.5, hops=Number(swUi('hops',2))||2, dis=swUi('off',{})||{}, J=[];
+  if(!dis.alcor) J.push(swQuoteAlcor(from,to,inU,slip,hops,'').catch(()=>null));
+  const pp=swLoadPairs(false).catch(()=>null); if(!dis.box) J.push(pp.then(()=>swQuotePools('box',SW.pairs.box,from,to,inU,slip,hops)).catch(()=>null)); if(!dis.taco) J.push(pp.then(()=>swQuotePools('taco',SW.pairs.taco,from,to,inU,slip,hops)).catch(()=>null));
+  const Q=(await Promise.all(J)).filter(Boolean); let best=null; Q.forEach(q=>{ if(!best||q.out>best.out) best=q; }); return best; }
+function k19TgSec(el){ const L=k19Tg(), f=SW.from, t=SW.to;
+  el.innerHTML='<div class="meta">Get told when a swap reaches your price. Rules are kept on this device and checked every minute while the tracker is open. A match fills in Swap for you to review; it never swaps by itself.</div>'
+    +(f&&t?'<div class="sw-row" style="flex-wrap:wrap;gap:6px;margin:6px 0"><span>When</span><input id="k19TgAmt" inputmode="decimal" value="'+esc(SW.amt||'')+'" placeholder="amount" style="width:90px"><span>'+esc(f.s)+' gets at least</span><input id="k19TgMin" inputmode="decimal" placeholder="amount" style="width:90px"><span>'+esc(t.s)+'</span><button type="button" class="secondary" data-k19-tgadd>Add</button></div>':'<div class="meta">Pick two tokens first.</div>')
+    +(L.length?L.map(r=>'<div class="sw-kv"><span>'+esc(r.amt)+' '+esc(r.from.s)+' → at least '+esc(r.min)+' '+esc(r.to.s)+(r.hit?' <span class="sw-badge">reached '+esc(new Date(r.hit).toLocaleString())+'</span>':'')+(r.last?' <span class="meta">last best '+esc(swShowAmt(BigInt(r.last),r.to.p,r.to.s))+'</span>':'')+'</span><span><button type="button" class="linkbtn" data-k19-tgopen="'+esc(r.id)+'">Open in Swap</button> '+(r.hit?'<button type="button" class="linkbtn" data-k19-tgre="'+esc(r.id)+'">Watch again</button> ':'')+'<button type="button" class="linkbtn" data-k19-tgdel="'+esc(r.id)+'">Remove</button></span></div>').join(''):'<div class="meta">No target prices yet.</div>'); }
+function k19TgRepaint(){ const el=document.querySelector('[data-si-body="targets"]'); if(el&&el.closest('details')&&el.closest('details').open) k19TgSec(el); }
+function k19TgAdd(){ const f=SW.from, t=SW.to, a=String((document.getElementById('k19TgAmt')||{}).value||'').trim(), m=String((document.getElementById('k19TgMin')||{}).value||'').trim();
+  if(!f||!t){ toast('Pick two tokens first.'); return; } const au=waUnits(a,f.p), mu=waUnits(m,t.p); if(au==null||au<=0n){ toast('Enter how much '+f.s+' to swap.'); return; } if(mu==null||mu<=0n){ toast('Enter the least '+t.s+' you want back.'); return; }
+  const L=k19Tg(); L.push({id:'t'+Date.now().toString(36),from:{c:f.c,s:f.s,p:f.p},to:{c:t.c,s:t.s,p:t.p},amt:a,min:m,at:Date.now(),hit:0}); swSet('targets',L); k19TgRepaint(); toast('Watching for '+a+' '+f.s+' → '+m+' '+t.s+'.'); }
+function k19TgOpen(r){ SW.from=Object.assign({},r.from); SW.to=Object.assign({},r.to); SW.amt=String(r.amt); const i=document.getElementById('swAmt'); if(i) i.value=SW.amt; SW.quotes=[]; activateTab('swap'); try{ swPaint(); swQuote(true); }catch(e){} toast('Swap is filled in. Check the prices, then tap Swap to review it in your wallet.'); }
+async function k19TgCheck(){ const L=k19Tg(); if(!L.some(r=>!r.hit)||document.hidden) return 0; let n=0;
+  for(const r of L){ if(r.hit) continue; const inU=waUnits(r.amt,r.from.p), mu=waUnits(r.min,r.to.p); if(inU==null||mu==null) continue; let q=null; try{ q=await k19BestOut(r.from,r.to,inU); }catch(e){} if(!q) continue; r.last=String(q.out);
+    if(q.out>=mu){ r.hit=Date.now(); n++; const msg=r.amt+' '+r.from.s+' now gets '+swShowAmt(q.out,r.to.p,r.to.s)+' on '+((SW_DEX[q.dex]||{}).name||q.dex)+', at or above your target of '+r.min+' '+r.to.s+'.';
+      toast(msg,'Open swap',()=>k19TgOpen(r)); try{ if(typeof Notification!=='undefined'&&Notification.permission==='granted') new Notification('Swap target reached',{body:msg}); }catch(e){} } }
+  swSet('targets',L); k19TgRepaint(); return n; }
+try{ if(!SI_SECS.some(s=>s[0]==='targets')) SI_SECS.splice(SI_SECS.findIndex(s=>s[0]==='alerts')+1,0,['targets','Target-price swaps']); SI_RUN.targets=k19TgSec;
+  const al=document.querySelector('details.sw-sec[data-si="alerts"]'); if(al&&!document.querySelector('details.sw-sec[data-si="targets"]')) al.insertAdjacentHTML('afterend','<details class="sw-sec" data-si="targets"><summary>Target-price swaps</summary><div data-si-body="targets"></div></details>'); }catch(e){}
+K19.tgT=setInterval(()=>{ k19TgCheck().catch(()=>{}); },60000);
+
+/* ---------- 8. CSV check for batch mints and airdrops ---------- */
+function k19CsvHtml(kind){ return '<div class="k19p" id="k19Csv"><h4>Check every line before building chunks</h4>'
+  +(kind==='mint'?'<div class="wa-f"><label class="anc-l" for="cr-k19-csv">Recipients CSV: one per line, <code>account</code> or <code>account,count</code></label><textarea id="cr-k19-csv" class="wa-in" rows="4" spellcheck="false">'+esc(crVal('cr-k19-csv'))+'</textarea></div>':'<div class="meta">Checks the Recipients list above.</div>')
+  +'<div class="k19acts"><label class="secondary" style="cursor:pointer">Load a CSV file<input type="file" id="k19CsvFile" accept=".csv,.txt,text/csv,text/plain" hidden></label><button type="button" class="secondary" id="k19CsvRun" data-k19-kind="'+kind+'">Check every line</button>'
+  +'<button type="button" class="secondary" id="k19CsvErr"'+(K19.csv&&K19.csv.kind===kind&&K19.csv.errs.length?'':' disabled')+'>Export lines with problems (CSV)</button></div>'
+  +'<div id="k19CsvOut" class="meta" role="status">'+(K19.csv&&K19.csv.kind===kind?K19.csv.html:'Looks for accounts that don’t exist, duplicate recipients, the creator’s RAM, supply left on the template and, for tokens, the balance.')+'</div></div>'; }
+{ const _cb=crHtmlBatch; crHtmlBatch=function(){ return _cb.apply(this,arguments)+k19CsvHtml('mint'); }; }
+{ const _ca=crHtmlAirdrop; crHtmlAirdrop=function(){ return _ca.apply(this,arguments)+k19CsvHtml('air'); }; }
+async function k19CsvRun(kind){ const out=document.getElementById('k19CsvOut'), say=t=>{ if(out) out.innerHTML=t; };
+  const who=crWho(), air=kind==='air', ak=air?crVal('cr-air-kind','token'):'mint', raw=String(air?crVal('cr-air-list'):crVal('cr-k19-csv')||'');
+  const lines=raw.split(/\r?\n/), rows=[], errs=[], seenA=new Map(), seenId=new Map();
+  lines.forEach((l,i)=>{ const s=l.trim(); if(!s||s.startsWith('#')) return; const p=s.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean); if(!p.length) return; if(i===0&&/^(account|recipient|to|owner)$/i.test(p[0])) return;
+    const r={line:i+1,acct:p[0].toLowerCase(),rest:p.slice(1),probs:[]}; rows.push(r);
+    if(!waNameOk(r.acct)) r.probs.push('not a valid account name');
+    if(seenA.has(r.acct)) r.probs.push('duplicate of line '+seenA.get(r.acct)); else seenA.set(r.acct,r.line);
+    if(ak==='token'){ const a=r.rest[0]!=null?r.rest[0]:crVal('cr-air-amt','1'), prec=parseInt(crVal('cr-air-prec','8'),10); r.u=waUnits(a,prec>=0?prec:8); if(r.u==null||r.u<=0n) r.probs.push('amount “'+a+'” isn’t valid'); }
+    if(ak==='nft'){ const ids=r.rest.filter(x=>/^\d+$/.test(x)); r.ids=ids; if(!ids.length) r.probs.push('no asset IDs'); ids.forEach(id=>{ if(seenId.has(id)) r.probs.push('asset '+id+' is also on line '+seenId.get(id)); else seenId.set(id,r.line); }); }
+    if(ak==='mint'){ r.count=r.rest[0]!=null?parseInt(r.rest[0],10):1; if(!(r.count>=1&&r.count<=1000)) r.probs.push('count must be 1 to 1000'); } });
+  if(!rows.length){ say('Add at least one line first.'); return; }
+  say('Checking '+rows.length+' line'+(rows.length===1?'':'s')+'…');
+  const names=[...new Set(rows.filter(r=>waNameOk(r.acct)).map(r=>r.acct))], cap=1000, exist=new Map(); let done=0;
+  const queue=names.slice(0,cap); await Promise.all([0,1,2,3,4].map(async()=>{ while(queue.length){ const n=queue.shift(); let a=null; try{ a=await accountOrNull(n); exist.set(n,!!a); }catch(e){} done++; if(done%25===0) say('Checked '+done+' of '+Math.min(cap,names.length)+' accounts…'); } }));
+  rows.forEach(r=>{ if(exist.get(r.acct)===false) r.probs.push('account doesn’t exist on WAX'); });
+  const notes=[]; if(names.length>cap) notes.push('Only the first '+cap+' accounts were looked up.');
+  if(!who) notes.push('<span class="k19mid">Enter the creator account above to check its RAM and balance.</span>');
+  if(ak==='mint'||ak==='nft'){ /* owned NFTs for NFT airdrops */ }
+  if(ak==='nft'&&who){ const ids=[...seenId.keys()].slice(0,500); for(let i=0;i<ids.length;i+=100){ try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+ids.slice(i,i+100).join(',')+'&limit=100',null,15000), own=new Map((j&&Array.isArray(j.data)?j.data:[]).map(a=>[String(a.asset_id),String(a.owner||'')]));
+        rows.forEach(r=>(r.ids||[]).slice(0).forEach(id=>{ if(ids.slice(i,i+100).includes(id)&&own.get(id)!==who) r.probs.push('asset '+id+(own.has(id)?' is owned by '+own.get(id):' wasn’t found')); })); }catch(e){} } }
+  if(ak==='mint'){ const mints=rows.filter(r=>!r.probs.length).reduce((s,r)=>s+(r.count||1),0), col=String(air?crVal('cr-air-col'):crVal('cr-b-col')).trim().toLowerCase(), tpl=String(air?crVal('cr-air-tpl'):crVal('cr-b-tpl')).trim();
+    if(waNameOk(col)&&/^\d+$/.test(tpl)){ try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/templates/'+encodeURIComponent(col)+'/'+encodeURIComponent(tpl),null,15000), t=j&&j.data;
+        if(t){ const max=Number(t.max_supply)||0, iss=Number(t.issued_supply)||0; if(max>0){ const room=max-iss; let used=0; rows.forEach(r=>{ if(r.probs.length) return; used+=(r.count||1); if(used>room) r.probs.push('over the template’s max supply ('+room.toLocaleString()+' left of '+max.toLocaleString()+')'); });
+            notes.push((mints<=room?'<span class="k19ok">✓</span> ':'<span class="k19bad">✗</span> ')+'Template #'+esc(tpl)+': '+room.toLocaleString()+' of '+max.toLocaleString()+' left; this list mints '+mints.toLocaleString()+'.'); }
+          else notes.push('<span class="k19ok">✓</span> Template #'+esc(tpl)+' has no max supply.'); } else notes.push('<span class="k19bad">✗</span> Template #'+esc(tpl)+' wasn’t found in '+esc(col)+'.'); }catch(e){ notes.push('The template’s supply couldn’t be read right now.'); } }
+    else notes.push('<span class="k19mid">Fill in the collection and template above to check supply left.</span>');
+    if(who){ try{ const a=await accountOrNull(who), free=a?Math.max(0,a.ram_quota-a.ram_usage):0, need=mints*K19_NFT_BYTES; notes.push((free>=need?'<span class="k19ok">✓</span> ':'<span class="k19bad">✗</span> ')+'RAM: minting '+mints.toLocaleString()+' NFTs takes about '+need.toLocaleString()+' bytes; '+esc(who)+' has '+free.toLocaleString()+' free.'); }catch(e){} } }
+  if(ak==='token'&&who){ const c=String(crVal('cr-air-contract')||'eosio.token').trim().toLowerCase(), sy=String(crVal('cr-air-sym')||'WAX').trim().toUpperCase(), prec=parseInt(crVal('cr-air-prec','8'),10)||0, tot=rows.filter(r=>!r.probs.length&&r.u!=null).reduce((s,r)=>s+r.u,0n);
+    try{ const b=await rpcPost('/v1/chain/get_currency_balance',{code:c,account:who,symbol:sy},12000), have=(Array.isArray(b)?b:[]).map(drAsset).reduce((s,a)=>s+(a.sym===sy?a.u*10n**BigInt(Math.max(0,prec-a.prec)):0n),0n);
+      notes.push((have>=tot?'<span class="k19ok">✓</span> ':'<span class="k19bad">✗</span> ')+'Total '+esc(waFmt(tot,prec,sy))+'; '+esc(who)+' holds '+esc(waFmt(have,prec,sy))+'.'); }catch(e){ notes.push('The balance couldn’t be read right now.'); } }
+  rows.forEach(r=>r.probs.forEach(p=>errs.push({line:r.line,acct:r.acct,value:r.rest.join(' '),problem:p})));
+  const bad=rows.filter(r=>r.probs.length).length;
+  const html='<div><b>'+rows.length+'</b> line'+(rows.length===1?'':'s')+' checked · '+(bad?'<span class="k19bad">'+bad+' with problems</span>':'<span class="k19ok">no problems</span>')+'</div>'+notes.map(n=>'<div>'+n+'</div>').join('')
+    +(errs.length?'<div class="dd-scroll" style="max-height:200px;margin-top:6px"><table class="k19t"><tr><th>Line</th><th>Account</th><th>Problem</th></tr>'+errs.slice(0,100).map(e=>'<tr><td>'+e.line+'</td><td>'+esc(e.acct)+'</td><td>'+esc(e.problem)+'</td></tr>').join('')+'</table></div>'+(errs.length>100?'<div>And '+(errs.length-100)+' more in the export.</div>':''):'');
+  K19.csv={kind,errs,html}; say(html); const eb=document.getElementById('k19CsvErr'); if(eb) eb.disabled=!errs.length; }
+function k19CsvExport(){ const C=K19.csv; if(!C||!C.errs.length){ toast('No problems to export.'); return; } xDownload('csv-check-problems.csv',['line,account,value,problem'].concat(C.errs.map(e=>[e.line,e.acct,e.value,e.problem].map(xCsvCell).join(','))).join('\n'),'text/csv'); toast('Saved '+C.errs.length+' line'+(C.errs.length===1?'':'s')+' with problems.'); }
+
+/* ---------- 9. collection health dashboard (Creator Studio → Analytics) ---------- */
+{ const _an=crHtmlAnalytics; crHtmlAnalytics=function(){ return _an.apply(this,arguments)+'<div class="k19p" id="k19Ch"><h4>Collection health</h4><div class="meta">Mints and burns per day for the last 30 days, the burn ratio, how much the top holders own, and an estimate of royalties from recent sales.</div><div class="k19acts"><button type="button" class="secondary" id="k19ChGo">Load collection health</button></div><div id="k19ChOut"></div></div>'; }; }
+function k19Bars(days,cls){ const mx=Math.max(1,...days); return '<div class="k19bars'+(cls?' '+cls:'')+'" role="img" aria-label="'+days.join(', ')+'">'+days.map(v=>'<i style="height:'+Math.round(v/mx*100)+'%" title="'+v+'"></i>').join('')+'</div>'; }
+async function k19Health(){ const col=String(crVal('cr-an-col')||'').trim().toLowerCase(), out=document.getElementById('k19ChOut'); if(!out) return; if(!waNameOk(col)){ out.innerHTML='<div class="meta">Enter a collection above first.</div>'; return; }
+  out.innerHTML='<div class="meta">Reading '+esc(col)+'…</div>'; const since=Date.now()-30*86400000, day=t=>Math.min(29,Math.max(0,Math.floor((Number(t)-since)/86400000)));
+  try{ const info=await crCollInfo(col); if(!info){ out.innerHTML='<div class="meta">Collection not found.</div>'; return; } const fee=Number(info.market_fee)||0;
+    let stats={}; try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/collections/'+encodeURIComponent(col)+'/stats',null,15000); stats=(j&&j.data)||{}; }catch(e){}
+    const total=Number(stats.assets)||0, burned=Number(stats.burned)||0, live=Math.max(0,total-burned);
+    const mints=Array(30).fill(0), burns=Array(30).fill(0); let mN=0, bN=0, mMore=false;
+    for(let p=1;p<=5;p++){ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?collection_name='+encodeURIComponent(col)+'&after='+since+'&sort=minted&order=desc&page='+p+'&limit=100',null,15000), L=(j&&Array.isArray(j.data)?j.data:[]);
+      L.forEach(a=>{ const t=Number(a.minted_at_time); if(t>=since){ mints[day(t)]++; mN++; } }); if(L.length<100) break; if(p===5) mMore=true; }
+    try{ for(let p=1;p<=3;p++){ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?collection_name='+encodeURIComponent(col)+'&burned=true&sort=updated&order=desc&page='+p+'&limit=100',null,15000), L=(j&&Array.isArray(j.data)?j.data:[]); let old=false;
+        L.forEach(a=>{ const t=Number(a.burned_at_time||a.updated_at_time); if(t>=since){ burns[day(t)]++; bN++; } else old=true; }); if(L.length<100||old) break; } }catch(e){}
+    let top=[]; try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/accounts?collection_name='+encodeURIComponent(col)+'&page=1&limit=50',null,15000); top=(j&&Array.isArray(j.data)?j.data:[]).map(h=>Number(h.assets)||0).sort((a,b)=>b-a); }catch(e){}
+    const t10=top.slice(0,10).reduce((s,x)=>s+x,0), t50=top.reduce((s,x)=>s+x,0);
+    let vol=0, sN=0, sMore=false; try{ for(let p=1;p<=5;p++){ const j=await fetchJSON(ATOMIC+'/atomicmarket/v1/sales?state=3&collection_name='+encodeURIComponent(col)+'&symbol=WAX&after='+since+'&sort=updated&order=desc&page='+p+'&limit=100',null,15000), L=(j&&Array.isArray(j.data)?j.data:[]);
+        L.forEach(x=>{ if(x.price){ vol+=Number(x.price.amount)/10**(Number(x.price.token_precision)||8); sN++; } }); if(L.length<100) break; if(p===5) sMore=true; } }catch(e){}
+    const pc=(a,b)=>b>0?(a/b*100).toFixed(1)+'%':'—';
+    out.innerHTML='<div class="k19kpi"><div><span class="meta">Minted, 30 days</span><b>'+mN.toLocaleString()+(mMore?'+':'')+'</b></div><div><span class="meta">Burned, 30 days</span><b>'+bN.toLocaleString()+'</b></div>'
+      +'<div><span class="meta">Burn ratio, all time</span><b>'+pc(burned,total)+'</b><span class="meta">'+burned.toLocaleString()+' of '+total.toLocaleString()+'</span></div><div><span class="meta">Burn ratio, 30 days</span><b>'+pc(bN,mN)+'</b><span class="meta">burned vs minted</span></div>'
+      +'<div><span class="meta">Top 10 holders own</span><b>'+pc(t10,live)+'</b></div><div><span class="meta">Top 50 holders own</span><b>'+pc(t50,live)+'</b></div>'
+      +'<div><span class="meta">Royalties, 30 days (est.)</span><b>'+k19Fix(vol*fee,2)+' WAX</b><span class="meta">'+(fee*100).toFixed(1)+'% of '+k19Fix(vol,2)+' WAX in '+sN+(sMore?'+':'')+' sales</span></div></div>'
+      +'<div class="meta">Mints per day, oldest to newest</div>'+k19Bars(mints)+'<div class="meta">Burns per day</div>'+k19Bars(burns,'b')
+      +'<div class="meta">From AtomicAssets and AtomicMarket data. Up to 500 recent mints and sales are counted, so busy collections show a lower bound.</div>';
+  }catch(e){ out.innerHTML='<div class="meta">Could not read this collection right now. Try again in a moment.</div>'; } }
+
+/* ---------- 10. drop admin: clone a drop into a new draft, and check keys and whitelists locally ---------- */
+{ const _dc=crHtmlDropCreate; crHtmlDropCreate=function(){ const C=K19.clone;
+    let h='<div class="k19p" id="k19Clone"><h4>Start from an existing drop</h4><div class="wa-two" style="align-items:end"><div class="wa-f"><label class="anc-l" for="cr-k19-clone">NeftyBlocks drop ID</label><input id="cr-k19-clone" class="wa-in" inputmode="numeric" value="'+esc(crVal('cr-k19-clone'))+'"></div><div class="wa-f"><button type="button" class="secondary" id="k19CloneGo" style="width:100%">Copy its setup into this draft</button></div></div>';
+    if(C) h+='<div class="meta">Copied from drop #'+esc(C.id)+' ('+esc(C.coll)+'). Start time was cleared and the end time reset; check every field. '+(C.auth?'It used '+C.keys.length+' registered claim key'+(C.keys.length===1?'':'s')+' and a whitelist of '+C.wl.length+' account'+(C.wl.length===1?'':'s')+'.':'')+'</div>'
+      +'<div class="wa-f"><label class="anc-l" for="cr-k19-keys">Claim keys or claim links to reuse (one per line)</label><textarea id="cr-k19-keys" class="wa-in" rows="3" spellcheck="false">'+esc(crVal('cr-k19-keys'))+'</textarea></div>'
+      +'<div class="wa-f"><label class="anc-l" for="cr-k19-wl">Whitelist to reuse (one account per line)</label><textarea id="cr-k19-wl" class="wa-in" rows="3" spellcheck="false">'+esc(crVal('cr-k19-wl'))+'</textarea></div>'
+      +'<div class="k19acts"><button type="button" class="secondary" id="k19CloneCheck">Check keys and whitelist on this device</button></div><div id="k19CloneOut" class="meta">'+(C.out||'Keys and links are read here only; nothing you paste is sent anywhere.')+'</div>';
+    return h+'</div>'+_dc.apply(this,arguments); }; }
+async function k19CloneGo(){ const id=String(crVal('cr-k19-clone')||'').trim(); if(!/^\d{1,12}$/.test(id)){ toast('Enter a drop ID number.'); return; }
+  let x=null; try{ const r=await tableRows({code:'neftyblocksd',scope:'neftyblocksd',table:'drops',lower_bound:id,upper_bound:id,limit:1},15000); x=(r.rows||[])[0]; }catch(e){}
+  if(!x||String(x.drop_id)!==id){ toast('No NeftyBlocks drop #'+id+' was found.'); return; }
+  let disp={}; try{ disp=JSON.parse(x.display_data||'{}')||{}; }catch(e){}
+  const T=Array.isArray(x.assets_to_mint)?x.assets_to_mint:[], set=(k,v)=>{ CR.v[k]=v==null?'':String(v); };
+  set('cr-dc-col',x.collection_name); set('cr-dc-tpl',T.map(a=>a.template_id).join(',')); set('cr-dc-price',x.listing_price); set('cr-dc-settle',x.settlement_symbol); set('cr-dc-recipient',x.price_recipient);
+  set('cr-dc-max',x.max_claimable); set('cr-dc-limit',x.account_limit); set('cr-dc-cool',x.account_limit_cooldown); set('cr-dc-start',''); set('cr-dc-end','0');
+  set('cr-dc-name',(disp.name?disp.name+' (copy)':'')); set('cr-dc-desc',disp.description||''); set('cr-dc-auth',x.auth_required?'1':''); set('cr-dc-hidden',x.is_hidden?'1':''); set('cr-dc-pool',T.some(a=>a.use_pool)?'1':'');
+  const C={id,coll:String(x.collection_name||''),auth:!!x.auth_required,keys:[],wl:[]};
+  if(C.auth){ try{ const r=await tableRows({code:'neftyblocksd',scope:id,table:'authkeys',limit:500},15000); C.keys=(r.rows||[]).map(k=>{ const w=waKey(k.key); return w?k19Hex(w.bytes):''; }).filter(Boolean); }catch(e){}
+    try{ const r=await tableRows({code:'neftyblocksd',scope:id,table:'whitelists',limit:1000},15000); C.wl=(r.rows||[]).map(w=>String(w.account||'')).filter(Boolean); }catch(e){} }
+  K19.clone=C; CR.v['cr-dr-sub']='create'; crRender(); toast('Copied drop #'+id+' into a new draft. Check every field before Review and sign.'); }
+function k19CloneCheck(){ const C=K19.clone, out=document.getElementById('k19CloneOut'); if(!C||!out) return; const L=[];
+  const keys=String(crVal('cr-k19-keys')||'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+  keys.forEach((s,i)=>{ let pub=null; const p=typeof drParse==='function'?drParse(s):{}; const pk=p&&p.key?waPrivKey(p.key):waPrivKey(s); if(pk) pub=pk.pub; else { const w=waKey(s); if(w) pub=w.bytes; }
+    if(!pub){ L.push('<div class="k19row"><span class="k19bad">✗</span> Line '+(i+1)+': not a claim key, link or public key</div>'); return; }
+    const hx=k19Hex(pub), on=C.keys.includes(hx); L.push('<div class="k19row"><span class="'+(on?'k19ok':'k19mid')+'">'+(on?'✓':'•')+'</span> Line '+(i+1)+': '+(on?'registered on drop #'+esc(C.id):'not registered on drop #'+esc(C.id))+' <span class="meta">key fingerprint '+k19Hash(hx).slice(0,12)+'</span></div>'); });
+  const wl=[...new Set(String(crVal('cr-k19-wl')||'').split(/[\s,;]+/).map(s=>s.trim().toLowerCase()).filter(Boolean))];
+  if(wl.length||C.wl.length){ const bad=wl.filter(n=>!waNameOk(n)), A=new Set(C.wl), B=new Set(wl.filter(waNameOk)), miss=[...A].filter(n=>!B.has(n)), extra=[...B].filter(n=>!A.has(n));
+    const hA=k19Hash([...A].sort().join('\n')), hB=k19Hash([...B].sort().join('\n')), same=hA===hB;
+    L.push('<div class="k19row"><span class="'+(same?'k19ok':'k19mid')+'">'+(same?'✓':'•')+'</span> Whitelist: '+(same?'identical to drop #'+esc(C.id)+'’s':B.size+' account'+(B.size===1?'':'s')+' pasted, '+A.size+' on drop #'+esc(C.id))
+      +'<div class="meta">Fingerprints (SHA-256 of the sorted list): drop '+hA.slice(0,16)+' · yours '+hB.slice(0,16)+'</div>'
+      +(miss.length?'<div class="meta">On the drop, missing from yours: '+miss.slice(0,30).map(esc).join(', ')+(miss.length>30?' and '+(miss.length-30)+' more':'')+'</div>':'')
+      +(extra.length?'<div class="meta">In yours, not on the drop: '+extra.slice(0,30).map(esc).join(', ')+(extra.length>30?' and '+(extra.length-30)+' more':'')+'</div>':'')
+      +(bad.length?'<div class="meta k19bad">Not valid account names: '+bad.slice(0,20).map(esc).join(', ')+'</div>':'')+'</div>'); }
+  if(!L.length) L.push('<div class="meta">Paste keys, links or a whitelist above first.</div>');
+  C.out=L.join('')+'<div class="meta">A new drop starts with no keys or whitelist: after creating it, register keys under Keys &amp; links.</div>'; out.innerHTML=C.out; }
+
+/* ---------- 11. contract changes: each contract's actions and tables are remembered on this device ---------- */
+const K19_ABIKEY='wt-k19-abi';
+function k19AbiSig(abi){ const S=new Map((abi.structs||[]).map(s=>[s.name,s])), flds=t=>{ const out=[]; let s=S.get(t), g=0; while(s&&g++<8){ out.unshift(...(s.fields||[]).map(f=>f.name+': '+f.type)); s=s.base?S.get(s.base):null; } return out.join(', '); };
+  const a={}, t={}; (abi.actions||[]).forEach(x=>{ a[x.name]=flds(x.type)||x.type; }); (abi.tables||[]).forEach(x=>{ t[x.name]=(flds(x.type)||x.type)+(x.index_type?' · '+x.index_type:'')+((x.key_types||[]).length?' · keys '+x.key_types.join('/'):''); }); return {a,t}; }
+function k19AbiDiffOf(o,n){ const d={a:{add:[],del:[],chg:[]},t:{add:[],del:[],chg:[]}}; ['a','t'].forEach(k=>{ const A=o[k]||{}, B=n[k]||{}; Object.keys(B).forEach(x=>{ if(!(x in A)) d[k].add.push([x,B[x]]); else if(A[x]!==B[x]) d[k].chg.push([x,A[x],B[x]]); }); Object.keys(A).forEach(x=>{ if(!(x in B)) d[k].del.push([x,A[x]]); }); }); return d; }
+function k19DiffHtml(d){ const sec=(k,label)=>{ const D=d[k]; if(!D.add.length&&!D.del.length&&!D.chg.length) return ''; return '<div class="k19row"><b>'+label+'</b>'
+    +D.add.map(x=>'<div><span class="k19ok">+ '+esc(x[0])+'</span> <span class="meta">'+esc(x[1])+'</span></div>').join('')
+    +D.del.map(x=>'<div><span class="k19bad">− '+esc(x[0])+'</span> <span class="meta">'+esc(x[1])+'</span></div>').join('')
+    +D.chg.map(x=>'<div><span class="k19mid">~ '+esc(x[0])+'</span><div class="meta">was: '+esc(x[1])+'</div><div class="meta">now: '+esc(x[2])+'</div></div>').join('')+'</div>'; };
+  return sec('a','Actions')+sec('t','Tables'); }
+function k19AbiDiff(c,abi,hash){ try{ if(!abi) return ''; let st={}; try{ st=JSON.parse(localStorage.getItem(K19_ABIKEY)||'{}')||{}; }catch(e){ st={}; }
+    const sig=k19AbiSig(abi), now=Date.now(), o=st[c], cur={h:String(hash||''),sig,at:now}; let h;
+    if(!o||!o.cur){ st[c]={cur,prev:null,changed:0}; h='First time this contract was opened on this device. Its actions and tables are saved here now, so later changes will show.'; }
+    else { const same=JSON.stringify(o.cur.sig)===JSON.stringify(sig), codeSame=!o.cur.h||!cur.h||o.cur.h===cur.h;
+      if(same&&codeSame){ o.cur.at=now; h=o.prev?'No change since you last looked. The last change seen here was on '+esc(new Date(o.changed).toLocaleString())+'.':'No change since you first opened it here on '+esc(new Date(o.first||o.cur.at).toLocaleDateString())+'.'; }
+      else { st[c]={cur,prev:o.cur,changed:now,first:o.first||o.cur.at}; h='Changed since you last looked'+(o.cur.at?' ('+esc(new Date(o.cur.at).toLocaleString())+')':'')+'.'; } }
+    const e=st[c]; let body='';
+    if(e.prev){ const d=k19AbiDiffOf(e.prev.sig,e.cur.sig), dh=k19DiffHtml(d); body=(e.prev.h&&e.cur.h&&e.prev.h!==e.cur.h?'<div class="k19row"><b>Code</b> <span class="meta">fingerprint changed from '+esc(e.prev.h.slice(0,12))+'… to '+esc(e.cur.h.slice(0,12))+'…</span></div>':'')+(dh||'<div class="meta">The contract’s code changed, but its actions and tables are the same.</div>'); }
+    const ks=Object.keys(st); if(ks.length>60) ks.sort((x,y)=>((st[x].cur||{}).at||0)-((st[y].cur||{}).at||0)).slice(0,ks.length-60).forEach(k=>delete st[k]);
+    try{ localStorage.setItem(K19_ABIKEY,JSON.stringify(st)); }catch(err){}
+    return '<details class="xp-sec k19p" id="k19AbiDiff"'+(e.changed&&now-e.changed<7*86400000?' open':'')+'><summary>Contract changes'+(e.prev?' · '+esc(new Date(e.changed).toLocaleDateString()):'')+'</summary><div class="meta">'+h+'</div>'+body+'</details>'; }catch(err){ return ''; } }
+
+/* ---------- 12. every new feature in the site search ---------- */
+function k19Cr(mode,sub){ return ()=>{ activateTab('creator'); CR.mode=mode; if(sub) CR.v['cr-dr-sub']=sub; crRender(); }; }
+function k19At(tab,id){ return ()=>{ activateTab(tab); setTimeout(()=>{ const el=document.getElementById(id); if(el&&typeof ssFlash==='function') ssFlash(el); },60); }; }
+const K19_FEATS=[
+  ['Resource rescue','Health','rescue resources stake cpu net buy ram for a wallet over 90% from another wallet',k19At('health','healthList')],
+  ['Unpriced transactions queue','Tokens','unpriced transactions overrides bulk tax cost basis p&l swap route multi-hop split swaps',k19At('portfolio','taxOut')],
+  ['Swap cost basis across routes','Tokens','tax lots cost basis multi hop swap alcor defibox taco split route p&l',k19At('portfolio','taxOut')],
+  ['Child account tree','Children','children tree parent grandchild totals orphaned accounts',()=>{ K19.treeOn=true; activateTab('children'); k19TreePaint(); }],
+  ['Floors across markets','Market','cross market floor arbitrage spread cheapest listing rizz atomicmarket median sale fees',k19At('market','k19Fl')],
+  ['Drop readiness check','Drops','drop readiness preflight sniping whitelist key holder rule balance ram before it goes live simulation',k19At('drops','drList')],
+  ['Pack value and odds','Blends','pack ev expected value odds contents preview floor prices ram unbox',k19At('blends','panel-blends')],
+  ['Target-price swaps','Swap','limit order target price swap watcher alert notification pre-filled swap',()=>{ activateTab('swap'); setTimeout(()=>{ const d=document.querySelector('details.sw-sec[data-si="targets"]'); if(d){ d.open=true; if(typeof ssFlash==='function') ssFlash(d); } },80); }],
+  ['CSV check for batch mints','Creator Studio','csv mint dry run validator recipients duplicates ram max supply error csv',k19Cr('batch')],
+  ['CSV check for airdrops','Creator Studio','csv airdrop dry run validator recipients duplicates balance error csv',k19Cr('airdrop')],
+  ['Collection health','Creator Studio','collection health burn rate mint velocity holder concentration royalties dashboard analytics',k19Cr('analytics')],
+  ['Clone a drop','Creator Studio','drop admin clone template copy draft key whitelist hash check',k19Cr('drops','create')],
+  ['Drop calendar','Creator Studio','drop calendar my collections creator schedule ics starts ends',k19Cr('drops','cal')],
+  ['Contract changes','Look up','contract diff abi changes actions tables setcode what changed',()=>{ activateTab('lookup'); toast('Open any contract’s page: its changes since you last looked show under Contract changes.'); }],
+  ['Propose as multisig','Wallet actions','multisig proposal approvers expiry propose signing window',k19At('actions','panel-actions')],
+  ['Combine unsigned packs','Wallet actions','unsigned pack checksum sha256 combine queue offline signing expiry',k19At('actions','panel-actions')],
+  ['Compare saved graphs','Deep dive','compare saved graphs diff counterparties flows',k19At('dive','panel-dive')],
+  ['Lost name bid refunds','Name bids','lost bids refund bidrefund outbid',k19At('bids','panel-bids')],
+  ['Unlocks and claims timeline','Balances','timeline unlocks claims refunds unstake cooldown',k19At('stakes','panel-stakes')]];
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ K19_FEATS.forEach(f=>{ if(!out.some(x=>x.label===f[0])) out.push({label:f[0],where:f[1],kind:'Feature',kw:f[2],run:f[3]}); }); }catch(e){} return out; }; }
+try{ if(typeof SS==='object'&&SS) SS.t=0; }catch(e){}
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b;
+  if((b=t.closest('[data-k19-rescue]'))){ k19RescueOpen(b.getAttribute('data-k19-rescue')); return; }
+  if(t.closest('#k19RsGo')){ k19RescueGo(); return; }
+  if(t.closest('#k19UnpAll')){ const L=[...document.querySelectorAll('[data-k19-unp]')], on=!L.every(x=>x.checked); L.forEach(x=>{ x.checked=on; }); return; }
+  if(t.closest('#k19UnpApply')){ const v=String((document.getElementById('k19UnpBulk')||{}).value||'').trim(); if(!v||!Number.isFinite(Number(v))){ toast('Type one WAX value first.'); return; } let n=0; document.querySelectorAll('[data-k19-unp]').forEach(x=>{ if(!x.checked) return; const i=document.querySelector('[data-k19-unpv="'+CSS.escape(x.getAttribute('data-k19-unp'))+'"]'); if(i){ i.value=v; n++; } }); toast(n?'Filled in '+n+' line'+(n===1?'':'s')+'. Save to use them.':'Tick some lines first.'); return; }
+  if(t.closest('#k19UnpSave')){ k19UnpSave(); return; }
+  if(t.closest('#k19TreeTog')){ K19.treeOn=!K19.treeOn; k19TreePaint(); return; }
+  if(t.closest('#k19TreeLoad')){ toast('Loading…'); k19TreeLoad(k19TreeAll()); return; }
+  if((b=t.closest('[data-k19-tree]'))){ const n=b.getAttribute('data-k19-tree'), open=b.getAttribute('aria-expanded')==='true'; if(open){ K19.open.delete(n); K19.open.add('!'+n); } else { K19.open.add(n); K19.open.delete('!'+n); } k19TreePaint(); return; }
+  if((b=t.closest('[data-k19-load]'))){ k19TreeLoad([b.getAttribute('data-k19-load')]); return; }
+  if(t.closest('#k19FlGo')){ k19FlRun(); return; }
+  if(t.closest('#k19FlStop')){ K19.fl.stop=true; return; }
+  if((b=t.closest('[data-k19-ready]'))){ e.stopPropagation(); k19Ready(b.getAttribute('data-k19-ready')); return; }
+  if((b=t.closest('[data-k19-ready-test]'))){ const id=b.getAttribute('data-k19-ready-test'), bd=document.getElementById('k19ReadyBd'); if(bd) bd.remove(); drBuy(id); return; }
+  if((b=t.closest('[data-k19-pack]'))){ e.stopPropagation(); k19Pack(b.getAttribute('data-k19-pack')); return; }
+  if(t.closest('[data-k19-tgadd]')){ k19TgAdd(); return; }
+  if((b=t.closest('[data-k19-tgdel]'))){ swSet('targets',k19Tg().filter(r=>r.id!==b.getAttribute('data-k19-tgdel'))); k19TgRepaint(); return; }
+  if((b=t.closest('[data-k19-tgre]'))){ const L=k19Tg(); L.forEach(r=>{ if(r.id===b.getAttribute('data-k19-tgre')) r.hit=0; }); swSet('targets',L); k19TgRepaint(); return; }
+  if((b=t.closest('[data-k19-tgopen]'))){ const r=k19Tg().find(x=>x.id===b.getAttribute('data-k19-tgopen')); if(r) k19TgOpen(r); return; }
+  if((b=t.closest('#k19CsvRun'))){ k19CsvRun(b.getAttribute('data-k19-kind')); return; }
+  if(t.closest('#k19CsvErr')){ k19CsvExport(); return; }
+  if(t.closest('#k19ChGo')){ k19Health(); return; }
+  if(t.closest('#k19CloneGo')){ k19CloneGo(); return; }
+  if(t.closest('#k19CloneCheck')){ k19CloneCheck(); return; }
+});
+document.addEventListener('input',e=>{ const t=e.target; if(t&&t.closest&&t.closest('#k19RescueBd')) k19RescueSum(); });
+document.addEventListener('change',e=>{ const t=e.target; if(!t) return; if(t.closest&&t.closest('#k19RescueBd')) k19RescueSum();
+  if(t.id==='k19CsvFile'&&t.files&&t.files[0]){ const f=t.files[0]; if(f.size>2000000){ toast('That file is over 2 MB.'); return; } f.text().then(txt=>{ const air=CR.mode==='airdrop', id=air?'cr-air-list':'cr-k19-csv'; CR.v[id]=txt; crRender(); toast('Loaded '+txt.split(/\r?\n/).filter(x=>x.trim()).length+' lines. Tap Check every line.'); }).catch(()=>toast('That file couldn’t be read.')); } });
 })();
 </script>
 </body>
