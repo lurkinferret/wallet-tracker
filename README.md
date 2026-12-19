@@ -2,7 +2,7 @@
 
 A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.
 
-**Version 2026.12.18e**
+**Version 2026.12.18g**
 
 ## Privacy and safety
 

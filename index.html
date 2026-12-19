@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-M5JjSkQguJQQmpEFpMR8pA5jxo2o9pSOplINDp//cWQ=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1/9YP3wTtIYs8gUh+JYgnj6i27IOz5Z/kyoQA+3Ghuw=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -1492,6 +1492,12 @@ span.act-now,td .act-now{display:block}
 
 .st-needs-h{margin-top:6px}
 .st-needs{margin:2px 0 4px;font-size:12px}
+
+.csec>.csec-h{font-size:.8rem;letter-spacing:.06em;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 14px;margin:8px 0 8px;min-height:46px}
+.csec>.csec-h:hover,.csec>.csec-h:focus-visible{border-color:var(--accent);color:var(--text)}
+.csec>.csec-h .csec-chev{font-size:1.05rem;color:var(--accent)}
+.csec:not(.closed)>.csec-h{background:var(--accent-soft);border-color:var(--accent-dim)}
+.csec.closed>.csec-h{margin-bottom:8px}
 </style>
 
 
@@ -1557,6 +1563,7 @@ span.act-now,td .act-now{display:block}
   <button type="button" class="tab" data-tab="activity">Activity</button>
   <button type="button" class="tab" data-tab="children">Children</button>
   <button type="button" class="tab" data-tab="snapshots">Changes</button>
+  <button type="button" class="tab" data-tab="swap">Swap</button>
   <button type="button" class="tab" data-tab="bids">Name bids</button>
   <button type="button" class="tab" data-tab="dive">Deep dive</button>
   <button type="button" class="tab" data-tab="actions">Wallet actions</button>
@@ -1965,6 +1972,7 @@ span.act-now,td .act-now{display:block}
   <div class="child-list" id="keysList"><div class="empty" style="text-align:center;padding:28px 0">Load wallets first.</div></div>
 </div>
 
+<div class="tab-panel" id="panel-swap"></div>
 <div class="tab-panel" id="panel-bids">
   <div class="view-switch" id="bidsSwitch" role="group" aria-label="Name bids view" hidden style="display:none"><button type="button" class="active" data-bview="active" aria-pressed="true">🔨 Active bids</button><button type="button" data-bview="watch" aria-pressed="false">⭐ My list</button><button type="button" data-bview="mine" aria-pressed="false">📁 My unclaimed wins</button><button type="button" data-bview="won" aria-pressed="false">📜 All won</button></div>
   <button type="button" id="bidsViewBtn" class="secondary bid-viewbtn" aria-haspopup="dialog"><span id="bidsViewTxt">🔨 Active bids</span><span aria-hidden="true">▾</span></button>
@@ -2590,7 +2598,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.18e</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.18g</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -2627,6 +2635,7 @@ span.act-now,td .act-now{display:block}
     <button type="button" data-tab="keys"><span class="ico">⚿</span>Keys</button>
     <button type="button" data-tab="children"><span class="ico">⑂</span>Children</button>
     <button type="button" data-tab="snapshots"><span class="ico">±</span>Changes</button>
+    <button type="button" data-tab="swap"><span class="ico">⇆</span>Swap</button>
     <button type="button" data-tab="bids"><span class="ico">🔨</span>Name bids</button>
     <button type="button" data-tab="dive"><span class="ico">🔎</span>Deep dive</button>
     <button type="button" data-tab="actions"><span class="ico">✍</span>Wallet actions</button>
@@ -3447,6 +3456,7 @@ function cmdItems(q){
     {id:'tab-nfts', label:'Go to NFTs', run:()=>activateTab('nfts')},
     {id:'tab-activity', label:'Go to Activity', run:()=>activateTab('activity')},
     {id:'tab-keys', label:'Go to Keys & Permissions', run:()=>activateTab('keys')},
+    {id:'tab-swap', label:'Go to Swap', run:()=>activateTab('swap')},
     {id:'tab-bids', label:'Go to Name bids', run:()=>activateTab('bids')},
     {id:'tab-market', label:'Go to Market (listings, cart)', run:()=>activateTab('market')},
     {id:'tab-drops', label:'Go to Drops (buy, keyed links)', run:()=>activateTab('drops')},
@@ -4091,7 +4101,7 @@ function renderWallet(name){
         resBarHtml('RAM',ramPct,acc.ram_usage,acc.ram_quota,'b',' · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB')+'</div></div></div>'+
       refundHtml+stakeSecHtml(name,acc)+
       (state.showTransfers?('<div class="csec'+secCls('transfers')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="transfers" aria-expanded="'+secOpen('transfers')+'"><span>Recent transfers</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b"><input class="mini-input" data-memo-filter="'+name+'" placeholder="Filter memo / account…" value="'+(tokenFilters[name+'_memo']||'').replace(/"/g,'&quot;')+'" /><div class="list-scroll">'+txHtml+'</div></div></div>'):'')+
-      '<div class="link-row"><a href="#" data-open-dive="'+esc(name)+'" title="Follow this wallet\'s WAX transfers in Deep dive">Deep dive</a><a href="https://www.yscdex.com/#/account" target="_blank" rel="noopener" title="Opens the YSCDEX account page. It does not take a wallet name, so connect your wallet there.">YSCDEX</a><a href="#" data-open-acct="'+name+'" title="Open the account page">Account</a><a href="#" data-open-activity="'+name+'" title="Show this wallet in the Activity tab">Activity</a><a href="#" data-xl-tool="sendfrom" data-xl-arg="'+esc(name)+'" title="Send tokens from this wallet">Send</a><a href="#" data-xl-tool="stakefrom" data-xl-arg="'+esc(name)+'" title="Stake WAX from this wallet">Stake</a></div>'+
+      '<div class="link-row"><a href="#" data-open-dive="'+esc(name)+'" title="Follow this wallet\'s WAX transfers in Deep dive">Deep dive</a><a href="#" data-open-acct="'+name+'" title="Open the account page">Account</a><a href="#" data-open-activity="'+name+'" title="Show this wallet in the Activity tab">Activity</a><a href="#" data-xl-tool="sendfrom" data-xl-arg="'+esc(name)+'" title="Send tokens from this wallet">Send</a><a href="#" data-xl-tool="stakefrom" data-xl-arg="'+esc(name)+'" title="Stake WAX from this wallet">Stake</a></div>'+
     '</div><div>'+
       '<div class="csec'+secCls('nfts')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="nfts" aria-expanded="'+secOpen('nfts')+'"><span>NFTs · '+nftTotal.toLocaleString()+'</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b">'+
       '<input class="mini-input" data-nft-filter="'+name+'" placeholder="Filter collections…" value="'+(nftFilters[name]||'').replace(/"/g,'&quot;')+'" />'+
@@ -4114,13 +4124,13 @@ function stakeSecHtml(name,acc){
   let b='<div class="stake-sum"><div><span>Staked to you by others</span><b>'+formatNum(inCpu+inNet,4)+' WAX</b><small>CPU '+formatNum(inCpu,4)+' · NET '+formatNum(inNet,4)+'</small></div>';
   if(c&&c.out){ const oc=c.out.reduce((a,r)=>a+r.cpu,0), on=c.out.reduce((a,r)=>a+r.net,0); b+='<div><span>You staked to others</span><b>'+formatNum(oc+on,4)+' WAX</b><small>CPU '+formatNum(oc,4)+' · NET '+formatNum(on,4)+'</small></div>'; }
   b+='</div>';
-  if(busy) b+='<div class="meta">Loading…</div>';
+  if(busy) b+=stakeProgHtml(name);
   else if(!c) b+='<button type="button" class="secondary icon" data-stake-load="'+esc(name)+'">Show who</button><div class="meta" style="margin-top:4px">Looks up the accounts involved. Only loads when you ask.</div>';
   else{
     const rowsOut=c.out.length?c.out.map(r=>'<div class="stake-row"><button type="button" class="linkbtn" data-acct-go="'+esc(r.to)+'">'+esc(r.to)+'</button><span>CPU '+formatNum(r.cpu,4)+' · NET '+formatNum(r.net,4)+'</span></div>').join(''):'<div class="meta">Nothing staked to other accounts.</div>';
-    const rowsIn=c.inc.length?c.inc.map(r=>'<div class="stake-row"><button type="button" class="linkbtn" data-acct-go="'+esc(r.from)+'">'+esc(r.from)+'</button><span>CPU '+formatNum(r.cpu,4)+' · NET '+formatNum(r.net,4)+'</span></div>').join(''):'<div class="meta">'+((inCpu+inNet)>0?'Could not find who from the recent history.':'No one has staked to this account.')+'</div>';
+    const rowsIn=c.inc.length?c.inc.map(r=>'<div class="stake-row"><button type="button" class="linkbtn" data-acct-go="'+esc(r.from)+'">'+esc(r.from)+'</button><span>CPU '+formatNum(r.cpu,4)+' · NET '+formatNum(r.net,4)+'</span></div>').join(''):'<div class="meta">'+((inCpu+inNet)>0?(c.complete?'No account in the history still has stake here.':'Stopped before every account was checked.'):'No one has staked to this account.')+'</div>';
     const listed=c.inc.reduce((a,r)=>a+r.cpu+r.net,0), miss=(inCpu+inNet)-listed;
-    b+='<div class="ws-h">Staked to you by</div>'+rowsIn+((inCpu+inNet)>0?'<div class="meta" style="margin-top:4px">Named: '+formatNum(listed,4)+' of '+formatNum(inCpu+inNet,4)+' WAX'+(miss>0.0001?'. The rest was staked earlier than the history searched ('+c.scanned+' staking actions).':'.')+'</div>':'')+
+    b+='<div class="ws-h">Staked to you by</div>'+rowsIn+((inCpu+inNet)>0?'<div class="meta" style="margin-top:4px">Named: '+formatNum(listed,4)+' of '+formatNum(inCpu+inNet,4)+' WAX'+(miss>0.0001?'. The rest has no staking record the history server could find.':'.')+(c.src==='light'?' From the chain\u2019s current stake records.':c.complete?' Checked all '+(c.cand||0)+' accounts that ever staked here, from '+c.scanned+' staking actions.':' Stopped after checking '+(c.checked||0)+' of '+(c.cand||0)+' accounts.')+'</div>':'')+
        '<div class="ws-h" style="margin-top:10px">You staked to</div>'+rowsOut+'<div class="meta" style="margin-top:6px"><button type="button" class="linkbtn" data-stake-load="'+esc(name)+'">Refresh</button> · '+esc(new Date(c.t).toLocaleTimeString())+'</div>';
   }
   return head+b+'</div></div>';
@@ -4129,18 +4139,10 @@ async function stakeLoad(name){
   if(stakeBusy.has(name)) return; stakeBusy.add(name); rerenderStake(name);
   try{
     const out=await withFallback(getRpcList(),async base=>{ const r=await tableRowsAt(base,{code:'eosio',scope:name,table:'delband',limit:500},15000); return (r.rows||[]).filter(x=>x.to&&x.to!==name).map(x=>({to:x.to,cpu:wxNum(x.cpu_weight),net:wxNum(x.net_weight)})).filter(x=>x.cpu+x.net>0).sort((a,b)=>(b.cpu+b.net)-(a.cpu+a.net)); });
-    const map=new Map(); let scanned=0;
-    try{ await withFallback(getHyperionList(),async base=>{ map.clear(); scanned=0;
-      for(let page=0;page<4;page++){
-        const data=await fetchJSON(base+'/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter=eosio:delegatebw,eosio:undelegatebw&limit=100&sort=desc&skip='+(page*100),null,20000);
-        const acts=Array.isArray(data.actions)?data.actions:[]; scanned+=acts.length;
-        for(const a of acts){ const d=(a.act&&a.act.data)||{}, nm=a.act&&a.act.name; if(d.receiver!==name||!d.from||d.from===name) continue;
-          const sg=nm==='delegatebw'?1:-1, cpu=wxNum(nm==='delegatebw'?d.stake_cpu_quantity:d.unstake_cpu_quantity)*sg, net=wxNum(nm==='delegatebw'?d.stake_net_quantity:d.unstake_net_quantity)*sg;
-          const m=map.get(d.from)||{from:d.from,cpu:0,net:0}; m.cpu+=cpu; m.net+=net; map.set(d.from,m); }
-        if(acts.length<100) break;
-      } return true; }); }catch(e){ /* history unavailable: still show who you staked to */ }
-    const inc=Array.from(map.values()).map(r=>({from:r.from,cpu:Math.max(0,r.cpu),net:Math.max(0,r.net)})).filter(r=>r.cpu+r.net>0.00005).sort((a,b)=>(b.cpu+b.net)-(a.cpu+a.net));
-    stakeCache[name]={t:Date.now(),out,inc,scanned};
+    stakeStop.delete(name); delete stakeProg[name]; let res={list:[],cand:0,checked:0,scanned:0,complete:false};
+    try{ res=await wxStakersOf(name,p=>{ stakeProg[name]=p; const now=Date.now(); if(now-(stakeProgT[name]||0)>300){ stakeProgT[name]=now; rerenderStake(name); } },()=>stakeStop.has(name),()=>stakeStop.delete(name)); }catch(e){}
+    const inc=res.list, scanned=res.scanned;
+    stakeCache[name]={t:Date.now(),out,inc,scanned,cand:res.cand,checked:res.checked,complete:res.complete,src:res.src||''};
   }catch(e){ toast('Could not load staking for '+name+'. Try again in a moment.'); }
   finally{ stakeBusy.delete(name); rerenderStake(name); }
 }
@@ -5282,7 +5284,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.18e';
+const APP_VERSION='2026.12.18g';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -5333,7 +5335,7 @@ function initTotalsFade(){
   }
 }
 /* bottom navigation: tabs on the bar, a More sheet for the rest, hidden tabs nowhere. Set in Settings → Tabs. */
-const NAV_TABS=[['main','◈','Wallets'],['portfolio','◎','Tokens'],['health','▤','Health'],['compare','⇄','Compare'],['nfts','▣','NFTs'],['activity','⇅','Activity'],['keys','⚿','Keys'],['children','⑂','Children'],['snapshots','±','Changes'],['bids','🔨','Name bids'],['dive','🔎','Deep dive'],['actions','✍','Wallet actions'],['market','🏷','Market'],['drops','🎁','Drops'],['blends','⚗','Blends'],['stakes','💰','Balances'],['creator','✦','Creator'],['lookup','⌕','Look up']];
+const NAV_TABS=[['main','◈','Wallets'],['portfolio','◎','Tokens'],['health','▤','Health'],['compare','⇄','Compare'],['nfts','▣','NFTs'],['activity','⇅','Activity'],['keys','⚿','Keys'],['children','⑂','Children'],['snapshots','±','Changes'],['swap','⇆','Swap'],['bids','🔨','Name bids'],['dive','🔎','Deep dive'],['actions','✍','Wallet actions'],['market','🏷','Market'],['drops','🎁','Drops'],['blends','⚗','Blends'],['stakes','💰','Balances'],['creator','✦','Creator'],['lookup','⌕','Look up']];
 const NAV_DEFAULT={main:'bar',portfolio:'bar',activity:'bar',snapshots:'bar'}, NAV_MAX=5;   /* anything not listed starts in More */
 function navPlace(id){ if(id==='main') return 'bar'; const v=ui.nav&&ui.nav[id]; return v==='bar'||v==='more'||v==='hidden'?v:(NAV_DEFAULT[id]||'more'); }
 /* tab order (Settings → Tabs ↑↓): saved ids first, any tab not in the saved list keeps its default place after them */
@@ -6178,7 +6180,7 @@ function activateTab(name,keepScroll){
     b.classList.toggle('active', b.getAttribute('data-tab')===name);
   });
   if(name==='dive'&&window.__ddShow) window.__ddShow();
-  if(name==='bids') bidsShow();   if(name==='actions') waShow();   if(name==='market') mkShow();
+  if(name==='bids') bidsShow();   if(name==='swap') swShow();   if(name==='actions') waShow();   if(name==='market') mkShow();
   if(name==='drops') drShow();
   if(name==='blends') blShow();
   if(name==='stakes'){ stShow(); sxRender(); }
@@ -12521,7 +12523,7 @@ function sxWhyNot(owner,st,ex){
   if(st.opened&&!ex.length) return 'People did sign the returns from '+owner+' that this page opened, but with actions it won’t copy ('+[...st.names].slice(0,4).join(', ')+'), such as purchases. You can try '+owner+'’s own actions under “Edit and test run” below.';
   return 'Others got NFTs out of '+owner+', but none of their steps could be copied for your NFTs. Open “Edit and test run” below to try '+owner+'’s own actions yourself.'; }
 async function stDeep(owner){ if(ST.deepBusy) return; const it=(ST.items||[]).find(i=>i.deep&&i.deep.owner===owner); if(!it) return;
-  ST.deepBusy=true; it.deepBusy=true; if(!ST.busy) ST.stop=false; SX_DEEP=true; const prog=ST.prog&&ST.prog[ST_HELD];
+  ST.deepBusy=true; it.deepBusy=true; SX.tk=new Map(); if(!ST.busy) ST.stop=false; SX_DEEP=true; const prog=ST.prog&&ST.prog[ST_HELD];
   SX.learn.delete(owner); [...SX.lx.keys()].forEach(k=>{ if(k.startsWith(owner+'|')) SX.lx.delete(k); }); if(SX.lc) [...SX.lc.keys()].forEach(k=>{ if(k.startsWith(owner+'|')) SX.lc.delete(k); });
   it.lines=it.lines.slice(0,2).concat(['Searching all of '+owner+'’s history and test-running its actions with your NFTs…']); it.acts=[]; stRender();
   try{ await stDeepPasses(owner,it); }catch(e){ it.lines[2]='Could not finish the deeper search right now. Try again in a moment.'; }
@@ -12529,16 +12531,21 @@ async function stDeep(owner){ if(ST.deepBusy) return; const it=(ST.items||[]).fi
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-st-deep]'); if(!b) return; e.preventDefault(); stDeep(b.getAttribute('data-st-deep')); });
 async function stHeldLearn0(owner,L,colls,who,it){ sxlPhase('Reading what '+owner+' can do'); const abi=await sxAbi(owner); if(!abi){ sxlNote('Could not read '+owner+'’s actions from the chain right now'); return; } ST.prog[ST_HELD]='learning how others got NFTs out of '+owner+'…'; stRender();
   if(SX.evFail) SX.evFail.delete(owner); const live=[], liveIds=new Set(L.map(x=>x.id)), offer=x=>{ sxCovAdd(it,x,liveIds); sxLive(it,owner,live,liveIds,x); };
-  const want={syms:new Set(),amts:new Map(),ids:sxTplSort(L).map(x=>x.id),colls:new Set(colls),who,tpls:new Set(L.map(x=>x.tpl).filter(Boolean)),tplOf:new Map(L.map(x=>[String(x.id),x.tpl||'']))}, exAll=(sxlPhase('Finding payouts from '+owner+' and how people got them'),await sxLearn(owner,abi,want)), ex=(it.learnStat=exAll.stat||null,exAll.filter(e=>e.ids&&e.ids.length));
+  const want={syms:new Set(),amts:new Map(),ids:sxTplSort(L).map(x=>x.id),colls:new Set(colls),who,tpls:new Set(L.map(x=>x.tpl).filter(Boolean)),tplOf:new Map(L.map(x=>[String(x.id),x.tpl||''])),defer:[],deferTag:'learn'}, exAll=(sxlPhase('Finding payouts from '+owner+' and how people got them'),await sxLearn(owner,abi,want)), ex=(it.learnStat=exAll.stat||null,exAll.filter(e=>e.ids&&e.ids.length));
   let all=ex.length?(sxlPhase('Test-running what it learned, with your account and NFTs'),await sxTry(owner,abi,null,who,ex,sxCap(6,12),want,offer)).filter(x=>x.learned):[], rows=[];
   /* nothing learned passes: look for your own rows in its tables (a listing, a stake) and test the actions those rows fit */
   const mine=new Set(want.ids); sxOwnOnly(all,mine);
   /* even after a way passes, keep going: look in its tables and test-run every other action that could return your NFTs */
-  { ST.prog[ST_HELD]=(live.length?'a way passed; still checking the other possible transactions in ':'looking for your rows in ')+owner+'…'; sxlPhase('Looking for your NFTs in '+owner+'’s tables'); stRender(); try{ rows=await sxProbe({c:owner,how:new Set(),ids:want.ids.slice()},who,(f,c)=>{ if(f&&c&&(c.test.gets||[]).some(g=>/NFT/.test(g))){ c.rowOf=c.rowOf||f.table; offer(c); } }); }catch(e){}
+  { ST.prog[ST_HELD]=(live.length?'a way passed; still checking the other possible transactions in ':'looking for your rows in ')+owner+'…'; sxlPhase('Looking for your NFTs in '+owner+'’s tables'); stRender(); try{ rows=await sxProbe({c:owner,how:new Set(),ids:want.ids.slice(),defer:want.defer},who,(f,c)=>{ if(f&&c&&(c.test.gets||[]).some(g=>/NFT/.test(g))){ c.rowOf=c.rowOf||f.table; offer(c); } }); }catch(e){}
     const fr=[]; rows.forEach(f=>(f.sugg||[]).forEach(x=>{ if(x.test.ok===true&&(x.test.gets||[]).some(g=>/NFT/.test(g))){ x.rowOf=f.table; fr.push(x); } })); { const cf=await sxConfirmIds(owner,who,[...new Set(rows.filter(f=>f.mine||f.byId).flatMap(f=>sxNumsIn(f.row)))]); cf.ids.forEach(i=>{ mine.add(i); if(!liveIds.has(i)){ liveIds.add(i); if(!want.ids.includes(i)) want.ids.push(i); } const v=cf.info.get(i); if(v&&v.why==='held') stNftAdd(it,owner,i,v.a); }); } sxOwnOnly(fr,mine); if(fr.length) all=fr.concat(all);
     ST.prog[ST_HELD]=(live.length?'a way passed; still test-running ':'test-running ')+owner+'’s own actions with your NFTs…'; sxlPhase('Test-running each of '+owner+'’s own actions with your NFTs'); stRender();
-    try{ all=all.concat(await sxEvery(owner,abi,who,want,rows,new Set(all.flatMap(x=>(x.acts||[x.act]).concat(x.step?[x.step.next]:[]).filter(Boolean).map(a=>a.name))),offer)); }catch(e){}
+    try{ want.deferTag='every'; all=all.concat(await sxEvery(owner,abi,who,want,rows,new Set(all.flatMap(x=>(x.acts||[x.act]).concat(x.step?[x.step.next]:[]).filter(Boolean).map(a=>a.name))),offer)); }catch(e){}
     sxOwnOnly(all,mine); }
+  if(want.defer&&want.defer.length&&!sxlStop()){ sxlPhase('Going back to the other versions of each transaction'); ST.prog[ST_HELD]='going back to the other versions of each transaction in '+owner+'…'; stRender();
+    for(const z of want.defer.splice(0)){ if(sxlStop()) break; let more=[]; try{ more=await z.fn(); }catch(e){}
+      more.forEach(x=>{ if(!x||all.includes(x)) return; if(z.tag==='learn'&&!x.learned) return; if(z.tag==='probe'&&!(x.test&&x.test.ok===true&&(x.test.gets||[]).some(g=>/NFT/.test(g)))) return; all.push(x); if(x.test&&x.test.ok===true) offer(x); }); }
+    sxOwnOnly(all,mine); }
+  want.defer=null;
   live.forEach(y=>{ if(!all.includes(y.x)) all.push(y.x); }); it.live=false;
   const nSteps=x=>(x.acts||[x.act]).length+(x.step?1:0), s=all.filter(x=>x.test.ok===true).sort((a,b)=>sxBackOf(b,mine)-sxBackOf(a,mine)||nSteps(a)-nSteps(b)||(b.ex?1:0)-(a.ex?1:0)), pick=s[0]||all.find(x=>!(x.test&&x.test.own))||all[0]||null;
   s.forEach(x=>sxCovAdd(it,x,liveIds)); { const f=all.find(x=>x&&x.test&&x.test.ok===false&&x.test.msg&&!x.test.own); it.failMsg=f?sxNm(f)+' failed its test run: “'+String(f.test.msg).slice(0,160)+'”':((SX.evFail&&SX.evFail.get(owner))||''); }
@@ -12561,7 +12568,7 @@ async function stHeldLearn0(owner,L,colls,who,it){ sxlPhase('Reading what '+owne
   it.needs=stNeeds(owner,all,exAll.stat,it); }
 
 async function stCheck(){ const who=stWho(); if(!who){ toast('Enter the account to check.'); const i=$('stWhoIn'); if(i) i.focus(); return; } if(ST.busy) return;
-  ST.busy=true; ST.stop=false; ST.errs=[]; ST.prog={}; ST.ledReady=new Promise(r=>{ ST.ledDone=r; }); ST.ownC=new Map(); ST.itemsFor=who; ST.items=[]; stRender();
+  ST.busy=true; ST.stop=false; ST.errs=[]; ST.prog={}; ST.ledReady=new Promise(r=>{ ST.ledDone=r; }); ST.ownC=new Map(); SX.tk=new Map(); ST.itemsFor=who; ST.items=[]; stRender();
   /* each place shows up as soon as it is found; nothing waits for the other checks to finish */
   const run=async(code,fn)=>{ ST.prog[code]='checking…'; stRender(); try{ const mine=[]; mine.push=function(...a){ if(ST.itemsFor===who&&ST.items) ST.items.push(...a); stSoon(); return Array.prototype.push.apply(this,a); }; await fn(who,mine); ST.prog[code]=mine.length?mine.length+' found':'nothing'; }catch(e){ ST.prog[code]='could not check'; ST.errs.push(code); } stRender(); };
   await Promise.all([run(ST_HELD,stHeld),run(ST_WAIT,stWait),run(ST_LED,stLedger),run(ST_MK,stMarkets),run(ST_BAL,stBalances),run(ST_RF,stRefund),run(ST_NS,stNefty),run(ST_F2,stFarms2),run(ST_F1,stFarms1),run(ST_TF,stTf),run(ST_DAO,stDao),run(ST_LK,stLocks),run(ST_BK,stBacker)]);
@@ -12614,13 +12621,13 @@ function stShow(){ stRender(); }
 /* ===== Other contracts: find contracts this wallet has used, look in their tables for anything held for it, and suggest a claim or withdraw
    action read from each contract's own description. Every suggestion is test-run on the chain first (nothing is sent), and only ones that would
    succeed get a button. Your wallet still shows the exact action before it signs ===== */
-const SX_PAGES=10, SX_ALLPAGES=Infinity, SX_MAXC=20, SX_MAXC_ALL=Infinity, SX_MAXT=60, SX_NEXT=20, SX_NFTP=10, SX_NFTP_ALL=Infinity, SX_CODEMAX=3000,
+const SX_PAGES=Infinity, SX_ALLPAGES=Infinity, SX_MAXC=Infinity, SX_MAXC_ALL=Infinity, SX_MAXT=Infinity, SX_NEXT=20, SX_NFTP=Infinity, SX_NFTP_ALL=Infinity, SX_CODEMAX=Infinity,
   SX_NUM=/balance|claim|reward|pend|earn|owe|deposit|stak|lock|credit|point|payout|refund|unpaid|availab|vault|bank|escrow/i, SX_NUMNOT=/time|date|block|count|last|_at$|^at$|^id$|_id$|level|rate|percent|pct|min|max|fee|multiplier|config|version/i;
 const SX_SKIP=new Set(['eosio','eosio.token','eosio.msig','eosio.rex','eosio.ram','eosio.stake','eosio.vpay','eosio.bpay','eosio.names','eosio.saving','atomicassets','atomictoolsx','orng.wax','delphioracle','res.pink','boost.wax',
   'atomicmarket','atomicdropsx','neftyblocksd','blend.nefty','up.nefty','secure.nefty','stake.nefty','fees.nefty','farms.waxdao','waxdaofarmer','tf.waxdao','dao.waxdao','waxdaolocker','waxdaobacker']);
 const SX_WHO=/^(user|owner|account|claimer|wallet|player|staker|receiver|recipient|who|username|miner|account_name|authorized_account|from|to|member|holder|beneficiary)$/;
 const SX_ACT=/claim|unstak|unstk|withdr|refund|redeem|collect|harvest|unlock|releas|retriev|unbox|payout|reward|exit|reclaim|recover|return|cancel|leave|unfarm|unlist|unlock/i, SX_NOT=/^(set|add|create|del|rm|remove|log|init|admin|config|edit|update|upsert|reset|ban|kick|fix)/;
-let SX_DEEP=false, SX_MULT=1; const sxCap=(a,b)=>SX_DEEP?(SX_MULT===Infinity?Infinity:b*SX_MULT):a;
+let SX_DEEP=false, SX_MULT=1; const sxCap=(a,b)=>Infinity;
 const SX_WIDE_NOT=/buy|purch|bid|order|pay|depos|^stake|mint|swap|trade|sell|list|offer|transfer|burn|^set|^init|admin|config|^ban|^kick|^log|^upd|^edit|^add|^creat|^reg|^vote|^join|^open/i;
 const sxIdsIn=d=>{ const o=[]; const go=x=>{ if((typeof x==='string'||typeof x==='number')&&/^\d{13}$/.test(String(x))){ if(!o.includes(String(x))) o.push(String(x)); } else if(Array.isArray(x)) x.forEach(go); else if(x&&typeof x==='object') Object.values(x).forEach(go); }; go(d); return o; };
 const sxHasIds=(d,ids)=>{ const S=new Set((ids||[]).map(String)); return sxIdsIn(d).some(i=>S.has(i)); };
@@ -12680,7 +12687,7 @@ function sxCands(abi,name,row,who,examples){ const t=waAbiActType(abi,name); if(
   return out; }
 
 /* ---- learn from other people. First collect what this contract has paid out lately: tokens (from its history) and NFTs (from AtomicAssets) ---- */
-async function sxHarvestColl(c,want){ const colls=[...(want&&want.colls)||[]].slice(0,3); if(!colls.length) return [];
+async function sxHarvestColl(c,want){ const colls=[...(want&&want.colls)||[]]; if(!colls.length) return [];
   const key=c+'|'+colls.sort().join(',')+'|'+(SX_DEEP?1:0); SX.lc=SX.lc||new Map(); if(SX.lc.has(key)) return SX.lc.get(key);
   const base=new Set(((SX.learn.get(c))||[]).map(p=>p.tx)), m=new Map();
   for(const coll of colls) for(let pg=1;pg<=sxCap(3,20);pg++){ if(sxlStop()) break; sxlCur('Reading '+coll+' NFTs sent by '+c+', page '+pg); let j=null; try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?sender='+encodeURIComponent(c)+'&collection_name='+encodeURIComponent(coll)+'&page='+pg+'&limit=100&order=desc&sort=created',null,20000); }catch(e){ break; }
@@ -12711,7 +12718,7 @@ async function sxWant(found,c,who){ const w={syms:new Set(),amts:new Map(),ids:[
     else if((fd.type==='asset[]'||fd.type==='extended_asset[]')&&Array.isArray(v)) v.forEach(x=>addA(x&&x.quantity?x.quantity:x));
     else if(fd.type==='uint64[]'&&Array.isArray(v)&&/asset|nft|stake|id/i.test(fd.name)) v.forEach(i=>{ i=String(i); if(!w.ids.includes(i)) w.ids.push(i); }); }); });
   if(c&&who){ const N=[...new Set((found||[]).filter(f=>f&&f.row&&(f.mine||f.byId)).flatMap(f=>sxNumsIn(f.row)).concat(w.ids))]; if(N.length){ const cf=await sxConfirmIds(c,who,N); if(cf.ok) w.ids=cf.ids; } }
-  if(w.ids.length){ try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+w.ids.slice(0,100).join(',')+'&limit=100',null,15000); ((j&&Array.isArray(j.data))?j.data:[]).forEach(a=>{ const n=a&&a.collection&&a.collection.collection_name; if(n) w.colls.add(String(n)); const tp=a&&a.template&&a.template.template_id; if(tp!=null){ w.tpls.add(String(tp)); w.tplOf.set(String(a.asset_id),String(tp)); } }); }catch(e){} }
+  for(let wi=0;wi<w.ids.length;wi+=100){ try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+w.ids.slice(wi,wi+100).join(',')+'&limit=100',null,15000); ((j&&Array.isArray(j.data))?j.data:[]).forEach(a=>{ const n=a&&a.collection&&a.collection.collection_name; if(n) w.colls.add(String(n)); const tp=a&&a.template&&a.template.template_id; if(tp!=null){ w.tpls.add(String(tp)); w.tplOf.set(String(a.asset_id),String(tp)); } }); }catch(e){} }
   return w; }
 /* then, for payouts of the same token or collection first, open the transaction and keep the claim-type action the person paid signed themselves.
    Only the contract's own claim, withdraw, unstake and similar actions are kept, and only ones the person ran for their own payout */
@@ -12740,24 +12747,29 @@ async function sxLearn(c,abi,want){ want=want||{syms:new Set(),amts:new Map(),id
   { const nm=[...new Set(ex.map(e=>e.name))]; sxlNote(nm.length?'Learned '+nm.length+' way'+(nm.length>1?'s':'')+' people got paid out: '+nm.slice(0,6).join(', ')+(nm.length>6?' and more':''):'No payout showed how it was made'+(st.opened?' ('+st.opened+' opened)':'')); }
   /* nothing learned from payouts: the latest uses of its claim-type actions by anyone, for their own account */
   if(!ex.length||(want.ids.length&&!ex.some(e=>e.ids&&e.ids.length))) for(const a of (abi.actions||[]).filter(a=>SX_ACT.test(a.name)&&!SX_NOT.test(a.name)).slice(0,sxCap(4,8))){
-    try{ const r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(c)+'&filter='+encodeURIComponent(c+':'+a.name)+'&limit=4&sort=desc',15000,1);
-      ((r&&r.actions)||[]).forEach(x=>{ const z=(x.act&&x.act.authorization||[])[0]; if(z&&x.act.account===c) ex.push({account:c,name:a.name,data:x.act.data||{},actor:z.actor,ids:sxIdsIn(x.act.data||{}),q:'',sym:'',coll:'',tx:String(x.trx_id||''),at:Date.parse(String(x.timestamp||'').replace(/Z?$/,'Z'))||0,match:false,how:'used '+a.name}); }); }catch(e){} }
+    { let fb='', seenF=new Set(); while(!sxlStop()){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(c)+'&filter='+encodeURIComponent(c+':'+a.name)+'&limit=100&sort=desc'+(fb?'&before='+encodeURIComponent(fb):''),15000,1); }catch(e){ break; }
+      const L=(r&&r.actions)||[]; let fresh=0;
+      L.forEach(x=>{ const kk=hyKey(x); if(seenF.has(kk)) return; seenF.add(kk); fresh++; const z=(x.act&&x.act.authorization||[])[0]; if(z&&x.act.account===c) ex.push({account:c,name:a.name,data:x.act.data||{},actor:z.actor,ids:sxIdsIn(x.act.data||{}),q:'',sym:'',coll:'',tx:String(x.trx_id||''),at:Date.parse(String(x.timestamp||'').replace(/Z?$/,'Z'))||0,match:false,how:'used '+a.name}); });
+      sxlCur('Reading every use of '+a.name+' at '+c+' ('+seenF.size.toLocaleString()+' so far)');
+      if(L.length<100||!fresh) break; const lt=String((L[L.length-1]||{}).timestamp||''); if(!lt||lt===fb) break; fb=lt; } } }
   ex.forEach(e=>{ e.tpl=sxTplHit(e,want); if(e.tpl&&e.hist!=='same') e.how='got '+(e.ids.length>1?e.ids.length+' NFTs':'an NFT')+' of the same template as yours out'; });
   ex.stat=st;
-  for(const e of ex.filter(e=>e.tx).filter((e,i,a)=>a.filter(f=>f.name===e.name&&(f.account||c)===(e.account||c)).indexOf(e)<2).slice(0,sxCap(12,40))){ try{ sxlCur('Checking the steps '+e.actor+' took before '+e.name); e.prev=await sxPrev(c,e); }catch(err){ e.prev=[]; } }
+  for(const e of ex.filter(e=>e.tx).slice(0,sxCap(12,40))){ try{ sxlCur('Checking the steps '+e.actor+' took before '+e.name); e.prev=await sxPrev(c,e); }catch(err){ e.prev=[]; } }
   SX.lx.set(key,ex); return ex; }
 /* the steps the paid person took on the same contract before that payout: the latest actions they alone signed that name the same NFTs
    (or, for tokens, the latest claim-type action), oldest first. Stops at an earlier run of the same last step */
-async function sxPrev(c,e){ const acct=e.account||c, T=s=>Date.parse(String(s||'').replace(/Z?$/,'Z'))||0, ids=new Set((e.ids||[]).map(String)); let r;
-  try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(e.actor)+'&filter='+encodeURIComponent(acct+':*')+'&limit=40&sort=desc'+(e.at?'&before='+encodeURIComponent(new Date(e.at-1000).toISOString().slice(0,19)):''),15000,1); }catch(err){ return []; }
+async function sxPrev(c,e){ const acct=e.account||c, T=s=>Date.parse(String(s||'').replace(/Z?$/,'Z'))||0, ids=new Set((e.ids||[]).map(String));
   const has=d=>{ let hit=false; const go=x=>{ if(hit) return; if(typeof x==='string'||typeof x==='number'){ if(ids.has(String(x))) hit=true; } else if(Array.isArray(x)) x.forEach(go); else if(x&&typeof x==='object') Object.values(x).forEach(go); }; go(d); return hit; };
-  const out=[];
-  for(const a of ((r&&r.actions)||[])){ const act=a.act||{}, au=act.authorization||[]; if(act.account!==acct||String(a.trx_id||'')===e.tx) continue;
-    if(!au.length||!au.every(z=>z.actor===e.actor)||SX_NOT.test(String(act.name))||act.name==='transfer') continue;
-    const m=ids.size?has(act.data):SX_ACT.test(String(act.name)); if(!m) continue;
-    if(act.name===e.name) break;
-    if(!out.some(o=>o.name===act.name)) out.unshift({account:String(act.account),name:String(act.name),data:act.data||{},at:T(a.timestamp),tx:String(a.trx_id||'')});
-    if(out.length>=2) break; }
+  const out=[], seen=new Set(); let before=e.at?new Date(e.at-1000).toISOString().slice(0,19):'', done=false;
+  while(!done&&!sxlStop()){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(e.actor)+'&filter='+encodeURIComponent(acct+':*')+'&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),15000,1); }catch(err){ break; }
+    const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
+    for(const a of L){ const kk=hyKey(a); if(seen.has(kk)) continue; seen.add(kk); fresh++;
+      const act=a.act||{}, au=act.authorization||[]; if(act.account!==acct||String(a.trx_id||'')===e.tx) continue;
+      if(!au.length||!au.every(z=>z.actor===e.actor)||SX_NOT.test(String(act.name))||act.name==='transfer') continue;
+      const m=ids.size?has(act.data):SX_ACT.test(String(act.name)); if(!m) continue;
+      if(act.name===e.name){ done=true; break; }
+      if(!out.some(o=>o.name===act.name)) out.unshift({account:String(act.account),name:String(act.name),data:act.data||{},at:T(a.timestamp),tx:String(a.trx_id||'')}); }
+    if(done||L.length<100||!fresh) break; const lt=String((L[L.length-1]||{}).timestamp||''); if(!lt||lt===before) break; before=lt; }
   return out; }
 /* copy those earlier steps for you and test-run them: first all the steps together, then the earlier ones alone (the last step may have to wait) */
 async function sxSeq(ab,x,who,want){ const e=x&&x.ex; if(!e||!e.prev||!e.prev.length||!x.act) return null; const pre=[];
@@ -12779,7 +12791,7 @@ function sxMineOnly(o,e,who,want){ if(!e) return true; const W=new Set(((want&&w
   go(o); return ok; }
 /* a copy may not act for any other person's account: every account name in it must be yours or have a contract on it */
 async function sxNoOthers(o,who,acct){ const N=new Set(); const go=x=>{ if(typeof x==='string'){ if(x!==who&&x!==acct&&/^[a-z1-5.]{3,12}$/.test(x)&&/[a-z]/.test(x)&&waNameOk(x)) N.add(x); } else if(Array.isArray(x)) x.forEach(go); else if(x&&typeof x==='object') Object.values(x).forEach(go); }; go(o);
-  for(const n of [...N].slice(0,8)) if((await stIsContract(n))===false) return false; return true; }
+  for(const n of [...N]) if((await stIsContract(n))===false) return false; return true; }
 function sxLearnCands(ab,name,L,row,who,want){ const t=waAbiActType(ab,name); if(!t) return []; const F=waAbiFields(ab,t); if(!F.length) return [];
   const out=[], seen=new Set(), push=(o,e)=>{ const k=JSON.stringify(o); if(!seen.has(k)&&out.length<sxCap(8,32)&&sxMineOnly(o,e,who,want)){ seen.add(k); out.push({o,e}); } };
   L.forEach(e=>{ const same=sxTplOnly(e,want); if(e.ids&&e.ids.length&&same.length&&same.length<want.ids.length) push(sxSwapIds(sxSwap(e.data||{},e.actor,who),e.ids,same),e);
@@ -12803,7 +12815,7 @@ const sxBackOf=(x,mine)=>x&&x.test&&x.test.ok===true?(x.test.ids||[]).filter(i=>
 /* fill one of the contract's actions with your account, your NFT IDs and your own rows */
 function sxIdCands(abi,name,who,owner,ids,colls,rows){ const t=waAbiActType(abi,name); if(!t) return []; const F=waAbiFields(abi,t); if(!F.length) return [];
   const out=[], seen=new Set();
-  for(const row of [null].concat((rows||[]).slice(0,3).map(f=>f.row).filter(Boolean))){ const o={}; let ok=true;
+  for(const row of [null].concat((rows||[]).map(f=>f.row).filter(Boolean))){ const o={}; let ok=true;
     F.forEach(f=>{ if(!ok) return; const k=sxKind(abi,f.type), rv=row?row[f.name]:undefined;
       if(k==='name'){ const v=rv!==undefined?String(rv):/coll/i.test(f.name)&&colls.length?colls[0]:who; if(v!==who&&v!==owner&&!colls.includes(v)) ok=false; else o[f.name]=v; return; }
       if(rv!==undefined&&rv!==null){ o[f.name]=rv; return; }
@@ -12814,13 +12826,19 @@ function sxIdCands(abi,name,who,owner,ids,colls,rows){ const t=waAbiActType(abi,
     if(!ok||!JSON.stringify(o).includes('"'+who+'"')&&!ids.some(i=>JSON.stringify(o).includes(i))) continue; const key=JSON.stringify(o); if(seen.has(key)) continue; seen.add(key); out.push(o); }
   return out; }
 /* test-run every action of the contract that could return your NFTs (never buy, sell, list, mint, burn or admin actions) */
-async function sxEvery(owner,abi,who,want,rows,tried,onPass){ const out=[], cap=sxCap(24,120), colls=[...want.colls]; let n=0;
+async function sxEvery(owner,abi,who,want,rows,tried,onPass){ const out=[], cap=sxCap(24,120), colls=[...want.colls], D=want.defer; let n=0;
   const names=(abi.actions||[]).map(a=>String(a.name)).filter(nm=>nm!=='transfer'&&!tried.has(nm)&&!SX_NOT.test(nm)&&(!SX_WIDE_NOT.test(nm)||SX_ACT.test(nm)))
     .sort((a,b)=>(SX_ACT.test(b)?1:0)-(SX_ACT.test(a)?1:0));
-  for(const nm of names){ for(const o of sxIdCands(abi,nm,who,owner,want.ids,colls,rows)){ if(++n>cap) return out;
-      if(sxlStop()) return out; const act=sxRaw(owner,abi,nm,o); if(!act) continue; sxlCur('Test run: '+nm+' ('+n+(isFinite(cap)?' of up to '+cap:'')+')'); const test=await sxRehearse([act],who); sxlTest(nm,test,null); if(test.ok===false&&test.msg){ SX.evFail=SX.evFail||new Map(); if(!SX.evFail.has(owner)) SX.evFail.set(owner,nm+' failed its test run: “'+String(test.msg).slice(0,160)+'”'); }
-      if(test.ok===true&&(test.ids||[]).length){ const cand={act,test,learned:false,ex:null,every:true}; out.push(cand); if(onPass) try{ onPass(cand); }catch(_){} break; } } }
-  return out; }
+  const Q=names.map(nm=>({nm,c:sxIdCands(abi,nm,who,owner,want.ids,colls,rows),i:0,done:false}));
+  const step=async(g,max,L)=>{ let k=0; while(g.i<g.c.length&&k<max&&!g.done){ const o=g.c[g.i++]; if(sxlStop()) return false; const act=sxRaw(owner,abi,g.nm,o); if(!act) continue; const dup=sxIsDup(act,who); if(!dup){ if(++n>cap) return false; k++; }
+      const {test}=await sxTest1(act,who,g.nm,null,'Test run: '+g.nm+' ('+n+(isFinite(cap)?' of up to '+cap:'')+')');
+      if(test.ok===false&&test.msg){ SX.evFail=SX.evFail||new Map(); if(!SX.evFail.has(owner)) SX.evFail.set(owner,g.nm+' failed its test run: “'+String(test.msg).slice(0,160)+'”'); }
+      if(test.ok===true&&(test.ids||[]).length){ const cand={act,test,learned:false,ex:null,every:true}; L.push(cand); if(!dup&&onPass) try{ onPass(cand); }catch(_){} g.done=true; } } return true; };
+  /* one try of each action first, then the other versions of each */
+  for(const g of Q){ if(!(await step(g,1,out))) return out; }
+  const rest=async()=>{ const L=[]; for(const g of Q){ if(!(await step(g,Infinity,L))) break; } return L; };
+  if(Array.isArray(D)){ D.push({tag:'every',fn:rest}); return out; }
+  return out.concat(await rest()); }
 function sxGets(traces,who){ const got=[]; let nfts=0;
   (traces||[]).forEach(t=>{ const a=t.act||{}, d=a.data||{}; if(t.receiver&&t.receiver!==a.account) return;
     if(a.name==='transfer'&&d.to===who&&d.from!==who){ if(Array.isArray(d.asset_ids)) nfts+=d.asset_ids.length; else if(d.quantity) got.push(String(d.quantity)); }
@@ -12840,23 +12858,30 @@ async function sxRehearse(actions,actor){ let info; try{ info=await rpcPost('/v1
   return {ok:null}; }
 /* try each candidate in a test run on the chain (nothing is sent) until one passes; one that pays you wins.
    Copies of what other people did come first, the ones that paid out the same token or collection first of all */
-async function sxTry(c,abi,row,who,examples,cap,want,onPass){ want=want||{syms:new Set(),amts:new Map(),ids:[],colls:new Set()}; const out=[], groups=new Map();
+async function sxTry(c,abi,row,who,examples,cap,want,onPass){ want=want||{syms:new Set(),amts:new Map(),ids:[],colls:new Set()}; const out=[], groups=new Map(), D=want.defer, tag=want.deferTag||'';
   /* only lessons where the person acted for their own account alone: their action names no other person's account */
   const own=[]; for(const e of examples){ if(!e.tx||(await sxNoOthers(e.data||{},e.actor,e.account||c))) own.push(e); } examples=own;
   examples.forEach(e=>{ const k=(e.account||c)+'|'+e.name; if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(e); });
   const G=[...groups.values()].map(L=>L.sort((a,b)=>(b.tpl?2:0)+(b.match?1:0)-(a.tpl?2:0)-(a.match?1:0)||(b.at||0)-(a.at||0))).sort((a,b)=>(b[0].tpl?2:0)+(b[0].match?1:0)-(a[0].tpl?2:0)-(a[0].match?1:0)).slice(0,cap||5);
-  const tryList=async(acct,ab,name,cands,learned)=>{ let best=null, lastFail=null, failPrev=null, tries=0;
-    for(const {o,e} of cands){ if(learned&&!(await sxNoOthers(o,who,acct))) continue; const act=sxRaw(acct,ab,name,o); if(!act) continue; if(++tries>sxCap(6,24)) break; if(sxlStop()) break; sxlCur('Test run: '+name+(e&&e.actor?', copied from '+e.actor:', filled in from the contract')); const test=await sxRehearse([act],who), cand={act,test,learned,ex:e||null}; sxlTest(name,test,e); if(onPass&&test.ok===true) try{ onPass(cand); }catch(_){}
-      if(test.ok){ if(!best||!best.test.ok||(test.gets&&test.gets.length&&!(best.test.gets||[]).length)) best=cand; if(test.gets&&test.gets.length) break; }
-      else if(test.ok===null){ if(!best) best=cand; }
-      else { lastFail=cand; if(e&&e.prev&&e.prev.length&&!failPrev) failPrev=cand; } }
-    if(learned&&failPrev&&(!best||best.test.ok!==true)){ const sq=await sxSeq(ab,failPrev,who,want); if(sq&&sq.test.ok===true){ out.push(sq); if(onPass) try{ onPass(sq); }catch(_){} return; } if(sq){ failPrev.pre=sq; lastFail=failPrev; } }
-    if(best) out.push(best); else if(lastFail) out.push(lastFail); };
-  for(const L of G){ const acct=L[0].account||c, ab=acct===c?abi:await sxAbi(acct); if(!ab) continue; await tryList(acct,ab,L[0].name,sxLearnCands(ab,L[0].name,L,row,who,want),true); }
+  const Q=[];
+  for(const L of G){ const acct=L[0].account||c, ab=acct===c?abi:await sxAbi(acct); if(!ab) continue; Q.push({acct,ab,name:L[0].name,cands:sxLearnCands(ab,L[0].name,L,row,who,want),learned:true}); }
   const done=new Set(G.filter(L=>(L[0].account||c)===c).map(L=>L[0].name));
-  const names=(abi.actions||[]).map(a=>a.name).filter(n=>SX_ACT.test(n)&&!SX_NOT.test(n)&&n!=='transfer'&&!done.has(n)).slice(0,Math.max(0,(cap||5)-G.length));
-  for(const n of names) await tryList(c,abi,n,sxCands(abi,n,row,who,[]).map(o=>({o,e:null})),false);
-  return out.sort((a,b)=>((b.test.gets||[]).length?2:b.test.ok?1:0)-((a.test.gets||[]).length?2:a.test.ok?1:0)); }
+  (abi.actions||[]).map(a=>a.name).filter(n=>SX_ACT.test(n)&&!SX_NOT.test(n)&&n!=='transfer'&&!done.has(n)).slice(0,Math.max(0,(cap||5)-G.length)).forEach(n=>Q.push({acct:c,ab:abi,name:n,cands:sxCands(abi,n,row,who,[]).map(o=>({o,e:null})),learned:false}));
+  Q.forEach(g=>{ g.i=0; g.tries=0; g.best=null; g.lastFail=null; g.failPrev=null; g.done=false; });
+  const step=async(g,max)=>{ let k=0; while(g.i<g.cands.length&&k<max&&!g.done){ const {o,e}=g.cands[g.i++]; if(g.learned&&!(await sxNoOthers(o,who,g.acct))) continue; const act=sxRaw(g.acct,g.ab,g.name,o); if(!act) continue;
+      if(sxlStop()){ g.done=true; break; } const dup=sxIsDup(act,who); if(!dup){ if(++g.tries>sxCap(6,24)){ g.done=true; break; } k++; }
+      const {test}=await sxTest1(act,who,g.name,e), cand={act,test,learned:g.learned,ex:e||null}; if(!dup&&onPass&&test.ok===true) try{ onPass(cand); }catch(_){}
+      if(test.ok){ if(!g.best||!g.best.test.ok||(test.gets&&test.gets.length&&!(g.best.test.gets||[]).length)) g.best=cand; if(test.gets&&test.gets.length) g.done=true; }
+      else if(test.ok===null){ if(!g.best) g.best=cand; }
+      else { g.lastFail=cand; if(e&&e.prev&&e.prev.length&&!g.failPrev) g.failPrev=cand; } } };
+  const fin=async(L,seq)=>{ for(const g of Q){ if(seq&&g.learned&&g.failPrev&&(!g.best||g.best.test.ok!==true)&&!sxlStop()){ const sq=await sxSeq(g.ab,g.failPrev,who,want); if(sq&&sq.test.ok===true){ L.push(sq); if(onPass) try{ onPass(sq); }catch(_){} continue; } if(sq){ g.failPrev.pre=sq; g.lastFail=g.failPrev; } }
+      if(g.best) L.push(g.best); else if(g.lastFail) L.push(g.lastFail); } return L.sort((a,b)=>((b.test.gets||[]).length?2:b.test.ok?1:0)-((a.test.gets||[]).length?2:a.test.ok?1:0)); };
+  /* one transaction of each kind first, across every kind; the other versions of each kind only after that */
+  for(const g of Q){ if(sxlStop()) break; await step(g,1); }
+  const rest=async()=>{ if(Q.some(g=>!g.done&&g.i<g.cands.length)) sxlNote('Tried one transaction of each kind ('+Q.length+') at '+c+'; now the other versions of each'); for(const g of Q){ if(sxlStop()) break; await step(g,Infinity); } return fin([],true); };
+  if(Array.isArray(D)){ D.push({tag,fn:rest}); return fin(out,false); }
+  return rest(); }
+
 const sxNm=x=>(x.acts||[x.act]).map(a=>a.name).join(' + ')+(x.step?' (step 1 of '+(x.step.n+1)+')':'');
 function sxHrs(ms){ const h=ms/3600e3; return h<1.5?Math.max(1,Math.round(ms/60e3))+' minutes':h<48?Math.round(h)+' hours':Math.round(h/24)+' days'; }
 function sxStepNote(x){ if(!x) return '';
@@ -12871,7 +12896,7 @@ function sxTimeVal(abi,f,v){ const k=sxKind(abi,f.type);
   return null; }
 async function sxIdRows(c,abi,who,ids){ const out=[], want=new Set((ids||[]).map(String)); if(!want.size||!abi) return out;
   for(const t of (abi.tables||[]).slice(0,sxCap(8,Infinity))){ if(sxlStop()) break; const F=waAbiFields(abi,t.type), idf=F.find(f=>/asset/i.test(f.name)&&/^u?int64$/.test(sxKind(abi,f.type))); if(!idf) continue;
-    let rows=[]; try{ const r=await tableRows({code:c,table:t.name,scope:who,limit:200},12000); rows=(r&&r.rows)||[]; }catch(e){}
+    let rows=[]; try{ rows=await sxRowsAll({code:c,table:t.name,scope:who,limit:100},sxlStop); }catch(e){}
     if(!rows.some(r=>want.has(String(r[idf.name])))) for(const id of [...want].slice(0,sxCap(5,Infinity))){ try{ const r=await tableRows({code:c,table:t.name,scope:c,lower_bound:id,upper_bound:id,limit:1},12000); rows.push(...((r&&r.rows)||[])); }catch(e){} }
     rows.filter(r=>want.has(String(r[idf.name]))).forEach(r=>{ if(!out.some(o=>o.id===String(r[idf.name]))) out.push({id:String(r[idf.name]),table:t.name,row:r,F}); }); if(out.length) break; }
   return out.map(o=>({id:o.id,table:o.table,text:o.F.map(f=>{ const tv=sxTimeVal(abi,f,o.row[f.name]); return tv===null?null:f.name+' '+tv; }).filter(Boolean).join(', ')})); }
@@ -12889,7 +12914,7 @@ async function sxContracts(who){ const seen=new Map(), add=(c,how,t)=>{ c=String
   SX.complete=false; let tries=0;
   for(let p=0;p<(SX.all?SX_ALLPAGES:SX_PAGES)&&!SX.stop;p++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),25000,SX.all?100:1); tries=0; }catch(e){ if(SX.all&&++tries<4){ p--; await new Promise(z=>setTimeout(z,1500*tries)); continue; } break; }
     const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
-    L.forEach(a=>{ const k=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(gs.has(k)) return; gs.add(k); fresh++; n++;
+    L.forEach(a=>{ const k=hyKey(a); if(gs.has(k)) return; gs.add(k); fresh++; n++;
       const act=a.act||{}, d=act.data||{}, t=Date.parse(String(a.timestamp||'').replace(/Z?$/,'Z'))||0, mine=(act.authorization||[]).some(z=>z.actor===who); if(t){ oldest=oldest?Math.min(oldest,t):t; newest=Math.max(newest,t); }
       if(mine) add(act.account,'used',t);
       if(act.name==='transfer'&&d.from===who&&d.to) add(String(d.to),act.account==='atomicassets'?'sent NFTs':'sent tokens',t);
@@ -12897,7 +12922,7 @@ async function sxContracts(who){ const seen=new Map(), add=(c,how,t)=>{ c=String
       else if(!mine&&act.name!=='transfer'&&act.account!==who&&named(d)) add(act.account,'named you',t); });
     SX.prog='Reading '+esc(who)+'’s '+(SX.all?'whole ':'')+'history… '+n.toLocaleString()+' actions'+(oldest?', back to '+new Date(oldest).toLocaleDateString():'')+(SX.all?' (page '+(p+1).toLocaleString()+')':''); sxRender();
     const lastTs=String((L[L.length-1]||{}).timestamp||'');
-    if(L.length<100){ SX.complete=SX.all; break; }
+    if(L.length<100){ SX.complete=true; break; }
     if(!fresh){ const t1=Date.parse(lastTs.replace(/Z?$/,'Z')); if(!SX.all||!t1) break; before=new Date(t1-1).toISOString().replace('Z',''); continue; }
     before=lastTs; if(!before) break; }
   SX.actions=n; SX.span=oldest?new Date(oldest).toLocaleDateString()+(newest?' to '+new Date(newest).toLocaleDateString():''):'';
@@ -12934,10 +12959,10 @@ async function sxProbe(x,who,onRow){ const tell=(f,c)=>{ if(onRow) try{ onRow(f,
       for(let i=found.length-1;i>=0;i--){ const f=found[i]; if(!f.pend) continue; const m=sxNumsIn(f.row).filter(n=>ok.has(n)); if(!m.length) found.splice(i,1); else f.val=['Your NFT'+(m.length>1?'s':'')+' #'+m.slice(0,3).join(', #')+(m.length>3?' and '+(m.length-3)+' more':'')]; } } }
   const wantAll=await sxWant(found,x.c,who), ex=await sxLearn(x.c,abi,wantAll); x.learned=ex.length; x.lessons=new Set(ex.filter(e=>e.tx).map(e=>e.tx)).size; x.same=new Set(ex.filter(e=>e.match).map(e=>e.tx)).size;
   for(const f of found){ f.sugg=[]; f.live=true; const w=found.length>1?await sxWant([f],x.c,who):wantAll;
-    const fin=await sxTry(x.c,abi,f.row,who,ex,sxCap(5,12),w,c=>{ if(!f.sugg.includes(c)) f.sugg.push(c); tell(f,c); });
+    if(x.defer){ w.defer=x.defer; w.deferTag='probe'; } const fin=await sxTry(x.c,abi,f.row,who,ex,sxCap(5,12),w,c=>{ if(!f.sugg.includes(c)) f.sugg.push(c); tell(f,c); });
     fin.forEach(c=>{ if(!f.sugg.includes(c)) f.sugg.push(c); }); f.live=false; tell(f,null); }
   /* nothing visible in its tables: still ask the chain whether the actions others use to get paid would pay this account */
-  if(!found.length&&ex.length){ const s2=(await sxTry(x.c,abi,null,who,ex,sxCap(3,12))).filter(s=>s.test.ok&&s.test.gets&&s.test.gets.length);
+  if(!found.length&&ex.length){ const s2=(await sxTry(x.c,abi,null,who,ex,sxCap(3,12),x.defer?{syms:new Set(),amts:new Map(),ids:[],colls:new Set(),defer:x.defer,deferTag:'probe'}:undefined)).filter(s=>s.test.ok&&s.test.gets&&s.test.gets.length);
     if(s2.length) found.push({table:'(not in a table this search can read)',how:'the actions other people use to get paid would pay you',row:null,fields:[],val:['Would send you: '+s2[0].test.gets.join(', ')],sugg:s2}); tell(found[found.length-1],null); }
   return found; }
 
@@ -12945,7 +12970,7 @@ async function sxProbe(x,who,onRow){ const tell=(f,c)=>{ if(onRow) try{ onRow(f,
 async function sxProbeList(C,who){ for(let i=0;i<C.length&&!SX.stop;i+=3){ SX.prog='Looking inside '+C.slice(i,i+3).map(x=>esc(x.c)).join(', ')+' ('+Math.min(i+3,C.length).toLocaleString()+' of '+C.length.toLocaleString()+(C.length<SX.list.length?', of '+SX.list.length.toLocaleString()+' found':'')+')…'; sxRender();
     const part=C.slice(i,i+3).map(x=>({x,found:[]})); if(SX.resFor===who) SX.res.push(...part);
     await Promise.all(part.map(async r=>{ const add=f=>{ if(f&&!r.found.includes(f)) r.found.push(f); }; const fin=await sxProbe(r.x,who,(f,c)=>{ if(c||!f.live) add(f); sxRender(); }); fin.forEach(add); })); sxRender(); } }
-async function sxRun(all){ const who=stWho(); if(!who){ toast('Enter the account to check.'); return; } if(SX.busy) return;
+async function sxRun(all){ SX.tk=new Map(); const who=stWho(); if(!who){ toast('Enter the account to check.'); return; } if(SX.busy) return;
   SX.all=!!all; SX.stop=false; SX.busy=true; SX.res=[]; SX.resFor=who; SX.note=''; SX.list=[]; SX.pos=0; SX.listFor=who; sxRender();
   try{ SX.list=await sxContracts(who); const cap=SX.all?SX_MAXC_ALL:SX_MAXC, C=SX.list.slice(0,cap); C.forEach(x=>{ x.done=true; }); SX.pos=C.length;
     await sxProbeList(C,who);
@@ -15676,16 +15701,10 @@ async function xpVotes(name){
       const o=$('xp-v-out'); if(o) o.innerHTML=L.length?'<div class="list-scroll">'+L.map(dRow).join('')+'</div>':'<div class="empty">None.</div>'; }).catch(e=>{ const o=$('xp-v-out'); if(o) o.innerHTML=xpErr(e); });
     tableRows({code:'eosio',scope:'eosio',table:'producers',lower_bound:name,upper_bound:name,limit:1},12000).then(r=>{ const p=r&&Array.isArray(r.rows)&&r.rows[0]; if(my!==acctSeq||!p||p.owner!==name) return; const el2=$('xp-v-prod'); if(!el2) return;
       el2.innerHTML='<div class="section-title" style="margin-top:12px">Votes received as a producer</div>'+xpKv('Total votes',formatNum(Number(p.total_votes)||0,0))+xpKv('Active',p.is_active?'yes':'no')+'<div id="xp-v-voters">'+skelRows(1)+'</div>';
-      xpHyper('/v2/state/get_voters?producer='+encodeURIComponent(name)+'&limit=50').then(v=>{ const L=Array.isArray(v&&v.voters)?v.voters:[]; const b=$('xp-v-voters'); if(b) b.innerHTML=L.length?'<div class="meta">Largest voters (from Hyperion)</div><div class="list-scroll">'+L.map(x=>'<div class="token-row"><span class="sym">'+xpAcctLink(x.account||x.voter)+'</span><span class="amt">'+formatNum(Number(x.weight)||0,0)+'</span></div>').join('')+'</div>':'<div class="meta">No voter list from Hyperion.</div>'; }).catch(()=>{ const b=$('xp-v-voters'); if(b) b.innerHTML='<div class="meta">The voter list didn’t load.</div>'; }); }).catch(()=>{});
+      xpVotersAll(name,my); }).catch(()=>{});
     const others=(tCpu-sCpu)+(tNet-sNet), inEl=()=>$('xp-v-in');
     if(others<=0.00005){ const i=inEl(); if(i) i.innerHTML=''; return; }
-    const cand=new Set(), q=p=>histGet(p,15000,1).then(r=>(Array.isArray(r&&r.actions)?r.actions:[]).forEach(a=>{ const dd=a&&a.act&&a.act.data; if(dd&&dd.receiver===name&&dd.from&&dd.from!==name) cand.add(dd.from); })).catch(()=>{});
-    await Promise.all([q('/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter=eosio:delegatebw&limit=100&sort=desc'),q('/v2/history/get_actions?filter=eosio:delegatebw&act.data.receiver='+encodeURIComponent(name)+'&limit=100&sort=desc')]);
-    if(my!==acctSeq) return;
-    const found=[]; for(const f of Array.from(cand).slice(0,40)){ try{ const r=await tableRows({code:'eosio',scope:f,table:'delband',lower_bound:name,upper_bound:name,limit:1},10000); const x=r&&Array.isArray(r.rows)&&r.rows[0]; if(x&&x.to===name&&(xpWax(x.cpu_weight)+xpWax(x.net_weight))>0) found.push({n:f,cpu:x.cpu_weight,net:x.net_weight}); }catch(e){} if(my!==acctSeq) return; }
-    const sum=found.reduce((a,r)=>a+xpWax(r.cpu)+xpWax(r.net),0), i=inEl(); if(!i) return;
-    i.innerHTML=(found.length?'<div class="list-scroll">'+found.sort((a,b)=>(xpWax(b.cpu)+xpWax(b.net))-(xpWax(a.cpu)+xpWax(a.net))).map(dRow).join('')+'</div>':'')+
-      (sum+0.0001<others?'<div class="meta">'+(found.length?'Some':'The')+' accounts staking to this one could not be listed: history only shows who staked recently. '+xpNum(Math.max(0,others-sum))+' WAX is unaccounted for.</div>':'');
+    await xpStakeIn(name,my,others,inEl,dRow);
   }catch(e){ if(my===acctSeq) el.innerHTML=xpErr(e); }
 }
 function xpHistForm(){ const f=(id,l,ph,t)=>'<label>'+l+'<input type="'+(t||'text')+'" id="'+id+'" placeholder="'+esc(ph||'')+'" autocapitalize="off" spellcheck="false"></label>';
@@ -15749,20 +15768,23 @@ function navCr(){ return typeof CR==='object'&&CR?CR:{}; }
 function navKey(){ const t=curTabName(), xp=navXp(); let k=t;
   if(t==='lookup') k+=xp.mode==='xp'?'|xp|'+(xp.kind||'')+'|'+(xp.arg||''):'|acct|'+(acctName||'');
   if(t==='creator') k+='|'+(navCr().mode||''); return k; }
-function navLabel(){ const t=curTabName(), xp=navXp();
+function navLabel(){ const t=curTabName(), xp=navXp(); if(t==='main') return 'Wallets';
   if(t==='lookup'){ if(xp.mode==='xp'&&xp.kind) return (XP_LABEL[xp.kind]||xp.kind)+(xp.arg?' '+xpShort(xp.arg,28):''); return acctName||'Search'; }
   const b=document.querySelector('.tab[data-tab="'+t+'"]'); let l=(b&&b.textContent.trim().replace(/\s+/g,' '))||t;
   if(t==='creator'&&navCr().mode){ const c=document.querySelector('#crMode [data-cr-mode="'+navCr().mode+'"]'); if(c) l+=' · '+c.textContent.trim().replace(/\s+/g,' '); } return l; }
 function navSnap(){ const xp=navXp(); return {key:navKey(),tab:curTabName(),mode:xp.mode||'',kind:xp.kind||'',arg:xp.arg||'',acct:acctName||'',cr:navCr().mode||'',y:window.scrollY||0,label:navLabel()}; }
 function navPaint(){ const w=document.getElementById('navBack'), b=document.getElementById('navBackBtn'); if(!w||!b) return;
   while(NAV.stack.length&&NAV.stack[NAV.stack.length-1].key===navKey()) NAV.stack.pop();
-  const top=NAV.stack[NAV.stack.length-1], show=!!top&&curTabName()!=='settings'; w.hidden=!show; b.textContent=show?'← Back to '+top.label:''; }
+  const top=NAV.stack[NAV.stack.length-1], show=!!top||curTabName()!=='main'; w.hidden=!show; b.textContent=show?'← Back to '+(top?top.label:navMainLabel()):''; }
 function navWrap(fn){ return function(){ if(NAV.restoring||NAV.inside) return fn.apply(this,arguments);
   const c=NAV.click, live=!!(c&&!c.used&&Date.now()-c.at<4000), before=live?navSnap():null; NAV.inside=true; let r;
   try{ r=fn.apply(this,arguments); } finally{ NAV.inside=false; }
-  if(before&&before.tab&&navKey()!==before.key){ c.used=true; const top=NAV.stack[NAV.stack.length-1]; if(!top||top.key!==before.key) NAV.stack.push(before); if(NAV.stack.length>30) NAV.stack.shift(); }
+  if(before&&before.tab&&navKey()!==before.key){ c.used=true; const top=NAV.stack[NAV.stack.length-1]; if(!top||top.key!==before.key) NAV.stack.push(before); if(NAV.stack.length>100) NAV.stack.shift(); try{ if(!(history.state&&history.state.wtNav)) history.replaceState(Object.assign({},history.state||{},{wtNav:1}),'',location.href); history.pushState({wtNav:1},'',location.href); NAV.hist=(NAV.hist||0)+1; }catch(e){} }
   try{ navPaint(); }catch(e){} return r; }; }
-function navBack(){ let s=NAV.stack.pop(); while(s&&s.key===navKey()) s=NAV.stack.pop(); if(!s){ navPaint(); return; }
+function navMainLabel(){ return 'Wallets'; }
+function navBackBtn(){ if((NAV.hist||0)>0&&history.state&&history.state.wtNav){ NAV.viaBtn=true; history.back(); setTimeout(()=>{ if(NAV.viaBtn){ NAV.viaBtn=false; if(NAV.hist>0) NAV.hist--; navBack(); } },450); } else navBack(); }
+window.addEventListener('popstate',e=>{ if(!(e.state&&e.state.wtNav)) return; NAV.popAt=Date.now(); NAV.viaBtn=false; if((NAV.hist||0)>0) NAV.hist--; if(NAV.stack.length||curTabName()!=='main') navBack(); });
+function navBack(){ let s=NAV.stack.pop(); while(s&&s.key===navKey()) s=NAV.stack.pop(); if(!s){ if(curTabName()!=='main'){ NAV.restoring=true; NAV.click=null; try{ activateTab('main'); } finally{ NAV.restoring=false; } try{ window.scrollTo({top:0,behavior:'instant'}); }catch(e){} } navPaint(); return; }
   NAV.restoring=true; NAV.click=null;
   try{ if(s.tab==='lookup'){ if(s.mode==='xp'&&s.kind) xpGo(s.kind,s.arg); else openAcct(s.acct); }
     else { if(s.tab==='creator'&&s.cr&&typeof CR==='object'&&CR) CR.mode=s.cr; activateTab(s.tab,true); } }
@@ -15771,14 +15793,14 @@ function navBack(){ let s=NAV.stack.pop(); while(s&&s.key===navKey()) s=NAV.stac
   navPaint(); }
 activateTab=navWrap(activateTab); xpGo=navWrap(xpGo); loadAcct=navWrap(loadAcct);
 document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest||t.closest('#navBack')) return;
-  if(t.closest('.tabs .tab, button[data-sec], #mobileNav button')){ NAV.stack=[]; NAV.click=null; setTimeout(()=>{ try{ navPaint(); }catch(e){} },0); return; }
+  if(t.closest('.tabs .tab, button[data-sec], #mobileNav button')){ NAV.click={at:Date.now(),used:false}; setTimeout(()=>{ try{ navPaint(); }catch(e){} },0); return; }
   if(t.closest('a, button, [data-xp], [role="button"], [data-acct-go], [data-tab], .linkbtn')) NAV.click={at:Date.now(),used:false}; },true);
 function navInit(){ const p=document.getElementById('panel-main'); if(!p||document.getElementById('navBack')) return;
   const d=document.createElement('div'); d.id='navBack'; d.hidden=true; d.style.cssText='margin:6px 0 10px';
   d.innerHTML='<button type="button" class="secondary" id="navBackBtn"></button>'; p.parentNode.insertBefore(d,p);
-  d.addEventListener('click',e=>{ if(e.target&&e.target.closest&&e.target.closest('#navBackBtn')){ e.preventDefault(); navBack(); } }); navPaint(); }
+  d.addEventListener('click',e=>{ if(e.target&&e.target.closest&&e.target.closest('#navBackBtn')){ e.preventDefault(); navBackBtn(); } }); navPaint(); }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',navInit); else navInit();
-window.addEventListener('hashchange',()=>{ const p=xpParseHash(location.hash); if(p&&!(p.kind===XP.kind&&p.arg===XP.arg&&curTabName()==='lookup')) xpGo(p.kind,p.arg); });
+window.addEventListener('hashchange',()=>{ if(Date.now()-(NAV.popAt||0)<700) return; const p=xpParseHash(location.hash); if(p&&!(p.kind===XP.kind&&p.arg===XP.arg&&curTabName()==='lookup')) xpGo(p.kind,p.arg); });
 { const p=xpParseHash(location.hash); setTimeout(()=>{ if(p) xpGo(p.kind,p.arg); XP.ready=true; },450); }
 /* ---------- Explorer part 2 (2026.12.17e): multisig proposals (approve, run, cancel through the wallet),
    network dashboard, producer pages, producer list and voting proxies. Reads go to the same public WAX nodes and
@@ -16266,10 +16288,10 @@ function secList(){ return [
   ['wallets','◈','Wallets',['main','portfolio','health','compare','snapshots','children','keys','stakes']],
   ['activity','⇅','Activity',['activity','dive']],
   ['nfts','▣','NFTs',['nfts','market','drops','blends']],
-  ['actions','✍','Actions',['actions','bids']],
+  ['actions','✍','Actions',['actions','swap','bids']],
   ['create','✦','Create',['creator']],
   ['explore','⌕','Explore',['lookup']]]; }
-function secSubLabel(t){ return ({main:'Tracked',portfolio:'Tokens',health:'Health',compare:'Compare',snapshots:'Changes',children:'Children',keys:'Keys',stakes:'Staking & balances',activity:'Activity',dive:'Deep dive',nfts:'NFTs',market:'Market',drops:'Drops',blends:'Blends',actions:'Wallet actions',bids:'Name bids',creator:'Creator Studio',lookup:'Look up'})[t]||t; }
+function secSubLabel(t){ return ({main:'Tracked',portfolio:'Tokens',health:'Health',compare:'Compare',snapshots:'Changes',children:'Children',keys:'Keys',stakes:'Staking & balances',activity:'Activity',dive:'Deep dive',nfts:'NFTs',market:'Market',drops:'Drops',blends:'Blends',actions:'Wallet actions',swap:'Swap',bids:'Name bids',creator:'Creator Studio',lookup:'Look up'})[t]||t; }
 function secOf(tab){ const L=secList(); for(let i=0;i<L.length;i++) if(L[i][3].indexOf(tab)>=0) return L[i][0]; return ''; }
 function secGo(id){ const s=secList().find(x=>x[0]===id); if(!s) return; const last=ui.secLast&&ui.secLast[id]; activateTab(s[3].indexOf(last)>=0?last:s[3][0]); }
 function secSync(name){
@@ -16453,8 +16475,8 @@ function sxlStart(it,owner){ SXL={it,owner,t0:Date.now(),phases:[],cur:'',log:[]
 function sxlEnd(){ if(!SXL) return; clearInterval(sxlTick); sxlTick=null; const x=SXL, secs=Math.round((Date.now()-x.t0)/1000);
   if(x.it){ x.it.sxlSum={owner:x.owner,stopped:x.stop,secs,n:Object.assign({},x.n),log:x.log.slice(-40),deep:x.deep}; }
   SXL=null; try{ stRender(); }catch(e){} }
-function sxlStop(){ return !!((SXL&&SXL.stop)||(ST.busy&&ST.stop)||(SX.busy&&SX.stop)||(ST.ledHalt&&ST.ledHalt())); }
-function sxlPhase(t){ if(!SXL) return; SXL.phases.push(t); SXL.cur=''; try{ if(typeof ST!=='undefined'&&ST.prog) ST.prog[ST_HELD]=t.charAt(0).toLowerCase()+t.slice(1)+'…'; }catch(e){} sxlPaint(); }
+function sxlStop(){ return !!((SXL&&(SXL.stop||SXL.skip))||(ST.busy&&ST.stop)||(SX.busy&&SX.stop)||(ST.ledHalt&&ST.ledHalt())); }
+function sxlPhase(t){ if(!SXL) return; if(SXL.skip){ SXL.skip=false; sxlNote('Moved on to the next step'); } SXL.phases.push(t); SXL.cur=''; try{ if(typeof ST!=='undefined'&&ST.prog) ST.prog[ST_HELD]=t.charAt(0).toLowerCase()+t.slice(1)+'…'; }catch(e){} sxlPaint(); }
 function sxlCur(t){ if(!SXL) return; SXL.cur=t; sxlPaint(); }
 function sxlNote(t){ if(!SXL) return; SXL.log.push(t); if(SXL.log.length>200) SXL.log.shift(); sxlPaint(); }
 function sxlCount(k,v){ if(!SXL) return; SXL.n[k]=v==null?(SXL.n[k]||0)+1:v; sxlPaint(); }
@@ -16464,11 +16486,11 @@ function sxlTest(name,test,e){ if(!SXL) return; SXL.n.tests++;
   else sxlNote('? '+name+' could not be test-run just now');
   sxlPaint(); }
 function sxlTime(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
-function sxlNums(n){ const a=[]; if(n.payouts) a.push('<span>Payouts found <b>'+n.payouts.toLocaleString()+'</b></span>'); if(n.of) a.push('<span>Opened <b>'+n.opened.toLocaleString()+'</b> of '+n.of.toLocaleString()+'</span>');
+function sxlNums(n){ const a=[]; if(n.dupes) a.push('<span>Identical, tested once <b>'+n.dupes.toLocaleString()+'</b></span>'); if(n.payouts) a.push('<span>Payouts found <b>'+n.payouts.toLocaleString()+'</b></span>'); if(n.of) a.push('<span>Opened <b>'+n.opened.toLocaleString()+'</b> of '+n.of.toLocaleString()+'</span>');
   if(n.tables) a.push('<span>Tables read <b>'+n.tables+'</b></span>'); a.push('<span>Test runs <b>'+n.tests+'</b></span>'); a.push('<span>Passed <b>'+n.passed+'</b></span>'); return a.join(''); }
 function sxlHtml(){ const x=SXL; if(!x) return ''; const el=(Date.now()-x.t0)/1000, n=x.n, pct=n.of?Math.min(100,Math.round(n.opened/n.of*100)):0;
   return '<div class="sxl" id="sxlBox" role="status" aria-live="polite"><div class="sxl-h"><span class="sxl-spin" aria-hidden="true"></span>'+(x.stop?'Stopping after this step…':'Searching '+esc(x.owner)+(x.deep?' (all history)':''))
-    +' <span class="sxl-t">'+sxlTime(el)+'</span>'+(x.stop?'':'<button type="button" class="secondary" data-sxl-stop>Stop</button>')+'</div>'
+    +' <span class="sxl-t">'+sxlTime(el)+'</span>'+(x.stop?'':'<button type="button" class="secondary" data-sxl-stop'+(x.skip?' disabled':'')+' title="Ends this step and moves on to the next one. Stop checking at the top stops everything.">'+(x.skip?'Moving on…':'Stop')+'</button>')+'</div>'
     +'<ol class="sxl-ph">'+x.phases.map((p,i)=>'<li'+(i===x.phases.length-1?' class="on"':'')+'>'+(i===x.phases.length-1?'▸ ':'✓ ')+esc(p)+'</li>').join('')+'</ol>'
     +(x.cur?'<div class="sxl-cur">'+esc(x.cur)+'</div>':'')+(n.of?'<div class="sxl-bar" aria-hidden="true"><i style="width:'+pct+'%"></i></div>':'')
     +'<div class="sxl-n">'+sxlNums(n)+'</div>'
@@ -16478,7 +16500,7 @@ function sxlSumHtml(it){ const x=it&&it.sxlSum; if(!x) return ''; const n=x.n;
     +'<div class="sxl"><div class="sxl-n">'+sxlNums(n)+'</div>'+(x.log.length?'<ul class="sxl-log">'+x.log.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'<p class="wa-hint">Nothing to show.</p>')+'</div></details>'; }
 function sxlPaint(force){ if(!SXL) return; const now=Date.now(); if(!force&&now-sxlT<200){ if(!SXL.pend){ SXL.pend=true; setTimeout(()=>{ if(SXL){ SXL.pend=false; sxlPaint(true); } },220); } return; } sxlT=now;
   const b=document.getElementById('sxlBox'); if(b){ b.outerHTML=sxlHtml(); } else { try{ stRender(); }catch(e){} } }
-document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-sxl-stop]'); if(!b||!SXL) return; e.preventDefault(); SXL.stop=true; try{ ST.stop=true; }catch(err){} sxlNote('Stop pressed: finishing the current step'); sxlPaint(true); });
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-sxl-stop]'); if(!b||!SXL) return; e.preventDefault(); SXL.skip=true; sxlNote('Stop pressed: finishing the current transaction, then moving on to the next step'); sxlPaint(true); });
 async function stHeldLearn(owner,L,colls,who,it){ sxlStart(it,owner); try{ return await stHeldLearn0(owner,L,colls,who,it); } finally{ sxlEnd(); } }
 
 /* ---- 17t: the history of your own NFTs in a contract: earlier times each one left it, and earlier returns to you ---- */
@@ -16741,7 +16763,7 @@ function stLedSent(m){ return [...m.tok.values()].filter(o=>o.dep>o.wd).map(o=>'
 async function stLedRead(who){ const T=new Map(), ev=[], seen=new Set(); let before='', n=0, oldest=0, tries=0, done=false, stale=0; const maxP=ST.ledPages||ST_LED_PAGES;
   for(let p=0;p<maxP&&!ST.stop;p++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter='+encodeURIComponent('*:transfer')+'&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),25000,1); tries=0; }catch(e){ if(++tries<4){ p--; await new Promise(z=>setTimeout(z,1500*tries)); continue; } break; }
     const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
-    L.forEach(a=>{ const k=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(seen.has(k)) return; seen.add(k); fresh++; n++;
+    L.forEach(a=>{ const k=hyKey(a); if(seen.has(k)) return; seen.add(k); fresh++; n++;
       const act=a.act||{}, d=act.data||{}, t=stTs(a.timestamp), trx=String(a.trx_id||''); if(t) oldest=oldest?Math.min(oldest,t):t;
       if(act.name!=='transfer') return; const from=String(d.from||''), to=String(d.to||'');
       if(Array.isArray(d.asset_ids)){ if(from===who&&to&&to!==who) ev.push({trx,t,out:true,ctr:to,nft:d.asset_ids.length}); else if(to===who&&from&&from!==who) ev.push({trx,t,out:false,ctr:from,nft:d.asset_ids.length}); return; }
@@ -16764,7 +16786,7 @@ async function stLedRead(who){ const T=new Map(), ev=[], seen=new Set(); let bef
 async function stLedOwn(c,who,maxP,it){ const ck=c+'|'+who+'|'+maxP; if(ST.ownC&&ST.ownC.has(ck)) return ST.ownC.get(ck); const out=[], seen=new Set(); let before='';
   for(let p=0;p<maxP&&!ST.stop&&!(it&&it.ledStop);p++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter='+encodeURIComponent(c+':*')+'&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),20000,1); }catch(e){ break; }
     const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
-    L.forEach(a=>{ const act=a.act||{}, au=act.authorization||[], k=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(seen.has(k)) return; seen.add(k); fresh++;
+    L.forEach(a=>{ const act=a.act||{}, au=act.authorization||[], k=hyKey(a); if(seen.has(k)) return; seen.add(k); fresh++;
       if(act.account!==c||act.name==='transfer'||!au.length||!au.every(z=>z.actor===who)) return;
       out.push({name:String(act.name),data:act.data||{},tx:String(a.trx_id||''),at:stTs(a.timestamp)}); });
     if(it){ it.lines[1]='Reading your history with '+c+'… '+seen.size.toLocaleString()+' actions'; stSoon(); }
@@ -16821,10 +16843,10 @@ function stLedActs(it,c,ok,res,R,who){ const left=R.map(r=>drFmt(r)).join(', '),
 
 /* work out one contract: your own earlier withdrawals (and, when you search deeper, other people's), copied with what's left and test-run */
 async function stLedWork(it,deep){ const m=it.ledM, c=m.c, who=it.who; if(it.ledBusy) return; it.ledBusy=true; it.ledStop=false; if(deep&&!ST.busy) ST.stop=false; const prevHalt=ST.ledHalt; if(deep) ST.ledHalt=()=>it.ledStop; it.bisTried=false; const pD=SX_DEEP, pM=SX_MULT; if(deep){ SX_DEEP=true; SX_MULT=5; }
-  const stopBtn={kind:'other',label:'Stop searching',ready:true,led:m,deep:true};
+  const stopBtn={kind:'other',label:'Stop this step',ready:true,led:m,deep:true};
   try{ it.acts=deep?[stopBtn]:[]; it.lines[1]=(deep?'Reading all of your history with ':'Looking for your own withdrawals from ')+c+'…'; stSoon();
     const abi=await sxAbi(c); if(!abi){ it.lines[1]='Could not read '+c+'’s actions from the chain right now. Try again in a moment.'; it.acts=[]; return; }
-    const own=await stLedOwn(c,who,Infinity,it), ex=await stLedLearn(c,who,own,m,deep,it), R=stLedRem(m);
+    const own=await stLedOwn(c,who,Infinity,it); it.ledStop=false; const ex=await stLedLearn(c,who,own,m,deep,it); it.ledStop=false; const R=stLedRem(m);
     it.lines[0]=stLedSent(m)||it.lines[0]; it.title=R.length?c+' may still hold '+R.map(drFmt).join(', '):c;
     if(!R.length){ it.lines[1]='Your withdrawals from '+c+' were paid out by '+(m.via?[...m.via].join(', '):'another account')+', so nothing seems to be left there.'; it.acts=[]; return; }
     const want={syms:new Set(R.map(r=>r.sym)),amts:new Map(R.map(r=>[r.sym,bxQ(r)])),ids:[],colls:new Set(),who};
@@ -16833,12 +16855,12 @@ async function stLedWork(it,deep){ const m=it.ledM, c=m.c, who=it.who; if(it.led
     it.lines[1]='Test-running '+(ex.some(e=>!e.self)?'your own earlier withdrawal':'what it learned')+' with what’s left…'; stSoon();
     /* your own earlier withdrawal is tried with what's left in place of the amount, before anything else */
     E.forEach(e=>{ if(e.actor===who&&!e.self&&e.data0===undefined){ e.data0=e.data; e.data=sxSwapAmt(e.data,want.amts); } });
-    let res=[]; try{ res=await sxTry(c,abi,null,who,E,sxCap(4,12),want); }catch(e){}
+    it.ledStop=false; let res=[]; try{ res=await sxTry(c,abi,null,who,E,sxCap(4,12),want); }catch(e){} it.ledStop=false;
     /* a copy that keeps the old amount you took out then is not what's left: only copies with the amount changed, or with no amount at all */
     const hasAmt=d=>R.some(r=>JSON.stringify(d||{}).match(new RegExp('"-?\\d+(?:\\.\\d+)?\\s+'+r.sym+'"')));
     const oldAmt=x=>x.ex&&x.ex.actor===who&&!x.ex.self&&x.act&&x.act.raw&&hasAmt(x.ex.data0)&&JSON.stringify(x.act.raw.json)===JSON.stringify(x.ex.data0);
     const ok=res.filter(x=>x.test&&x.test.ok===true&&!x.test.sent&&!oldAmt(x)&&(x.step||(x.ex&&x.ex.self)||R.some(r=>(x.test.gets||[]).some(g=>String(g).endsWith(' '+r.sym)))));
-    if(!ok.some(x=>!x.step)) for(const r of R){ let b=null; for(const e of ex.filter(e=>!e.self).slice(0,3)){ if(it.ledStop||ST.stop) break; b=await stLedBisect(c,abi,e,r,who,Math.min(64,r.u.toString(2).length+1),it); if(b) break; } if(b) ok.unshift(b); }
+    if(!ok.some(x=>!x.step)) for(const r of R){ let b=null; for(const e of ex.filter(e=>!e.self)){ if(it.ledStop||ST.stop) break; b=await stLedBisect(c,abi,e,r,who,Math.min(64,r.u.toString(2).length+1),it); if(b) break; } if(b) ok.unshift(b); }
     stLedActs(it,c,ok,res,R,who); it.needs=stNeeds(c,ok.concat(res.filter(x=>!ok.includes(x))),E.stat||null,it);
     const st=ok.find(x=>x.step); if(st&&!ok.some(x=>!x.step)){ const did=await sxDidStep1(c,who,st.acts.map(a=>a.name),st.step.next.name); if(did) await stDidStep(it,c,st,did,who); } }
   finally{ if(deep){ SX_DEEP=pD; SX_MULT=pM; ST.ledHalt=prevHalt; } it.ledBusy=false; it.acts=it.acts.filter(a=>a!==stopBtn); if(!it.ledM.gone) it.acts.push({kind:'other',label:deep?'Search deeper again':'Search deeper',ready:true,led:m,deep:true}); stSoon(); } }
@@ -16856,7 +16878,7 @@ async function stLedger(who,out){ const done=ST.ledDone||(()=>{}); ST.led={who,c
     acts:rest.map(m=>({kind:'other',label:'Look into '+m.c,ready:true,led:m}))}); }
 function stLedHint(who){ const L=ST.led; if(!L||L.who!==who||!L.n) return '';
   return '<p class="wa-hint">Tokens sent to contracts: read '+(L.more?esc(who)+'’s latest '+L.n.toLocaleString():'all '+L.n.toLocaleString()+' of '+esc(who)+'’s')+' token and NFT transfers'+(L.oldest?', back to '+esc(new Date(L.oldest).toLocaleDateString()):'')+'.'+(L.more?' <button type="button" class="linkbtn" data-st-ledall>Read all of them</button>':'')+'</p>'; }
-function stLedClick(it,a){ if(it.ledBusy){ it.ledStop=true; toast('Stopping after the current step…'); stRender(); return; }
+function stLedClick(it,a){ if(it.ledBusy){ it.ledStop=true; toast('Moving on to the next step…'); stRender(); return; }
   if(a.deep){ stLedWork(it,true); return; }
   it.acts=it.acts.filter(x=>x!==a); const c2=stLedCard(a.led,it.who); const i=ST.items.indexOf(it); ST.items.splice(i<0?ST.items.length:i,0,c2); stRender(); stLedWork(c2,true); }
 
@@ -16864,7 +16886,7 @@ function stLedClick(it,a){ if(it.ledBusy){ it.ledStop=true; toast('Stopping afte
 async function sxDidStep1(c,who,n1,n2){ ST.did=ST.did||new Map(); const k=c+'|'+who+'|'+n1.join(',')+'|'+n2; if(ST.did.has(k)) return ST.did.get(k); let out=null, before='', done=false; const seen=new Set();
   for(let pg=0;!done&&!ST.stop;pg++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(who)+'&filter='+encodeURIComponent(c+':*')+'&limit=100&sort=desc'+(before?'&before='+encodeURIComponent(before):''),15000,1); }catch(e){ return null; }
     const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
-    for(const a of L){ const kk=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(seen.has(kk)) continue; seen.add(kk); fresh++; const act=a.act||{}, au=act.authorization||[]; if(act.account!==c||!au.some(z=>z.actor===who)) continue; if(act.name===n2){ done=true; break; } if(n1.includes(String(act.name))){ out={name:String(act.name),at:stTs(a.timestamp)}; done=true; break; } }
+    for(const a of L){ const kk=hyKey(a); if(seen.has(kk)) continue; seen.add(kk); fresh++; const act=a.act||{}, au=act.authorization||[]; if(act.account!==c||!au.some(z=>z.actor===who)) continue; if(act.name===n2){ done=true; break; } if(n1.includes(String(act.name))){ out={name:String(act.name),at:stTs(a.timestamp)}; done=true; break; } }
     if(L.length<100||!fresh) break; const lt=String((L[L.length-1]||{}).timestamp||''); if(!lt||lt===before) break; before=lt; }
   ST.did.set(k,out); return out; }
 async function stDidStep(it,c,st,did,who){ const s2=it.acts.find(a=>a.step2); if(!s2) return; const t=await sxRehearse([st.step.next],who), at=new Date(did.at).toLocaleString(), gap=st.step.gap||0;
@@ -16898,7 +16920,7 @@ async function sxAsked(c,p,st){ if(!p||!p.to||!p.at) return []; const ids=(p.ids
   let before=new Date(p.at-1000).toISOString().slice(0,19), named=null, first=null;
   for(let pg=0;!named&&!sxlStop()&&!ST.stop;pg++){ let r; try{ r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(p.to)+'&filter='+encodeURIComponent(c+':*')+'&limit=100&sort=desc&before='+encodeURIComponent(before),15000,1); }catch(e){ break; }
     const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
-    for(const a of L){ const k=String(a.global_sequence||'')+'|'+(a.action_ordinal||''); if(seen.has(k)) continue; seen.add(k); fresh++;
+    for(const a of L){ const k=hyKey(a); if(seen.has(k)) continue; seen.add(k); fresh++;
       const act=a.act||{}, au=act.authorization||[], t=stTs(a.timestamp), nm=String(act.name||''); if(!t) continue;
       if(act.account!==c||nm==='transfer'||!au.length||!au.every(z=>z.actor===p.to)) continue; if(SX_NOT.test(nm)||(SX_WIDE_NOT.test(nm)&&!SX_ACT.test(nm))) continue;
       const isNamed=ids.length>0&&sxHasIds(act.data,ids); if(!isNamed&&!SX_ACT.test(nm)) continue;
@@ -17009,6 +17031,322 @@ function arHold(){ if(arOnWalletPage()) return false; const now=Date.now(), secs
 function arResume(){ if(!arOnWalletPage()||!arAnyAuto()) return; const secs=Number(state.autoRefresh)||0, now=Date.now();
   if(secs>0&&lastRefreshAt&&now-lastRefreshAt>=secs*1000) arRun(refreshAll); else arRun(refreshDueWallets); }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) arResume(); });
+
+/* ===== 2026.12.18f: everyone staked to an account, from the whole history and checked against the chain; every voter of a producer with their stake;
+   identical test runs done once, one transaction of each kind first ===== */
+/* every account that ever staked CPU or NET to this one (the whole history), then the amount each still has staked here, read from the chain */
+async function wxStakersOf(name,onProg,halt,next){ halt=halt||(()=>false); const cand=new Set(), seen=new Set(); let scanned=0;
+  try{ const j=await xpLight('/api/account/wax/'+encodeURIComponent(name),15000); if(j&&Array.isArray(j.delegated_from)){ const lw=v=>typeof v==='string'&&/[A-Z]/.test(v)?wxNum(v):Number(v||0)/1e8;
+      const found=j.delegated_from.map(x=>({from:String(x.del_from||x.from||''),cpu:lw(x.cpu_weight),net:lw(x.net_weight)})).filter(x=>x.from&&x.from!==name&&x.cpu+x.net>0);
+      found.sort((a,b)=>(b.cpu+b.net)-(a.cpu+a.net)); if(onProg) onProg({phase:'check',checked:found.length,cand:found.length,found:found.length}); if(next) next();
+      return {list:found,cand:found.length,checked:found.length,scanned:0,complete:true,src:'light'}; } }catch(e){}
+  const read=async q=>{ let before='', stale=0; while(!halt()){ let r; try{ r=await histGet(q+(before?'&before='+encodeURIComponent(before):''),20000,1); }catch(e){ return false; }
+      const L=(r&&Array.isArray(r.actions))?r.actions:[]; let fresh=0;
+      L.forEach(a=>{ const k=hyKey(a); if(seen.has(k)) return; seen.add(k); fresh++; scanned++; const d=a.act&&a.act.data; if(d&&d.receiver===name&&d.from&&d.from!==name) cand.add(String(d.from)); });
+      if(onProg) onProg({phase:'history',scanned,cand:cand.size});
+      if(L.length<100) return true; if(!fresh){ if(++stale>1) return true; } else stale=0; const lt=String((L[L.length-1]||{}).timestamp||''); if(!lt) return true; before=lt; }
+    return false; };
+  next=next||(()=>{}); const okA=await read('/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter='+encodeURIComponent('eosio:delegatebw,eosio:undelegatebw')+'&limit=100&sort=desc');
+  const okB=await read('/v2/history/get_actions?@delegatebw.receiver='+encodeURIComponent(name)+'&limit=100&sort=desc');
+  await read('/v2/history/get_actions?filter='+encodeURIComponent('eosio:delegatebw')+'&act.data.receiver='+encodeURIComponent(name)+'&limit=100&sort=desc');
+  next(); const C=[...cand], found=[]; let checked=0;
+  await runPool(C,8,async f=>{ if(halt()) return; try{ const r=await tableRows({code:'eosio',scope:f,table:'delband',lower_bound:name,upper_bound:name,limit:1},10000); const x=r&&Array.isArray(r.rows)&&r.rows[0];
+      if(x&&x.to===name){ const cpu=wxNum(x.cpu_weight), net=wxNum(x.net_weight); if(cpu+net>0) found.push({from:f,cpu,net}); } }catch(e){} checked++; if(onProg) onProg({phase:'check',checked,cand:C.length,found:found.length}); });
+  found.sort((a,b)=>(b.cpu+b.net)-(a.cpu+a.net));
+  return {list:found,cand:C.length,checked,scanned,complete:okA&&okB&&!halt()&&checked===C.length}; }
+const stakeProg={}, stakeProgT={}, stakeStop=new Set();
+function stakeProgHtml(name){ const p=stakeProg[name];
+  return '<div class="meta">'+(p?(p.phase==='history'?'Reading every staking action… '+p.scanned.toLocaleString()+' read, '+p.cand.toLocaleString()+' accounts so far':'Checking who still has stake here: '+p.checked.toLocaleString()+' of '+p.cand.toLocaleString()):'Loading…')+' · <button type="button" class="linkbtn" data-stake-stop="'+esc(name)+'">Stop</button></div>'; }
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-stake-stop]'); if(b){ e.preventDefault(); stakeStop.add(b.getAttribute('data-stake-stop')); toast('Moving on to the next step…'); return; }
+  const x=e.target&&e.target.closest&&e.target.closest('[data-xp-stake-stop]'); if(x){ e.preventDefault(); XP.stakeStop=true; toast('Moving on to the next step…'); return; }
+  const v=e.target&&e.target.closest&&e.target.closest('[data-xp-vote-stop]'); if(v){ e.preventDefault(); XP.voteStop=true; toast('Moving on to the next step…'); } });
+function xpStakeIn(name,my,others,inEl,dRow){ XP.stakeStop=false; let lastP=0; const halt=()=>my!==acctSeq||!!XP.stakeStop;
+  return wxStakersOf(name,p=>{ const now=Date.now(); if(now-lastP<300) return; lastP=now; const i=inEl(); if(i&&my===acctSeq) i.innerHTML='<div class="meta">'+(p.phase==='history'?'Reading every staking action… '+p.scanned.toLocaleString()+' read, '+p.cand.toLocaleString()+' accounts so far':'Checking who still has stake here: '+p.checked.toLocaleString()+' of '+p.cand.toLocaleString())+' · <button type="button" class="linkbtn" data-xp-stake-stop>Stop</button></div>'; },halt,()=>{ XP.stakeStop=false; }).then(res=>{
+    if(my!==acctSeq) return; const i=inEl(); if(!i) return; const found=res.list.map(r=>({n:r.from,cpu:r.cpu.toFixed(8)+' WAX',net:r.net.toFixed(8)+' WAX'})), sum=res.list.reduce((a,r)=>a+r.cpu+r.net,0);
+    i.innerHTML=(found.length?'<div class="meta">'+found.length.toLocaleString()+' account'+(found.length===1?'':'s')+' staked here now</div><div class="list-scroll">'+found.map(dRow).join('')+'</div>':'')+
+      '<div class="meta">'+(res.src==='light'?'From the chain\u2019s current stake records.':res.complete?'Checked all '+res.cand.toLocaleString()+' accounts that ever staked here, from '+res.scanned.toLocaleString()+' staking actions.':'Stopped after checking '+res.checked.toLocaleString()+' of '+res.cand.toLocaleString()+' accounts.')+
+      (sum+0.0001<others?' '+xpNum(Math.max(0,others-sum))+' WAX has no staking record the history server could find.':'')+'</div>'; }); }
+/* every voter of a producer, with the WAX each has staked (from the chain's voters table) */
+async function xpVotersAll(name,my){ const L=[], seen=new Set(); XP.voteStop=false; const halt=()=>my!==acctSeq||!!XP.voteStop; let skip=0, total=0, done=false, failed=false, lastP=0;
+  const paint=force=>{ const now=Date.now(); if(!force&&now-lastP<300) return; lastP=now; const b=$('xp-v-voters'); if(!b||my!==acctSeq) return; const S=L.slice().sort((a,c)=>c.w-a.w);
+    b.innerHTML='<div class="meta">Every voter: '+L.length.toLocaleString()+(total>L.length?' of '+total.toLocaleString():'')+(done?'':' · loading… <button type="button" class="linkbtn" data-xp-vote-stop>Stop</button>')+(failed?' · the voter list stopped loading':'')+'</div>'+
+      (S.length?'<div class="list-scroll">'+S.map(x=>'<div class="token-row"><span class="sym">'+xpAcctLink(x.a)+'</span><span class="amt">'+(x.st!=null?xpNum(x.st)+' WAX staked · ':'')+'weight '+formatNum(x.w,0)+'</span></div>').join('')+'</div>':(done?'<div class="meta">No voter list from Hyperion.</div>':'')); };
+  while(!halt()){ let v; try{ v=await xpHyper('/v2/state/get_voters?producer='+encodeURIComponent(name)+'&limit=100&skip='+skip); }catch(e){ failed=true; break; }
+    const P=Array.isArray(v&&v.voters)?v.voters:[]; const tv=v&&v.total; total=Number(tv&&typeof tv==='object'?tv.value:tv)||total; let fresh=0;
+    P.forEach(x=>{ const a=String(x.account||x.voter||''); if(!a||seen.has(a)) return; seen.add(a); fresh++; L.push({a,w:Number(x.weight)||0,st:null}); }); skip+=P.length; paint();
+    if(P.length<100||!fresh) break; }
+  XP.voteStop=false; await runPool(L,8,async x=>{ if(halt()) return; try{ const r=await tableRows({code:'eosio',scope:'eosio',table:'voters',lower_bound:x.a,upper_bound:x.a,limit:1},10000); const y=r&&Array.isArray(r.rows)&&r.rows[0]; if(y&&y.owner===x.a) x.st=(Number(y.staked)||0)/1e8; }catch(e){} paint(); });
+  done=true; paint(true); }
+
+/* ---- identical test runs are done once: the same transaction from the same account reuses the first result ---- */
+function sxTxKey(acts,who){ try{ return who+'|'+JSON.stringify((acts||[]).map(a=>[a.account,a.name,a.raw?(a.raw.json!==undefined?a.raw.json:String(a.raw.bin)):a.fields]),(k,v)=>typeof v==='bigint'?String(v):v); }catch(e){ return ''; } }
+const sxIsDup=(act,who)=>{ const k=sxTxKey([act],who); return !!(k&&SX.tk&&SX.tk.has(k)); };
+async function sxTest1(act,who,name,e,cur){ const k=sxTxKey([act],who); SX.tk=SX.tk||new Map();
+  if(k&&SX.tk.has(k)){ sxlCount('dupes'); return {test:SX.tk.get(k),dup:true}; }
+  sxlCur(cur||('Test run: '+name+(e&&e.actor?', copied from '+e.actor:', filled in from the contract'))); const test=await sxRehearse([act],who); sxlTest(name,test,e); if(k&&test.ok!==null) SX.tk.set(k,test); return {test,dup:false}; }
+
+/* ===== 2026.12.18g: no fixed limits anywhere in the Staking & balances search, for any account, your linked wallet included.
+   Every page is read until the history or the list runs out. A server that hands back the same page again marks the end,
+   so nothing loops forever, and Stop still ends any search after the current step ===== */
+const PG_LAST=new Map();
+function pgBase(u){ return String(u).replace(/([?&])(page|before|skip)=[^&]*/g,'$1').replace(/[?&]+$/,'').replace(/&{2,}/g,'&'); }
+function pgIsNext(u){ return /[?&](page=([2-9]|\d{2,})|before=[^&]|skip=[1-9])/.test(String(u)); }
+function pgList(r){ return r&&(Array.isArray(r.data)?'data':Array.isArray(r.actions)?'actions':Array.isArray(r.rows)?'rows':Array.isArray(r.voters)?'voters':''); }
+function pgSig(r){ const k=pgList(r); if(!k||!r[k].length) return ''; const L=r[k]; try{ return k+'|'+L.length+'|'+JSON.stringify(L[0])+'|'+JSON.stringify(L[L.length-1]); }catch(e){ return ''; } }
+function pgGuard(f,urlOf){ return async function(){ const r=await f.apply(this,arguments); try{ const u=urlOf(arguments), b=pgBase(u), s=pgSig(r);
+    if(s){ if(pgIsNext(u)&&PG_LAST.get(b)===s){ const k=pgList(r), o=Object.assign({},r); o[k]=[]; if('more' in o) o.more=false; return o; } PG_LAST.set(b,s); } }catch(e){} return r; }; }
+fetchJSON=pgGuard(fetchJSON,a=>a[0]); histGet=pgGuard(histGet,a=>a[0]);
+/* one history action's identity: its global sequence where the server gives one, otherwise its transaction, action and data */
+function hyKey(a){ if(!a) return ''; if(a.global_sequence!=null&&a.global_sequence!=='') return String(a.global_sequence)+'|'+(a.action_ordinal||''); const act=a.act||{}; let d=''; try{ d=JSON.stringify(act.data||{}); }catch(e){} return 't|'+(a.trx_id||'')+'|'+(act.account||'')+'|'+(act.name||'')+'|'+d+'|'+(a.action_ordinal||'')+'|'+(a.timestamp||''); }
+
+/* ===== 2026.12.18g-dex-trial: Swap page in Actions. Compares prices across WAX exchanges without signing in:
+   Alcor (its public route service), Defibox and Taco (their pool tables on chain). Every swap is one token transfer to the
+   exchange's own contract with that exchange's swap memo, test-run first, then signed in your wallet ===== */
+const SW={tokens:[],tokT:0,tokBusy:null,bal:new Map(),balFor:'',from:{c:'eosio.token',s:'WAX',p:8},to:null,amt:'',
+  quotes:[],pick:'',qSeq:0,qBusy:false,qT:0,qErr:'',timer:null,pairs:{box:null,taco:null,t:0,busy:null},inv:false,recent:null,recentFor:'',tests:{}};
+const SW_DEX={alcor:{name:'Alcor',acct:'swap.alcor'},box:{name:'Defibox',acct:'swap.box'},taco:{name:'Taco',acct:'swap.taco'}};
+const SW_REFRESH=20000;
+function swUi(k,d){ const s=ui.swap||{}; return s[k]==null?d:s[k]; }
+function swSet(k,v){ if(!ui.swap) ui.swap={}; ui.swap[k]=v; saveUi(); }
+function swKey(t){ return t?t.c+':'+t.s:''; }
+function swAcct(){ const v=$('swAcct'); const n=v?String(v.value||'').trim().toLowerCase():''; return n||((SIGN&&SIGN.actor)||swUi('acct','')||''); }
+function swTok(c,s){ return SW.tokens.find(t=>t.c===c&&t.s===s)||null; }
+function swNum(u,p){ return Number(u)/Math.pow(10,p); }
+function swShowAmt(u,p,s){ const n=swNum(u,p); const d=n>=1000?2:n>=1?4:Math.min(p,8); return n.toLocaleString(undefined,{maximumFractionDigits:d})+(s?' '+s:''); }
+function swUsd(t,n){ return t&&t.usd>0&&n>0?'≈ $'+(t.usd*n).toLocaleString(undefined,{maximumFractionDigits:n*t.usd>=1?2:4}):''; }
+function swSym(sym){ const m=String(sym||'').match(/^(\d+),([A-Z]{1,7})$/); return m?{p:+m[1],s:m[2]}:null; }
+function swAsset(q){ const x=drAsset(String(q||'')); return x; }
+
+/* ---------- tokens and balances ---------- */
+async function swLoadTokens(){ if(SW.tokens.length&&Date.now()-SW.tokT<600000) return SW.tokens; if(SW.tokBusy) return SW.tokBusy;
+  SW.tokBusy=(async()=>{ try{ const j=await fetchJSON('https://wax.alcor.exchange/api/v2/tokens',null,15000);
+      const L=(Array.isArray(j)?j:[]).filter(t=>t&&t.contract&&/^[A-Z]{1,7}$/.test(String(t.symbol))&&Number.isFinite(Number(t.decimals))).map(t=>({c:String(t.contract),s:String(t.symbol),p:Number(t.decimals),usd:Number(t.usd_price)||0,wax:Number(t.system_price)||0,score:Number(t.score)||0,scam:!!t.is_scam,trusted:!!t.is_trusted,id:String(t.id||(String(t.symbol).toLowerCase()+'-'+t.contract))}));
+      if(L.length){ SW.tokens=L; SW.tokT=Date.now(); } }catch(e){}
+    if(!SW.tokens.length) SW.tokens=[{c:'eosio.token',s:'WAX',p:8,usd:0,wax:1,score:100,scam:false,trusted:true,id:'wax-eosio.token'}];
+    SW.tokBusy=null; return SW.tokens; })(); return SW.tokBusy; }
+function swAddTok(c,s,p){ let t=swTok(c,s); if(!t){ t={c,s,p,usd:0,wax:0,score:0,scam:false,trusted:false,id:s.toLowerCase()+'-'+c}; SW.tokens.push(t); } return t; }
+async function swLoadBal(force){ const a=swAcct(); if(!a||!waNameOk(a)){ SW.bal=new Map(); SW.balFor=''; return; } if(!force&&SW.balFor===a&&SW.bal.size) return;
+  try{ const j=await xpLight('/api/balances/wax/'+encodeURIComponent(a),15000); const m=new Map();
+    (j&&Array.isArray(j.balances)?j.balances:[]).forEach(b=>{ const p=Number(b.decimals)||0, u=waUnits(String(b.amount||'0'),p); if(u!=null&&u>0n){ swAddTok(String(b.contract),String(b.currency),p); m.set(String(b.contract)+':'+String(b.currency),{u,p}); } });
+    SW.bal=m; SW.balFor=a; }catch(e){} }
+function swBal(t){ return t?SW.bal.get(swKey(t)):null; }
+
+/* ---------- pool tables on chain (no limits: every row is read) ---------- */
+async function swAllRows(code,table){ const out=[]; let lb=''; for(;;){ const q={code,scope:code,table,limit:1000}; if(lb) q.lower_bound=lb;
+    const r=await tableRows(q,20000); const R=(r&&Array.isArray(r.rows))?r.rows:[]; out.push(...R); if(!r||!r.more||!R.length) break; const nk=String(r.next_key||''); if(!nk||nk===lb) break; lb=nk; } return out; }
+async function swLoadPairs(force){ if(!force&&SW.pairs.t&&Date.now()-SW.pairs.t<60000) return SW.pairs; if(SW.pairs.busy) return SW.pairs.busy;
+  SW.pairs.busy=(async()=>{ const [box,taco]=await Promise.all([swAllRows('swap.box','pairs').catch(()=>null),swAllRows('swap.taco','pairs').catch(()=>null)]);
+    if(box) SW.pairs.box=box.map(r=>{ const a=swSym(r.token0&&r.token0.symbol), b=swSym(r.token1&&r.token1.symbol); if(!a||!b) return null; const ra=swAsset(r.reserve0), rb=swAsset(r.reserve1);
+        return {id:String(r.id),a:{c:String(r.token0.contract),s:a.s,p:a.p},b:{c:String(r.token1.contract),s:b.s,p:b.p},ra:ra.u,rb:rb.u}; }).filter(x=>x&&x.ra>0n&&x.rb>0n);
+    if(taco) SW.pairs.taco=taco.map(r=>{ const A=swAsset(r.pool1&&r.pool1.quantity), B=swAsset(r.pool2&&r.pool2.quantity); if(A.sym==='NULL'||B.sym==='NULL') return null;
+        return {id:String(r.id),a:{c:String(r.pool1.contract),s:A.sym,p:A.prec},b:{c:String(r.pool2.contract),s:B.sym,p:B.prec},ra:A.u,rb:B.u}; }).filter(x=>x&&x.ra>0n&&x.rb>0n);
+    SW.pairs.t=Date.now(); SW.pairs.busy=null; return SW.pairs; })(); return SW.pairs.busy; }
+/* constant-product pool: what comes out for what goes in, after the pool's fee (0.3%) */
+function swOut(inU,rIn,rOut,feeBp){ const f=BigInt(10000-(feeBp==null?30:feeBp)); const x=inU*f; return x*rOut/(rIn*10000n+x); }
+function swSide(pr,t){ if(pr.a.c===t.c&&pr.a.s===t.s) return 'a'; if(pr.b.c===t.c&&pr.b.s===t.s) return 'b'; return ''; }
+function swHop(pr,from,inU){ const sd=swSide(pr,from); if(!sd) return null; const out=sd==='a'?swOut(inU,pr.ra,pr.rb):swOut(inU,pr.rb,pr.ra); const to=sd==='a'?pr.b:pr.a;
+  const mid=sd==='a'?Number(pr.rb)/Math.pow(10,pr.b.p)/(Number(pr.ra)/Math.pow(10,pr.a.p)):Number(pr.ra)/Math.pow(10,pr.a.p)/(Number(pr.rb)/Math.pow(10,pr.b.p)); return {out,to,mid}; }
+/* best path through a list of pools, up to `hops` pools */
+function swBest(pairs,from,to,inU,hops){ if(!pairs||!pairs.length) return null; const byTok=new Map(); pairs.forEach(pr=>{ [pr.a,pr.b].forEach(t=>{ const k=swKey(t); if(!byTok.has(k)) byTok.set(k,[]); byTok.get(k).push(pr); }); });
+  let best=null; const go=(tok,u,path,mid,used)=>{ if(path.length&&tok.c===to.c&&tok.s===to.s){ if(!best||u>best.out) best={out:u,path:path.slice(),mid}; return; } if(path.length>=hops) return;
+    for(const pr of byTok.get(swKey(tok))||[]){ if(used.has(pr.id)) continue; const h=swHop(pr,tok,u); if(!h||h.out<=0n) continue; if(path.length+1<hops||(h.to.c===to.c&&h.to.s===to.s)){ used.add(pr.id); path.push({pr,to:h.to}); go(h.to,h.out,path,mid*h.mid,used); path.pop(); used.delete(pr.id); } } };
+  go(from,inU,[],1,new Set()); return best; }
+
+/* ---------- quotes: every quote is a list of parts (legs); one part is a single route, more than one is a split ---------- */
+function swMin(u,slip){ const bp=BigInt(Math.round(slip*100)); return u*(10000n-bp)/10000n; }
+function swDexName(k){ return k==='split'?'Split':(SW_DEX[k]||{}).name||k; }
+function swAmtU(v,p){ const m=String(v==null?'':v).trim().match(/^-?\d+(?:\.\d+)?/); if(!m) return null; const n=m[0], fr=(n.split('.')[1]||''); return waUnits(fr.length>p?Number(n).toFixed(p):n,p); }
+async function swQuoteAlcor(from,to,inU,slip,hops,actor){ const amt=waFmt(inU,from.p,'').trim(), fT=swTok(from.c,from.s), tT=swTok(to.c,to.s);
+  const j=await fetchJSON('https://wax.alcor.exchange/api/v2/swapRouter/getRoute?trade_type=EXACT_INPUT&input='+encodeURIComponent(fT?fT.id:from.s.toLowerCase()+'-'+from.c)+'&output='+encodeURIComponent(tT?tT.id:to.s.toLowerCase()+'-'+to.c)+'&amount='+encodeURIComponent(amt)+'&slippage='+encodeURIComponent(slip.toFixed(2))+'&receiver='+encodeURIComponent(actor||'eosio')+'&maxHops='+hops,null,15000);
+  if(!j||j.output==null||!j.memo) throw new Error('no route');
+  const outU=swAmtU(j.output,to.p), minU=swAmtU(j.minReceived,to.p); if(outU==null||outU<=0n) throw new Error('no route');
+  let legs=[]; if(Array.isArray(j.swaps)&&j.swaps.length){ legs=j.swaps.map(s=>{ const r=Array.isArray(s.route)?s.route:[]; return {dex:'alcor',inU:swAmtU(s.input,from.p),out:swAmtU(s.output,to.p),min:swAmtU(s.minReceived,to.p),memo:String(s.memo||''),pct:Number(s.percent),route:r.length+' Alcor pool'+(r.length===1?'':'s'),hops:r.length||1}; });
+    const sum=legs.reduce((a,l)=>a+(l.inU||0n),0n); if(legs.some(l=>!l.inU||!l.out||!l.memo)||sum!==inU) legs=[]; }
+  if(!legs.length){ const r=Array.isArray(j.route)?j.route:[]; legs=[{dex:'alcor',inU,out:outU,min:minU==null?swMin(outU,slip):minU,memo:String(j.memo),pct:100,route:r.length+' Alcor pool'+(r.length===1?'':'s'),hops:r.length||1}]; }
+  legs.forEach(l=>{ if(l.min==null) l.min=swMin(l.out,slip); });
+  return {dex:'alcor',legs,out:legs.reduce((a,l)=>a+l.out,0n),min:legs.reduce((a,l)=>a+l.min,0n),impact:Number(j.priceImpact),route:legs.length>1?'Split over '+legs.length+' Alcor routes':legs[0].route,receiver:actor||''}; }
+function swLegPools(dex,pairs,from,to,inU,slip,hops){ const b=swBest(pairs,from,to,inU,dex==='taco'?1:hops); if(!b) return null; const ideal=swNum(inU,from.p)*b.mid, got=swNum(b.out,to.p);
+  return {dex,inU,out:b.out,min:swMin(b.out,slip),impact:ideal>0?Math.max(0,(1-got/ideal)*100):NaN,route:[from.s].concat(b.path.map(x=>x.to.s)).join(' → '),hops:b.path.length,path:b.path.map(x=>x.pr.id),estimate:true}; }
+function swQuotePools(dex,pairs,from,to,inU,slip,hops){ const l=swLegPools(dex,pairs,from,to,inU,slip,hops); if(!l) return null; l.pct=100; return {dex,legs:[l],out:l.out,min:l.min,impact:l.impact,route:l.route,estimate:true}; }
+function swLegMemo(l,to){ if(l.dex==='alcor') return l.memo; if(l.dex==='box') return 'swap,'+l.min.toString()+','+l.path.join('-'); return waFmt(l.min,to.p,to.s)+'@'+to.c; }
+function swMemo(q,to){ return (q.legs||[]).map(l=>swLegMemo(l,to)).join(' | '); }
+function swActs(q,from,to,inU,actor){ return (q.legs||[]).map(l=>({account:from.c,name:'transfer',fields:[['from','name',actor],['to','name',SW_DEX[l.dex].acct],['quantity','asset',{u:l.inU,prec:from.p,sym:from.s}],['memo','string',swLegMemo(l,to)]]})); }
+/* split the amount across exchanges in quarters when that gives more than any one exchange alone */
+async function swSplit(from,to,inU,slip,hops,actor,singles,dis){ const src=['alcor','box','taco'].filter(k=>!dis[k]&&singles.some(q=>q.dex===k)); if(src.length<2) return null;
+  const part=k=>k===4?inU:inU*BigInt(k)/4n; const A={};
+  if(src.includes('alcor')){ A[4]=singles.find(q=>q.dex==='alcor'); await Promise.all([1,2,3].map(async k=>{ try{ A[k]=await swQuoteAlcor(from,to,part(k),slip,hops,actor); }catch(e){ A[k]=null; } })); }
+  const leg=(dex,k,amt)=>{ if(!k) return null; if(dex==='alcor'){ const q=A[k]; if(!q||(k<4&&false)) return null; if(amt!==part(k)) return null; return q; } const l=swLegPools(dex,SW.pairs[dex],from,to,amt,slip,hops); return l?{legs:[l],out:l.out,min:l.min}:null; };
+  let best=null; const bestSingle=singles[0]?singles[0].out:0n;
+  for(let a=0;a<=4;a++) for(let b=0;b<=4-a;b++){ const c=4-a-b, K={alcor:src.includes('alcor')?a:0,box:src.includes('box')?b:0,taco:src.includes('taco')?c:0}; if(K.alcor+K.box+K.taco!==4) continue; if(Object.values(K).filter(x=>x>0).length<2) continue;
+    const order=['alcor','box','taco'].filter(k=>K[k]>0); let used=0n; const parts=[]; let ok=true;
+    order.forEach((k,i)=>{ if(!ok) return; const amt=i===order.length-1?inU-used:part(K[k]); used+=amt; let q; if(k==='alcor'){ q=amt===part(K[k])?A[K[k]]:null; } else q=leg(k,K[k],amt); if(!q){ ok=false; return; } parts.push({k,q,amt}); });
+    if(!ok) continue; const out=parts.reduce((s,x)=>s+x.q.out,0n); if(!best||out>best.out) best={out,parts,K}; }
+  if(!best||best.out*10000n<=bestSingle*10005n) return null;
+  const legs=[].concat(...best.parts.map(x=>x.q.legs.map(l=>Object.assign({},l,{pct:Number(l.inU*10000n/inU)/100})))); const min=legs.reduce((s,l)=>s+l.min,0n);
+  let imp=0, w=0; best.parts.forEach(x=>{ const i=x.q.impact!=null?x.q.impact:(x.q.legs[0]||{}).impact; if(Number.isFinite(i)){ imp+=i*Number(x.amt); w+=Number(x.amt); } });
+  return {dex:'split',legs,out:best.out,min,impact:w?imp/w:NaN,route:'Split: '+best.parts.map(x=>(best.K[x.k]*25)+'% '+swDexName(x.k)).join(', '),estimate:best.parts.some(x=>x.k!=='alcor'),receiver:actor||''}; }
+async function swQuote(manual){ const from=SW.from,to=SW.to, inU=from&&waUnits(SW.amt,from.p); const seq=++SW.qSeq;
+  if(!from||!to||inU==null||inU<=0n||swKey(from)===swKey(to)){ SW.quotes=[]; SW.qErr=''; swPaint(); return; }
+  SW.qBusy=true; SW.qErr=''; swPaint(); const slip=Number(swUi('slip',0.5))||0.5, hops=Number(swUi('hops',2))||2, actor=swAcct(), dis=swUi('off',{})||{}, act=waNameOk(actor)?actor:'';
+  const jobs=[]; if(!dis.alcor) jobs.push(swQuoteAlcor(from,to,inU,slip,hops,act).catch(()=>null));
+  const pp=(!dis.box||!dis.taco)?swLoadPairs(manual).catch(()=>null):Promise.resolve(null);
+  if(!dis.box) jobs.push(pp.then(()=>swQuotePools('box',SW.pairs.box,from,to,inU,slip,hops)).catch(()=>null));
+  if(!dis.taco) jobs.push(pp.then(()=>swQuotePools('taco',SW.pairs.taco,from,to,inU,slip,hops)).catch(()=>null));
+  const Q=(await Promise.all(jobs)).filter(Boolean); if(seq!==SW.qSeq) return;
+  const byOut=(a,b)=>a.out===b.out?0:(b.out>a.out?1:-1); Q.sort(byOut);
+  try{ const sp=await swSplit(from,to,inU,slip,hops,act,Q,dis); if(seq!==SW.qSeq) return; if(sp){ Q.push(sp); Q.sort(byOut); } }catch(e){}
+  SW.quotes=Q; SW.qBusy=false; SW.qT=Date.now(); SW.tests={};
+  if(!Q.length) SW.qErr='No exchange has a route between these two tokens right now.'; if(!Q.some(q=>q.dex===SW.pick)) SW.pick=Q[0]?Q[0].dex:'';
+  swPaint(); swTestAll(seq,inU); }
+/* the same quote with your account in Alcor's swap details, so its tokens come back to you */
+async function swFresh(q,from,to,inU,actor){ const slip=Number(swUi('slip',0.5))||0.5, hops=Number(swUi('hops',2))||2;
+  if(q.dex==='alcor') return q.receiver===actor?q:swQuoteAlcor(from,to,inU,slip,hops,actor);
+  if(q.dex!=='split'||q.receiver===actor||!q.legs.some(l=>l.dex==='alcor')) return q;
+  const al=q.legs.filter(l=>l.dex==='alcor'), amt=al.reduce((s,l)=>s+l.inU,0n), a=await swQuoteAlcor(from,to,amt,slip,hops,actor);
+  const legs=q.legs.filter(l=>l.dex!=='alcor').concat(a.legs.map(l=>Object.assign({},l,{pct:Number(l.inU*10000n/inU)/100})));
+  return Object.assign({},q,{legs,out:legs.reduce((s,l)=>s+l.out,0n),min:legs.reduce((s,l)=>s+l.min,0n),receiver:actor}); }
+/* a test run of each quote as your account (nothing is signed or sent): shows what you would really receive */
+async function swTestAll(seq,inU){ const actor=swAcct(), from=SW.from,to=SW.to; if(!waNameOk(actor)) return; const b=swBal(from); if(!b||b.u<inU) return;
+  await Promise.all(SW.quotes.map(async q=>{ let r=null; try{ const qq=await swFresh(q,from,to,inU,actor); r=await sxRehearse(swActs(qq,from,to,inU,actor),actor); }catch(e){ r={ok:false,msg:String(e&&e.message||e)}; }
+    if(seq!==SW.qSeq) return; let got=null; if(r&&r.ok){ got=(r.tr||[]).filter(t=>{ const a=t.act||{},d=a.data||{}; return (!t.receiver||t.receiver===a.account)&&a.name==='transfer'&&a.account===to.c&&d.to===actor&&d.from!==actor; })
+        .map(t=>drAsset(String(t.act.data.quantity))).filter(x=>x.sym===to.s).reduce((s,x)=>s+x.u,0n); }
+    SW.tests[q.dex]=r&&r.ok?{ok:true,got}:r&&r.ok===false?{ok:false,msg:r.msg||''}:{ok:null}; }));
+  if(seq===SW.qSeq) swPaint(); }
+/* ---------- your recent swaps (from history) ---------- */
+function swRecQ(d){ return typeof d.quantity==='string'?d.quantity:((d.amount!=null&&d.symbol)?Number(d.amount).toFixed(String(d.amount).split('.')[1]?String(d.amount).split('.')[1].length:0)+' '+d.symbol:''); }
+function swRecAdd(map,q){ const as=drAsset(q); if(as.sym==='NULL') return; const o=map.get(as.sym)||{u:0n,prec:as.prec,sym:as.sym}; if(as.prec>o.prec){ o.u*=10n**BigInt(as.prec-o.prec); o.prec=as.prec; } o.u+=as.u*10n**BigInt(o.prec-as.prec); map.set(as.sym,o); }
+/* the history server lists a transfer once more for the account it notifies, as a child of the same transfer: count it once */
+function swRecOnce(recs){ return recs.filter(r=>!(r.cre&&recs.some(o=>o!==r&&o.tx===r.tx&&o.ord===r.cre&&o.dk===r.dk))); }
+async function swRecRead(a,k,dir,seen,out){ const ex=SW_DEX[k].acct, q=dir==='out'?'&@transfer.from='+encodeURIComponent(a)+'&@transfer.to='+ex:'&@transfer.from='+ex+'&@transfer.to='+encodeURIComponent(a);
+  try{ const j=await histGet('/v2/history/get_actions?account='+encodeURIComponent(a)+q+'&limit=50&sort=desc',15000,1);
+    (j&&Array.isArray(j.actions)?j.actions:[]).forEach(x=>{ const d=x.act&&x.act.data||{}; if((x.act&&x.act.name)!=='transfer') return; if(dir==='out'?(d.from!==a||d.to!==ex):(d.from!==ex||d.to!==a)) return;
+      const key=dir+'|'+hyKey(x)+'|'+(x.trx_id||''); if(seen.has(key)) return; seen.add(key); const qq=swRecQ(d); if(!qq) return;
+      out.push({k,x,q:qq,dk:(x.act.account||'')+'|'+qq+'|'+(d.from||'')+'|'+(d.to||'')+'|'+String(d.memo||''),tx:String(x.trx_id||key),ord:Number(x.action_ordinal)||0,cre:Number(x.creator_action_ordinal)||0}); }); }catch(e){} }
+async function swLoadRecent(){ const a=swAcct(); if(!waNameOk(a)){ SW.recent=null; return; } SW.recentFor=a; SW.recent='busy'; swPaintRecent();
+  const seen=new Set(), outs=[], ins=[];
+  await Promise.all(Object.keys(SW_DEX).map(k=>Promise.all([swRecRead(a,k,'out',seen,outs),swRecRead(a,k,'in',seen,ins)])));
+  if(SW.recentFor!==a) return;
+  const byTx=new Map(); swRecOnce(outs).forEach(r=>{ let t=byTx.get(r.tx); if(!t){ t={tx:r.x.trx_id||'',t:r.x.timestamp,dex:new Set(),paid:new Map(),got:new Map(),parts:0}; byTx.set(r.tx,t); } t.dex.add(r.k); t.parts++; swRecAdd(t.paid,r.q); });
+  swRecOnce(ins).forEach(r=>{ const t=byTx.get(r.tx); if(t) swRecAdd(t.got,r.q); });
+  const L=[...byTx.values()].sort((x,y)=>String(y.t).localeCompare(String(x.t)));
+  SW.recent=L.slice(0,15).map(r=>({dex:[...r.dex],t:r.t,q:[...r.paid.values()].map(drFmt).join(' + '),got:[...r.got.values()].map(drFmt).join(' + '),parts:r.parts,tx:r.tx})); swPaintRecent(); }
+function swPaintRecent(){ const el=$('swRecent'); if(!el) return; const R=SW.recent;
+  el.innerHTML=R==='busy'?'<div class="meta">Loading your recent swaps…</div>':!R?'<div class="meta">Enter your account above to see your recent swaps.</div>':!R.length?'<div class="meta">No swaps found for '+esc(SW.recentFor)+' on these exchanges.</div>':
+    R.map(r=>'<div class="sw-rec"><div class="sw-rec-l"><b>'+esc(r.dex.map(swDexName).join(' + '))+'</b><span class="meta">'+esc(String(r.t||'').replace('T',' ').slice(0,16))+'</span></div>'
+      +'<div class="sw-rec-l"><span class="sw-rec-amt"><span>Paid '+esc(r.q)+(r.parts>1?' in '+r.parts+' parts':'')+'</span><span>Received '+(r.got?esc(r.got):'<span class="meta">not in the history yet</span>')+'</span></span>'+(r.tx?'<button type="button" class="linkbtn" data-sw-tx="'+esc(r.tx)+'">Transaction</button>':'')+'</div></div>').join(''); }
+
+/* ---------- page ---------- */
+function swTokBtn(side){ const t=SW[side]; return '<button type="button" class="sw-tok" data-sw-pick="'+side+'">'+(t?'<b>'+esc(t.s)+'</b><small>'+esc(t.c)+'</small>':'<b>Pick a token</b>')+' ▾</button>'; }
+function swHtml(){ const slip=Number(swUi('slip',0.5)), hops=Number(swUi('hops',2)), dis=swUi('off',{})||{};
+  return '<style>#panel-swap .sw-card{background:var(--card,rgba(255,255,255,.04));border:1px solid var(--border,rgba(255,255,255,.12));border-radius:14px;padding:12px 14px;margin:8px 0}'
+   +'#panel-swap .sw-row{display:flex;align-items:center;gap:10px}#panel-swap .sw-amt{flex:1;font-size:1.5rem;font-weight:600;background:transparent;border:0;color:inherit;min-width:0;padding:4px 0}'
+   +'#panel-swap .sw-tok{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:6px 12px;border-radius:12px;white-space:nowrap}#panel-swap .sw-tok small{opacity:.7;font-size:.7rem}'
+   +'#panel-swap .sw-flip{display:block;margin:-14px auto;position:relative;z-index:2;border-radius:50%;width:38px;height:38px;padding:0;font-size:1.1rem}'
+   +'#panel-swap .sw-lbl{display:flex;justify-content:space-between;font-size:.8rem;opacity:.8;margin-bottom:4px}#panel-swap .sw-q{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;border:1px solid transparent;cursor:pointer}'
+   +'#panel-swap .sw-q.on{border-color:var(--accent,#7aa2ff);background:rgba(122,162,255,.08)}#panel-swap .sw-badge{font-size:.68rem;padding:1px 6px;border-radius:8px;background:rgba(120,220,150,.18);margin-left:6px}'
+   +'#panel-swap .sw-badge.warn{background:rgba(255,190,90,.2)}#panel-swap .sw-chips{display:flex;gap:6px;flex-wrap:wrap}#panel-swap .sw-chips button{padding:3px 10px;border-radius:12px}#panel-swap .sw-chips button.on{outline:2px solid var(--accent,#7aa2ff)}'
+   +'#panel-swap .sw-rec{padding:8px 0;border-top:1px solid var(--border,rgba(255,255,255,.12))}#panel-swap .sw-rec:first-child{border-top:0}#panel-swap .sw-rec-l{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap;min-width:0}#panel-swap .sw-rec-l>*{min-width:0;overflow-wrap:anywhere}#panel-swap .sw-rec-amt{flex:1 1 160px;display:flex;flex-direction:column;font-size:.82rem;line-height:1.35}#panel-swap .sw-rec{padding:6px 0}#panel-swap .sw-rec .linkbtn{flex:0 0 auto}'
+   +'#panel-swap .sw-kv{display:flex;justify-content:space-between;font-size:.85rem;padding:3px 0}#panel-swap .sw-go{width:100%;font-size:1.05rem;padding:12px;margin-top:8px}</style>'
+   +'<div class="sec-head"><h2 style="margin:0">Swap</h2></div>'
+   +'<p class="meta" style="margin:4px 0 8px">Compares Alcor, Defibox and Taco and picks the best price. Prices load without signing in. Each swap is test-run on the chain, then you approve it in your wallet.</p>'
+   +'<div class="sw-card"><div class="sw-lbl"><span>You pay</span><span id="swFromBal"></span></div><div class="sw-row"><input id="swAmt" class="sw-amt" inputmode="decimal" autocomplete="off" placeholder="0.0" value="'+esc(SW.amt)+'">'+swTokBtn('from')+'</div><div class="sw-lbl" style="margin:2px 0 0"><span id="swFromUsd"></span><span class="sw-chips" id="swPct"><button type="button" class="secondary" data-sw-pct="25">25%</button><button type="button" class="secondary" data-sw-pct="50">50%</button><button type="button" class="secondary" data-sw-pct="100">Max</button></span></div></div>'
+   +'<button type="button" class="secondary sw-flip" id="swFlip" aria-label="Swap the two tokens">⇅</button>'
+   +'<div class="sw-card"><div class="sw-lbl"><span>You receive</span><span id="swToBal"></span></div><div class="sw-row"><div id="swOutBig" class="sw-amt" aria-live="polite">0.0</div>'+swTokBtn('to')+'</div><div class="sw-lbl" style="margin:2px 0 0"><span id="swToUsd"></span><span></span></div></div>'
+   +'<div class="sw-card" id="swDetails"></div>'
+   +'<div class="sw-card"><div class="sw-lbl"><span>Prices on each exchange</span><span id="swTick"></span></div><div id="swQuotes"></div></div>'
+   +'<div class="sw-card"><div class="sw-kv"><span>Account that swaps</span><input type="text" id="swAcct" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="account name" value="'+esc((SIGN&&SIGN.actor)||swUi('acct',''))+'" style="max-width:170px"></div>'
+   +'<div class="sw-kv"><span>Slippage tolerance</span><span class="sw-chips" id="swSlip">'+[0.1,0.5,1,3].map(v=>'<button type="button" class="secondary'+(v===slip?' on':'')+'" data-sw-slip="'+v+'">'+v+'%</button>').join('')+'<input type="text" inputmode="decimal" id="swSlipC" placeholder="Custom" value="'+([0.1,0.5,1,3].includes(slip)?'':esc(String(slip)))+'" style="width:70px"></span></div>'
+   +'<div class="sw-kv"><span>Most pools in a route</span><span class="sw-chips">'+[1,2,3].map(v=>'<button type="button" class="secondary'+(v===hops?' on':'')+'" data-sw-hops="'+v+'">'+v+'</button>').join('')+'</span></div>'
+   +'<div class="sw-kv"><span>Exchanges to compare</span><span class="sw-chips">'+Object.keys(SW_DEX).map(k=>'<button type="button" class="secondary'+(dis[k]?'':' on')+'" data-sw-dex="'+k+'">'+SW_DEX[k].name+'</button>').join('')+'</span></div></div>'
+   +'<div id="swErr" class="anc-err" role="alert"></div>'
+   +'<div class="toolbar"><button type="button" class="secondary" id="swTest" style="flex:1">Test swap</button><button type="button" id="swGo" class="sw-go" style="flex:2;margin:0">Swap</button></div><div id="swTestOut" class="meta" role="status" aria-live="polite"></div>'
+   +'<div class="sw-card"><div class="sw-lbl"><span>Your recent swaps</span><button type="button" class="linkbtn" id="swRecentGo">Refresh</button></div><div id="swRecent"></div></div>'
+   +'<p class="meta">Defibox and Taco prices are worked out from their pools on chain and are estimates until the test run confirms them. Alcor prices come from Alcor\u2019s route service.</p>'; }
+function swPartsHtml(q,from,to){ const t=SW.lastReady&&SW.lastReady.dex===q.dex&&SW.lastReady.legs.length===q.legs.length?SW.lastReady:q;
+  return '<div class="sw-parts" style="margin-top:6px">'+t.legs.map((l,i)=>'<div style="border-top:1px solid var(--border,rgba(255,255,255,.12));padding:6px 0;font-size:.85rem"><div style="display:flex;justify-content:space-between"><b>'+(t.legs.length>1?'Part '+(i+1)+' · ':'')+esc(swDexName(l.dex))+'</b><span class="meta">'+(Number.isFinite(l.pct)?(Math.round(l.pct*100)/100)+'% of the amount':'')+'</span></div>'
+    +'<div class="sw-kv" style="padding:1px 0"><span>Takes</span><span>'+esc(swShowAmt(l.inU,from.p,from.s))+'</span></div><div class="sw-kv" style="padding:1px 0"><span>Gives about</span><span>'+esc(swShowAmt(l.out,to.p,to.s))+'</span></div>'
+    +'<div class="sw-kv" style="padding:1px 0"><span>At least</span><span>'+esc(swShowAmt(l.min,to.p,to.s))+'</span></div><div class="sw-kv" style="padding:1px 0"><span>Route</span><span>'+esc(l.route)+'</span></div></div>').join('')+'</div>'; }
+function swCur(){ return SW.quotes.find(q=>q.dex===SW.pick)||SW.quotes[0]||null; }
+function swPaint(){ const P=$('panel-swap'); if(!P||!$('swDetails')) return; const from=SW.from,to=SW.to, inU=from&&waUnits(SW.amt,from.p), q=swCur(), best=SW.quotes[0];
+  const fb=swBal(from), tb=swBal(to); $('swFromBal').innerHTML=fb?'Balance '+swShowAmt(fb.u,fb.p):''; $('swToBal').innerHTML=tb?'Balance '+swShowAmt(tb.u,tb.p):'';
+  P.querySelectorAll('[data-sw-pick]').forEach(b=>{ const s=b.getAttribute('data-sw-pick'), t=SW[s]; b.innerHTML=t?'<b>'+esc(t.s)+'</b><small>'+esc(t.c)+'</small>':'<b>Pick a token</b>'; });
+  const fT=from&&swTok(from.c,from.s), tT=to&&swTok(to.c,to.s); $('swFromUsd').textContent=inU?swUsd(fT,swNum(inU,from.p)):'';
+  const test=q&&SW.tests[q.dex], shown=q?(test&&test.ok&&test.got>0n?test.got:q.out):null;
+  $('swOutBig').textContent=SW.qBusy&&!q?'…':q?swShowAmt(shown,to.p):'0.0'; $('swToUsd').textContent=q?swUsd(tT,swNum(shown,to.p)):'';
+  const D=$('swDetails');
+  if(!q){ D.innerHTML='<div class="meta">'+(SW.qBusy?'Getting prices…':!to?'Pick the token you want.':!inU?'Enter an amount.':esc(SW.qErr||'No price yet.'))+'</div>'; }
+  else{ const rate=swNum(shown,to.p)/swNum(inU,from.p), imp=q.impact;
+    D.innerHTML='<div class="sw-kv"><span>Rate</span><button type="button" class="linkbtn" id="swInv">'+(SW.inv?'1 '+esc(to.s)+' = '+(1/rate).toLocaleString(undefined,{maximumSignificantDigits:6})+' '+esc(from.s):'1 '+esc(from.s)+' = '+rate.toLocaleString(undefined,{maximumSignificantDigits:6})+' '+esc(to.s))+'</button></div>'
+     +'<div class="sw-kv"><span>Price impact</span><span'+(imp>5?' style="color:var(--bad,#ff7a7a)"':imp>2?' style="color:var(--warn,#ffbe5a)"':'')+'>'+(Number.isFinite(imp)?imp.toFixed(2)+'%':'unknown')+'</span></div>'
+     +'<div class="sw-kv"><span>Minimum received</span><span>'+swShowAmt(q.min,to.p,to.s)+'</span></div>'
+     +'<div class="sw-kv"><span>Exchange</span><span>'+esc(swDexName(q.dex))+(q===best&&SW.quotes.length>1?'<span class="sw-badge">Best price</span>':'')+'</span></div>'
+     +'<div class="sw-kv"><span>Route type</span><span>'+(q.legs.length>1?'Split into '+q.legs.length+' parts':'Single route')+'</span></div>'
+     +swPartsHtml(q,from,to)
+     +(imp>5?'<p class="anc-err" style="margin:6px 0 0">The price impact is high. You would get noticeably less than the market price, so a smaller amount may be better.</p>':''); }
+  const QL=$('swQuotes'); QL.innerHTML=SW.quotes.length?SW.quotes.map((x,i)=>{ const t=SW.tests[x.dex], diff=best&&x!==best?(1-Number(x.out)/Number(best.out))*100:0;
+      return '<div class="sw-q'+(x.dex===(q&&q.dex)?' on':'')+'" data-sw-q="'+x.dex+'" role="button" tabindex="0"><span><b>'+esc(x.dex==='split'?'Split across exchanges':swDexName(x.dex))+'</b>'+(i===0&&SW.quotes.length>1?'<span class="sw-badge">Best</span>':'')
+       +'<br><small class="meta">'+esc(x.route)+' · impact '+(Number.isFinite(x.impact)?x.impact.toFixed(2)+'%':'?')+'</small></span><span style="text-align:right"><b>'+swShowAmt(t&&t.ok&&t.got>0n?t.got:x.out,to.p,to.s)+'</b><br><small class="meta">'
+       +(t?(t.ok?'✓ test run':t.ok===false?'✗ test run failed':'test run unavailable'):(x.estimate?'estimate':'quote'))+(diff>0.0001?' · '+diff.toFixed(2)+'% less':'')+'</small></span></div>'; }).join('')
+    :'<div class="meta">'+(SW.qBusy?'Asking each exchange…':esc(SW.qErr||'Prices show here once you pick two tokens and an amount.'))+'</div>';
+  const go=$('swGo'); if(go){ go.disabled=!q; go.textContent=!q?'Swap':fb&&inU&&fb.u<inU?'Not enough '+from.s:(q.legs.length>1?'Swap in '+q.legs.length+' parts':'Swap on '+swDexName(q.legs[0].dex)); }
+  swTickPaint(); }
+function swTickPaint(){ const el=$('swTick'); if(!el) return; if(!SW.qT||!SW.quotes.length){ el.innerHTML=SW.qBusy?'Updating…':''; return; } const left=Math.max(0,Math.ceil((SW_REFRESH-(Date.now()-SW.qT))/1000));
+  el.innerHTML=(SW.qBusy?'Updating…':'Updates in '+left+'s')+' · <button type="button" class="linkbtn" id="swRefresh">Refresh</button>'; }
+function swRun(){ if(SW.timer) return; SW.timer=setInterval(()=>{ const p=$('panel-swap'); if(!p||!p.classList.contains('active')||document.hidden){ clearInterval(SW.timer); SW.timer=null; return; }
+    swTickPaint(); if(!SW.qBusy&&SW.quotes.length&&Date.now()-SW.qT>=SW_REFRESH) swQuote(false); },1000); }
+let swDeb=null; function swSoon(){ clearTimeout(swDeb); swDeb=setTimeout(()=>swQuote(false),500); }
+async function swShow(){ const P=$('panel-swap'); if(!P) return; if(!$('swDetails')){ P.innerHTML=swHtml(); swWire(P); }
+  swPaint(); swRun(); await swLoadTokens(); if(!SW.to){ const t=swTok('alien.worlds','TLM')||SW.tokens.find(t=>!(t.c==='eosio.token'&&t.s==='WAX')&&t.trusted); if(t) SW.to={c:t.c,s:t.s,p:t.p}; }
+  await swLoadBal(); swPaint(); if(SW.amt) swQuote(false); if(SW.recent==null||SW.recentFor!==swAcct()) swLoadRecent(); else swPaintRecent(); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ const p=$('panel-swap'); if(p&&p.classList.contains('active')){ swRun(); if(SW.quotes.length&&Date.now()-SW.qT>=SW_REFRESH) swQuote(false); } } });
+function swWire(P){ const amt=$('swAmt'); amt.addEventListener('input',()=>{ SW.amt=String(amt.value||'').replace(/,/g,'.').replace(/[^0-9.]/g,''); if(amt.value!==SW.amt) amt.value=SW.amt; swSoon(); swPaint(); });
+  const acct=$('swAcct'); acct.addEventListener('change',async()=>{ const v=String(acct.value||'').trim().toLowerCase(); acct.value=v; swSet('acct',v); await swLoadBal(true); swPaint(); swQuote(false); swLoadRecent(); });
+  const sc=$('swSlipC'); sc.addEventListener('change',()=>{ const v=Number(String(sc.value||'').replace(',','.')); if(Number.isFinite(v)&&v>0&&v<50){ swSet('slip',v); P.querySelectorAll('[data-sw-slip]').forEach(b=>b.classList.remove('on')); swQuote(false); } else sc.value=''; });
+  P.addEventListener('keydown',e=>{ const r=e.target.closest&&e.target.closest('[data-sw-q]'); if(r&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); r.click(); } });
+  P.addEventListener('click',async e=>{ const t=e.target; const g=s=>t.closest&&t.closest(s);
+    let b=g('[data-sw-pick]'); if(b){ swPicker(b.getAttribute('data-sw-pick')); return; }
+    if(g('#swFlip')){ if(!SW.to) return; const f=SW.from; SW.from=SW.to; SW.to=f; if(SW.amt&&waUnits(SW.amt,SW.from.p)==null) SW.amt=''; amt.value=SW.amt; SW.quotes=[]; swPaint(); swQuote(false); return; }
+    b=g('[data-sw-pct]'); if(b){ const bal=swBal(SW.from); if(!bal){ $('swErr').textContent='Enter your account to use your balance.'; return; } let u=bal.u*BigInt(b.getAttribute('data-sw-pct'))/100n; SW.amt=waFmt(u,bal.p,'').trim().replace(/\.?0+$/,''); amt.value=SW.amt; $('swErr').textContent=''; swPaint(); swQuote(false); return; }
+    b=g('[data-sw-slip]'); if(b){ swSet('slip',Number(b.getAttribute('data-sw-slip'))); P.querySelectorAll('[data-sw-slip]').forEach(x=>x.classList.toggle('on',x===b)); sc.value=''; swQuote(false); return; }
+    b=g('[data-sw-hops]'); if(b){ swSet('hops',Number(b.getAttribute('data-sw-hops'))); P.querySelectorAll('[data-sw-hops]').forEach(x=>x.classList.toggle('on',x===b)); swQuote(false); return; }
+    b=g('[data-sw-dex]'); if(b){ const k=b.getAttribute('data-sw-dex'), o=Object.assign({},swUi('off',{})); o[k]=!o[k]; if(Object.keys(SW_DEX).every(x=>o[x])){ toast('Keep at least one exchange.'); return; } swSet('off',o); b.classList.toggle('on',!o[k]); swQuote(true); return; }
+    b=g('[data-sw-q]'); if(b){ SW.pick=b.getAttribute('data-sw-q'); swPaint(); return; }
+    if(g('#swInv')){ SW.inv=!SW.inv; swPaint(); return; }
+    if(g('#swRefresh')){ swQuote(true); return; }
+    if(g('#swRecentGo')){ swLoadRecent(); return; }
+    b=g('[data-sw-tx]'); if(b){ try{ if(typeof openTx==='function') openTx(b.getAttribute('data-sw-tx')); }catch(x){} return; }
+    if(g('#swTest')){ swTestOne(); return; }
+    if(g('#swGo')){ swGo(); return; } }); }
+async function swReady(){ const err=$('swErr'); err.textContent=''; const from=SW.from,to=SW.to, inU=from&&waUnits(SW.amt,from.p), q=swCur(), actor=swAcct();
+  if(!q||!inU){ err.textContent='Pick two tokens and an amount first.'; return null; }
+  if(!waNameOk(actor)){ err.textContent='Enter the account that swaps, or sign in with your wallet.'; $('swAcct').focus(); return null; }
+  let qq=q; try{ qq=await swFresh(q,from,to,inU,actor); }catch(e){ err.textContent='Alcor did not give a route just now. Try again or pick another exchange.'; return null; }
+  for(const l of qq.legs){ if(l.dex!=='alcor') continue; const parts=String(l.memo).split('#'); if(parts[0]!=='swapexactin'||parts[2]!==actor){ err.textContent='Alcor\u2019s swap details did not send the tokens back to '+actor+', so this swap is stopped.'; return null; } }
+  if(qq.legs.reduce((a,l)=>a+l.inU,0n)!==inU){ err.textContent='The parts of this swap do not add up to the amount you entered, so it is stopped. Refresh the prices and try again.'; return null; }
+  SW.lastReady=qq; swPaint();
+  return {q:qq,from,to,inU,actor,acts:swActs(qq,from,to,inU,actor)}; }
+async function swTestOne(){ const out=$('swTestOut'), b=$('swTest'); if(b.dataset.busy) return; const R=await swReady(); if(!R) return; b.dataset.busy='1'; const l=b.textContent; b.textContent='Testing…'; out.textContent='Running a test on the chain. Nothing is signed or sent.';
+  let r; try{ r=await sxRehearse(R.acts,R.actor); }catch(e){ r={ok:false,msg:String(e&&e.message||e)}; } finally{ delete b.dataset.busy; b.textContent=l; }
+  out.innerHTML=xTxOut(r,R.actor); }
+async function swGo(){ const R=await swReady(); if(!R) return; const {q,from,to,inU,actor}=R;
+  waSignOpen({title:'Swap '+waFmt(inU,from.p,from.s)+' for '+to.s,actor,actions:R.acts,
+    rows:[['Account',esc(actor)],['You pay','<b>'+esc(waFmt(inU,from.p,from.s))+'</b> ('+esc(from.c)+')'],['You get about','<b>'+esc(swShowAmt(q.out,to.p,to.s))+'</b> ('+esc(to.c)+')'],['At least',esc(waFmt(q.min,to.p,to.s))],
+      ['Route type',q.legs.length>1?'Split into '+q.legs.length+' parts, one transfer each':'Single route'],['Price impact',Number.isFinite(q.impact)?q.impact.toFixed(2)+'%':'unknown']].concat(q.legs.map((l,i)=>[(q.legs.length>1?'Part '+(i+1):'Swap')+' · '+esc(swDexName(l.dex)),'Takes <b>'+esc(waFmt(l.inU,from.p,from.s))+'</b>, gives about <b>'+esc(swShowAmt(l.out,to.p,to.s))+'</b> (at least '+esc(waFmt(l.min,to.p,to.s))+')<br><small>'+esc(l.route)+' · to '+esc(SW_DEX[l.dex].acct)+' · memo <code>'+esc(swLegMemo(l,to))+'</code></small>'])),
+    onDone:()=>{ setTimeout(()=>{ swLoadBal(true).then(swPaint); swLoadRecent(); },4000); return {msg:'Swap sent from '+actor+'. Your balances update in a moment.'}; }}); }
+/* token picker: search, your balances first, scam tokens hidden */
+function swPicker(side){ const old=$('swPickBd'); if(old) old.remove(); const bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='swPickBd';
+  bd.innerHTML='<div class="modal" role="dialog" aria-labelledby="swPickT"><h3 id="swPickT">'+(side==='from'?'You pay':'You receive')+'</h3><input type="search" id="swPickQ" placeholder="Search name or contract" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100%"><div class="sw-chips" id="swPickPop" style="margin:8px 0"></div><div id="swPickL" class="list-scroll" style="max-height:50vh;overflow:auto"></div><label class="meta" style="display:block;margin-top:6px"><input type="checkbox" id="swPickScam"> Show tokens marked as scams</label><div class="modal-actions"><button type="button" class="secondary" id="swPickX">Close</button></div></div>';
+  document.body.appendChild(bd); const close=()=>{ bd.classList.remove('open'); setTimeout(()=>bd.remove(),150); };
+  const pop=['WAX','TLM','WAXUSDC','USDT','LSWAX','WUF','BRWL','NEFTY'].map(s=>SW.tokens.find(t=>t.s===s&&t.trusted)||null).filter(Boolean).slice(0,6);
+  bd.querySelector('#swPickPop').innerHTML=pop.map(t=>'<button type="button" class="secondary" data-sw-tk="'+esc(swKey(t))+'">'+esc(t.s)+'</button>').join('');
+  const draw=()=>{ const q=String(bd.querySelector('#swPickQ').value||'').trim().toLowerCase(), scam=bd.querySelector('#swPickScam').checked;
+    const L=SW.tokens.filter(t=>(scam||!t.scam)&&(!q||t.s.toLowerCase().includes(q)||t.c.includes(q))).map(t=>({t,b:swBal(t)})).sort((x,y)=>(y.b?1:0)-(x.b?1:0)||(y.b&&x.b?(swNum(y.b.u,y.b.p)*(y.t.usd||0))-(swNum(x.b.u,x.b.p)*(x.t.usd||0)):0)||(y.t.trusted?1:0)-(x.t.trusted?1:0)||y.t.score-x.t.score);
+    bd.querySelector('#swPickL').innerHTML=L.length?L.map(({t,b})=>'<div class="token-row" role="button" tabindex="0" data-sw-tk="'+esc(swKey(t))+'" style="cursor:pointer"><span class="sym"><b>'+esc(t.s)+'</b>'+(t.scam?'<span class="sw-badge warn">scam</span>':'')+'<br><small class="meta">'+esc(t.c)+'</small></span><span class="amt">'+(b?swShowAmt(b.u,b.p):'')+(t.usd&&b?'<br><small class="meta">'+swUsd(t,swNum(b.u,b.p))+'</small>':'')+'</span></div>').join(''):'<div class="meta">No token matches.</div>'; };
+  draw(); bd.querySelector('#swPickQ').addEventListener('input',draw); bd.querySelector('#swPickScam').addEventListener('change',draw); bd.querySelector('#swPickX').onclick=close; bd.addEventListener('click',e=>{ if(e.target===bd){ close(); return; }
+    const r=e.target.closest&&e.target.closest('[data-sw-tk]'); if(!r) return; const [c,s]=r.getAttribute('data-sw-tk').split(':'); const t=swTok(c,s); if(!t) return; const other=side==='from'?'to':'from';
+    if(SW[other]&&swKey(SW[other])===swKey(t)) SW[other]=SW[side]; SW[side]={c:t.c,s:t.s,p:t.p}; if(side==='from'&&SW.amt){ const u=waUnits(SW.amt,t.p); if(u==null){ SW.amt=''; const a=$('swAmt'); if(a) a.value=''; } } close(); SW.quotes=[]; swPaint(); swQuote(false); });
+  bd.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); const r=e.target.closest&&e.target.closest('[data-sw-tk]'); if(r&&e.key==='Enter'){ e.preventDefault(); r.click(); } });
+  requestAnimationFrame(()=>{ bd.classList.add('open'); bd.querySelector('#swPickQ').focus(); }); }
 })();
 </script>
 </body>
