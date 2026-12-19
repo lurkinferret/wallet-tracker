@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rfqVKZwj4xjok11HibhfoK/kKxa1atMR6fzCZlM+lm4=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zOThwoVxXjLWSofuCqEt9Ftc9zOnNHJGU2UKOLoTVJI=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -2613,7 +2613,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.19o</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.19p</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5299,7 +5299,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.19o';
+const APP_VERSION='2026.12.19p';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -10357,7 +10357,7 @@ async function drFit(actions,c){ if(c===DR_CONTRACT) return actions; const abi=a
 /* sources whose table layout this site has not confirmed: read by the field names their own contract gives */
 function drPick(x,names){ for(const n of names){ if(x&&x[n]!=null&&x[n]!=='') return x[n]; } return null; }
 function drT(v){ if(v==null) return 0; if(typeof v==='number') return v>1e12?Math.floor(v/1000):v; const s=String(v); if(/^\d+$/.test(s)){ const n=Number(s); return n>1e12?Math.floor(n/1000):n; } const t=Date.parse(s.endsWith('Z')?s:s+'Z'); return Number.isFinite(t)?Math.floor(t/1000):0; }
-function drMapGen(x,c){ const n=drPick(x,['drop_id','id','dropid']); if(n==null||!/^\d+$/.test(String(n))) return null;
+function drMapGen(x,c){ const n=drPick(x,['drop_id','ID','id','dropid']); if(n==null||!/^\d+$/.test(String(n))) return null;
   let disp={}; const dd=drPick(x,['display_data','drop_data','metadata','data']); if(typeof dd==='string'){ try{ disp=JSON.parse(dd)||{}; }catch(e){ disp={}; } } else if(dd&&typeof dd==='object') disp=dd;
   const pr=drPick(x,['listing_price','price','price_per_nft','drop_price','cost']), pa=drAsset(typeof pr==='string'?pr:(pr&&(pr.quantity||pr.amount))||''), known=pr!=null&&pa.sym!=='NULL';
   const T=drPick(x,['assets_to_mint','templates_to_mint','templates','template_ids','template_id']);
@@ -18547,7 +18547,7 @@ async function j19CalLoad(){ const who=crWho(); if(!who||J19C.busy) return;
               for(let p=0;p<5;p++){ const r=await drRows({table:'drops',index_position:ix,key_type:'name',lower_bound:lo,upper_bound:col,limit:100},c), L=r.rows||[];
                 L.forEach(x=>{ const d=drMap(x,c); if(d&&d.coll===col) found.set(d.id,d); });
                 if(!L.length||!r.more||!r.next_key||String(r.next_key)===lo) break; lo=String(r.next_key); } } }
-          else { let upper=null, n=0;
+          else if(true){ const R23=await p23CollDrops(c,set,found,()=>J19C.stop,m=>{ J19C.prog=m; j19CalPaint(); }); notes.push(R23.note); } else { let upper=null, n=0;
             for(let p=0;p<10&&!J19C.stop;p++){ const q={table:'drops',reverse:true,limit:100}; if(upper) q.upper_bound=upper;
               const r=await drRows(q,c), L=r.rows||[]; let last=null; L.forEach(x=>{ const d=drMap(x,c); if(!d) return; last=d.num; if(set.has(d.coll)) found.set(d.id,d); });
               n+=L.length; if(!L.length||!r.more||last===null) break; upper=String(BigInt(last)-1n); }
@@ -19336,6 +19336,182 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) retu
     toast('Cleared '+Object.keys(old).length+' live check'+(Object.keys(old).length===1?'':'s')+'.','Undo',()=>{ ui.l19ok=old; try{ saveUi(); }catch(err){} o22VerRepaint(); }); return; }
 });
 document.addEventListener('change',e=>{ const t=e.target; if(t&&t.matches&&t.matches('[data-o22-hideq]')){ ui.o22hideq=!!t.checked; try{ saveUi(); }catch(err){} n21Render(); } });
+
+/* ===== 2026.12.19p: Drop calendar of every upcoming drop on NeftyBlocks, AtomicDrops, NFTHive and WaxDAO.
+   None of the four drop contracts has an index on collection, so instead of the newest 1,000 rows:
+   1) a quick pass finds new drops from Hyperion's lognewdrop records and reads just those rows from the chain;
+   2) a full read pages through every row of each drops table once (Stop and resume), keeping a small index on this device;
+   3) later refreshes read only rows newer than the last one seen, re-read the saved upcoming ones, and pick up time changes
+      from Hyperion's setdroptimes records. Small tables are simply read again in full. Read-only: nothing here signs. ===== */
+(function(){ const s=document.createElement('style'); s.textContent='#p23Body .j19ev{padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}.p23src{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.84rem;margin:6px 0}.p23bar{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 8px}.p23bar i{display:block;height:100%;background:var(--accent,#7aa2ff)}.p23flt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}';
+  document.head.appendChild(s); })();
+const P23={busy:false,stop:false,prog:'',pct:0,mem:null,db:null,drops:new Map(),meta:{},month:null,day:'',src:'',q:'',hidden:false,show:60,at:0,err:''};
+const P23_LOG={neftyblocksd:'lognewdrop',atomicdropsx:'lognewdrop'};      /* checked on live WAX: both log drop_id and collection_name */
+const P23_TIMES={neftyblocksd:'setdroptimes',atomicdropsx:'setdroptimes',nfthivedrops:'setdroptimes'};
+let P23_SMALL=15000;   /* a table with fewer rows than this is read again in full on every refresh */
+
+/* ---------- storage on this device: IndexedDB, or memory where there is none ---------- */
+function p23Db(){ if(P23.db) return P23.db; P23.db=new Promise(res=>{ try{ if(typeof indexedDB==='undefined') throw 0; const r=indexedDB.open('wt-drops23'+(window.__wsActive?'-'+window.__wsActive:''),1);
+    r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains('rows')){ const s=d.createObjectStore('rows',{keyPath:'k'}); s.createIndex('coll','coll',{unique:false}); s.createIndex('c','c',{unique:false}); } if(!d.objectStoreNames.contains('meta')) d.createObjectStore('meta',{keyPath:'c'}); };
+    r.onsuccess=()=>res(r.result); r.onerror=()=>res(null); }catch(e){ res(null); } }); return P23.db; }
+function p23Mem(){ return P23.mem||(P23.mem={rows:new Map(),meta:new Map()}); }
+async function p23Tx(store,mode,fn){ const db=await p23Db(); if(!db){ return fn(null,p23Mem()[store]); } return new Promise((res,rej)=>{ const t=db.transaction(store,mode), s=t.objectStore(store); let out; try{ out=fn(s,null); }catch(e){ rej(e); return; } t.oncomplete=()=>res(out&&out.result!==undefined?out.result:out); t.onerror=()=>rej(t.error); }); }
+async function p23PutRows(L){ if(!L.length) return; await p23Tx('rows','readwrite',(s,m)=>{ L.forEach(r=>{ if(m) m.set(r.k,r); else s.put(r); }); }); }
+async function p23DelRows(keys){ if(!keys.length) return; await p23Tx('rows','readwrite',(s,m)=>{ keys.forEach(k=>{ if(m) m.delete(k); else s.delete(k); }); }); }
+async function p23AllRows(c){ const db=await p23Db(); if(!db) return [...p23Mem().rows.values()].filter(r=>!c||r.c===c);
+  return new Promise(res=>{ const t=db.transaction('rows','readonly'), s=t.objectStore('rows'), q=c?s.index('c').getAll(c):s.getAll(); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>res([]); }); }
+async function p23RowsByColl(coll){ const db=await p23Db(); if(!db) return [...p23Mem().rows.values()].filter(r=>r.coll===coll);
+  return new Promise(res=>{ const q=db.transaction('rows','readonly').objectStore('rows').index('coll').getAll(coll); q.onsuccess=()=>res(q.result||[]); q.onerror=()=>res([]); }); }
+async function p23GetMeta(c){ if(P23.meta[c]) return P23.meta[c]; const db=await p23Db(); let m=null;
+  if(!db) m=p23Mem().meta.get(c)||null; else m=await new Promise(res=>{ const q=db.transaction('meta','readonly').objectStore('meta').get(c); q.onsuccess=()=>res(q.result||null); q.onerror=()=>res(null); });
+  return P23.meta[c]=m||{c,cursor:'0',full:false,max:null,n:0,at:0,hy:0,how:''}; }
+async function p23SetMeta(m){ P23.meta[m.c]=m; await p23Tx('meta','readwrite',(s,mm)=>{ if(mm) mm.set(m.c,m); else s.put(m); }); }
+
+/* ---------- reading the chain ---------- */
+function p23Map(x,c){ let d=null; try{ d=drMap(x,c); }catch(e){} if(!d) return null; const now=Math.floor(Date.now()/1000); d.p23=1; return d; }
+function p23Soon(d,now){ now=now||Math.floor(Date.now()/1000); return (d.start&&d.start>now)||(d.end&&d.end>now); }
+function p23Compact(d,x){ const now=Math.floor(Date.now()/1000), keep=p23Soon(d,now); return {k:d.id,c:d.src,num:String(d.num),coll:d.coll,s:d.start||0,e:d.end||0,h:d.hidden?1:0,raw:keep?x:null}; }
+async function p23Page(c,lower,upper,lim){ let L=lim||400, err=null;
+  for(let tries=0;tries<6;tries++){ try{ const q={table:'drops',lower_bound:String(lower),limit:L}; if(upper!=null) q.upper_bound=String(upper); const r=await drRows(q,c); if(!r||!Array.isArray(r.rows)) throw new Error('no rows'); return {r,lim:L}; }
+    catch(e){ err=e; L=Math.max(10,Math.floor(L/2)); } }
+  throw err||new Error('read failed'); }
+function p23Num(x){ const n=drPick(x,['drop_id','ID','id','dropid']); return n==null?null:String(n); }
+/* page through [from, to] of a drops table; onRow gets (x,d); returns the last number read */
+async function p23Walk(c,from,to,onRow,tick){ let lower=BigInt(from), lim=400, last=null, n=0;
+  while(!P23.stop){ const {r,lim:L}=await p23Page(c,lower,to,lim); lim=Math.min(800,Math.max(L,Math.floor(L*1.25))); const rows=r.rows||[];
+    for(const x of rows){ const num=p23Num(x); if(num==null) continue; last=num; n++; const d=p23Map(x,c); await onRow(x,d,num); }
+    if(tick) await tick(n,last);
+    if(!rows.length||!r.more) break; const nk=r.next_key&&/^\d+$/.test(String(r.next_key))?BigInt(r.next_key):(last!=null?BigInt(last)+1n:null); if(nk==null||nk<=lower) break; lower=nk; }
+  return {last,n}; }
+function p23Clusters(nums){ const S=[...new Set(nums.map(String))].sort((a,b)=>{ const x=BigInt(a), y=BigInt(b); return x<y?-1:x>y?1:0; }), out=[]; let cur=null;
+  for(const n of S){ const v=BigInt(n); if(cur&&v-cur[1]<=40n) cur[1]=v; else { cur=[v,v]; out.push(cur); } } return out; }
+async function p23ReadIds(c,nums,onRow){ const seen=new Set(); for(const [a,b] of p23Clusters(nums)){ if(P23.stop) break; await p23Walk(c,a,b,async(x,d,num)=>{ seen.add(num); await onRow(x,d,num); }); } return seen; }
+async function p23Hy(c,name,after){ const out=[]; for(let skip=0;skip<20000&&!P23.stop;skip+=1000){
+    const path='/v2/history/get_actions?account='+c+'&filter='+c+':'+name+'&limit=1000&sort=asc&skip='+skip+(after?'&after='+encodeURIComponent(new Date(after).toISOString().slice(0,19)):'');
+    const j=await withFallback(getHyperionList(),b=>fetchJSON(b+path,null,20000)); const A=(j&&Array.isArray(j.actions))?j.actions:[];
+    A.forEach(a=>{ const dt=a&&a.act&&a.act.data; let o=dt; if(typeof dt==='string'){ try{ o=JSON.parse(dt); }catch(e){ o=null; } } if(o&&o.drop_id!=null&&/^\d+$/.test(String(o.drop_id))) out.push({id:String(o.drop_id),coll:String(o.collection_name||''),t:Date.parse((a.timestamp||a['@timestamp']||'')+'Z')||0}); });
+    if(A.length<1000) break; } return out; }
+
+/* keep a drop in the calendar and the device index */
+async function p23Keep(c,x,d,batch){ if(!d) return; const r=p23Compact(d,x); batch.push(r); if(r.raw) P23.drops.set(d.id,d); else P23.drops.delete(d.id); if(batch.length>=300){ await p23PutRows(batch.splice(0)); } }
+function p23Say(m,pct){ P23.prog=m; if(pct!=null) P23.pct=pct; p23Paint(true); }
+
+/* one source, made complete: quick pass, then a full read once, then incremental reads */
+async function p23Source(c,opt){ opt=opt||{}; const nm=drSrcName(c), m=await p23GetMeta(c), batch=[], now=Date.now();
+  try{
+    if(!DR_SRC[c].buy&&!(await drReadable(c))){ m.how='Its drops table could not be read right now.'; await p23SetMeta(m); return m; }
+    /* 1. quick: drops created lately, from Hyperion, read live from the chain */
+    if(!m.full&&P23_LOG[c]&&!opt.noQuick){ p23Say(nm+': finding new drops in the chain history…');
+      try{ const H=await p23Hy(c,P23_LOG[c],now-180*86400000); if(H.length){ p23Say(nm+': reading '+H.length.toLocaleString()+' recent drops from the chain…'); await p23ReadIds(c,H.map(h=>h.id),(x,d)=>p23Keep(c,x,d,batch)); await p23PutRows(batch.splice(0)); } m.hy=now; }catch(e){} p23Paint(true); }
+    if(opt.quickOnly) return m;
+    /* 2. full read once (resumes where it stopped), or 3. only what's new since the last read */
+    const small=m.full&&m.n>0&&m.n<P23_SMALL, from=m.full&&!small?(m.max!=null?String(BigInt(m.max)+1n):'0'):(small?'0':m.cursor||'0'); let count=m.full&&!small?m.n:(small?0:m.n||0), saw=small?new Set():null;
+    p23Say(nm+(m.full?(small?': reading every drop again (small table)…':': reading drops added since last time…'):': reading every drop'+(from!=='0'?' (continuing)':'')+'…'));
+    const res=await p23Walk(c,from,null,async(x,d,num)=>{ if(saw) saw.add(num); await p23Keep(c,x,d,batch); },
+      async(n,last)=>{ if(last!=null){ if(!m.full){ m.cursor=String(BigInt(last)+1n); m.n=count+n; } await p23PutRows(batch.splice(0)); if(!m.full) await p23SetMeta(m); } p23Say(nm+': '+(count+n).toLocaleString()+' drops read'+(last?' (up to #'+last+')':'')+'…'); });
+    await p23PutRows(batch.splice(0));
+    if(P23.stop){ m.how='Stopped after '+(count+res.n).toLocaleString()+' drops; the next refresh carries on.'; await p23SetMeta(m); return m; }
+    if(res.last!=null) m.max=res.last; else if(!m.full&&m.max==null) m.max='0';
+    if(small&&saw){ const gone=(await p23AllRows(c)).filter(r=>!saw.has(r.num)).map(r=>r.k); gone.forEach(k=>P23.drops.delete(k)); await p23DelRows(gone); m.n=saw.size; }
+    else { m.n=m.full?count+res.n:(m.n||0); }
+    if(!m.full){ m.full=true; m.how='Every drop read on '+new Date().toLocaleString()+'.'; }
+    /* re-read the upcoming ones and anything whose times changed, so starts, ends and claims stay current */
+    if(m.full&&!small&&!opt.fresh){ const keep=(await p23AllRows(c)).filter(r=>r.raw).map(r=>r.num); let ch=[];
+      if(P23_TIMES[c]&&m.at){ try{ ch=(await p23Hy(c,P23_TIMES[c],m.at-3600000)).map(h=>h.id); }catch(e){} }
+      const ids=[...new Set(keep.concat(ch))]; if(ids.length){ p23Say(nm+': checking '+ids.length.toLocaleString()+' upcoming drops for changes…'); const seen=await p23ReadIds(c,ids,(x,d)=>p23Keep(c,x,d,batch)); await p23PutRows(batch.splice(0));
+        if(!P23.stop){ const gone=keep.filter(n=>!seen.has(n)&&!ch.includes(n)).map(n=>drK(c,n)); gone.forEach(k=>P23.drops.delete(k)); await p23DelRows(gone); m.n=Math.max(0,(m.n||0)-gone.length); } } }
+    m.at=Date.now(); m.how=m.how&&/Stopped/.test(m.how)?'Every drop read.':(m.how||'Every drop read.'); await p23SetMeta(m);
+  }catch(e){ m.how='Could not finish reading just now ('+String(e&&e.message||e).slice(0,80)+'). The next refresh carries on.'; try{ await p23PutRows(batch.splice(0)); await p23SetMeta(m); }catch(_){} }
+  return m; }
+async function p23LoadSaved(){ if(P23.at) return; const now=Math.floor(Date.now()/1000);
+  for(const r of await p23AllRows()){ if(!r.raw) continue; const d=p23Map(r.raw,r.c); if(d&&p23Soon(d,now)) P23.drops.set(d.id,d); }
+  for(const c of DR_SRCS) await p23GetMeta(c); P23.at=1; }
+async function p23Run(){ if(P23.busy) return; P23.busy=true; P23.stop=false; P23.err=''; P23.pct=0; p23Paint(true);
+  try{ await p23LoadSaved(); const S=DR_SRCS.slice();
+    for(const c of S){ if(P23.stop) break; await p23Source(c,{quickOnly:true}); }     /* quick view from every source first */
+    for(let i=0;i<S.length&&!P23.stop;i++){ P23.pct=Math.round(i/S.length*100); await p23Source(S[i],{noQuick:true}); } }
+  catch(e){ P23.err='Could not read the drops right now.'; }
+  P23.busy=false; P23.prog=''; P23.pct=100; P23.at=2; p23Paint(true); }
+
+/* ---------- the Drop calendar page ---------- */
+function p23List(){ const now=Math.floor(Date.now()/1000), q=P23.q.trim().toLowerCase();
+  return [...P23.drops.values()].filter(d=>p23Soon(d,now)&&(!P23.src||d.src===P23.src)&&(P23.hidden||!d.hidden)&&(!q||d.coll.toLowerCase().includes(q)||(d.name||'').toLowerCase().includes(q))); }
+function p23Html(){ const L=p23List(), now=Math.floor(Date.now()/1000);
+  let h='<p class="wa-hint">Every drop that hasn’t started yet, or is live with an end date, on NeftyBlocks, AtomicDrops, NFTHive and WaxDAO. The first read goes through every drop on each contract once and keeps a small index on this device; after that only new and changed drops are read. Times are in your own time zone. Reading only: buying still opens the usual window with its test run.</p>';
+  h+='<div class="toolbar" style="margin:6px 0;gap:8px;flex-wrap:wrap"><button type="button" id="p23Go"'+(P23.busy?' disabled':'')+'>'+(P23.at===2||Object.values(P23.meta).some(m=>m&&m.full)?'Refresh':'Read all drops')+'</button>'+(P23.busy?'<button type="button" class="secondary" id="p23Stop">Stop</button>':'')
+    +(L.length&&typeof i19IcsSave==='function'?'<button type="button" class="secondary" id="p23Ics">Save these as a calendar file (.ics)</button>':'')+'</div>';
+  if(P23.busy) h+='<div class="meta" role="status">'+esc(P23.prog)+'</div><div class="p23bar"><i style="width:'+Math.max(3,P23.pct)+'%"></i></div>'; else if(P23.err) h+='<div class="meta" role="status">'+esc(P23.err)+'</div>';
+  h+='<div class="p23src">'+DR_SRCS.map(c=>{ const m=P23.meta[c]; const n=[...P23.drops.values()].filter(d=>d.src===c&&p23Soon(d,now)).length; return '<span><b>'+esc(drSrcName(c))+'</b> · '+n+' upcoming · '+esc(m?(m.full?m.n.toLocaleString()+' drops on the contract, '+(m.how||''):m.how||(m.n?m.n.toLocaleString()+' read so far':'not read yet')):'not read yet')+'</span><span class="meta">'+(m&&m.at?esc(new Date(m.at).toLocaleTimeString()):'')+'</span>'; }).join('')+'</div>';
+  h+='<div class="p23flt"><div class="mk-chips" role="group" aria-label="Market">'+[['','All']].concat(DR_SRCS.map(c=>[c,drSrcName(c)])).map(x=>'<button type="button" class="mk-chip'+(x[0]===P23.src?' on':'')+'" data-p23-src="'+x[0]+'" aria-pressed="'+(x[0]===P23.src)+'">'+esc(x[1])+'</button>').join('')+'</div>'
+    +'<input type="search" id="p23Q" placeholder="Collection or drop name" value="'+esc(P23.q)+'" style="min-width:180px"><label class="toggle-row"><input type="checkbox" id="p23Hid"'+(P23.hidden?' checked':'')+'> Show hidden drops</label></div>';
+  h+='<div class="meta">'+L.length.toLocaleString()+' drop'+(L.length===1?'':'s')+' coming up or live.</div>';
+  /* the month grid and day list reuse the creator calendar's layout */
+  const sv={drops:J19C.drops,month:J19C.month,day:J19C.day}; J19C.drops=L; J19C.month=P23.month||(()=>{ const ev=j19Events().find(x=>x.t>=now); const d=ev?new Date(ev.t*1000):new Date(); d.setDate(1); return d; })(); J19C.day=P23.day;
+  let g=''; try{ g=j19Grid(); }finally{ J19C.drops=sv.drops; J19C.month=sv.month; J19C.day=sv.day; }
+  h+=g.replace(/id="j19(Prev|Next|Today)"/g,'id="p23$1"').replace(/data-j19-/g,'data-p23-').replace(/class="j19d/g,'class="j19d');
+  const ev=[]; L.forEach(d=>{ if(d.start&&d.start>=now) ev.push({t:d.start,k:'s',d}); if(d.end&&d.end>=now) ev.push({t:d.end,k:'e',d}); }); ev.sort((a,b)=>a.t-b.t);
+  const sel=P23.day?ev.filter(x=>j19Ymd(new Date(x.t*1000))===P23.day):ev;
+  h+='<div class="meta" style="margin:10px 0 4px"><b>'+(P23.day?esc(new Date(P23.day+'T00:00:00').toDateString())+'</b> · <button type="button" class="linkbtn" id="p23All">Show everything coming up</button>':'Coming up</b>')+'</div>';
+  const rows=sel.slice(0,P23.show).map(x=>j19EvRow(x).replace(/data-j19-/g,'data-p23-')).join('');
+  h+=rows||'<div class="wa-hint">'+(P23.busy?'Still reading…':P23.day?'Nothing starts or ends on this day.':'Nothing coming up'+(P23.q||P23.src?' with these filters':'')+'.')+'</div>';
+  if(sel.length>P23.show) h+='<button type="button" class="secondary" id="p23More" style="margin-top:8px">Show more ('+(sel.length-P23.show).toLocaleString()+' left)</button>';
+  return h; }
+function p23Paint(soft){ const b=document.getElementById('p23Body'); if(!b) return; if(soft&&curTabName()!=='dropcal') return; const a=document.activeElement, keepQ=a&&a.id==='p23Q', pos=keepQ?a.selectionStart:0;
+  b.innerHTML=p23Html(); if(keepQ){ const q=document.getElementById('p23Q'); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(e){} } } }
+
+/* page and section wiring: Drop calendar sits in NFTs, after Drops */
+{ const _sl=secList; secList=function(){ const L=_sl.apply(this,arguments).map(s=>[s[0],s[1],s[2],s[3].slice()]); const n=L.find(s=>s[0]==='nfts'); if(n&&!n[3].includes('dropcal')){ const i=n[3].indexOf('drops'); n[3].splice(i>=0?i+1:n[3].length,0,'dropcal'); } return L; }; }
+{ const _sb=secSubLabel; secSubLabel=function(t){ return t==='dropcal'?'Drop calendar':_sb.apply(this,arguments); }; }
+try{ SS_KW.dropcal='drop calendar upcoming drops schedule dates neftyblocks atomicdrops nfthive waxdao launches mint calendar ics'; }catch(e){}
+try{ O22_HASH.dropcal='dropcal'; O22_HASH.calendar='dropcal'; }catch(e){}
+(function(){ const tabs=document.querySelector('.tabs'); if(!tabs||document.querySelector('.tab[data-tab="dropcal"]')) return;
+  const b=document.createElement('button'); b.type='button'; b.className='tab'; b.setAttribute('data-tab','dropcal'); b.setAttribute('role','tab'); b.textContent='Drop calendar';
+  const after=tabs.querySelector('.tab[data-tab="drops"]'); if(after) after.insertAdjacentElement('afterend',b); else tabs.appendChild(b); b.addEventListener('click',()=>activateTab('dropcal'));
+  const p=document.createElement('div'); p.className='tab-panel'; p.id='panel-dropcal'; p.setAttribute('role','tabpanel');
+  p.innerHTML='<div class="panel-card"><div class="panel-card-header"><strong>Drop calendar</strong><span class="meta">every upcoming drop</span></div><div class="panel-card-body" id="p23Body"></div></div>';
+  const pd=document.getElementById('panel-drops'); if(pd) pd.insertAdjacentElement('afterend',p); else document.body.appendChild(p);
+  try{ if(!NAV_TABS.some(t=>t[0]==='dropcal')) NAV_TABS.push(['dropcal','📅','Drop calendar']); }catch(e){} })();
+{ const _at=activateTab; activateTab=function(name){ const r=_at.apply(this,arguments); try{ if(name==='dropcal'){ p23Paint(); p23LoadSaved().then(()=>{ p23Paint(); if(!P23.busy&&P23.at<2) p23Run(); }); } if(name==='drops') p23DropsLink(); }catch(e){} return r; }; }
+function p23DropsLink(){ const p=document.getElementById('panel-drops'); if(!p||p.querySelector('#p23Link')) return; const d=document.createElement('div'); d.id='p23Link'; d.className='wa-hint'; d.style.margin='0 0 8px';
+  d.innerHTML='📅 <button type="button" class="linkbtn" data-p23-goto>Drop calendar</button> shows every upcoming drop on all four markets by day.'; p.insertBefore(d,p.firstChild); }
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Drop calendar')) out.push({label:'Drop calendar',where:'NFTs',kind:'Page',kw:SS_KW.dropcal,run:()=>activateTab('dropcal')});
+    out.push({label:'Upcoming drops on every market',where:'NFTs › Drop calendar',kind:'Feature',kw:SS_KW.dropcal,run:()=>activateTab('dropcal')}); }catch(e){} return out; }; }
+
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b;
+  if(t.closest('[data-p23-goto]')){ activateTab('dropcal'); return; }
+  if(!t.closest('#p23Body')) return;
+  if(t.closest('#p23Go')){ P23.at=1; p23Run(); return; }
+  if(t.closest('#p23Stop')){ P23.stop=true; P23.prog='Stopping after this page…'; p23Paint(); return; }
+  if(t.closest('#p23Prev')||t.closest('#p23Next')){ const m=P23.month||new Date(); P23.month=new Date(m.getFullYear(),m.getMonth()+(t.closest('#p23Prev')?-1:1),1); p23Paint(); return; }
+  if(t.closest('#p23Today')){ const n=new Date(); P23.month=new Date(n.getFullYear(),n.getMonth(),1); P23.day=j19Ymd(n); p23Paint(); return; }
+  if(t.closest('#p23All')){ P23.day=''; p23Paint(); return; }
+  if(t.closest('#p23More')){ P23.show+=60; p23Paint(); return; }
+  if((b=t.closest('[data-p23-day]'))){ const k=b.getAttribute('data-p23-day'); P23.day=P23.day===k?'':k; P23.show=60; p23Paint(); return; }
+  if((b=t.closest('[data-p23-src]'))){ P23.src=b.getAttribute('data-p23-src'); P23.show=60; p23Paint(); return; }
+  if(t.closest('#p23Ics')){ i19IcsSave(i19DropEvents(p23List()),'wax-upcoming-drops.ics'); return; }
+  if((b=t.closest('[data-p23-ics]'))){ const d=P23.drops.get(b.getAttribute('data-p23-ics')); if(d) i19IcsSave(i19DropEvents([d]),'wax-drop-'+(d.num||d.id)+'.ics'); return; }
+  if((b=t.closest('[data-p23-open]'))){ const id=b.getAttribute('data-p23-open'), d=P23.drops.get(id); if(d&&!DR.rows.has(id)) DR.rows.set(id,d); const inp=document.getElementById('drLink'); activateTab('drops'); if(inp){ inp.value=id; try{ drOpenLink(); }catch(err){} } return; }
+});
+document.addEventListener('input',e=>{ if(e.target&&e.target.id==='p23Q'){ P23.q=e.target.value; P23.show=60; clearTimeout(P23.qt); P23.qt=setTimeout(()=>p23Paint(),200); } });
+document.addEventListener('change',e=>{ if(e.target&&e.target.id==='p23Hid'){ P23.hidden=!!e.target.checked; p23Paint(); } });
+
+/* ---------- the Creator drop calendar uses the same complete reads instead of the newest 1,000 ---------- */
+async function p23CollDrops(c,set,found,isStop,say){ const nm=drSrcName(c); let m=await p23GetMeta(c);
+  if(!m.full){ const st=P23.stop; P23.stop=false; const iv=setInterval(()=>{ if(isStop()) P23.stop=true; say(P23.prog||(nm+': reading every drop…')); },400);
+    try{ await p23Source(c,{noQuick:true,fresh:true}); }finally{ clearInterval(iv); P23.stop=st; } m=await p23GetMeta(c); if(!m.full) return {done:false,note:nm+': '+(m.how||'stopped before every drop was read; the next run carries on.')}; }
+  else if(Date.now()-(m.at||0)>600000){ await p23Source(c,{noQuick:true}); }
+  const nums=[]; for(const col of set){ (await p23RowsByColl(col)).filter(r=>r.c===c).forEach(r=>nums.push(r.num)); }
+  if(nums.length){ say(nm+': reading '+nums.length.toLocaleString()+' of your drops…'); await p23ReadIds(c,nums,async(x,d)=>{ if(d&&set.has(d.coll)) found.set(d.id,d); }); }
+  return {done:true,note:nm+': every one of its '+(m.n||0).toLocaleString()+' drops was checked'+(nums.length?', and '+nums.length+(nums.length===1?' is':' are')+' yours':'')+'.'}; }
+
+/* ---------- the first-start tour, matched to today's layout ---------- */
+try{ TOUR.splice(0,TOUR.length,
+  ['Welcome','Track as many WAX accounts as you like. Login optional, no keys: only public data. Everything is saved in this browser. Tap Add, or open More on the Tracked page and choose Bulk add to paste a whole list.'],
+  ['Find your way','Six sections hold everything: Wallets, Activity, NFTs, Actions, Create and Explore. Each has its pages in a row at the top, and chips at the top of a page switch its views: Tracked has Health and Compare, Tokens has Changes & snapshots. The search box at the top finds any page, tool or setting, and Ctrl+K or / searches wallets, tokens and collections. On a phone, swipe a wallet card right to pin, left to refresh.'],
+  ['Stay on top of it','The Needs attention strip flags refunds, low resources and stale data. Pending & Recovery, under Wallets, lists what’s ready to claim, what’s still cooling down and what’s waiting to be signed. Activity merges every transfer across wallets, and the Drop calendar in NFTs shows every upcoming drop by day.'],
+  ['Nothing signs without you','Every action opens your own wallet’s signing window, which test-runs it first. Wallet actions groups them in three lanes: Trade & Move, Account & Chain, and Auctions. Creator Studio groups its tools by task: Setup, Mint & Airdrop, Audience, Drops, Provenance and Wallet tools.'],
+  ['Settings','Settings, the ⚙ button, is split into five groups: Safety & Privacy, Wallets & Views, Chain & Data, Extensions & Sharing, and Diagnostics. Diagnostics has Verification status, which shows which features have been tried on live WAX, with Open to go to each one.'],
+  ['Keep it safe','Export a backup now and then, because clearing browser data erases everything saved here. Host the folder over https and it also opens offline from your home screen.']); }catch(e){}
 })();
 </script>
 </body>
