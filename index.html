@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T1tu8IXT1v9/xoS6myGIo4lLx2J8CzGkWo4Xj+1O4rk=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-sW8W9JXTRSaN3DLousXMuFiTB+ytzcjDKHg3DVNnKmk=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -2613,7 +2613,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.19s</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.20b</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5056,7 +5056,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.19s';
+const APP_VERSION='2026.12.20b';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -15470,7 +15470,7 @@ async function xpVotes(name){
     let h='<div class="section-title">Votes cast</div>'+
       xpKv('Voting',vi.proxy?'through proxy '+xpAcctLink(vi.proxy):prods.length?prods.length+' producer'+(prods.length===1?'':'s'):'not voting')+
       (prods.length?'<div class="xp-chips" style="margin:4px 0 8px">'+prods.map(xpAcctLink).join(' ')+'</div>':'')+
-      xpKv('Staked for voting',xpNum((Number(vi.staked)||0)/1e8,4)+' WAX')+(vi.last_vote_weight&&Number(vi.last_vote_weight)>0?xpKv('Vote weight',formatNum(Number(vi.last_vote_weight),0)):'')+
+      xpKv('Staked for voting',xpNum((Number(vi.staked)||0)/1e8,4)+' WAX')+v25VoteRows(name,vi)+
       (vi.is_proxy?xpKv('Proxy','yes · votes proxied to it: '+formatNum(Number(vi.proxied_vote_weight)||0,0)):'');
     h+='<div id="xp-v-prod"></div><div class="section-title" style="margin-top:12px">CPU and NET staked to this account</div>'+
       xpKv('By itself','CPU '+xpNum(sCpu)+' · NET '+xpNum(sNet)+' WAX')+xpKv('By others','CPU '+xpNum(Math.max(0,tCpu-sCpu))+' · NET '+xpNum(Math.max(0,tNet-sNet))+' WAX')+'<div id="xp-v-in">'+skelRows(1)+'</div>'+
@@ -19696,6 +19696,326 @@ function g25ShowEl(el){ const m=$('guideModal'); if(m) m.classList.remove('open'
 try{ g25Setup(); }catch(e){}
 { const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Guide for this page')) out.push({label:'Guide for this page',where:'Help',kind:'Help',kw:'guide help how does this work explain what does this do manual instructions page tour',run:()=>g25Open()});
   if(!out.some(x=>x.label==='Search the guide')) out.push({label:'Search the guide',where:'Guide',kind:'Help',kw:'guide search help find explain',run:()=>{ g25Open(); setTimeout(()=>{ const q=$('g25Q'); if(q) q.focus(); },50); }}); }catch(e){} return out; }; }
+
+/* ===== 2026.12.20a: vote refresh on Votes and delegations, Diagnostics marks that set themselves and can be shared,
+   wallet cards for child accounts, and the search box in the header ===== */
+(function(){ const s=document.createElement('style'); s.textContent=''
+ +'header .hdr-side .site-search{margin:0;min-width:0;position:relative}header .hdr-side .site-q{height:100%;min-height:40px;padding:6px 8px 6px 30px;background-position:9px 50%;border-radius:12px;font-size:16px}'
+ +'header .hdr-side .site-sug{position:absolute;left:auto;right:0;width:min(92vw,440px);top:calc(100% + 6px)}'
+ +'.v25auto{font-size:.72rem;opacity:.75;margin-left:4px}.v25box{margin:6px 0 10px;padding:8px 10px;border:1px solid var(--border);border-radius:10px}.v25box .toolbar{margin:6px 0}'
+ +'.v25agg{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:.84rem;margin-top:6px}.v25child{font-weight:600;padding:0;text-align:left}'
+ +'#v25CardBd .modal{max-width:640px}#v25CardBd .wallet-card{margin:0}';
+ document.head.appendChild(s); })();
+
+/* ---------- 1. Votes: when the vote weight was last refreshed, and what re-voting now adds ---------- */
+/* WAX vote weight = staked × 2^(weeks since 2000-01-01 ÷ 13), counted in whole weeks, and it is recomputed whenever the
+   account votes or changes its stake. So the weight itself says which week it was last refreshed. */
+const V25_EPOCH=946684800, V25_WEEK=604800;
+function v25Week(ms){ return Math.floor((ms/1000-V25_EPOCH)/V25_WEEK); }
+function v25WeekStart(wk){ return (V25_EPOCH+wk*V25_WEEK)*1000; }
+function v25Weight(vi,nowMs){ if(!vi) return null; const st=Number(vi.staked)||0; let w=Number(vi.last_vote_weight)||0;
+ if(vi.is_proxy===true||Number(vi.is_proxy)===1) w-=Number(vi.proxied_vote_weight)||0;
+ if(!(st>0)||!(w>0)) return null; const x=13*Math.log2(w/st), wk=Math.round(x); if(!isFinite(x)||Math.abs(x-wk)>0.02) return null;
+ const now=v25Week(nowMs||Date.now()), gain=Math.max(0,Math.pow(2,(now-wk)/13)-1); return {wk,now,gain,start:v25WeekStart(wk),next:v25WeekStart(now+1)}; }
+function v25D(ms,t){ return new Date(ms).toLocaleString(undefined,t?{dateStyle:'medium',timeStyle:'short'}:{dateStyle:'medium'}); }
+function v25VoteRows(name,vi){ const I=v25Weight(vi); if(!I){ return (vi&&Number(vi.last_vote_weight)>0)?xpKv('Vote last refreshed','<span class="meta">can\u2019t be worked out from this weight</span>'):''; }
+ const wkTxt='in the week of '+v25D(I.start)+' to '+v25D(I.start+6*864e5);
+ const weeks=I.now-I.wk, gain=I.gain>0.0005?'+'+(I.gain*100).toFixed(I.gain<0.1?1:0)+'% vote weight ('+weeks+' week'+(weeks===1?'':'s')+' since the last refresh)':'Nothing yet: it was refreshed this week. Re-voting adds weight from '+v25D(I.next)+'.';
+ setTimeout(()=>{ try{ v25VoteWhen(name,I,acctSeq); }catch(e){} },0);
+ return xpKv('Vote last refreshed','<span id="xp-v-when">'+esc(wkTxt)+'</span>')+xpKv('Re-voting now adds',esc(gain))
+  +'<div class="meta" style="margin:2px 0 6px">Vote weight grows each week and doubles every 13 weeks. Voting again, or changing your stake, brings it up to this week\u2019s level.</div>'; }
+async function v25VoteWhen(name,I,my){ const r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(name)+'&filter=eosio:voteproducer,eosio:delegatebw,eosio:undelegatebw&limit=25&sort=desc',12000,1);
+ if(typeof acctSeq!=='undefined'&&my!==acctSeq) return; const L=Array.isArray(r&&r.actions)?r.actions:[];
+ const a=L.find(x=>{ const d=(x.act&&x.act.data)||{}; return d.voter===name||d.from===name; }); if(!a) return;
+ const tr=a['@timestamp']||a.timestamp, ts=tr?Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(tr)?tr:tr+'Z'):0; if(!ts||v25Week(ts)!==I.wk) return; const el=document.getElementById('xp-v-when'); if(!el) return;
+ const how=a.act.name==='voteproducer'?'by a vote':'by a stake change'; el.textContent=v25D(ts,true)+' ('+how+', '+(typeof relTime==='function'?relTime(ts):v25D(ts))+')'; }
+
+/* ---------- 2. Diagnostics: features mark themselves live when they finish for real ---------- */
+try{ [['v25','Vote refresh on Votes and delegations, shared marks, child wallet cards','20a'],['d25','Drop week image, days side by side','20a']].forEach(f=>{ if(!L19_FEATS.some(x=>x[0]===f[0])) L19_FEATS.push(f); }); Object.assign(O22_OPEN,{v25:'children',d25:'dropcal'}); }catch(e){}
+function v25Auto(){ return (ui&&ui.v25auto&&typeof ui.v25auto==='object')?ui.v25auto:{}; }
+function v25Mark(k,why){ try{ if(!L19_FEATS.some(f=>f[0]===k)) return; const o=Object.assign({},l19Ok()), A=Object.assign({},v25Auto());
+  if(o[k]&&!A[k]) return; /* a tick you made stays yours */
+  if(o[k]&&A[k]&&Date.now()-o[k]<36e5) return;
+  o[k]=Date.now(); A[k]=String(why||'').slice(0,90); ui.l19ok=o; ui.v25auto=A; try{ saveUi(); }catch(e){} try{ o22VerRepaint(); }catch(e){} }catch(e){} }
+document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-l19-ok]'); if(!b) return; const A=Object.assign({},v25Auto()); delete A[b.getAttribute('data-l19-ok')]; ui.v25auto=A; },true);
+{ const _li=loadInto; loadInto=async function(name){ const r=await _li.apply(this,arguments); try{ const d=dataCache[name]; if(r&&d&&d.account&&!d.fromCache){ v25Mark('track','A wallet loaded from a live WAX node');
+    if(d.nfts&&!(d.partial||[]).includes('NFTs')&&Number(d.nfts.assets)>0) v25Mark('nfts','NFTs loaded from the AtomicAssets server'); } }catch(e){} return r; }; }
+{ const _gt=getTransaction; getTransaction=async function(id){ const r=await _gt.apply(this,arguments); try{ if(r&&Array.isArray(r.actions)&&r.actions.length) v25Mark('activity','A transaction\u2019s details loaded from a history server'); }catch(e){} return r; }; }
+{ const _rc=resyncChildren; resyncChildren=async function(p){ const r=await _rc.apply(this,arguments); try{ if(childLive&&childLive[p]) v25Mark('tree','Child accounts read from a history server'); }catch(e){} return r; }; }
+try{ const _kf=k19Floor; k19Floor=async function(){ const r=await _kf.apply(this,arguments); try{ if(r) v25Mark('floors','A floor price loaded from a market server'); }catch(e){} return r; }; }catch(e){}
+/* a signed transaction checks out when the history server has it with the actions that were signed */
+const V25_TXK=[[a=>a.account==='swap.alcor'||a.account==='alcorammswap'||a.account==='swap.box'||a.account==='swap.taco'||(a.account&&a.name==='transfer'&&a.data&&['swap.alcor','alcorammswap','swap.box','swap.taco'].includes(a.data.to)),'swap','A swap you signed was found on chain'],
+ [a=>a.account==='eosio.msig'&&a.name==='propose','msig','A multisig proposal you signed was found on chain'],[a=>a.account==='eosio'&&a.name==='bidrefund','split','A bid refund you signed was found on chain']];
+function v25TxAct(a){ if(!a) return null; const x=a.act||a; let data=x.data; if(data&&data.json) data=data.json; return {account:x.account,name:x.name,data:data||{}}; }
+async function v25CheckTx(id,acts){ for(const ms of [4000,10000,25000,60000]){ await new Promise(r=>setTimeout(r,ms)); try{ txCache.delete&&txCache.delete(id); }catch(e){}
+  let r=null; try{ r=await getTransaction(id); }catch(e){} const L=(Array.isArray(r&&r.actions)?r.actions:[]).map(v25TxAct);
+  if(!L.length) continue; const ok=acts.every(a=>L.some(b=>b.account===a.account&&b.name===a.name)); if(!ok) return;
+  v25Mark('sign','A transaction you signed was found on chain with the actions you approved');
+  V25_TXK.forEach(([f,k,why])=>{ if(acts.some(a=>{ try{ return f(v25TxAct({act:{account:a.account,name:a.name,data:a.raw?a.raw.json:{}}})); }catch(e){ return false; } })) v25Mark(k,why); }); return; } }
+{ const _ws=waWalletSign; waWalletSign=async function(actions){ const r=await _ws.apply(this,arguments); try{ if(r&&r.id&&Array.isArray(actions)) v25CheckTx(r.id,actions.map(a=>({account:a.account,name:a.name,raw:a.raw}))); }catch(e){} return r; }; }
+
+/* ---------- 3. Share the marks: a code anyone can paste, and marks sent to the feedback account ---------- */
+function v25Keys(){ return L19_FEATS.map(f=>f[0]); }
+function v25Code(){ const K=v25Keys(), ok=l19Ok(), A=v25Auto(); let m=0n, a=0n; K.forEach((k,i)=>{ if(ok[k]){ m|=1n<<BigInt(i); if(A[k]) a|=1n<<BigInt(i); } });
+ const d=new Date(); const ymd=d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate();
+ return 'wtm1-'+String(APP_VERSION).replace(/^2026\./,'').replace(/\./g,'')+'-'+ymd+'-'+m.toString(36)+'-'+a.toString(36); }
+function v25Parse(s){ const x=String(s||'').match(/wtm1-([0-9a-z]+)-(\d{8})-([0-9a-z]+)-([0-9a-z]+)/i); if(!x) return null;
+ const b36=t=>{ let v=0n; for(const ch of t.toLowerCase()) v=v*36n+BigInt(parseInt(ch,36)); return v; };
+ const m=b36(x[3]), a=b36(x[4]), K=v25Keys(), on=[], auto=[]; K.forEach((k,i)=>{ if((m>>BigInt(i))&1n){ on.push(k); if((a>>BigInt(i))&1n) auto.push(k); } });
+ return {code:x[0].toLowerCase(),ver:x[1],day:x[2],on,auto}; }
+function v25Others(){ return Array.isArray(ui&&ui.v25others)?ui.v25others:[]; }
+function v25AddOthers(list,from){ const O=v25Others().slice(); let n=0; list.forEach(p=>{ if(!p||O.some(o=>o.code===p.code)) return; O.push({code:p.code,from:from||'',at:Date.now()}); n++; }); ui.v25others=O.slice(-500); try{ saveUi(); }catch(e){} return n; }
+function v25AggHtml(){ const O=v25Others().map(o=>Object.assign(v25Parse(o.code)||{on:[],auto:[]},{from:o.from})).filter(p=>p.code); if(!O.length) return '<div class="meta">No marks from other browsers yet.</div>';
+ const cnt={}; O.forEach(p=>p.on.forEach(k=>{ cnt[k]=(cnt[k]||0)+1; }));
+ return '<div class="meta">'+O.length+' browser'+(O.length===1?'':'s')+' shared their marks. How many marked each feature live:</div><div class="v25agg">'
+  +L19_FEATS.map(f=>'<span>'+esc(f[1])+'</span><b>'+(cnt[f[0]]||0)+' of '+O.length+'</b>').join('')+'</div>'
+  +'<div class="toolbar"><button type="button" class="secondary" data-v25-clear>Clear shared marks</button></div>'; }
+function v25ShareHtml(){ return '<div class="v25box" id="v25Share"><b>Share marks</b><div class="meta">Marks live in each browser. Share yours as a short code, or paste codes from other people to see how many browsers have each feature working.</div>'
+ +'<div class="toolbar"><button type="button" class="secondary" data-v25-copy>Copy my marks</button><button type="button" class="secondary" data-v25-send title="Opens Send tokens to the feedback account with your marks code as the memo. You review it in your wallet before anything is sent.">Send my marks as feedback</button></div>'
+ +'<div class="toolbar"><input type="text" id="v25Paste" placeholder="Paste a marks code or link" aria-label="Paste a marks code or link" autocomplete="off" spellcheck="false" style="flex:1;min-width:160px"><button type="button" class="secondary" data-v25-add>Add</button></div>'
+ +'<div class="toolbar"><button type="button" class="secondary" data-v25-read title="Reads public transfers to the feedback account whose memo is a marks code">Read marks sent as feedback</button><span class="meta" id="v25ReadNote"></span></div>'
+ +'<div id="v25Agg">'+v25AggHtml()+'</div></div>'; }
+{ const _vh=l19VerHtml; l19VerHtml=function(){ let h=_vh.apply(this,arguments); try{ const A=v25Auto(), ok=l19Ok(), box=document.createElement('div'); box.innerHTML=h;
+   box.querySelectorAll('.l19v').forEach(row=>{ const b=row.querySelector('[data-l19-ok]'), st=row.querySelector('.l19st'); if(!b||!st) return; const k=b.getAttribute('data-l19-ok'); if(ok[k]&&A[k]){ const sp=document.createElement('span'); sp.className='v25auto'; sp.textContent='· by itself'; sp.title=A[k]; st.appendChild(sp); } });
+   const first=box.querySelector('.meta'); if(first){ const n=document.createElement('div'); n.className='meta'; n.style.margin='0 0 6px'; n.textContent='Features now mark themselves when they finish for real here: a wallet loads from a live node, NFTs load, a transaction\u2019s details load, children are read, a floor price loads, or a transaction you signed is found on chain (swaps, multisig proposals and bid refunds too). Tick the rest yourself.'; first.insertAdjacentElement('afterend',n); }
+   h=box.innerHTML; }catch(e){} return h+v25ShareHtml(); }; }
+function v25AggPaint(){ const el=document.getElementById('v25Agg'); if(el) el.innerHTML=v25AggHtml(); }
+async function v25ReadFeedback(){ const note=document.getElementById('v25ReadNote'); if(note) note.textContent='Reading…';
+ try{ const r=await histGet('/v2/history/get_actions?account='+encodeURIComponent(WA_DONATE_TO)+'&filter=eosio.token:transfer&limit=500&sort=desc',20000,1);
+  const L=(Array.isArray(r&&r.actions)?r.actions:[]).filter(a=>a.act&&a.act.data&&a.act.data.to===WA_DONATE_TO).map(a=>({p:v25Parse(a.act.data.memo),from:a.act.data.from})).filter(x=>x.p);
+  const n=v25AddOthers(L.map(x=>x.p),'feedback'); if(note) note.textContent=L.length?L.length+' found, '+n+' new.':'None found in the latest 500 transfers.'; v25AggPaint(); }
+ catch(e){ if(note) note.textContent='Could not read the history server: '+String(e&&e.message||e).slice(0,80); } }
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return;
+ if(t.closest('[data-v25-copy]')){ const code=v25Code(), link=location.href.split('#')[0]+'#marks='+code; const done=()=>toast('Copied your marks. Anyone can paste the code or open the link to add them.');
+   try{ navigator.clipboard.writeText(code+'\n'+link).then(done,()=>prompt('Copy your marks code:',code)); }catch(err){ try{ prompt('Copy your marks code:',code); }catch(x){} } return; }
+ if(t.closest('[data-v25-add]')){ const i=document.getElementById('v25Paste'); const all=String(i&&i.value||'').match(/wtm1-[0-9a-z]+-\d{8}-[0-9a-z]+-[0-9a-z]+/gi)||[]; const P=all.map(v25Parse).filter(Boolean);
+   if(!P.length){ toast('That isn\u2019t a marks code. It starts with wtm1-.'); return; } const n=v25AddOthers(P,'pasted'); if(i) i.value=''; v25AggPaint(); toast(n?'Added '+n+' browser\u2019s marks.':'Those marks were already added.'); return; }
+ if(t.closest('[data-v25-send]')){ const code=v25Code(); try{ waDonate(); WA.v['wa-memo']=code; waSave(); waRender(); }catch(err){} setTimeout(()=>{ const m=document.getElementById('wa-memo'); if(m) m.value=code; toast('Your marks code is in the memo. Review it, then sign in your wallet if you want to send it.'); },250); return; }
+ if(t.closest('[data-v25-read]')){ v25ReadFeedback(); return; }
+ if(t.closest('[data-v25-clear]')){ const old=v25Others(); ui.v25others=[]; try{ saveUi(); }catch(err){} v25AggPaint(); toast('Cleared shared marks.','Undo',()=>{ ui.v25others=old; try{ saveUi(); }catch(x){} v25AggPaint(); }); return; } });
+/* a #marks= link adds someone's marks to what you see, and opens Diagnostics */
+function v25FromHash(){ const m=String(location.hash||'').match(/^#marks=(wtm1-[0-9a-z]+-\d{8}-[0-9a-z]+-[0-9a-z]+)$/i); if(!m) return; const p=v25Parse(m[1]); if(!p) return;
+ const n=v25AddOthers([p],'link'); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+ try{ xOpenSettings('Verification status'); }catch(e){} toast(n?'Added shared marks from a link. They show under Diagnostics › Verification status.':'Those shared marks were already added.'); }
+try{ setTimeout(v25FromHash,300); window.addEventListener('hashchange',v25FromHash); }catch(e){}
+
+/* ---------- 4. Children: tap a child account to see its wallet card, tracked or not ---------- */
+{ const _rch=renderChildren; renderChildren=function(){ const r=_rch.apply(this,arguments); try{ const el=$('childList'); if(el) el.querySelectorAll('.child-row .name').forEach(n=>{ const nm=n.textContent.trim(); if(!isValidName(nm)||n.querySelector('button')) return; n.innerHTML='<button type="button" class="linkbtn v25child" data-v25-card="'+esc(nm)+'" title="Show its wallet card">'+esc(nm)+'</button>'; }); }catch(e){} return r; }; }
+try{ const _kn=k19Node; k19Node=function(n){ const h=_kn.apply(this,arguments); try{ const tag='<div><b>'+esc(n)+'</b>'; const i=h.indexOf(tag); if(i>=0) return h.slice(0,i)+'<div><button type="button" class="linkbtn v25child" data-v25-card="'+esc(n)+'" title="Show its wallet card">'+esc(n)+'</button>'+h.slice(i+tag.length); }catch(e){} return h; }; }catch(e){}
+const V25_KEEP=/^data-(open-acct|open-dive|open-activity|xl-tool|xl-arg|xl-for|cp|acct-copy|tx|asset|token|xp-[a-z-]+|q24-[a-z-]+)$/;
+function v25CardClean(root){ root.querySelectorAll('button,input,select,a').forEach(el=>{ const ds=Array.from(el.attributes).map(a=>a.name).filter(n=>n.indexOf('data-')===0); if(ds.length&&!ds.some(n=>V25_KEEP.test(n))) el.remove(); });
+ root.querySelectorAll('[data-toggle]').forEach(el=>{ el.removeAttribute('data-toggle'); el.style.cursor='default'; });
+ root.querySelectorAll('[data-csec]').forEach(el=>{ el.removeAttribute('data-csec'); el.removeAttribute('role'); el.removeAttribute('tabindex'); });
+ root.querySelectorAll('.csec,.wallet-card').forEach(el=>{ el.classList.remove('collapsed','closed','csec-closed'); }); }
+async function v25ChildCard(name){ const id='v25CardBd'; const tracked=state.wallets.includes(name);
+ const bd=k19Modal(id,name+(tracked?'':' (not tracked)'),'<div class="empty">Loading '+esc(name)+'\u2019s wallet…</div>');
+ let d=tracked?dataCache[name]:null; if(!d||!d.account){ try{ d=await loadWallet(name); }catch(e){ k19Body(id,'<div class="empty" style="color:var(--danger)">'+esc(friendlyError?friendlyError(e&&e.message||String(e)):String(e))+'</div>'); return; } }
+ const had=Object.prototype.hasOwnProperty.call(dataCache,name), prev=dataCache[name], pc=state.collapsed[name], cm=state.compact; let html='';
+ try{ dataCache[name]=d; state.collapsed[name]=false; state.compact=false; html=renderWallet(name); }
+ finally{ if(had) dataCache[name]=prev; else delete dataCache[name]; if(pc===undefined) delete state.collapsed[name]; else state.collapsed[name]=pc; state.compact=cm; }
+ const acts='<div class="toolbar" style="margin:0 0 8px">'+(tracked?'<span class="meta">Already tracked.</span>':'<button type="button" data-v25-track="'+esc(name)+'">Track '+esc(name)+'</button>')+'<button type="button" class="secondary" data-open-acct="'+esc(name)+'">Account page</button></div>';
+ k19Body(id,acts+html); const b=bd.querySelector('[data-k19-body]'); if(b) v25CardClean(b.querySelector('.wallet-card')||b); }
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b;
+ if((b=t.closest('[data-v25-card]'))){ e.preventDefault(); v25ChildCard(b.getAttribute('data-v25-card')); return; }
+ if((b=t.closest('[data-v25-track]'))){ const n=b.getAttribute('data-v25-track'); if(isValidName(n)&&!state.wallets.includes(n)){ addNames([n]); toast('Tracking '+n+'.'); } const bd=document.getElementById('v25CardBd'); if(bd){ bd.classList.remove('open'); setTimeout(()=>bd.remove(),150); } try{ renderChildren(); }catch(err){} return; } });
+
+/* ---------- 5. the search box sits in the header, beside Guide, on every page ---------- */
+(function(){ const s=document.querySelector('.site-search'), g=$('guideBtn'); if(!s||!g||g.parentElement.contains(s)) return; g.insertAdjacentElement('afterend',s); const q=$('siteQ'); if(q) q.placeholder='Search'; })();
+
+/* ---------- search and guide entries ---------- */
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{
+  if(!out.some(x=>x.label==='Share Diagnostics marks')) out.push({label:'Share Diagnostics marks',where:'Settings › Diagnostics',kind:'Setting',kw:'share marks verification tested live code copy paste feedback browsers',run:()=>{ xOpenSettings('Verification status'); setTimeout(()=>{ const x=document.getElementById('v25Share'); if(x) x.scrollIntoView({block:'center'}); },200); }});
+  if(!out.some(x=>x.label==='Child account wallet card')) out.push({label:'Child account wallet card',where:'Wallets › Children',kind:'Page',kw:'child children account wallet card untracked created preview',run:()=>activateTab('children')}); }catch(e){} return out; }; }
+try{ const P=g25Pages; g25Pages=function(){ const o=P.apply(this,arguments); try{
+  o.children.c.push(['?.v25child','Child account names','Tap a name to see its wallet card, even if you don\u2019t track it. Track adds it.','n']);
+  o.settings.c.push(['?#v25Share','Share marks','Copy your Diagnostics marks as a code, paste other people\u2019s, or read marks sent to the feedback account, to see how many browsers have each feature working.','n']);
+  o.everywhere.c.splice(1,1,['#siteQ','Search pages, tools and settings','In the header beside Guide. Finds any page, tool, setting, wallet, token or collection. Ctrl+K or / opens it from anywhere.']); }catch(e){} return o; }; }catch(e){}
+
+/* ---------- drawing for the drop week image ---------- */
+/* Draws one week of drops as a picture. Pure canvas code: the page uses it with a real <canvas>, the preview uses
+   the same function. drops: [{name,coll,src,num,start,end,price:'5 WAX'|'Free',max,claimed,acctLimit}]
+   o: {from:ms of the first day 00:00 in the chosen zone, tz:'utc'|'local', zoneName, made:ms, srcName:fn, mk:(w,h)=>canvas, scale} */
+function d25DrawWeek(drops,o){
+  const W=1080, S=o.scale||2, PAD=44, ROW=96, DAYH=58, HEAD=208, FOOT=86;
+  const day=864e5, utc=o.tz==='utc';
+  const dk=t=>{ const d=new Date(t); return utc?d.getUTCFullYear()+'-'+d.getUTCMonth()+'-'+d.getUTCDate():d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); };
+  const fmt=(t,opt)=>new Date(t).toLocaleString('en-US',Object.assign(utc?{timeZone:'UTC'}:{},opt));
+  const hm=t=>fmt(t,{hour:'2-digit',minute:'2-digit',hour12:false});
+  const nd=o.days||7; const days=[]; for(let i=0;i<nd;i++){ const t=o.from+i*day; days.push({t,k:dk(t+3600e3),L:[]}); }
+  drops.forEach(d=>{ const t=d.start*1000, g=days.find(x=>x.k===dk(t)); if(g) g.L.push(d); });
+  days.forEach(g=>g.L.sort((a,b)=>a.start-b.start||String(a.coll).localeCompare(b.coll)));
+  const used=days.filter(g=>g.L.length), n=used.reduce((s,g)=>s+g.L.length,0);
+  const H=HEAD+(used.length?used.reduce((s,g)=>s+(nd===1?6:DAYH)+g.L.length*ROW+14,0):120)+FOOT;
+  const cv=o.mk(W*S,H*S), c=cv.getContext('2d'); c.scale(S,S);
+  const F='Inter, "Liberation Sans", "Segoe UI", Roboto, Arial, sans-serif';
+  const bg=c.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#141a3a'); bg.addColorStop(1,'#090c1c'); c.fillStyle=bg; c.fillRect(0,0,W,H);
+  const fit=(txt,max)=>{ txt=String(txt); if(c.measureText(txt).width<=max) return txt; while(txt.length>1&&c.measureText(txt+'…').width>max) txt=txt.slice(0,-1); return txt+'…'; };
+  const rr=(x,y,w,h,r)=>{ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); };
+  /* header */
+  c.fillStyle='#8fa2ff'; c.font='600 22px '+F; c.fillText(o.kicker||'WAX NFT DROPS',PAD,PAD+18);
+  const last=o.from+(nd-1)*day;
+  c.fillStyle='#ffffff'; c.font='700 44px '+F; c.fillText(nd===1?fmt(o.from+3600e3,{weekday:'long',month:'short',day:'numeric',year:'numeric'}):fmt(o.from,{month:'short',day:'numeric'})+' – '+fmt(last,{month:'short',day:'numeric',year:'numeric'}),PAD,PAD+74);
+  const free=used.reduce((s,g)=>s+g.L.filter(d=>/^free$/i.test(d.price)).length,0);
+  c.fillStyle='#b9c2e8'; c.font='400 24px '+F;
+  c.fillText(n+' drop'+(n===1?'':'s')+' starting'+(free?' · '+free+' free':'')+' · times in '+(utc?'UTC':(o.zoneName||'local time')),PAD,PAD+116);
+  c.fillStyle='rgba(255,255,255,.10)'; c.fillRect(PAD,HEAD-28,W-2*PAD,2);
+  let y=HEAD;
+  if(!used.length){ c.fillStyle='#b9c2e8'; c.font='400 26px '+F; c.fillText('No drops start '+(nd===1?'this day':'this week')+' with these filters.',PAD,y+50); y+=120; }
+  used.forEach(g=>{ if(nd===1){ y+=6; } else {
+    c.fillStyle='#8fa2ff'; c.font='700 22px '+F; const dl=fmt(g.t+3600e3,{weekday:'long',month:'short',day:'numeric'}).toUpperCase(); c.fillText(dl,PAD,y+34);
+    c.fillStyle='#6f7bb0'; c.font='500 20px '+F; const cnt=g.L.length+' drop'+(g.L.length===1?'':'s'); c.fillText(cnt,W-PAD-c.measureText(cnt).width,y+34);
+    y+=DAYH; }
+    g.L.forEach(d=>{
+      rr(PAD,y,W-2*PAD,ROW-10,16); c.fillStyle='rgba(255,255,255,.055)'; c.fill(); c.strokeStyle='rgba(143,162,255,.22)'; c.lineWidth=1.5; c.stroke();
+      const t=d.start*1000;
+      c.fillStyle='#ffffff'; c.font='700 30px '+F; c.fillText(hm(t),PAD+22,y+42);
+      c.fillStyle='#8a93bd'; c.font='500 17px '+F; c.fillText(utc?'UTC':(o.zoneShort||'local'),PAD+22,y+68);
+      const isFree0=/^free$/i.test(d.price), sup0=d.max?(d.claimed?d.claimed.toLocaleString('en-US')+' of '+d.max.toLocaleString('en-US')+' claimed':d.max.toLocaleString('en-US')+' available'):'No supply limit', lim0=d.acctLimit?' · '+d.acctLimit+' per account':'';
+      c.font='400 18px '+F; let need=c.measureText(sup0+lim0).width; c.font='700 26px '+F; need=Math.max(need,c.measureText(d.price).width);
+      const x0=PAD+142, priceW=Math.min(330,Math.max(150,need+4)), mid=W-PAD-22-priceW-x0-18;
+      c.fillStyle='#ffffff'; c.font='600 26px '+F; c.fillText(fit(d.name||('Drop #'+d.num),mid),x0,y+38);
+      c.fillStyle='#b9c2e8'; c.font='400 20px '+F;
+      const sub=d.coll+' · '+(o.srcName?o.srcName(d.src):d.src)+' · #'+d.num+(d.end?' · ends '+fmt(d.end*1000,{month:'short',day:'numeric'})+' '+hm(d.end*1000):'');
+      c.fillText(fit(sub,mid),x0,y+68);
+      const isFree=/^free$/i.test(d.price);
+      c.font='700 26px '+F; const pw=c.measureText(d.price).width; c.fillStyle=isFree?'#5fe3a1':'#ffd479'; c.fillText(d.price,W-PAD-22-pw,y+38);
+      c.font='400 18px '+F; c.fillStyle='#8a93bd';
+      const sup=d.max?(d.claimed?d.claimed.toLocaleString('en-US')+' of '+d.max.toLocaleString('en-US')+' claimed':d.max.toLocaleString('en-US')+' available'):'No supply limit';
+      const lim=d.acctLimit?' · '+d.acctLimit+' per account':'';
+      const s2=fit(sup+lim,priceW); c.fillText(s2,W-PAD-22-c.measureText(s2).width,y+68);
+      y+=ROW; });
+    y+=14; });
+  c.fillStyle='rgba(255,255,255,.10)'; c.fillRect(PAD,y+8,W-2*PAD,2);
+  c.fillStyle='#6f7bb0'; c.font='400 19px '+F;
+  c.fillText(fit('Read from the WAX chain '+fmt(o.made,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+(utc?' UTC':'')+' · WAX Multi-Wallet Tracker',W-2*PAD),PAD,y+46);
+  c.fillText(fit('Prices and supply can change before a drop starts. Check the drop page before you buy.',W-2*PAD),PAD,y+72);
+  return cv; }
+/* the week as seven columns side by side, each day's drops from top to bottom */
+function d25DrawWeekCols(drops,o){
+  const COL=300, GAP=14, PAD=40, HEAD=190, DAYH=64, FOOT=84, S=o.scale||2, day=864e5, utc=o.tz==='utc';
+  const W=PAD*2+7*COL+6*GAP;
+  const dk=t=>{ const d=new Date(t); return utc?d.getUTCFullYear()+'-'+d.getUTCMonth()+'-'+d.getUTCDate():d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate(); };
+  const fmt=(t,opt)=>new Date(t).toLocaleString('en-US',Object.assign(utc?{timeZone:'UTC'}:{},opt));
+  const hm=t=>fmt(t,{hour:'2-digit',minute:'2-digit',hour12:false});
+  const days=[]; for(let i=0;i<7;i++){ const t=o.from+i*day; days.push({t,k:dk(t+3600e3),L:[]}); }
+  drops.forEach(d=>{ const g=days.find(x=>x.k===dk(d.start*1000)); if(g) g.L.push(d); });
+  days.forEach(g=>g.L.sort((a,b)=>a.start-b.start||String(a.coll).localeCompare(b.coll)));
+  const F='Inter, "Liberation Sans", "Segoe UI", Roboto, Arial, sans-serif';
+  /* measure: names wrap to two lines at most */
+  const mc=o.mk(10,10).getContext('2d');
+  const wrap=(ctx,txt,max,lines)=>{ const words=String(txt).split(/\s+/), out=[]; let cur='';
+    for(const w of words){ const t=cur?cur+' '+w:w; if(ctx.measureText(t).width<=max) cur=t; else { if(cur) out.push(cur); cur=w; if(out.length===lines) break; } }
+    if(out.length<lines&&cur) out.push(cur); if(out.length>lines) out.length=lines;
+    const used=out.join(' ').split(/\s+/).length; if(used<words.length&&out.length){ let l=out[out.length-1]; while(l.length>1&&ctx.measureText(l+'…').width>max) l=l.slice(0,-1); out[out.length-1]=l+'…'; }
+    return out.map(l=>{ while(l.length>1&&ctx.measureText(l).width>max) l=l.slice(0,-2)+'…'; return l; }); };
+  mc.font='600 21px '+F; const IN=COL-28;
+  const cardH=d=>{ const nl=wrap(mc,d.name||('Drop #'+d.num),IN,2).length; return 18+28+nl*26+6+22+22+28+(d.end?26:0)+14; };
+  const colH=g=>g.L.reduce((s,d)=>s+cardH(d)+10,0);
+  const maxH=Math.max(120,...days.map(colH));
+  const H=HEAD+DAYH+maxH+FOOT;
+  const cv=o.mk(W*S,H*S), c=cv.getContext('2d'); c.scale(S,S);
+  const bg=c.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#141a3a'); bg.addColorStop(1,'#090c1c'); c.fillStyle=bg; c.fillRect(0,0,W,H);
+  const fit=(txt,max)=>{ txt=String(txt); if(c.measureText(txt).width<=max) return txt; while(txt.length>1&&c.measureText(txt+'…').width>max) txt=txt.slice(0,-1); return txt+'…'; };
+  const rr=(x,y,w,h,r)=>{ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); };
+  const n=days.reduce((s,g)=>s+g.L.length,0), free=days.reduce((s,g)=>s+g.L.filter(d=>/^free$/i.test(d.price)).length,0);
+  c.fillStyle='#8fa2ff'; c.font='600 22px '+F; c.fillText(o.kicker||'WAX NFT DROPS',PAD,PAD+18);
+  c.fillStyle='#ffffff'; c.font='700 44px '+F; c.fillText(fmt(o.from+3600e3,{month:'short',day:'numeric'})+' – '+fmt(o.from+6*day+3600e3,{month:'short',day:'numeric',year:'numeric'}),PAD,PAD+72);
+  c.fillStyle='#b9c2e8'; c.font='400 24px '+F; c.fillText(n+' drop'+(n===1?'':'s')+' starting'+(free?' · '+free+' free':'')+' · times in '+(utc?'UTC':(o.zoneName||'local time')),PAD,PAD+112);
+  days.forEach((g,i)=>{ const x=PAD+i*(COL+GAP); let y=HEAD;
+    rr(x,y,COL,DAYH-12,12); c.fillStyle=g.L.length?'rgba(143,162,255,.16)':'rgba(255,255,255,.04)'; c.fill();
+    c.fillStyle=g.L.length?'#ffffff':'#6f7bb0'; c.font='700 21px '+F; c.fillText(fmt(g.t+3600e3,{weekday:'short',month:'short',day:'numeric'}),x+14,y+33);
+    c.font='500 18px '+F; c.fillStyle='#8fa2ff'; const cnt=String(g.L.length); c.fillText(cnt,x+COL-14-c.measureText(cnt).width,y+33);
+    y+=DAYH;
+    if(!g.L.length){ c.fillStyle='#5d678f'; c.font='400 18px '+F; c.fillText('No drops',x+14,y+24); }
+    g.L.forEach(d=>{ const h=cardH(d); rr(x,y,COL,h,14); c.fillStyle='rgba(255,255,255,.055)'; c.fill(); c.strokeStyle='rgba(143,162,255,.22)'; c.lineWidth=1.5; c.stroke();
+      let yy=y+18+22; c.fillStyle='#ffffff'; c.font='700 24px '+F; const tt=hm(d.start*1000); c.fillText(tt,x+14,yy); const tw=c.measureText(tt).width;
+      c.fillStyle='#8a93bd'; c.font='500 15px '+F; c.fillText(utc?'UTC':(o.zoneShort||'local'),x+14+tw+8,yy);
+      const isFree=/^free$/i.test(d.price); c.font='700 21px '+F; const pr=fit(d.price,COL-28-tw-60); const pw=c.measureText(pr).width; c.fillStyle=isFree?'#5fe3a1':'#ffd479'; c.fillText(pr,x+COL-14-pw,yy);
+      yy+=6; c.fillStyle='#ffffff'; c.font='600 21px '+F; wrap(c,d.name||('Drop #'+d.num),IN,2).forEach(l=>{ yy+=26; c.fillText(l,x+14,yy); });
+      yy+=6; c.font='400 17px '+F; c.fillStyle='#b9c2e8'; yy+=22; c.fillText(fit(d.coll,IN),x+14,yy);
+      yy+=22; c.fillStyle='#8a93bd'; c.fillText(fit((o.srcName?o.srcName(d.src):d.src)+' · #'+d.num,IN),x+14,yy);
+      const sup=d.max?(d.claimed?d.claimed.toLocaleString('en-US')+' of '+d.max.toLocaleString('en-US')+' claimed':d.max.toLocaleString('en-US')+' available'):'No supply limit';
+      yy+=26; c.fillText(fit(sup+(d.acctLimit?' · '+d.acctLimit+' each':''),IN),x+14,yy);
+      if(d.end){ yy+=26; c.fillText(fit('Ends '+fmt(d.end*1000,{month:'short',day:'numeric'})+' '+hm(d.end*1000),IN),x+14,yy); }
+      y+=h+10; }); });
+  const fy=HEAD+DAYH+maxH; c.fillStyle='rgba(255,255,255,.10)'; c.fillRect(PAD,fy+8,W-2*PAD,2);
+  c.fillStyle='#6f7bb0'; c.font='400 19px '+F;
+  c.fillText('Read from the WAX chain '+fmt(o.made,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+(utc?' UTC':'')+' · WAX Multi-Wallet Tracker · Prices and supply can change before a drop starts. Check the drop page before you buy.',PAD,fy+50);
+  return cv; }
+
+/* ---------- 6. Drop calendar: a picture of the week, days side by side, to copy or save ---------- */
+var D25_; function D25(){ return D25_||(D25_={wk:0}); }
+function d25Tz(){ return (ui&&ui.d25tz==='utc')?'utc':'local'; }
+function d25From(){ const off=D25().wk|0; if(d25Tz()==='utc'){ const n=new Date(), t=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()), wd=(new Date(t).getUTCDay()+6)%7; return t-wd*864e5+off*7*864e5; }
+ const d=new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)+7*off); return d.getTime(); }
+function d25Zone(){ let n='local time', s='local'; try{ const z=Intl.DateTimeFormat().resolvedOptions().timeZone||''; const c=z.split('/').pop().replace(/_/g,' '); s=new Date().toLocaleTimeString('en-US',{timeZoneName:'short'}).split(' ').pop()||'local'; n=c?c+' time ('+s+')':s; }catch(e){} return {n,s}; }
+function d25Price(d){ return d.free?'Free':d.pu?'Price on '+((DR_SRC[d.src]||{}).site||'its site'):drFmt(d.price); }
+function d25Drops(from){ const utc=d25Tz()==='utc', dk=t=>{ const x=new Date(t); return utc?x.getUTCFullYear()+'-'+x.getUTCMonth()+'-'+x.getUTCDate():x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate(); }, K=new Set(); for(let i=0;i<7;i++) K.add(dk(from+i*864e5+3600e3));
+ return p23List().filter(d=>d.start&&K.has(dk(d.start*1000))).map(d=>({name:d.name||'',coll:d.coll,src:d.src,num:d.num||d.id,start:d.start,end:d.end||0,price:d25Price(d),max:d.max||0,claimed:d.claimed||0,acctLimit:d.limit||0})); }
+function d25Mk(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
+function d25Canvas(){ const from=d25From(), z=d25Zone(); let made=0; try{ Object.values(P23.meta||{}).forEach(m=>{ if(m&&m.at>made) made=m.at; }); }catch(e){} 
+ const cv=d25DrawWeekCols(d25Drops(from),{from,tz:d25Tz(),zoneName:z.n,zoneShort:z.s,made:made||Date.now(),srcName:drSrcName,mk:d25Mk,scale:1.4,kicker:'WAX NFT DROPS'});
+ return cv; }
+function d25Label(){ const from=d25From(), utc=d25Tz()==='utc', f=(t,o)=>new Date(t+3600e3).toLocaleDateString('en-US',Object.assign(utc?{timeZone:'UTC'}:{},o)); return f(from,{month:'short',day:'numeric'})+' – '+f(from+6*864e5,{month:'short',day:'numeric'}); }
+function d25Html(){ const n=d25Drops(d25From()).length;
+ return '<div class="d25wk" id="d25Wk"><b>Week image</b><span class="meta">The week\u2019s drops as one picture, days side by side, using the filters above.</span>'
+  +'<div class="toolbar" style="margin:6px 0;gap:6px;flex-wrap:wrap"><button type="button" class="secondary" data-d25-wk="-1" aria-label="Previous week">\u2039</button><span id="d25WkL" style="align-self:center;min-width:110px;text-align:center">'+esc(d25Label())+'</span><button type="button" class="secondary" data-d25-wk="1" aria-label="Next week">\u203A</button>'
+  +'<span class="mk-chips" role="group" aria-label="Times in">'+[['local','Local time'],['utc','UTC']].map(x=>'<button type="button" class="mk-chip'+(d25Tz()===x[0]?' on':'')+'" data-d25-tz="'+x[0]+'" aria-pressed="'+(d25Tz()===x[0])+'">'+x[1]+'</button>').join('')+'</span>'
+  +'<button type="button" id="d25Copy">Copy image</button><button type="button" class="secondary" id="d25Save">Save image</button><button type="button" class="secondary" id="d25Show">Show</button></div>'
+  +'<div class="meta" id="d25Note">'+n+' drop'+(n===1?'':'s')+' start this week.</div><div id="d25Prev"></div></div>'; }
+function d25Blob(cv){ return new Promise((res,rej)=>{ try{ cv.toBlob(b=>b?res(b):rej(new Error('no image')),'image/png'); }catch(e){ rej(e); } }); }
+function d25Name(){ const d=new Date(d25From()+3600e3); return 'wax-drops-week-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+(d25Tz()==='utc'?'-utc':'')+'.png'; }
+function d25Save(cv){ d25Blob(cv).then(b=>{ const u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=d25Name(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); toast('Saved '+d25Name()+'.'); try{ v25Mark('d25','A drop week image was saved'); }catch(x){} },e=>toast('Couldn\u2019t make the image: '+String(e&&e.message||e).slice(0,80))); }
+{ const _ph=p23Html; p23Html=function(){ let h=_ph.apply(this,arguments); try{ const i=h.indexOf('<div class="p23src">'); const add=d25Html(); h=i>=0?h.slice(0,i)+add+h.slice(i):h+add; }catch(e){} return h; }; }
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b;
+ if((b=t.closest('[data-d25-wk]'))){ D25().wk+=Number(b.getAttribute('data-d25-wk'))||0; p23Paint(); return; }
+ if((b=t.closest('[data-d25-tz]'))){ ui.d25tz=b.getAttribute('data-d25-tz'); try{ saveUi(); }catch(err){} p23Paint(); return; }
+ if(t.closest('#d25Copy')){ let cv=null; try{ cv=d25Canvas(); }catch(err){} if(!cv||!cv.getContext){ toast('This browser can\u2019t draw the image.'); return; }
+   try{ if(navigator.clipboard&&window.ClipboardItem){ navigator.clipboard.write([new ClipboardItem({'image/png':d25Blob(cv)})]).then(()=>{ try{ v25Mark('d25','A drop week image was copied'); }catch(x){} toast('Copied the week image. Paste it anywhere.'); },()=>{ toast('Copying images isn\u2019t allowed here, so it was saved instead.'); d25Save(cv); }); return; } }catch(err){}
+   d25Save(cv); return; }
+ if(t.closest('#d25Save')){ let cv=null; try{ cv=d25Canvas(); }catch(err){} if(!cv){ toast('This browser can\u2019t draw the image.'); return; } d25Save(cv); return; }
+ if(t.closest('#d25Show')){ const p=document.getElementById('d25Prev'); if(!p) return; if(p.firstChild){ p.innerHTML=''; return; } let cv=null; try{ cv=d25Canvas(); }catch(err){} if(!cv){ toast('This browser can\u2019t draw the image.'); return; }
+   d25Blob(cv).then(bl=>{ const img=document.createElement('img'); img.alt='This week\u2019s drops'; img.style.cssText='width:100%;height:auto;border-radius:12px;margin-top:6px;border:1px solid var(--border)'; img.src=URL.createObjectURL(bl); p.innerHTML=''; p.appendChild(img); },()=>toast('Couldn\u2019t make the image.')); return; } });
+try{ const P=g25Pages; g25Pages=function(){ const o=P.apply(this,arguments); try{ o.dropcal.c.push(['?#d25Copy','Copy image','Copies the week\u2019s drops as one picture, days side by side, with time, name, collection, price and supply. The arrows pick the week, the chips pick local time or UTC.']); o.dropcal.c.push(['?#d25Save','Save image','Saves the same picture as a PNG file.']); }catch(e){} return o; }; }catch(e){}
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Drop week image')) out.push({label:'Drop week image',where:'NFTs › Drop calendar',kind:'Tool',kw:'drops week image picture copy share calendar screenshot utc local schedule',run:()=>{ activateTab('dropcal'); setTimeout(()=>{ const x=document.getElementById('d25Wk'); if(x) x.scrollIntoView({block:'center'}); },150); }}); }catch(e){} return out; }; }
+
+/* ===== 2026.12.20b: sharing marks is just a picture. Share marks makes an image of the Verification status list to copy
+   or save, for people to send to the site's maker however they like. No codes, links or transfers. ===== */
+function v25ShareHtml(){ return '<div class="v25box" id="v25Share"><b>Share marks</b><div class="meta">Makes a picture of this list. If you\u2019d like to help, send it to the site\u2019s maker any way you like. Nothing is sent from here.</div>'
+ +'<div class="toolbar"><button type="button" class="secondary" id="v26Copy">Copy marks image</button><button type="button" class="secondary" id="v26Save">Save marks image</button><button type="button" class="secondary" id="v26Show">Show</button></div><div id="v26Prev"></div></div>'; }
+function v25FromHash(){ /* marks links were taken out in 20b */ }
+function v26Draw(){ const ok=l19Ok(), A=v25Auto(), F='Inter, "Liberation Sans", "Segoe UI", Roboto, Arial, sans-serif';
+ const W=1080, S=1.5, PAD=44, ROW=58, HEAD=190, FOOT=70, L=L19_FEATS.slice(), H=HEAD+L.length*ROW+FOOT;
+ const cv=d25Mk(W*S,H*S), c=cv.getContext('2d'); if(!c) return null; c.scale(S,S);
+ const bg=c.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#141a3a'); bg.addColorStop(1,'#090c1c'); c.fillStyle=bg; c.fillRect(0,0,W,H);
+ const fit=(t,max)=>{ t=String(t); if(c.measureText(t).width<=max) return t; while(t.length>1&&c.measureText(t+'\u2026').width>max) t=t.slice(0,-1); return t+'\u2026'; };
+ const n=L.filter(f=>ok[f[0]]).length, na=L.filter(f=>ok[f[0]]&&A[f[0]]).length;
+ c.fillStyle='#8fa2ff'; c.font='600 22px '+F; c.fillText('WAX MULTI-WALLET TRACKER \u00B7 LIVE CHECKS',PAD,PAD+18);
+ c.fillStyle='#ffffff'; c.font='700 40px '+F; c.fillText(n+' of '+L.length+' tested on live WAX',PAD,PAD+70);
+ c.fillStyle='#b9c2e8'; c.font='400 22px '+F; c.fillText('Version '+APP_VERSION+' \u00B7 '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+(na?' \u00B7 '+na+' marked by themselves':''),PAD,PAD+108);
+ c.fillStyle='rgba(255,255,255,.10)'; c.fillRect(PAD,HEAD-24,W-2*PAD,2);
+ let y=HEAD; L.forEach((f,i)=>{ const t=ok[f[0]], auto=t&&A[f[0]];
+  if(i%2===0){ c.fillStyle='rgba(255,255,255,.035)'; c.fillRect(PAD-10,y-4,W-2*PAD+20,ROW-4); }
+  c.fillStyle=t?'#5fe3a1':'#59618a'; c.beginPath(); c.arc(PAD+8,y+ROW/2-4,7,0,Math.PI*2); c.fill();
+  const st=t?'Tested on live WAX \u00B7 '+new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'})+(auto?' \u00B7 by itself':''):'Code only';
+  c.font='500 18px '+F; const sw=c.measureText(st).width; c.fillStyle=t?'#5fe3a1':'#8a93bd'; c.fillText(st,W-PAD-sw,y+ROW/2+2);
+  c.fillStyle=t?'#ffffff':'#b9c2e8'; c.font=(t?'600 ':'400 ')+'20px '+F; c.fillText(fit(f[1]+(f[2]&&f[2]!=='core'?'  ('+f[2]+')':''),W-2*PAD-sw-60),PAD+28,y+ROW/2+3);
+  y+=ROW; });
+ c.fillStyle='#6f7bb0'; c.font='400 18px '+F; c.fillText('Made in this browser from its own Verification status list. Nothing was sent anywhere.',PAD,y+40);
+ return cv; }
+function v26Name(){ const d=new Date(); return 'wax-tracker-live-checks-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.png'; }
+function v26Save(cv){ d25Blob(cv).then(b=>{ const u=URL.createObjectURL(b), a=document.createElement('a'); a.href=u; a.download=v26Name(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); toast('Saved '+v26Name()+'.'); },()=>toast('Couldn\u2019t make the image.')); }
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return;
+ const mk=()=>{ let cv=null; try{ cv=v26Draw(); }catch(err){} if(!cv) toast('This browser can\u2019t draw the image.'); return cv; };
+ if(t.closest('#v26Copy')){ const cv=mk(); if(!cv) return;
+   try{ if(navigator.clipboard&&window.ClipboardItem){ navigator.clipboard.write([new ClipboardItem({'image/png':d25Blob(cv)})]).then(()=>toast('Copied the marks image. Paste it wherever you like.'),()=>{ toast('Copying images isn\u2019t allowed here, so it was saved instead.'); v26Save(cv); }); return; } }catch(err){}
+   v26Save(cv); return; }
+ if(t.closest('#v26Save')){ const cv=mk(); if(cv) v26Save(cv); return; }
+ if(t.closest('#v26Show')){ const p=document.getElementById('v26Prev'); if(!p) return; if(p.firstChild){ p.innerHTML=''; return; } const cv=mk(); if(!cv) return;
+   d25Blob(cv).then(bl=>{ const img=document.createElement('img'); img.alt='Your live checks'; img.style.cssText='width:100%;height:auto;border-radius:12px;margin-top:6px;border:1px solid var(--border)'; img.src=URL.createObjectURL(bl); p.innerHTML=''; p.appendChild(img); },()=>toast('Couldn\u2019t make the image.')); return; } });
+try{ const P=g25Pages; g25Pages=function(){ const o=P.apply(this,arguments); try{ const st=o.dropcal.c.find(x=>x[0]==='#p23Stop'); if(st) st[0]='?#p23Stop'; const e=o.settings.c.find(x=>x[0]==='?#v25Share'); if(e) e[2]='Makes a picture of your Verification status list to copy or save, so you can send it to the site\u2019s maker any way you like. Nothing is sent from here.'; }catch(err){} return o; }; }catch(e){}
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ const it=out.find(x=>x.label==='Share Diagnostics marks'); if(it) it.kw='share marks verification tested live picture image copy save screenshot send'; }catch(e){} return out; }; }
+try{ const f=L19_FEATS.find(x=>x[0]==='v25'); if(f) f[1]='Vote refresh on Votes and delegations, marks picture, child wallet cards'; }catch(e){}
 })();
 </script>
 </body>
