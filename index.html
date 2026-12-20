@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zOThwoVxXjLWSofuCqEt9Ftc9zOnNHJGU2UKOLoTVJI=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-T1tu8IXT1v9/xoS6myGIo4lLx2J8CzGkWo4Xj+1O4rk=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>WAX Multi-Wallet Tracker</title>
@@ -2613,7 +2613,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.19p</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p>A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.19s</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -2668,250 +2668,7 @@ span.act-now,td .act-now{display:block}
 
 <div class="modal-backdrop" id="guideModal"><div class="modal guide-modal">
 <h3>Guide</h3>
-<p>Everything in this tracker, in the order you will probably use it. Tap a heading to open it.</p>
-
-<details open><summary>Getting started</summary>
-<ul>
-<li><b>Add</b> a wallet by typing its name and pressing Add. There is no limit on how many you track.</li>
-<li>The tracker has six sections: <b>Wallets</b>, <b>Activity</b>, <b>NFTs</b>, <b>Actions</b>, <b>Create</b> and <b>Explore</b>. Each one has a row of pages under it, and it opens on the page you used last. On a phone the same six sit in the bottom bar. Keys <b>1</b> to <b>6</b> switch sections.</li>
-<li>Account names, tokens, transaction IDs, NFT asset IDs and collections shown anywhere are links: tap one to open its page in <b>Explore</b>. Account pages have <b>Send</b>, <b>Stake</b>, <b>Send to many</b> and <b>Create a token</b>; token pages have <b>Send this token</b> and <b>Send to many</b>.</li>
-<li><b>More</b> on the Tracked page has <b>Bulk add</b>, <b>Import</b>, <b>Refresh stale</b>, <b>Select all shown</b>, JSON backup, CSV and Clear all, plus Focus mode, Export selected, Copy summary, Print report and Export TXT.</li>
-<li>Everything is saved in this browser. Nothing is sent to any account or server of ours. Your data only goes to public WAX nodes, the public AtomicAssets API and price sites.</li>
-<li>The page needs to be opened from a hosted file or from your device, not inside a preview, to load live data.</li>
-</ul></details>
-
-<details><summary>Totals row</summary>
-<ul>
-<li>One compact row at the top: WAX value, Wallets, Liquid, Staked, Total WAX, NFTs and Token types. Swipe sideways for the rest.</li>
-<li>It follows the folder you have selected. Pick a folder and the row shows only that folder. The wallet count card shows the folder name.</li>
-<li>WAX value is (liquid + staked) times the WAX price, so it needs a WAX price. Other tokens are shown by amount only, with no USD value.</li>
-</ul></details>
-
-<details><summary>Wallet cards</summary>
-<ul>
-<li>Tap a wallet to expand it: balances, CPU/NET/RAM bars, unstake refund, recent transfers, NFT collections and tokens.</li>
-<li>Badges: <b>Live</b> means just fetched from a node. <b>Cached</b> with a date means a saved copy, shown when a node could not be reached. <b>High use</b> flags resources at 70% or more. <b>Stale</b> means older than 10 minutes.</li>
-<li>Buttons: Pin, refresh (↻), Remove (with an 8 second Undo), and <b>More</b> for Label, Tags, Folder, Interval, Note, Copy name, Copy links, Report and Reviewed.</li>
-<li>If tokens or NFTs could not load, the card keeps the last saved values and says so, instead of showing zero.</li>
-<li><b>Recent transfers</b> show the latest 25 transfers of every token, not just WAX. Other tokens carry a contract tag, and NFT transfers show a count. Only WAX transfers trigger the new-activity badge, so airdrop spam does not. The filter box searches memo, account, token and contract.</li>
-<li><b>Compact</b> switches the list to one line per wallet.</li>
-<li>Tick the boxes to select several wallets, then use the bar that appears: Expand, Collapse, Pin, Label, Tags, Folder, Health CSV, Remove.</li>
-</ul></details>
-
-<details><summary>Folders (groups)</summary>
-<ul>
-<li>A wallet can be in <b>more than one folder</b>.</li>
-<li><b>+ Folder</b> creates one. Tap the folder button to include or exclude folders; each row shows the folder's total WAX. <b>Ungrouped</b> shows wallets in none. Rename and Delete appear when a folder is selected (Delete has Undo).</li>
-<li>On a card: More, then Folder. Type numbers like <code>1,3</code> to put it in folders 1 and 3. <code>0</code> clears. Type a new name to create a folder.</li>
-<li>For selected wallets: Folder in the selection bar. <code>1,3</code> adds, <code>-2</code> removes from folder 2, <code>0</code> removes from all.</li>
-<li><b>Bulk add shortcut:</b> start a line with <code># Farm</code>. Every name below it goes into the Farm folder until the next # line.</li>
-</ul></details>
-
-<details><summary>Filter, quick filter and sort</summary>
-<ul>
-<li>The filter box searches name, label, note, tags and folders. Type <code>tag:farm</code> to search tags only.</li>
-<li>Quick filter: Pinned, Alerts, Stale, New activity, Reviewed, Unreviewed, Has NFTs, No NFTs.</li>
-<li>Sort (Tracked tab), in groups: <b>Basics</b> (Pinned first, Added order, Name, Labels, Folder), <b>Balances</b> (Liquid, Total WAX, Most staked, Staked share %, Unstaking refund), <b>Resources</b> (Worst, CPU, NET or RAM use) and <b>Holdings and activity</b> (NFTs, Most token types, Latest transfer, Most child accounts, Account age, Stalest data first). <b>Reverse</b> flips any order. Sorting by Folder or Labels adds a heading per group. Your choice is remembered. <b>Details</b> on any Activity row (or tapping the row) expands it in place with the time in local and UTC, who authorised it, the amounts, memo and action data, the block number and the transaction ID. <b>Full transaction</b> inside it opens an in-app transaction page showing every action in that transaction (including inline ones), its authorisations and data, CPU and NET used, whether it is irreversible, and which actions involve your wallets. It loads from your own node list with automatic fallback, so no outside block explorer is needed. Older saved rows without a transaction ID show the loaded details only. <b>Hide this action</b> on any action row hides that contract action everywhere, for every wallet. A <b>Hidden (n)</b> button then appears next to the type box listing everything you hid, with when, and how many rows it removed. Show one again, tick several and Show selected, or Show all. Hiding and Show all both offer Undo, and your hidden list is included in JSON backups. The <b>CSV</b> button on the Activity tab exports every loaded row that matches your current folder, type and search filters (not only the rows on screen).</li>
-<li>Other tabs have their own sort box: Tokens (largest, smallest, name, most or fewest holders, watched first), Activity (newest, oldest, largest amount, by wallet, by token) and Children (newest, oldest, name, untracked first).</li>
-</ul></details>
-
-<details><summary>Portfolio tokens</summary>
-<ul>
-<li>Adds up every token across tracked wallets. Search a token to see which wallets hold it. Watched tokens stay on top.</li>
-<li>Every wallet holding a token is listed under it, largest first.</li>
-<li>The folder button lets you tick folders to include or exclude (Ungrouped too). Tick <b>Group results by folder</b> to show a section per folder, each with its own token totals. A wallet in two folders counts in both sections.</li>
-</ul></details>
-
-<details><summary>Resource health</summary>
-<ul>
-<li>Shows wallets whose CPU, NET or RAM is under pressure. Choose a threshold (70, 80, 90 or all) and a sort. Use it to spot wallets that need staking.</li>
-</ul></details>
-
-<details><summary>Compare</summary>
-<ul>
-<li>Pick two tracked wallets to compare balances, resources and NFTs side by side.</li>
-</ul></details>
-
-<details><summary>NFTs tab</summary>
-<ul>
-<li>All NFT collections across your wallets, with the number held and every wallet holding them, like the Tokens tab.</li>
-<li>The folder button lets you tick folders to include or exclude (Ungrouped too). Tick <b>Group results by folder</b> (a section per folder, each with its own NFT totals). Sort by most, fewest, name, or most or fewest holders. Watched collections go first.</li>
-</ul></details>
-
-<details><summary>Unstaking refunds and voting</summary>
-<ul>
-<li>A wallet with a pending unstake shows a <b>Refund</b> badge with the time left (3 days after the request), turning to <b>Refund ready</b> when it can be claimed.</li>
-<li>A <b>Not voting</b> badge means the wallet has staked WAX but no proxy and no producers chosen. Expanded cards show who it votes for.</li>
-<li>Quick filter has Unstaking refund, Refund ready and Not voting. Sort has Refund ready soonest.</li>
-</ul></details>
-
-<details><summary>Add to your home screen</summary>
-<ul>
-<li><b>iPhone:</b> open the hosted page in Safari, tap Share, then Add to Home Screen. It opens full screen with its own icon.</li>
-<li><b>Android (Chrome):</b> menu, then Install app or Add to Home screen.</li>
-<li>The icon is built into the page. The extra icon files and manifest in the download are optional and only improve the Android install.</li>
-<li>Your data stays in the browser it was saved in. The home-screen copy on iPhone can start empty, so import a backup there.</li>
-</ul></details>
-
-<details><summary>Activity</summary>
-<ul>
-<li><b>Everything else</b> each wallet does is listed too: staking and unstaking, refunds, votes, RAM buys and sales, account creation, permission changes, reward claims, and NFT and marketplace actions (offers, purchases, listings, burns), plus any other contract action. Each shows the contract and action name, who authorised it and a link to the transaction. Open the type box to tick as many types as you like: Incoming, Outgoing, Between my wallets, All transfers, NFT mints, NFT actions, NFT marketplace, Staking and refunds, Voting, RAM, Accounts and permissions, Rewards and claims, Other contract actions, or any specific action found in your data (for example a game contract's claim). Ticked types combine; none ticked shows everything. Switch the panel to <b>Hide ticked</b> to do the opposite: tick the noise you do not want (a game's daily claim, say) and everything else stays visible. The button then reads "Hiding 2 types". Counts beside each option show how many rows match. Your choice is remembered. Routine internal log entries are hidden.</li>
-<li>NFT mints into your wallets are listed too, with the NFT name, collection, template and asset number.</li>
-<li>Every transfer from your wallets in one list, newest first, grouped by day. Use the folder button at the top to include or exclude folders and Ungrouped.</li>
-<li>Filter with the type box, or search a wallet, account, token or memo. A transfer between two of your own wallets is listed once.</li>
-<li>It starts with the latest 25 transfers of every token and the latest 25 other actions per wallet (other actions load when you open the tab). <b>Load more</b> first shows rows already fetched, then fetches the next 25 older transfers for each wallet in the folder. Older rows are saved in this browser, so they survive a refresh or reload (up to 200 transfers and 300 other actions per wallet). Rows from a saved copy are marked Cached.</li>
-</ul></details>
-
-<details><summary>Keys &amp; Permissions</summary>
-<ul>
-<li>Lists every permission (owner, active and others) on each wallet, with its keys, weights, threshold and linked accounts.</li>
-<li><b>Find wallets</b> on a key looks up other accounts that use the same key. Results are saved and merged over time, never replaced.</li>
-<li>Tracked wallets that share a key are shown even without a lookup. <b>+ name</b> tracks a found wallet. <b>Track all</b> adds them all.</li>
-<li><b>Look up shared keys (all)</b> checks every key you have. This can be many requests.</li>
-</ul></details>
-
-<details><summary>Children</summary>
-<ul>
-<li>Accounts that each wallet created. <b>Re-sync</b> fetches the list again. <b>Scan all</b> does every wallet.</li>
-<li>Lists are saved and only ever grow. A <b>Partial history</b> warning means only partial-history nodes answered, so older children may be missing. Re-sync later to fix it.</li>
-<li><b>Track</b> or <b>Track all</b> adds children to your tracked wallets.</li>
-</ul></details>
-
-<details><summary>Account page and lookup</summary>
-<ul>
-<li><b>Look up</b> tab opens any WAX account without saving it: balances, value, CPU/NET/RAM, voting, recent activity, tokens and NFTs in one view. Nothing is stored unless you tap <b>Track</b>.</li>
-<li>Reach it from <b>Explore</b>, by tapping any linked name, or with Ctrl+K (type any name and choose "Look up …").</li>
-<li>The <b>Look up</b> box is one search for the whole chain: an account, a transaction ID, a block number, a public key, a token (<span class="mono">alien.worlds:TLM</span>, <span class="mono">TLM@alien.worlds</span>, or just the symbol of a token you hold), an NFT asset ID, a template (<span class="mono">template collection:123</span>), a schema (<span class="mono">schema collection:name</span>) or a collection. A number that could be a block, an asset or a template is checked and you pick.</li>
-<li>Every page has <b>Copy link</b>. The link (like <span class="mono">#tx=…</span>, <span class="mono">#account=…</span>, <span class="mono">#asset=…</span>, <span class="mono">#token=contract:SYMBOL</span>, <span class="mono">#table=contract:table:scope</span>) opens that page directly. The address bar shows the same link while you are on the page.</li>
-<li>Account pages add <b>Permissions</b> (thresholds, keys, accounts, waits and linked actions), <b>Votes and delegations</b> (votes cast, votes received by a producer, CPU/NET staked to and from the account) and <b>History with filters</b> (contract, action, token and date range). Accounts with a contract get a <b>Contract page</b> (actions, data types, tables, code fingerprint, last code change) and <b>Browse tables</b> (table, scope, key range, index, pages).</li>
-<li><b>Multisig</b>: an account page has <b>Multisig proposals</b>, listing proposals it made and proposals waiting for it, with who has approved. <b>Approve</b>, <b>Run</b> and <b>Cancel proposal</b> open the usual signing window, so your wallet shows the action before you approve it. Links look like <span class="mono">#msig=account</span> or <span class="mono">#msig=proposer:proposal</span>.</li>
-<li><b>Network dashboard</b> (<span class="mono">#network</span>): latest and confirmed block, transactions per second, who is producing now, total staked and RAM in use. <b>Block producers</b> (<span class="mono">#producers</span>) and producer pages (<span class="mono">#producer=name</span>) show rank, votes, location, website and missed blocks. <b>Voting proxies</b> (<span class="mono">#proxies</span>) lists active proxies. Find them in Ctrl+K or under the Look up box.</li>
-<li><b>Create a token</b> (<span class="mono">#newtoken</span>): lists everything a new token needs, checks which of them your account is missing (the account, RAM, CPU and NET, the token contract, the symbol and supply rules) and unlocks one step at a time: put the standard token contract on the account, create the token, then issue it. Each step opens the signing window.</li>
-<li><b>Create an account</b> (<span class="mono">#newaccount</span>) checks the name is free and that the paying account has enough WAX. <b>Make a key pair</b> (<span class="mono">#keygen</span>) makes keys on this device; the private key is never saved by the site or sent anywhere, and it is gone when you leave the page. <b>Send to many</b> (<span class="mono">#multisend</span>) sends one token to a pasted list, up to 50 transfers per approval. <b>Voting proxies</b> has <b>Become a voting proxy</b>. All four are in the <b>Creator</b> tab, at the start of the Creator Studio row, and in Ctrl+K.</li>
-<li>NFT pages: an asset shows its owner, mint number, attributes, backed tokens, owner history and sales; templates, schemas and collections link to each other. Token pages show issuer, supply, max supply, holder count and the top 100 holders.</li>
-<li>A wallet using more than 100% of CPU, NET or RAM gets an <b>Over limit</b> badge and a red chip in Needs attention. Turn on "Alert when a resource goes over its limit" in Settings, Alerts to be notified.</li>
-<li><b>Name bids</b> tab: every active name auction with its top bid, who bid last and when, and when it closes (24 hours after the latest bid, with a countdown). Search by name or bidder, sort, and filter by length. Tap a bidder to see their web in Deep dive. The second view checks the names saved in your folders and lists the unclaimed ones.</li>
-<li><b>Deep dive</b> tab: follow WAX between wallets on a live map. Look up accounts (WAX, one token, all tokens, or NFTs), double-tap a node to grow the network, filter by date or size, see shared counterparties, and export CSV. Its Endpoints, Storage and Help pages are inside it. Settings now lives in the ⚙ button at the top right. Every expanded wallet card has a <b>Deep dive</b> link that opens a lookup of that wallet, and your Deep dive searches and node settings are included in the JSON backup.</li><li><b>Staking</b> section in an expanded card: who staked WAX to this account and who it staked to. Tap “Show who” to load. Names of people who staked to you come from recent history, so very old stakes may only appear in the total.</li><li><b>Collapsible sections</b>: tap any section title inside a card (Balances, Resources, Staking, Transfers, NFTs, Tokens) to fold it. Your choice is remembered and included in backups.</li><li>Transaction notes: tap a transfer, then add a private note. Words starting with # become tags: they appear as chips at the top of Activity, and tapping one filters to those notes.</li><li>Recent activity on the account page has <b>Load older</b>, which pages back through transfers and other actions.</li>
-<li>Each wallet card has an <b>Account</b> link that opens the same page, and names in its recent activity are tappable to look those accounts up too.</li>
-</ul></details>
-
-<details><summary>Look and feel</summary>
-<ul>
-<li><b>Compact header:</b> on a phone the title, one status line, the Add row and three buttons (Refresh, Sign in, Guide) are all that sit above the content. The stats strip shows on Wallets and Tokens only, and the Add row only on Wallets.</li>
-<li><b>Filters:</b> the Wallets toolbar is a search box and a <b>Filters</b> button. It opens sort, status filter, Reverse, Expand and Collapse and Compact. <b>More</b> sits next to Filters. A dot on the button means a filter or sort is active.</li>
-<li><b>Bottom bar:</b> on a phone it holds the six sections. The pages of the section you are in show as a row of buttons at the top of the page. Settings is the ⚙ button at the top.</li>
-<li><b>Sheets:</b> dialogs and pickers slide up from the bottom on phones. The Activity search and type box stay pinned while you scroll.</li>
-<li><b>How this works:</b> long explanations are tucked behind a small ⓘ toggle at the top of each tab.</li>
-<li><b>Chips and charts:</b> wallet names show as coloured chips matching their folder, and each wallet card shows a 7-day sparkline of its total.</li>
-<li><b>Motion:</b> new rows glow briefly after a refresh, totals pulse when they change, and loading shows placeholder rows. Everything respects your device's reduced-motion setting.</li>
-<li><b>Appearance</b> (Settings, Display): theme including Auto, accent presets (or <b>Custom</b> with the colour picker below it), and density. Resource bars that go past 100% show the real percentage and how much is over. <b>Replay quick tour</b> restarts the first-run walkthrough.</li>
-</ul></details>
-
-<details><summary>Offline use</summary>
-<ul>
-<li>When hosted from the site folder (with <code>sw.js</code> beside <code>index.html</code>), the app opens instantly and works with no connection. After the first online visit it keeps a copy of itself, and your saved balances show as Cached.</li>
-<li>An "Offline" notice appears when the connection drops, and refresh buttons explain instead of failing. A new version of the file is picked up the next time you open it online.</li>
-<li>The single HTML file on its own cannot work offline from a link; use the site folder for that.</li>
-</ul></details>
-
-<details><summary>Needs attention, swipe and keyboard</summary>
-<ul>
-<li>The <b>Needs attention</b> strip above the wallet list counts critical or high resources, refunds ready, wallets not voting, new activity, stale or failed data and wallets down 10% or more in a day. Tap a chip to filter the list to those wallets; tap it again to clear. Counts follow the selected folder.</li>
-<li><b>Swipe</b> a wallet card on a touch screen: right to pin or unpin, left to refresh. Phones that support it give a small vibration (iPhones do not). Turn either off in Settings, Display.</li>
-<li><b>Keyboard:</b> <b>j</b>/<b>k</b> move between wallets, <b>o</b> or Enter opens and closes, <b>p</b> pins, <b>x</b> selects, <b>f</b> refreshes that wallet, <b>1</b> to <b>6</b> switch sections, <b>?</b> opens this guide, <b>Esc</b> clears. Arrow keys also move between tabs.</li>
-<li><b>Accessibility:</b> screen-reader labels on tabs, wallets, checkboxes and usage bars, a skip link, dialogs that trap and restore focus, and a High contrast theme under Settings, Display.</li>
-</ul></details>
-
-<details><summary>Quality-of-life tools</summary>
-<ul>
-<li><b>Pull to refresh:</b> on a phone, pull down at the top of the Wallets tab. It refreshes stale or failed wallets, or everything if none are stale. The Refresh stale button shows how many need it.</li>
-<li><b>Select all shown</b> picks every wallet in the current filter. The bulk bar can then refresh, pin, unpin, label, tag, move to a folder, mark reviewed, copy names or remove them.</li>
-<li><b>Quick search</b> (Ctrl+K or /): wallets, folders, token symbols, NFT collections, or search Activity for any text.</li>
-<li><b>Density</b> (Settings, Display): Compact fits more on screen.</li>
-<li><b>Times</b> show as "5m ago" for recent items, with the full date in the tooltip.</li>
-<li><b>Storage</b> (Settings): shows how much of the roughly 5 MB browser storage is used, with Clear caches (you pick which) and Erase balance history.</li>
-<li>Destructive actions ask for confirmation in the page, explain what is deleted, and most can be undone right afterwards.</li>
-<li>Errors are written in plain language, for example "Could not reach any WAX node".</li>
-</ul></details>
-
-<details><summary>Alerts, backups and exports</summary>
-<ul>
-<li><b>Alerts</b> (Settings): notify on a balance drop of X% in 24h, an unstaking refund that is ready, or a new incoming transfer. They fire while the page is open and refreshing, once per event, and a Recent alerts list keeps the last 30.</li>
-<li><b>Backup reminder:</b> a banner appears if you have not exported a JSON backup for two days (first time) or two weeks. Backups now include your balance history.</li>
-<li><b>CSV export</b> (Settings, Backup): wallets, activity, tokens, NFTs and changes.</li>
-<li><b>Portfolio value</b> on the Changes tab charts the total for the selected folder and period in WAX or USD, using recorded WAX prices.</li>
-<li><b>Share a summary</b> (Settings): downloads a static read-only page or copies a text summary for a folder.</li>
-<li><b>Self-test</b> (Settings): checks every endpoint type and shows what works.</li>
-</ul></details>
-
-<details><summary>Changes since last time</summary>
-<ul>
-<li>The <b>Changes</b> tab compares each wallet's total WAX (liquid, staked and refunding) with its value at the start of a period: since your last visit, 24 hours, 7 days or 30 days. Pick a folder and a sort (biggest gain or loss, largest move, % move).</li>
-<li>Tap a wallet row on the Changes tab to open its history chart for the selected period; tap again to close it.</li>
-<li>History is recorded every time a wallet loads live data and is saved in this browser. A "first record" tag means the history is shorter than the period you chose.</li>
-<li>Wallet cards show a green ▲ or red ▼ pill, the totals row shows the change for the selected folder, and Tracked can sort by biggest gain or loss.</li>
-</ul></details>
-
-<details><summary>Node status</summary>
-<ul>
-<li>The pill in the header shows how many RPC, Hyperion and Light API nodes are currently usable, plus the last node that answered and how fast. Green is healthy, amber means some nodes are paused after errors, red means every RPC node is down.</li>
-<li>Tap it to open the Endpoints settings and run a health check.</li>
-</ul></details>
-
-<details><summary>Snapshots</summary>
-<ul>
-<li>Snapshots live at the bottom of the Changes tab. <b>Take snapshot</b> saves your total WAX at that moment. With two or more you get a trend chart. Auto-snapshot can run after each full refresh (Settings, Display).</li>
-</ul></details>
-
-<details><summary>Refreshing and auto-refresh</summary>
-<ul>
-<li><b>Refresh</b> reloads everything, a few wallets at a time so a large list stays fast.</li>
-<li><b>Refresh stale</b> only reloads old, failed or cached wallets.</li>
-<li><b>Auto-refresh</b> (Settings) reloads on a timer while the page is open. <b>Interval</b> on a card or a default interval sets a per-wallet refresh in seconds.</li>
-</ul></details>
-
-<details><summary>Endpoints and failover</summary>
-<ul>
-<li>Settings, Endpoints and failover. Three lists: RPC (balances and permissions), Hyperion (tokens, transfers, children) and Light API (key lookups).</li>
-<li>The fastest healthy node is tried first. A node that fails sits out for 15 seconds, doubling each time up to 5 minutes. Fallback nodes are off until you tick them.</li>
-<li><b>Check health</b> tests every enabled node and updates latency. Use the arrows to reorder, the checkbox to disable, × to remove, and the field to add your own.</li>
-<li>Only the nodes tagged <b>full history</b> are used for a complete Children list.</li>
-</ul></details>
-
-<details><summary>Alerts, activity and watchlists</summary>
-<ul>
-<li>Alerts: browser notification when a wallet's resources hit 90% (optionally 70%). Needs permission, once per wallet per hour, and the page open.</li>
-<li>Activity: badges wallets that received new inbound transfers.</li>
-<li>Token and NFT watchlists keep your chosen symbols and collections at the top of lists.</li>
-</ul></details>
-
-<details><summary>Prices</summary>
-<ul>
-<li>USD is shown for WAX only, using the Binance price. If Binance is blocked on your network, WAX shows as unavailable. Other tokens have no USD value.</li>
-</ul></details>
-
-<details><summary>Backup and saved data</summary>
-<ul>
-<li><b>Export JSON backup</b> saves wallets, labels, notes, tags, folders, pins, snapshots, settings, key lookups and child lists. <b>Import</b> merges them back.</li>
-<li>Balances, key lookups and child lists are also kept in the browser so the page opens with data instantly. Clear them under Settings, Saved lookups.</li>
-<li>Clearing your browser data erases the tracker. Export a backup now and then.</li>
-</ul></details>
-
-<details><summary>Display and shortcuts</summary>
-<ul>
-<li>Theme: Dark, Light (soft grey) or High contrast. Accent colour is adjustable.</li>
-<li>Each folder has its own colour. It shows as a dot on the folder button and chip, and as a coloured stripe on the left of its wallet cards. Day and folder headings stay pinned while you scroll a list, and a round arrow button takes you back to the top.</li>
-<li><b>Focus mode</b> keeps one card expanded. Totals bar pinning is optional and only applies on large screens.</li>
-<li>Shortcuts: <kbd>Ctrl+K</kbd> or <kbd>/</kbd> opens the command palette to jump to a wallet, folder or tab. <kbd>r</kbd> refresh, <kbd>a</kbd> add, <kbd>s</kbd> snapshot.</li>
-</ul></details>
-
-<details><summary>Limits to know about</summary>
-<ul>
-<li>Public nodes can be slow, rate-limited or down. That is why there is failover and a saved copy.</li>
-<li>Very old children and some key lookups depend on full-history nodes.</li>
-<li>Data is per browser. A different phone or browser starts empty unless you import a backup.</li>
-</ul></details>
-
+<p>Help for the page you are on appears here.</p>
 <div class="modal-actions"><button class="secondary" id="guideClose">Close</button></div>
 </div></div>
 
@@ -4039,7 +3796,7 @@ function renderWallet(name){
   const tokensHtml=tokens.map(t=>{ const precision=Number(t.precision)||4; const digits=precision>4?4:precision; const watched=state.watchTokens.includes(String(t.symbol||'').toUpperCase());
         const usdV=tokenUsdValue(t.symbol, Number(t.amount));
         const usdStr=usdV!=null?(usdV>=0.01?'$'+usdV.toLocaleString(undefined,{maximumFractionDigits:2}):'$'+usdV.toFixed(4)):'';
-        return '<div class="token-row'+(watched?' watched':'')+'"><span class="sym">'+(t.symbol||'?')+(watched?' ★':'')+(usdStr?'<span class="token-usd"> · '+usdStr+'</span>':'')+'</span><span class="amt">'+formatNum(t.amount,digits)+'</span></div>'; }).join('')||'<div class="empty">No tokens</div>';
+        return '<div class="token-row'+(watched?' watched':'')+'"><span class="sym">'+q24Tok(t.contract,t.symbol)+(watched?' ★':'')+(usdStr?'<span class="token-usd"> · '+usdStr+'</span>':'')+'</span><span class="amt">'+formatNum(t.amount,digits)+q24SwapBtn(t.contract,t.symbol,name)+'</span></div>'; }).join('')||'<div class="empty">No tokens</div>';
 
   let collections=(Array.isArray(d.nfts&&d.nfts.collections)?d.nfts.collections:[]).map(c=>({name:(c.collection&&c.collection.collection_name)||c.collection_name||'—',assets:Number(c.assets)||0})).filter(c=>c.assets>0);
   collections.sort((a,b)=>{
@@ -4058,7 +3815,7 @@ function renderWallet(name){
   let txHtml='';
   const memoQ=(tokenFilters[name+'_memo']||'').toLowerCase();
   if(state.showTransfers){
-    let transfers=Array.isArray(d.transfers)?d.transfers:[];
+    let transfers=q24Filter(Array.isArray(d.transfers)?d.transfers:[],[name]);
     if(memoQ) transfers=transfers.filter(tx=>txNote(tx.trx).toLowerCase().includes(memoQ)||String(tx.memo||'').toLowerCase().includes(memoQ)||String(tx.quantity||'').toLowerCase().includes(memoQ)||String(tx.contract||'').includes(memoQ)||String(tx.from||'').includes(memoQ)||String(tx.to||'').includes(memoQ));
     txHtml=transfers.map(tx=>{
       const inbound=tx.to===name; const dir=inbound?'IN':'OUT'; const cls=inbound?'dir-in':'dir-out';
@@ -4115,7 +3872,7 @@ function renderWallet(name){
         resBarHtml('NET',netPct,acc.net_limit&&acc.net_limit.used,acc.net_limit&&acc.net_limit.max,'b')+
         resBarHtml('RAM',ramPct,acc.ram_usage,acc.ram_quota,'b',' · '+formatNum((acc.ram_usage||0)/1024)+' / '+formatNum((acc.ram_quota||0)/1024)+' KB')+'</div></div></div>'+
       refundHtml+stakeSecHtml(name,acc)+
-      (state.showTransfers?('<div class="csec'+secCls('transfers')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="transfers" aria-expanded="'+secOpen('transfers')+'"><span>Recent transfers</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b"><input class="mini-input" data-memo-filter="'+name+'" placeholder="Filter memo / account…" value="'+(tokenFilters[name+'_memo']||'').replace(/"/g,'&quot;')+'" /><div class="list-scroll">'+txHtml+'</div></div></div>'):'')+
+      (state.showTransfers?('<div class="csec'+secCls('transfers')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="transfers" aria-expanded="'+secOpen('transfers')+'"><span>Recent transfers</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b">'+q24Ctl('card:'+name)+'<input class="mini-input" data-memo-filter="'+name+'" placeholder="Filter memo / account…" value="'+(tokenFilters[name+'_memo']||'').replace(/"/g,'&quot;')+'" /><div class="list-scroll">'+txHtml+'</div></div></div>'):'')+
       '<div class="link-row"><a href="#" data-open-dive="'+esc(name)+'" title="Follow this wallet\'s WAX transfers in Deep dive">Deep dive</a><a href="#" data-open-acct="'+name+'" title="Open the account page">Account</a><a href="#" data-open-activity="'+name+'" title="Show this wallet in the Activity tab">Activity</a><a href="#" data-xl-tool="sendfrom" data-xl-arg="'+esc(name)+'" title="Send tokens from this wallet">Send</a><a href="#" data-xl-tool="stakefrom" data-xl-arg="'+esc(name)+'" title="Stake WAX from this wallet">Stake</a></div>'+
     '</div><div>'+
       '<div class="csec'+secCls('nfts')+'"><div class="section-title csec-h" role="button" tabindex="0" data-csec="nfts" aria-expanded="'+secOpen('nfts')+'"><span>NFTs · '+nftTotal.toLocaleString()+'</span><i class="csec-chev" aria-hidden="true">▾</i></div><div class="csec-b">'+
@@ -4309,7 +4066,7 @@ function aggRowHtml(r){
   const watched=state.watchTokens.includes(String(r.symbol||'').toUpperCase());
   const usdV=tokenUsdValue(r.symbol, r.amount);
   const usdStr=usdV!=null?(usdV>=0.01?'$'+usdV.toLocaleString(undefined,{maximumFractionDigits:2}):'$'+usdV.toFixed(4)):'';
-  return '<div class="agg-row'+(watched?' watched':'')+'"><div><span class="sym">'+esc(r.symbol)+(watched?' ★':'')+(usdStr?'<span class="token-usd"> · '+usdStr+'</span>':'')+'</span> <span class="meta">'+holders+' wallet'+(holders>1?'s':'')+'</span><div class="meta holders">'+all+'</div></div><div class="amt">'+formatNum(r.amount,4)+'</div></div>';
+  return '<div class="agg-row'+(watched?' watched':'')+'"><div><span class="sym">'+q24Tok(r.contract,r.symbol)+(watched?' ★':'')+(usdStr?'<span class="token-usd"> · '+usdStr+'</span>':'')+'</span> <span class="meta">'+holders+' wallet'+(holders>1?'s':'')+'</span><div class="meta holders">'+all+'</div></div><div class="amt">'+formatNum(r.amount,4)+q24SwapBtn(r.contract,r.symbol,(Object.entries(r.wallets).sort((a,b)=>b[1]-a[1])[0]||[''])[0])+'</div></div>';
 }
 function renderAgg(){
   const q=($('tokenSearch').value||'').trim().toLowerCase();
@@ -5299,7 +5056,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.19p';
+const APP_VERSION='2026.12.19s';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -5449,7 +5206,8 @@ document.addEventListener('click',function(e){
 
 /* in-app account page: look up any wallet without saving it */
 let acctName='', acctSeq=0, acctRows=[], acctSkip=25, acctDone=false, acctBusy=false;
-function acctRowsHtml(name,rows){
+function acctRowsHtml(name,rows){ rows=q24Filter(rows||[],[name]); return q24Ctl('acct')+acctRowsHtml0(name,rows); }
+function acctRowsHtml0(name,rows){
   if(!rows.length) return '<div class="empty">No recent activity found.</div>';
   return rows.map(r=>{
     const when=r.ts?relTime(new Date(r.ts).getTime()):'';
@@ -5464,7 +5222,7 @@ function acctHtml(name,d,rows){
   const cpu=pct(acc.cpu_limit&&acc.cpu_limit.used,acc.cpu_limit&&acc.cpu_limit.max), net=pct(acc.net_limit&&acc.net_limit.used,acc.net_limit&&acc.net_limit.max), ram=pct(acc.ram_usage,acc.ram_quota);
   const L=acc.cpu_limit||{}, N=acc.net_limit||{}, bar=(l,p,x)=>l==='CPU'?resBarHtml(l,p,L.used,L.max,'us'):l==='NET'?resBarHtml(l,p,N.used,N.max,'b'):resBarHtml(l,p,acc.ram_usage,acc.ram_quota,'b',x);
   const stat=(k,val)=>'<div class="stat"><div class="k">'+k+'</div><div class="v">'+val+'</div></div>';
-  const toks=(d.tokens||[]).slice().sort((a,b)=>(tokenUsdValue(b.symbol,Number(b.amount))||0)-(tokenUsdValue(a.symbol,Number(a.amount))||0)).slice(0,30).map(t=>{ const pr=Number(t.precision)||4; return '<div class="token-row"><span class="sym">'+esc(t.symbol||'?')+'</span><span class="amt">'+formatNum(t.amount,pr>4?4:pr)+'</span></div>'; }).join('')||'<div class="empty">No tokens</div>';
+  const toks=(d.tokens||[]).slice().sort((a,b)=>(tokenUsdValue(b.symbol,Number(b.amount))||0)-(tokenUsdValue(a.symbol,Number(a.amount))||0)).slice(0,30).map(t=>{ const pr=Number(t.precision)||4; return '<div class="token-row"><span class="sym">'+q24Tok(t.contract,t.symbol)+'</span><span class="amt">'+formatNum(t.amount,pr>4?4:pr)+q24SwapBtn(t.contract,t.symbol,name)+'</span></div>'; }).join('')||'<div class="empty">No tokens</div>';
   const cols=(Array.isArray(d.nfts&&d.nfts.collections)?d.nfts.collections:[]).map(c=>({n:(c.collection&&c.collection.collection_name)||c.collection_name||'—',a:Number(c.assets)||0})).filter(c=>c.a>0).sort((a,b)=>b.a-a.a);
   const nftHtml=cols.slice(0,8).map(c=>'<div class="token-row"><span class="sym">'+esc(c.n)+'</span><span class="amt">'+c.a.toLocaleString()+'</span></div>').join('')||'<div class="empty">No NFTs</div>';
   return '<div class="toolbar" style="margin:0 0 10px"><button type="button" class="'+(saved?'secondary':'')+' icon" id="acctSave" '+(saved?'disabled':'')+'>'+(saved?'✓ Tracked':'Track')+'</button><button type="button" class="secondary icon" id="acctRefresh">Refresh</button><button type="button" class="secondary icon" data-acct-copy="'+esc(name)+'">Copy name</button>'+(saved?'<button type="button" class="secondary icon" data-open-activity="'+esc(name)+'">In Activity</button>':'')+'<button type="button" class="secondary icon" data-open-dive="'+esc(name)+'">Deep dive</button>'+xlToolsHtml('account',name)+'</div>'+
@@ -6785,11 +6543,11 @@ function renderActivity(){
   const q=($('activityFilter')?$('activityFilter').value:'').trim().toLowerCase();
   const loaded=activityWallets().filter(n=>dataCache[n]&&Array.isArray(dataCache[n].transfers)).length;
   if(!state.showTransfers){ el.innerHTML='<div class="empty" style="text-align:center;padding:28px 0">Recent transfers are turned off. Turn them on in Settings, Display.</div>'; $('activityStatus').textContent=''; return; }
-  let rows=activityRows(); const hid=hiddenKeys(), hcounts=new Map();
+  let rows=activityRows(); const hid=q24Tf().hidden?hiddenKeys():new Set(), hcounts=new Map();
   if(hid.size){ rows=rows.filter(r=>{ if(r.kind==='act'&&hid.has(r.contract+'::'+r.name)){ const k=r.contract+'::'+r.name; hcounts.set(k,(hcounts.get(k)||0)+1); return false; } return true; }); }
   renderHiddenPanel(hcounts);
-  { let hn=0; rows=rows.filter(r=>{ const mine=r.wallets||[]; const cp=[r.from,r.to].filter(x=>x&&!mine.includes(x)&&!state.wallets.includes(x)); if(cp.some(hideIsActor)||(r.contract&&r.kind!=='act'&&hideIsContract(r.contract))||(r.collection&&hideIsContract(r.collection))||(r.template&&hideIsTpl(r.template))){ hn++; return false; } return true; }); try{ xHiddenCount('activity',hn); }catch(e){} }
-  const sel=actSel(); const preType=rows;
+  if(!q24Tf().spam){ try{ xHiddenCount('activity',0); }catch(e){} } else { let hn=0; rows=rows.filter(r=>{ const mine=r.wallets||[]; const cp=[r.from,r.to].filter(x=>x&&!mine.includes(x)&&!state.wallets.includes(x)); if(cp.some(hideIsActor)||(r.contract&&r.kind!=='act'&&hideIsContract(r.contract))||(r.collection&&hideIsContract(r.collection))||(r.template&&hideIsTpl(r.template))){ hn++; return false; } return true; }); try{ xHiddenCount('activity',hn); }catch(e){} }
+  rows=q24Filter(rows); const sel=actSel(); const preType=rows;
   if(sel.size) rows=rows.filter(r=>actHide()?!typeMatchAny(r,sel):typeMatchAny(r,sel));
   if(q) rows=rows.filter(r=>[txNote(r.trx),r.from,r.to,r.quantity,r.memo,r.contract,r.name,r.collection].concat(r.wallets,r.wallets.map(w=>state.labels[w]||'')).join(' ').toLowerCase().includes(q));
   lastActRows=rows;
@@ -8676,7 +8434,7 @@ async function waBuild(){
   const a=WA.act;
   const r2=await waBuild2(a); if(r2) return r2; if(r2===null) throw new Error('Nothing to sign for this step.');
   if(a==='send'){
-    const to=String(waVal('wa-to')).trim().toLowerCase(); if(!waNameOk(to)) throw new Error('Enter the account to send to.');
+    const to=String(waVal('wa-to')).trim().toLowerCase(); if(!waNameOk(to)) throw new Error('Enter the account to send to.'); if(SIGN&&SIGN.actor===to) throw new Error(to+' is the account you are signing with. To move funds between your own wallets, sign in with the wallet that sends, then send to the other one.');
     let contract='eosio.token', sym='WAX';
     const ts=waVal('wa-tok','eosio.token:WAX');
     if(ts==='other'){ contract=String(waVal('wa-tc')).trim().toLowerCase(); sym=String(waVal('wa-ts')).trim().toUpperCase(); if(!waNameOk(contract)) throw new Error('Enter the token contract.'); if(!/^[A-Z]{1,7}$/.test(sym)) throw new Error('Enter the token symbol (1-7 capital letters).'); }
@@ -9383,7 +9141,7 @@ async function waBuild2(a){
     const info=waNftInfo(ids), bad=info.filter(x=>burn?!x.burnable:!x.transferable); if(bad.length) throw new Error(bad.map(x=>x.name+' #'+x.id).join(', ')+(burn?' can\'t be burned.':' can\'t be transferred.'));
     if(burn){ if(waVal('wa-burnok')!=='1') throw new Error('Tick the box to confirm burning.');
       return {title:'Burn '+ids.length+' NFT'+(ids.length>1?'s':''),rows:[['Action','atomicassets · burnasset'],['NFTs',waNftRows(ids)],['Warning','<b>Destroyed for good. No undo.</b>']],actions:ids.map(id=>({account:'atomicassets',name:'burnasset',fields:[['asset_owner','name',WA_SIGNER],['asset_id','uint64',id]]}))}; }
-    const to=String(waVal('wa-nto')).trim().toLowerCase(); if(!waNameOk(to)) throw new Error('Enter the account to send to.'); if(!(await accountOrNull(to))) throw new Error(to+' does not exist on WAX. Check the name.');
+    const to=String(waVal('wa-nto')).trim().toLowerCase(); if(!waNameOk(to)) throw new Error('Enter the account to send to.'); if(SIGN&&SIGN.actor===to) throw new Error(to+' is the account you are signing with. To move funds between your own wallets, sign in with the wallet that sends, then send to the other one.'); if(!(await accountOrNull(to))) throw new Error(to+' does not exist on WAX. Check the name.');
     const memo=String(waVal('wa-nmemo')); if(new TextEncoder().encode(memo).length>256) throw new Error('Memo is too long (256 bytes max).');
     return {title:'Send '+ids.length+' NFT'+(ids.length>1?'s':''),rows:[['Action','atomicassets · transfer'],['To','<b>'+esc(to)+'</b>'],['NFTs',waNftRows(ids)],['Memo',memo?esc(memo):'<span class="muted">none</span>']],actions:[{account:'atomicassets',name:'transfer',fields:[['from','name',WA_SIGNER],['to','name',to],['asset_ids','uint64[]',ids],['memo','string',memo]]}]};
   }
@@ -9407,7 +9165,7 @@ async function waBuild2(a){
     rows.push(['Authorized by',signWho()]);
     return {title:c+' · '+act,rows,actions:[{account:c,name:act,raw:{bin,json:obj}}]};
   }
-  return null;
+  return undefined;
 }
 /* ---- Suggestions from recent transactions of all tracked wallets: account boxes suggest counterparties, memo boxes suggest memos you sent ---- */
 const WA_SUG_ACCT=['wa-to','wa-nto','wa-oto','wa-rcv','wa-rrcv','wa-tbown','wa-vproxy','wa-cfind'];
@@ -15500,12 +15258,12 @@ async function xpTokenPage(arg){
   const [cnt,top]=await Promise.all([
     xpLight('/api/holdercount/wax/'+encodeURIComponent(con)+'/'+encodeURIComponent(sym)).then(v=>Number(v)).catch(()=>null),
     xpLight('/api/topholders/wax/'+encodeURIComponent(con)+'/'+encodeURIComponent(sym)+'/100').then(xpHolders).catch(()=>xpHyper('/v2/state/get_top_holders?contract='+encodeURIComponent(con)+'&symbol='+encodeURIComponent(sym)+'&limit=100').then(xpHolders)).catch(()=>null)]);
-  const rows=(top||[]).sort((a,b)=>b.v-a.v).slice(0,100).map((h,i)=>'<div class="token-row"><span class="sym"><span class="meta">'+(i+1)+'.</span> '+xpAcctLink(h.a)+'</span><span class="amt">'+xpNum(h.v,Math.min(prec,4))+(sup>0?' <span class="meta">'+formatNum(h.v/sup*100,2)+'%</span>':'')+'</span></div>').join('');
+  const rows=(top||[]).sort((a,b)=>b.v-a.v).slice(0,100).map((h,i)=>'<div class="token-row" data-q24-h="'+esc(h.a)+'"><span class="sym"><span class="meta">'+(i+1)+'.</span> '+xpAcctLink(h.a)+'<span class="q24cb" hidden> <span class="src-badge">contract</span></span></span><span class="amt">'+xpNum(h.v,Math.min(prec,4))+(sup>0?' <span class="meta">'+formatNum(h.v/sup*100,2)+'%</span>':'')+'</span></div>').join('');
   return xpHead('token',con+':'+sym,sym+' on '+con)+
     xpKv('Contract',xpA('contract',con,con))+xpKv('Issuer',xpAcctLink(s.issuer))+xpKv('Supply',esc(s.supply))+xpKv('Max supply',esc(s.max_supply)+(max>0?' <span class="meta">'+formatNum(sup/max*100,2)+'% issued</span>':''))+xpKv('Decimals',String(prec))+
     xpKv('Holders',Number.isFinite(cnt)&&cnt!=null?Number(cnt).toLocaleString():'<span class="meta">The holder count service didn’t answer.</span>')+
-    '<div class="toolbar" style="margin:8px 0"><button type="button" class="secondary icon" data-xp-go="table" data-xp-arg="'+esc(con+':stat:'+sym)+'">Supply table</button>'+xlToolsHtml('token',con+':'+sym)+'</div>'+
-    '<div class="section-title" style="margin-top:12px">Top holders</div>'+(top==null?'<div class="empty">Neither the Light API nor Hyperion returned holders for this token.</div>':'<div class="list-scroll">'+(rows||'<div class="empty">No holders.</div>')+'</div>')+
+    '<div class="toolbar" style="margin:8px 0"><button type="button" class="secondary icon" data-xp-go="table" data-xp-arg="'+esc(con+':stat:'+sym)+'">Supply table</button>'+xlToolsHtml('token',con+':'+sym)+q24SwapBtn(con,sym,'')+'</div>'+
+    '<div class="section-title" style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">Top holders'+(top&&top.length?' <button type="button" class="secondary icon" data-q24-hc>'+(q24HideC()?'Show contract accounts':'Hide contract accounts')+'</button><span class="meta" id="q24HcNote"></span>':'')+'</div>'+(top==null?'<div class="empty">Neither the Light API nor Hyperion returned holders for this token.</div>':'<div class="list-scroll">'+(rows||'<div class="empty">No holders.</div>')+'</div>')+
     '<div class="meta" style="margin-top:8px">Holder count and top holders come from the Light API (Hyperion as a fallback) and can lag the chain by a few minutes.</div>';
 }
 
@@ -19512,6 +19270,432 @@ try{ TOUR.splice(0,TOUR.length,
   ['Nothing signs without you','Every action opens your own wallet’s signing window, which test-runs it first. Wallet actions groups them in three lanes: Trade & Move, Account & Chain, and Auctions. Creator Studio groups its tools by task: Setup, Mint & Airdrop, Audience, Drops, Provenance and Wallet tools.'],
   ['Settings','Settings, the ⚙ button, is split into five groups: Safety & Privacy, Wallets & Views, Chain & Data, Extensions & Sharing, and Diagnostics. Diagnostics has Verification status, which shows which features have been tried on live WAX, with Open to go to each one.'],
   ['Keep it safe','Export a backup now and then, because clearing browser data erases everything saved here. Host the folder over https and it also opens offline from your home screen.']); }catch(e){}
+
+/* ===== 2026.12.19q: token and account names open their full pages everywhere, a Swap button on every token card,
+   contract accounts can be shown or hidden in top token holders, and transfer lists start with no filters, with one
+   short setting for the filters you want by default. Read-only additions: Swap still test-runs and asks your wallet ===== */
+(function(){ const s=document.createElement('style'); s.textContent=''
+  +'.q24sw{margin-left:8px;padding:2px 9px;min-height:28px;font-size:.78rem}.token-row,.agg-row{align-items:center}'
+  +'.q24f{display:block;margin:4px 0 6px;font-size:.82rem}.q24f .q24chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.q24f .mk-chip{min-height:30px;font-size:.78rem}'
+  +'.q24hc-off [data-q24-h].q24isc{display:none}';
+  document.head.appendChild(s); })();
+
+/* ---------- names that link to their pages ---------- */
+function q24TokOk(con,sym){ return !!con&&(NAME_RE.test(con)||con==='eosio.token')&&/^[A-Z][A-Z0-9]{0,6}$/.test(String(sym||'')); }
+function q24Tok(con,sym){ return q24TokOk(con,sym)?xpA('token',xpTokenArg(con,sym),sym,'q24tok'):esc(sym||'?'); }
+function q24SwapBtn(con,sym,who){ if(!q24TokOk(con,sym)) return ''; return '<button type="button" class="secondary icon q24sw" data-q24-swap="'+esc(xpTokenArg(con,sym))+'" data-q24-who="'+esc(who||'')+'" title="Open Swap with '+esc(sym)+' filled in" aria-label="Swap '+esc(sym)+'">Swap</button>'; }
+/* more of what the chain returns counts as a name to link */
+{ const _h=xlHarvest; xlHarvest=function(j){ const r=_h.apply(this,arguments); try{ const S=xlS(), A={authorized_account:1,price_recipient:1,user:1,holder:1,winner:1,referrer:1,delegator:1,from_account:1,to_account:1,bidder_name:1,claimer:1,staker:1,beneficiary:1}, C={collection:1,collection_name:1};
+    const st=[j]; let n=0; while(st.length&&n<30000){ const o=st.pop(); n++; if(!o||typeof o!=='object') continue; if(Array.isArray(o)){ for(let i=0;i<o.length&&i<5000;i++) if(o[i]&&typeof o[i]==='object') st.push(o[i]); continue; }
+      for(const k in o){ const v=o[k]; if(typeof v==='string'){ if(A[k]&&xlName(v)) S.acct.add(v); else if(C[k]&&xlName(v)) S.col.add(v); } else if(v&&typeof v==='object') st.push(v); } } }catch(e){} return r; }; }
+
+/* ---------- Swap from any token card ---------- */
+async function q24Swap(arg,who){ const [con,sym]=String(arg).split(':'); activateTab('swap'); try{ await swLoadTokens(); }catch(e){} try{ await swLoadBal(); }catch(e){}
+  let t=(SW.tokens||[]).find(x=>x.c===con&&x.s===sym)||null;
+  const wax={c:'eosio.token',s:'WAX',p:8};
+  if(!t){ toast(sym+' on '+con+' isn’t in the swap list, so Swap opened without it.'); return; }
+  const held=(()=>{ try{ if(swBal(t)) return true; }catch(e){} return state.wallets.some(n=>{ const d=dataCache[n]; return d&&Array.isArray(d.tokens)&&d.tokens.some(k=>k.contract===con&&k.symbol===sym&&Number(k.amount)>0); }); })();
+  if(con==='eosio.token'&&sym==='WAX'){ SW.from=wax; if(!SW.to||swKey(SW.to)===swKey(wax)) SW.to=swTok('alien.worlds','TLM')||{c:'alien.worlds',s:'TLM',p:4}; }
+  else if(held){ SW.from={c:t.c,s:t.s,p:t.p}; if(!SW.to||swKey(SW.to)===swKey(SW.from)) SW.to=wax; }
+  else { SW.to={c:t.c,s:t.s,p:t.p}; SW.from=wax; }
+  SW.from={c:SW.from.c,s:SW.from.s,p:SW.from.p}; SW.to={c:SW.to.c,s:SW.to.s,p:SW.to.p}; SW.quotes=[]; try{ swPaint(); swQuote(true); }catch(e){}
+  if(who&&waNameOk(who)){ try{ m20Hand(who,'the token card'); }catch(e){} }
+  toast('Swap is filled in with '+sym+'. You can change the tokens, the amount and the account.'); }
+
+/* ---------- top token holders: contract accounts ---------- */
+/* made on first use: the page's start-up code can draw wallet cards before this part of the file has run */
+var Q24S_; function Q24S(){ return Q24S_||(Q24S_={code:new Map(),tf:null,open:new Set()}); }
+function q24HideC(){ return !!(ui&&ui.q24hc); }
+async function q24IsContract(a){ if(Q24S().code.has(a)) return Q24S().code.get(a);
+  const p=rpcPost('/v1/chain/get_code_hash',{account_name:a},10000).then(r=>!!(r&&r.code_hash&&!/^0+$/.test(String(r.code_hash)))).catch(()=>null); Q24S().code.set(a,p); const v=await p; if(v==null) Q24S().code.delete(a); return v; }
+async function q24HolderScan(root){ const box=root&&root.querySelector('.list-scroll'); const rows=root?[...root.querySelectorAll('[data-q24-h]')]:[]; if(!rows.length) return;
+  if(box) box.classList.toggle('q24hc-off',q24HideC()); const note=root.querySelector('#q24HcNote'); if(note) note.textContent='Checking which holders are contracts…';
+  let i=0, n=0, unk=0; const work=async()=>{ while(i<rows.length){ const r=rows[i++], a=r.getAttribute('data-q24-h'); const c=await q24IsContract(a); if(c==null) unk++; if(c){ n++; r.classList.add('q24isc'); const b=r.querySelector('.q24cb'); if(b) b.hidden=false; } } };
+  await Promise.all([work(),work(),work(),work(),work(),work()]);
+  if(note&&note.isConnected) note.textContent=n?(n+' of the top '+rows.length+' '+(n===1?'is a contract account':'are contract accounts')+(q24HideC()?', hidden':'')+'.'):'None of the top '+rows.length+' are contract accounts.'+(unk?' '+unk+' couldn’t be checked.':''); }
+{ const _xa=xpAfter; xpAfter=function(kind,arg,b){ const r=_xa.apply(this,arguments); try{ if(kind==='token') q24HolderScan(b); }catch(e){} return r; }; }
+
+/* ---------- transfer lists: no filters to start with, and one place to choose defaults ---------- */
+function q24TFL(){ return [['spam','Hide spam-list accounts and tokens'],['hidden','Hide actions you hid'],['dust','Hide dust (under 0.0001)'],['nft','Hide NFT transfers'],['in','Only incoming'],['out','Only outgoing']]; }
+function q24Def(){ const o=ui&&ui.q24tf; const d={}; q24TFL().forEach(([k])=>d[k]=!!(o&&o[k])); if(d.in&&d.out) d.out=false; return d; }
+function q24Tf(){ return Q24S().tf||(Q24S().tf=q24Def()); }
+function q24On(){ const f=q24Tf(); return q24TFL().filter(([k])=>f[k]).length; }
+function q24Amt(q){ const m=String(q||'').match(/^(-?[\d.]+)\s+[A-Z]/); return m?Number(m[1]):null; }
+function q24Hide(){ try{ return HIDE; }catch(e){ return null; } }
+function q24Filter(rows,mine){ const f=q24Tf(); if(!q24On()) return rows; const me=new Set((mine&&mine.length?mine:state.wallets)||[]);
+  let hid=null; if(f.hidden){ try{ hid=hiddenKeys(); }catch(e){ hid=null; } }
+  return rows.filter(r=>{ if(!r) return false; const nft=!!r.nft||/\bNFTs?\b/.test(String(r.quantity||''))||r.kind==='mint';
+    if(f.nft&&nft) return false;
+    if(f.dust&&!nft){ const a=q24Amt(r.quantity); if(a!=null&&Math.abs(a)<0.0001) return false; }
+    if(f.hidden&&hid&&r.kind==='act'&&hid.has(r.contract+'::'+r.name)) return false;
+    if(f.spam){ const H=q24Hide(), cp=[r.from,r.to].filter(x=>x&&!me.has(x)); if(H&&(cp.some(x=>(H.actors||[]).includes(String(x).toLowerCase()))||(r.contract&&(H.contracts||[]).includes(String(r.contract).toLowerCase())))) return false; }
+    const rin=r.to&&me.has(r.to)&&!(r.from&&me.has(r.from)), rout=r.from&&me.has(r.from)&&!(r.to&&me.has(r.to));
+    if(f.in&&!rin) return false; if(f.out&&!rout) return false; return true; }); }
+function q24Ctl(scope){ const f=q24Tf(), n=q24On(), open=Q24S().open.has(scope);
+  return '<div class="q24f" data-q24-scope="'+esc(scope)+'"><button type="button" class="linkbtn" data-q24-tog="'+esc(scope)+'" aria-expanded="'+open+'">'+(n?'Filters: '+n+' on':'Filters: none, showing everything')+' '+(open?'▴':'▾')+'</button>'
+    +(open?'<div class="q24chips" role="group" aria-label="Transfer filters">'+q24TFL().map(([k,l])=>'<button type="button" class="mk-chip'+(f[k]?' on':'')+'" data-q24-tf="'+k+'" aria-pressed="'+!!f[k]+'">'+esc(l)+'</button>').join('')
+      +'<button type="button" class="linkbtn" data-q24-def>Use these every time</button>'+(n?'<button type="button" class="linkbtn" data-q24-clear>Clear</button>':'')+'</div>':'')+'</div>'; }
+function q24Repaint(){ try{ render(); }catch(e){} try{ if(curTabName()==='activity') renderActivity(); }catch(e){} try{ if(typeof acctRefreshList==='function'&&curTabName()==='lookup') acctRefreshList(); }catch(e){} q24ActCtl(); q24SetPaint(); }
+/* Activity: the type picks start empty on each visit (unless you saved defaults), and the hide-lists follow the filters */
+function q24ActCtl(){ const f=document.getElementById('activityFilter'); if(!f) return; let el=document.getElementById('q24ActCtl'); const host=f.parentElement; if(!host) return;
+  if(!el){ el=document.createElement('div'); el.id='q24ActCtl'; host.insertAdjacentElement('afterend',el); } el.innerHTML=q24Ctl('activity'); }
+{ const _at=activateTab; activateTab=function(name){ const prev=curTabName(); if(name==='activity'&&prev!=='activity'){ try{ ui.actTypes=Array.isArray(ui.q24types)?ui.q24types.slice():[]; ui.actMode='show'; }catch(e){} } const r=_at.apply(this,arguments); try{ if(name==='activity') q24ActCtl(); }catch(e){} return r; }; }
+
+/* the default filters, in Settings, Wallets & Views */
+function q24SetHtml(){ const d=q24Def(); return '<p class="wa-hint" style="margin:0 0 6px">Every transfer list (wallet cards, Activity and account pages) starts showing everything. Tick what you want hidden from the start; each list also has a Filters link to change it for now.</p>'
+  +q24TFL().map(([k,l])=>'<label class="toggle-row"><input type="checkbox" data-q24-set="'+k+'"'+(d[k]?' checked':'')+'> '+esc(l)+'</label>').join(''); }
+function q24SetPaint(){ const b=document.getElementById('q24SetBody'); if(b) b.innerHTML=q24SetHtml(); }
+(function(){ const p=document.getElementById('panel-settings'); if(!p||document.getElementById('q24Set')) return; const G=[...p.querySelectorAll('details.settings-group')];
+  const after=G.find(d=>{ const s=d.querySelector('summary'); if(!s) return false; const c=s.cloneNode(true); c.querySelectorAll('small').forEach(x=>x.remove()); return c.textContent.trim()==='Activity'; })||G[G.length-1];
+  const d=document.createElement('details'); d.className='settings-group'; d.id='q24Set'; d.innerHTML='<summary>Transfer lists</summary><div class="panel-card-body" id="q24SetBody">'+q24SetHtml()+'</div>';
+  try{ L19_MAP['Transfer lists']='views'; }catch(e){} if(after) after.insertAdjacentElement('afterend',d); else p.appendChild(d); try{ l19Paint(); }catch(e){} try{ SS_SETKW['Transfer lists']='transfers filters recent transfers spam dust nft incoming outgoing hidden activity wallet cards default'; }catch(e){} })();
+
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b;
+  if((b=t.closest('[data-q24-swap]'))){ e.preventDefault(); e.stopPropagation(); q24Swap(b.getAttribute('data-q24-swap'),b.getAttribute('data-q24-who')); return; }
+  if(t.closest('[data-q24-hc]')){ ui.q24hc=!q24HideC(); try{ saveUi(); }catch(err){} const root=t.closest('#xpBody')||document; root.querySelectorAll('[data-q24-hc]').forEach(x=>x.textContent=q24HideC()?'Show contract accounts':'Hide contract accounts'); q24HolderScan(root.id==='xpBody'?root:document.getElementById('xpBody')); return; }
+  if((b=t.closest('[data-q24-tog]'))){ e.stopPropagation(); const s=b.getAttribute('data-q24-tog'); if(Q24S().open.has(s)) Q24S().open.delete(s); else Q24S().open.add(s); const box=b.closest('.q24f'); if(box) box.outerHTML=q24Ctl(s); return; }
+  if((b=t.closest('[data-q24-tf]'))){ e.stopPropagation(); const k=b.getAttribute('data-q24-tf'), f=q24Tf(); f[k]=!f[k]; if(k==='in'&&f.in) f.out=false; if(k==='out'&&f.out) f.in=false; q24Repaint(); return; }
+  if(t.closest('[data-q24-clear]')){ e.stopPropagation(); Q24S().tf=Object.fromEntries(q24TFL().map(([k])=>[k,false])); q24Repaint(); return; }
+  if(t.closest('[data-q24-def]')){ e.stopPropagation(); ui.q24tf=Object.assign({},q24Tf()); try{ saveUi(); }catch(err){} q24SetPaint(); toast(q24On()?'These filters now apply every time a transfer list opens.':'Transfer lists will always start showing everything.'); return; }
+},true);
+document.addEventListener('change',e=>{ const t=e.target; if(!t||!t.matches||!t.matches('[data-q24-set]')) return; const k=t.getAttribute('data-q24-set'), d=q24Def(); d[k]=!!t.checked; if(k==='in'&&d.in) d.out=false; if(k==='out'&&d.out) d.in=false; ui.q24tf=d; try{ saveUi(); }catch(err){} Q24S().tf=q24Def(); q24Repaint(); });
+/* searchable */
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ out.push({label:'Transfer filters',where:'Settings › Transfer lists',kind:'Setting',kw:'transfers filters spam dust nft incoming outgoing hidden default recent',run:()=>xOpenSettings('Transfer lists')});
+    out.push({label:'Hide or show contract accounts in top holders',where:'Look up › Token page',kind:'Feature',kw:'top holders contract accounts exclude include token',run:()=>activateTab('lookup')});
+    out.push({label:'Swap a token from its card',where:'Tokens, wallet cards, token pages',kind:'Feature',kw:'swap token card button trade',run:()=>activateTab('portfolio')}); }catch(e){} return out; }; }
+
+/* ===== 2026.12.19s: page-aware guide. The Guide opens on help for the page you are on. It lists what that page actually
+   shows right now (read from the page itself), with a short note on each control. Notes for a control that is not on the
+   page are never shown, so the guide can't describe things that aren't there. ===== */
+(function(){ const s=document.createElement('style'); s.textContent=''
+ +'#g25Bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}#g25Bar select{flex:1;min-width:150px}#g25Q{width:100%;margin:0 0 8px}'
+ +'.g25where{font-size:.85rem;opacity:.8;margin:0 0 6px}.g25sec{margin:10px 0 2px;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;opacity:.7}'
+ +'.g25list{list-style:none;padding:0;margin:0}.g25list li{padding:6px 0;border-top:1px solid rgba(127,127,127,.18);line-height:1.35}'
+ +'.g25list li b{margin-right:4px}.g25list .g25now{font-size:.72rem;padding:1px 6px;border-radius:8px;background:var(--accent,#7aa2ff);color:#fff;margin-left:4px}'
+ +'.g25list .linkbtn{margin-left:6px;font-size:.8rem}.g25more{font-size:.82rem;opacity:.75;margin:4px 0}.g25hit{outline:2px solid var(--accent,#7aa2ff)!important;outline-offset:2px;transition:outline-color .3s}'
+ +'.g25pages{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}';
+ document.head.appendChild(s); })();
+
+/* Notes for each page. Each control is [what finds it on the page, its name as the page shows it, what it does].
+   A selector that starts with "txt:" finds a button or heading whose text starts with those words. A "?" in front means
+   the control only shows sometimes (for example once something is selected). */
+function g25Pages(){ return {
+ everywhere:{t:'Everywhere', i:'These work on every page.', c:[
+  ['#secBar','Sections','The six sections: Wallets, Activity, NFTs, Actions, Create and Explore. Each has its own row of pages and reopens on the page you used last. Keys 1 to 6 switch sections.','n'],
+  ['#siteQ','Search pages, tools and settings','Finds any page, tool, setting, wallet, token or collection. Ctrl+K or / opens it from anywhere.'],
+  ['#walletInput','Wallet name to add','Type a WAX account and press Add to track it. There is no limit.'],
+  ['#refreshBtn','Refresh','Reads every tracked wallet again from public WAX nodes, a few at a time.'],
+  ['#hdrAlerts','Alerts','Recent alerts. Set what alerts you in Settings › Alerts.'],
+  ['#hdrSettings','Settings','Everything you can change, sorted into five groups. Tap it again to go back to where you were.'],
+  ['#hdrAcct','Sign in','Optional. Connects your wallet so it can be asked to sign. The page never signs by itself: every action opens your wallet, which test-runs it first.'],
+  ['#guideBtn','Guide','This help. It opens on the page you are on. The ? key opens it too.'],
+  ['#d19Fresh','Time of the last live read','When a WAX node last answered. Tap it to see the nodes.'],
+  ['?#navBackBtn','Back','Goes back to where you came from.'],
+  ['#donateBtn','Donate or send feedback','Opens Wallet actions › Send tokens to ferret with a tiny amount filled in, so you can write feedback in the memo. You review it before anything is sent.']],
+  keys:[['1 to 6','switch sections'],['?','open this guide'],['Ctrl+K or /','search everything'],['Esc','close a window'],['j / k','move between wallets on Tracked'],['o or Enter','open or close that wallet'],['p','pin it'],['x','select it'],['f','refresh it']]},
+ main:{t:'Tracked', i:'Every wallet you track, as cards you can open. The totals row at the top follows the folder you pick.', c:[
+  ['txt:Compare two','Tracked views','A row of quick views: all wallets, wallets past a health level, and Compare two.','n'],
+  ['#filterInput','Filter wallets','Searches names, labels, notes, tags and folders. Type tag:farm to search tags only.'],
+  ['?#filtersBtn','Filters','Opens the status filter, sort, Reverse, Expand, Collapse and Compact. A dot on it means a filter or sort is on.'],
+  ['#quickFilter','Status filter','Shows only wallets that are pinned, have alerts, are stale, have new activity, a refund ready, no votes, and more.','n'],
+  ['#sortSelect','Sort','Orders the cards by balance, resources, holdings, activity, folder or label.','n'],
+  ['#sortDirBtn','Reverse','Flips the current order.'],
+  ['#expandAllBtn','Expand','Opens every card.'],['#collapseAllBtn','Collapse','Closes every card.'],
+  ['#viewToggleBtn','Compact','One line per wallet.'],
+  ['#folderPick','All wallets','Pick folders to include or exclude, Ungrouped too. Totals and every list follow it.'],
+  ['#toolbarMoreBtn','More','Bulk add, Import, Refresh stale, Select all shown, backups and exports, Focus and Clear all.'],
+  ['?#bulkBtn','Bulk add','Paste many names at once. A line that starts with # Farm puts the names under it into the Farm folder.'],
+  ['?#importBtn','Import','Brings in a backup or a list of names. It merges with what you have.'],
+  ['?#refreshStaleBtn','Refresh stale','Reads again only wallets that are old, failed or cached.'],
+  ['?#selectShownBtn','Select all shown','Ticks every wallet in the current filter so the selection bar can act on them.'],
+  ['?#exportJsonBtn','JSON backup','Saves wallets, labels, notes, folders, settings and history to a file you can import later.'],
+  ['?#exportCsvBtn','CSV','A spreadsheet of your wallets.'],
+  ['?#clearBtn','Clear all','Removes every tracked wallet after asking.'],
+  ['?#focusModeBtn','Focus','Hides everything but the wallet list.'],
+  ['?#copySummaryBtn','Copy summary','Copies a short text summary.'],['?#printReportBtn','Print report','A printable report of the wallets shown.'],
+  ['?txt:Daily summary','Daily summary','What changed since yesterday across your wallets.'],
+  ['txt:Upcoming unlocks','Upcoming unlocks & claims','Refunds, unlocks and claims coming up, with what is ready now. Open goes to Pending & Recovery.'],
+  ['?#bulkRefreshBtn','Selection bar','Shows once you tick wallets: refresh, pin, label, tag, move to a folder, mark reviewed, copy names or remove them.','n'],
+  ['?.wallet-card','Wallet cards','Tap a card to open balances, CPU/NET/RAM, refunds, staking, recent transfers, NFTs and tokens. ↻ refreshes it, Pin keeps it on top, Remove has Undo, and More has Label, Tags, Folder, Interval, Note, Report and Reviewed. Swipe right to pin, left to refresh.','n'],
+  ['?.q24f','Filters on transfers','Recent transfers start with no filters. Use this to hide spam, hidden tokens, dust or NFTs, or to show only incoming or outgoing. Set the starting filters in Settings › Transfer lists.','n']],
+  more:'Account names, tokens and collections on a card are links to their full pages in Explore.'},
+ pending:{t:'Pending & Recovery', i:'What your wallets can claim or are waiting on: refunds, unlocks, cooldowns, things found by a recovery scan and packs waiting to be signed.', c:[
+  ['txt:Refunds queue settings','Refunds queue settings','Choose which wallets and contracts the refunds queue checks.'],
+  ['txt:Open an unsigned pack','Open an unsigned pack','Opens a pack file you saved earlier. Each action still goes to your wallet to sign.'],
+  ['txt:Go to Staking & balances','Go to Staking & balances','Runs a recovery scan for one account.']],
+  views:{'All':'Everything in one list.','Ready now':'Claims you can make now. Open takes you to the step in Wallet actions.','Cooling down':'Waiting for a timer, with the time left.','Needs review':'Found by the last recovery scan. Check them before claiming.','Queued packs':'Unsigned packs you saved for later.'}},
+ portfolio:{t:'Tokens', i:'Every token across your tracked wallets added up, with which wallets hold it. Watched tokens stay on top.', c:[
+  ['#tokenFolder','All wallets','Pick folders to include or exclude. Group by folder gives each folder its own totals.'],
+  ['#tokenSort','Sort','Largest, smallest, name, most or fewest holders, watched first.','n'],
+  ['#tokenSearch','Search token or find holders','Finds a token in your wallets, or lists the top holders of any token.'],
+  ['#rebuildAggBtn','Rebuild','Adds everything up again from the saved wallet data.'],
+  ['#d19SpamBtn','Spam check','Marks tokens that look like spam so you can hide them.'],
+  ['#xLedgerSync','Sync ledger','Reads your wallets\u2019 history so the P&L below can be worked out.'],
+  ['#taxBuild','Build P&L','Profit and loss for a wallet or all of them, by the method you choose. Export as CSV or JSON.'],
+  ['txt:Price and cost overrides','Price and cost overrides','Set your own price or cost where the history has none.'],
+  ['#dustScan','Scan','Finds tiny balances worth sweeping.'],
+  ['#dustSweep','Plan sweep','Plans sending that dust to one wallet. Nothing is sent until you review and sign each step.'],
+  ['#xRewardsScan','Scan all wallets','Finds rewards your wallets can claim.'],
+  ['#xTmRecord','Record now','Records today\u2019s total so the value chart grows.'],
+  ['#xSnapSave','Save snapshot','Saves every balance now so you can compare later.'],
+  ['#xSnapDiff','Compare','Shows what changed between two snapshots.']],
+  views:{'Balances & P&L':'Token totals, profit and loss, dust and rewards.','Changes & snapshots':'Opens the Changes page.'},
+  more:'Every token name is a link to its token page, and the Swap button on a token row opens Swap with it filled in.'},
+ health:{t:'Health', i:'Wallets whose CPU, NET or RAM is under pressure, so you can see which need more staked.', c:[
+  ['#healthThreshold','Resource usage threshold','Show wallets over 70, 80 or 90 percent, or all.'],
+  ['#healthSort','Sort wallets','Worst first, or by CPU, NET or RAM.','n'],
+  ['#healthRefreshBtn','Refresh all','Reads every wallet\u2019s resources again.']]},
+ compare:{t:'Compare', i:'Two tracked wallets side by side: balances, resources and NFTs.', c:[
+  ['#compareA','first wallet','The first wallet.'],['#compareB','second wallet','The second wallet.'],['#compareRunBtn','Compare','Shows them side by side.']]},
+ snapshots:{t:'Changes', i:'How each wallet\u2019s total WAX changed over a period, plus saved snapshots.', c:[
+  ['#chgPeriod','Change period','Since your last visit, 24 hours, 7 days or 30 days.'],
+  ['#chgFolder','All wallets','Which folders count.'],
+  ['#chgShow','Show','Gains, losses or both.'],['#chgGroup','Group','One list, or a section per folder.'],
+  ['#chgSort','Sort','Biggest gain or loss, largest move, or percent.'],['#chgUnit','Show change in','WAX or USD.'],
+  ['#takeSnapshotBtn','Take snapshot','Saves your totals now. Two or more draw a trend.'],
+  ['#clearSnapshotsBtn','Clear history','Deletes saved snapshots after asking.'],
+  ['#snapDiffBtn','Diff snapshots','Shows what changed between two snapshots.']],
+  views:{'Balances & P&L':'Opens the Tokens page.','Changes & snapshots':'This page.'},
+  more:'Tap a wallet row to open its chart for the period.'},
+ children:{t:'Children', i:'Accounts that each tracked wallet created. Lists are saved and only grow.', c:[
+  ['#scanChildrenBtn','Scan all','Reads every wallet\u2019s children again.'],
+  ['#childSort','Sort','Newest, oldest, name, or untracked first.','n'],
+  ['#k19TreeTog','Show as a tree','Shows who created whom as a tree.']],
+  more:'A Partial history note means only some nodes answered, so very old children may be missing. Re-sync later.'},
+ keys:{t:'Keys', i:'Every permission on your wallets with its keys, plus a check for keys shared between accounts.', c:[
+  ['#keysSyncBtn','Look up shared keys','Checks every key for other accounts that use it. This can be many requests.'],
+  ['#keysSort','Sort','Order the list.','n'],['#keysSearch','Search wallet or key','Find a wallet or a key.'],
+  ['?txt:Key risk check','Key risk check','Wallets worth a look, for example a key shared with an account you don\u2019t track.'],
+  ['?txt:How to change a key safely','How to change a key safely','The steps, in order.'],
+  ['?txt:Open key generator','Open key generator','Makes a key pair on this device. The private key is never saved or sent.'],
+  ['?txt:Open permissions','Open permissions','Opens Wallet actions › Permission builder.'],
+  ['?txt:Find wallets','Find wallets','Lists other accounts on the same key. Track adds one.']]},
+ stakes:{t:'Staking & balances', i:'Finds what an account has staked, locked or is owed across contracts, and how to get it back.', c:[
+  ['#stWhoIn','account name','The account to check.'],['#stGo','Check','Reads its stakes and balances.'],
+  ['#sxGo','Search recent history','Looks through the last 1,000 actions for contracts holding something for it.'],
+  ['#sxAll','Search all history','Every action. Slower.'],
+  ['#sxOneIn','contract name','Look inside one contract.'],['#sxOneGo','Look inside','Reads that contract\u2019s tables for this account.']],
+  more:'Claims it finds use the contract\u2019s own claim, withdraw or unstake, and go to your wallet to sign.'},
+ activity:{t:'Activity', i:'Everything your wallets did, newest first and grouped by day: transfers, staking, votes, RAM, NFTs and any other contract action.', c:[
+  ['#activityFolder','All wallets','Which folders to include.'],['#activitySort','Sort','Newest, oldest, largest, by wallet or by token.','n'],
+  ['#activityRefreshBtn','Refresh','Reads new activity.'],['#activityCsvBtn','CSV','Exports what is shown.'],
+  ['#activityTypesBtn','All activity','Tick the kinds of action to show.'],
+  ['#d19RiskChip','Suspicious','Shows only actions that look risky, like a new permission or a drain pattern.'],
+  ['#activityFilter','Filter wallet, account, token, memo','Searches the list.'],
+  ['txt:Filters:','Filters','Hide spam, hidden tokens, dust or NFTs, or show one direction. Nothing is filtered at first.'],
+  ['?#actMoreBtn','Load older activity','Shows saved older rows, then reads the next older page for each wallet.']],
+  views:{'List':'The list of actions.','Web':'Who your wallets trade with, as a map.'},
+  more:'Tap a transfer to add a private note. Words starting with # become tags you can filter by.'},
+ dive:{t:'Deep dive', i:'Follow WAX, a token or NFTs between accounts on a live map.', c:[
+  ['#dd-accts','Accounts','The accounts to start from.','n'],['#dd-dir','Direction','Incoming, outgoing or both.','n'],
+  ['#dd-token','Token','WAX, all tokens or NFTs.','n'],['#dd-go','Visualize','Draws the map.'],
+  ['#d19DdBtn','Check for drain signs','Looks for the patterns of a drained wallet.'],
+  ['#dd-expall','Expand all connected','Grows the map by the steps you choose.'],['#dd-mine','My tracked wallets','Adds your wallets.'],
+  ['#dd-find','Find an account in the map','Jumps to an account.'],['#dd-csv','Export CSV','Exports the links.'],
+  ['#xGSave','Save','Saves this map by name. Open and Delete manage saved maps.'],['#xGPng','Save PNG','Saves a picture.']],
+  views:{'Map':'The map.','Nodes':'Which servers it reads from.','Cache':'What is saved on this device.','How it works':'A longer explanation.'},
+  more:'Double-tap an account on the map to grow it from there.'},
+ nfts:{t:'NFTs', i:'Every NFT across your wallets, grouped by collection, with which wallets hold them.', c:[
+  ['#nftFolder','All wallets','Which folders to include.'],['#nftSort','Sort','Most, fewest, name or holders.','n'],
+  ['#nftSearch','Search collection or find holders','Find a collection, or list who holds it.']],
+  views:{'Collections':'Collections with counts and holders.','Gallery':'Pictures of your NFTs.','Set check':'Which pieces of a set you are missing.','Bulk':'Pick many NFTs to send, list or burn in one go.','Sweep':'Move NFTs from many wallets to one.','My NFTs index':'A saved index of what you hold, for fast search.','Sell & offers':'Your listings and offers waiting for an answer.'}},
+ market:{t:'Market', i:'Listings, sales and offers for a collection across WAX marketplaces.', c:[
+  ['#mk-coll','collection name','The collection to load.'],['#mkLoad','Load','Loads it.'],
+  ['#k19FlGo','Compare floors across markets','The lowest price on each marketplace.'],
+  ['#mkSort','Sort','Price or newest.','n'],['#mkRefNow','Refresh now','Reads it again. The arrows change how often it refreshes.'],
+  ['#mkClear','Clear market cache','Forgets saved market data.'],
+  ['#mkCockpit','Seller cockpit','Your listings and offers in one place.'],
+  ['?#mkTpl','Template','Narrow to one template by name or ID.'],
+  ['#xExGo','Search','Searches across the collections you type.'],
+  ['?txt:View cart','View cart','What you picked to buy. Each purchase goes to your wallet to sign.']],
+  views:{'Listings':'For sale now.','Recent sales':'What sold lately.','Transfers':'Recent moves.','Buy offers':'Offers to buy.','Template offers':'Offers on a template.','Every collection':'Every collection at once.'}},
+ drops:{t:'Drops', i:'NFT drops from NeftyBlocks, AtomicDrops, NFTHive and WaxDAO.', c:[
+  ['txt:Drop calendar','Drop calendar','Every upcoming drop on a calendar.'],
+  ['#drRefresh','Refresh','Reads the drops again.'],
+  ['#drLink','Drop link, key or number','Open one drop: paste its link, or a number (123 for NeftyBlocks, a123 for AtomicDrops).'],
+  ['#drLinkGo','Open','Opens it.'],['#drQ','Search','Search drops by name, collection, template, #id or free.'],
+  ['#drSort','Sort','Live first, newest, oldest or price.','n'],
+  ['#drCollQ','Find a collection','Narrow to collections.'],
+  ['#i19DrIcs','Export calendar (.ics)','Adds the drops shown to your calendar app.']],
+  views:{'Live':'On sale now.','Upcoming':'Not started yet.','Sold out':'Nothing left.','Ended':'Finished.','Any price':'Free and paid.','Free':'Free only.','Paid':'Paid only.','NeftyBlocks':'Include NeftyBlocks.','AtomicDrops':'Include AtomicDrops.','NFTHive':'Include NFTHive. ! means it could not be read.','WaxDAO':'Include WaxDAO. ! means it could not be read.'}},
+ dropcal:{t:'Drop calendar', i:'Every upcoming drop from all four drop contracts, read from the chain and kept on this device.', c:[
+  ['#p23Go','Read all drops','Reads the drop tables. Once it has, the button says Refresh and only fetches what is new.','l'],
+  ['#p23Stop','Stop','Stops reading. It carries on where it left off next time.'],
+  ['#p23Q','Collection or drop name','Search the calendar.'],
+  ['#p23Prev','Previous month','Earlier month.'],['#p23Next','Next month','Later month.'],['#p23Today','Today','Back to this month.']],
+  views:{'All':'Every source.','NeftyBlocks':'NeftyBlocks only.','AtomicDrops':'AtomicDrops only.','NFTHive':'NFTHive only.','WaxDAO':'WaxDAO only.'},
+  more:'Tap a day to see its drops.'},
+ blends:{t:'Blends', i:'Blends, upgrades and packs you can open, from WaxDAO and NeftyBlocks.', c:[
+  ['#blRefresh','Refresh','Reads them again.'],['#blLive','Live only','Hide ended ones.'],
+  ['#blWho','Blend as','The account whose NFTs are checked against each blend.'],['#blSort','Sort','Newest, oldest, ending soonest or name.','n'],
+  ['#blQ','Search','Search by name, collection, template or number.']],
+  views:{'WaxDAO':'WaxDAO blends.','NeftyBlocks':'NeftyBlocks blends.','Upgrades':'Upgrades.','Blenderizer':'Blenderizer.','Packs':'Packs.'}},
+ actions:{t:'Wallet actions', i:'Pick an action, fill it in, then Review and sign. The page builds the action, your wallet shows it and test-runs it, and nothing is sent until you approve it there.', c:[
+  ['#wa-for','Show info for','Shows balances and resources for this account beside the form. Pick one of your wallets or type any account.'],
+  ['#waGo','Review and sign','Shows exactly what will be signed, then opens your wallet.'],
+  ['#xPackOpen','Open unsigned pack','Opens a saved pack of actions.'],
+  ['#xQueueTtl','How long saved actions keep','How long a saved, unsigned action stays.','n'],
+  ['#xEncQ','Search contract or action','A list of common contracts and their actions. Use opens one in Custom action.']],
+  views:{'Send tokens':'Send WAX or any token, to any account, your own wallets included.','Send NFTs':'Send NFTs to an account.','Trade offers':'Make, accept or cancel NFT trade offers.','Burn NFTs':'Burn NFTs you own.','Stake / unstake':'Stake WAX for CPU and NET, or unstake (it comes back as a refund after 3 days).','Claim refund':'Claim an unstake refund once it is ready.','Buy / sell RAM':'Buy RAM by WAX or bytes, or sell it.','Open / close balance':'Open or close a token balance row.','Vote':'Vote for producers or a proxy.','Claim vote rewards':'Claim voting rewards.','Permission builder':'Change keys and permissions, with checks.','Key rotation':'Replace a key in safe steps.','Return received':'Send back something you received.','Custom action':'Any contract action, with fields built from the contract\u2019s own definition.','Claim a won name':'Claim a premium name you won.','Bid refund':'Get back an outbid name bid.','Swap':'Opens Swap.','Send to many':'Opens Send to many.','Pending & Recovery':'Opens Pending & Recovery.','Name bids':'Opens Name bids.','Check all my lost bids':'Checks your lost name bids.'},
+  more:'To move funds between your own wallets, sign in with the wallet that sends, pick Send tokens and enter the other wallet.'},
+ swap:{t:'Swap', i:'Swap tokens at the best route across Alcor, Defibox and Taco. No fee is added. Test swap runs it without sending; Swap opens your wallet.', c:[
+  ['#swAmt','Amount','How much to swap. 25%, 50% and Max use your balance.','n'],
+  ['#swFlip','Swap the two tokens','Flips from and to.'],
+  ['#swAcct','account name','The account that swaps.'],
+  ['#swSlipC','Custom','Your own slippage limit, beside the preset ones.','n'],
+  ['#swTest','Test swap','Test-runs it on the chain and shows what you would get. Nothing is sent.'],
+  ['#swGo','Swap','Opens your wallet to sign.'],
+  ['txt:Price chart','Price chart','The price over time.'],['txt:Liquidity pools','Liquidity pools','Pools for this pair.'],
+  ['txt:Recent trades','Recent trades','Latest trades.'],['txt:Holders','Holders','Top holders.'],['txt:Contract check','Contract check','Checks on the token contract.'],
+  ['txt:Your position','Your position','What you hold.'],['txt:Price alerts','Price alerts','Get told when a price is reached.'],
+  ['txt:Target-price swaps','Target-price swaps','A swap that waits for your price, then asks you to sign.']],
+  views:{'Alcor':'Include Alcor routes.','Defibox':'Include Defibox routes.','Taco':'Include Taco routes.'}},
+ bids:{t:'Name bids', i:'Every active premium name auction, with the top bid and when it closes.', c:[
+  ['#bidsViewBtn','Active bids','Switch between active bids and your saved names.'],
+  ['#g19BidBtn','Check all my lost bids','Finds bids you lost that can be refunded.'],
+  ['#bidsQ','Search active bids','Search names.'],['#bidsWho','Filter by bidder','One bidder.'],
+  ['#bidsSort','Sort','Order the auctions.','n'],['#bidsLen','Name length','Filter by length.'],['#bidsShow','Show','Which auctions to show.','n'],
+  ['#bidsAuto','Auto-refresh','How often it updates.'],['#bidsCsvA','Export CSV','Exports what is shown.']]},
+ creator:{t:'Creator Studio', i:'Tools for running a collection or a token, grouped by job. Pick a group, then a tool.', c:[
+  ['#cr-actor','your account','The creator account the tools work for.','n'],
+  ['#crActorLookup','Look up','Reads its collections and roles.'],
+  ['#crCollRefresh','Scan my collections','Finds collections where it is an author or can edit.']],
+  views:{'Setup':'Collections and the basics.','Mint & Airdrop':'Mint, batch mint, blueprints and airdrops.','Audience':'Holders and allowlists.','Drops':'Your drops and a calendar of them.','Provenance':'Where your NFTs came from.','Wallet tools':'Create a token, create an account, make a key pair, send to many.','Create a token':'Every step a new token needs, unlocked one at a time.','Create an account':'Checks the name and the paying account.','Make a key pair':'Makes keys on this device. The private key is never saved or sent.','Send to many':'One token to a pasted list, up to 50 transfers per approval.','Collections':'Your collections.','Console':'Raw collection actions.','Batch mint':'Mint many at once.','Blueprints':'Saved mint setups.','RAM calc':'RAM needed for mints.','Holders':'Who holds your NFTs.','Allowlist':'Who may buy a drop.','Airdrop':'Send NFTs to a list.','Media':'Check images and video.','Analytics':'Sales and holders over time.','Drop admin':'Manage your drops.'}},
+ lookup:{t:'Look up', i:'One search for the whole chain: an account, transaction, block, key, token, NFT, template, schema or collection.', c:[
+  ['#acctInput','Search the chain','Type what you want to open. A number that could mean several things asks which.','n'],
+  ['#acctGo','Search','Opens it.'],
+  ['?#o22Recent','Recent','Your recent look ups. Clear forgets them.','n'],
+  ['?#acctSave','Track','Adds this account to your tracked wallets. ✓ Tracked means it already is.','n'],
+  ['?#acctRefresh','Refresh','Reads the page again.'],
+  ['?[data-open-activity]','In Activity','Shows this account in Activity.'],
+  ['?[data-open-dive]','Deep dive','Maps this account\u2019s transfers.'],
+  ['?[data-xl-tool="send"]','Send to','Opens Send tokens with this account filled in.'],
+  ['?[data-xl-tool="stake"]','Stake to','Opens Stake with this account filled in.']]},
+ settings:{t:'Settings', i:'Everything you can change, sorted into five groups. Pick a group, then open a section.', c:[
+  ['?#tourBtn','Replay quick tour','The short first-start tour again.'],
+  ['?#selfTestBtn','Run self-test','Checks that every kind of server answers.'],
+  ['?#checkUpdBtn','Check for update','Looks for a newer version.']],
+  views:{'Safety & Privacy':'Alerts, spam, address book, safety checks.','Wallets & Views':'Display, sections, refresh, watchlists, transfer lists.','Chain & Data':'Servers, price, storage, backups.','Extensions & Sharing':'Adapters, workspaces, sharing.','Diagnostics':'Self-test, verification, about.'},
+  groups:{'Alerts':'Resource, balance and incoming-transfer alerts.','Alert rules':'Your own alert rules.','Spam hide-list':'Tokens and accounts to hide.','Address book':'Names for accounts, plus deny and allow lists.','Refunds queue':'Which refunds and unlocks are watched.','Workspaces':'Separate sets of wallets and settings.','Protocol adapters':'Add-ons that teach the tracker other contracts.','Bridge labels':'Names for bridge accounts.','Safety checks':'Checks run before you sign.','Backup':'Export, import and CSVs.','Display':'Theme, accent, density and the summary card.','Sections':'Which pages show where.','Auto-refresh':'How often wallets update.','Endpoints and failover':'Which public servers are used, in what order.','WAX price':'Where USD values come from.','Activity':'What shows in the Activity feed.','Transfer lists':'Which transfers are filtered out at first. Nothing is, unless you choose.','Token watchlist':'Tokens to keep on top.','NFT collection watchlist':'Collections to keep on top.','Saved lookups':'Accounts you looked up and saved.','Storage':'What this device keeps, and clearing it.','Share a summary':'A read-only page or text summary.','Self-test':'Check that servers respond.','Verification status':'What has been checked live.','About':'Version and updates.','Read me':'Privacy, installing, files and backups.','Shortcuts':'Keyboard and quick actions.'}}
+}; }
+function g25Kind(){ const h=String(location.hash||''), m=h.match(/^#([a-z]+)/i); return m?m[1].toLowerCase():''; }
+function g25Explore(k){ return ({account:'An account page: balances, value, CPU/NET/RAM, votes, tokens, NFTs, permissions and history. Nothing is saved unless you tap Track.',
+ token:'A token page: issuer, supply, holders and the top holders. Send this token and Swap start from here.',tx:'A transaction: every action in it and who authorised it.',block:'A block and its transactions.',key:'A public key and the accounts that use it. Both ways of writing the key are shown.',
+ asset:'An NFT: owner, mint number, attributes, owner history and sales.',template:'A template and its NFTs.',schema:'A schema and its fields.',collection:'A collection: its NFTs, holders, market and drops.',
+ network:'The network now: blocks, transactions per second, who is producing.',producers:'Block producers by rank.',producer:'A block producer.',proxies:'Voting proxies.',msig:'Multisig proposals. Approve, Run and Cancel open your wallet to sign.',
+ newtoken:'Create a token, one step at a time.',newaccount:'Create an account.',keygen:'Make a key pair on this device. The private key is never saved or sent.',multisend:'Send one token to many accounts.',table:'A contract table.',contract:'A contract: actions, data types and tables.'})[k]||''; }
+function g25Lab(el){ if(!el) return ''; let t='';
+ if(el.tagName==='SUMMARY'){ const tn=Array.from(el.childNodes).find(c=>c.nodeType===3&&c.textContent.trim()); t=(tn&&tn.textContent)||el.textContent; }
+ else if(el.tagName==='SELECT') t=el.getAttribute('aria-label')||g25LabFor(el)||el.getAttribute('title')||'';
+ else if(el.tagName==='INPUT'&&(el.type==='checkbox'||el.type==='radio')){ const l=el.closest('label'); t=el.getAttribute('aria-label')||(l?l.textContent:'')||el.title||''; }
+ else if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') t=el.getAttribute('aria-label')||g25LabFor(el)||el.getAttribute('placeholder')||el.title||'';
+ else t=el.getAttribute('aria-label')||el.textContent||el.title||'';
+ return String(t).replace(/\s+/g,' ').trim(); }
+function g25LabFor(el){ try{ const l=el.labels&&el.labels[0]; if(!l) return ''; const c=l.cloneNode(true); c.querySelectorAll('input,select,textarea,button,.meta,small').forEach(x=>x.remove()); return c.textContent.replace(/\s+/g,' ').trim().slice(0,60); }catch(e){ return ''; } }
+function g25Norm(t){ return String(t||'').replace(/^[^A-Za-z0-9]+/,'').replace(/[\s▾▸↗]+$/,'').replace(/\s*\(\d+\)$/,'').replace(/\s+\d+$/,'').replace(/!$/,'').trim(); }
+function g25Panel(p){ return p==='everywhere'?document.body:document.getElementById('panel-'+p); }
+function g25Shown(el,root){ for(let e=el;e&&e!==root&&e!==document.body;e=e.parentElement){ if(e.hidden) return false; if(e.classList&&e.classList.contains('tab-panel')) break; let cs=null; try{ cs=getComputedStyle(e); }catch(x){} if(cs&&(cs.display==='none'||cs.visibility==='hidden')) return false; } return true; }
+function g25Inside(el,root){ const d=el.closest('details'); return (d&&root.contains(d)&&!d.open&&el.tagName!=='SUMMARY'&&!(el.parentElement===d))?d:null; }
+function g25Find(sel,root){ if(!root) return null; const opt=sel.charAt(0)==='?'; if(opt) sel=sel.slice(1);
+ if(sel.indexOf('txt:')===0){ const w=sel.slice(4).toLowerCase(); const all=root.querySelectorAll('button,summary,h2,h3,h4,a'); for(const el of all){ if(root===document.body&&el.closest('.tab-panel,.modal-backdrop')) continue; if(g25Norm(g25Lab(el)).toLowerCase().indexOf(w)===0&&g25Shown(el,root)) return el; } return null; }
+ let els=[]; try{ els=Array.from(root.querySelectorAll(sel)); }catch(e){ return null; }
+ if(root===document.body) els=els.filter(el=>!el.closest('.tab-panel,.modal-backdrop'));
+ return els.find(el=>g25Shown(el,root))||null; }
+/* what the guide shows for a page: [{el,name,what,kind,now}] read from the page itself */
+function g25Read(p){ const P=g25Pages()[p], root=g25Panel(p); const out={known:[],views:[],groups:[],other:[],more:0}; if(!P||!root) return out;
+ const used=new Set();
+ (P.c||[]).forEach(c=>{ const el=g25Find(c[0],root); if(!el) return; used.add(el); const live=g25Norm(g25Lab(el)); out.known.push({el,name:((c[3]||'').indexOf('n')<0&&live&&live.length<=48)?live:c[1],note:c[1],what:c[2],sel:c[0]}); });
+ const seenV=new Set();
+ if(P.views||P.groups) root.querySelectorAll('button,summary,[role=tab]').forEach(el=>{ if(used.has(el)||!g25Shown(el,root)) return; let n=g25Norm(g25Lab(el)); if(P.views&&!P.views[n]&&P.views[n.replace(/\d+$/,'')]) n=n.replace(/\d+$/,'');
+  if(P.views&&P.views[n]&&el.tagName!=='SUMMARY'&&!seenV.has(n)){ seenV.add(n); used.add(el); out.views.push({el,name:n,what:P.views[n],now:el.getAttribute('aria-pressed')==='true'||el.classList.contains('on')||el.classList.contains('active')}); return; }
+  if(P.groups&&el.tagName==='SUMMARY'){ const keys=Object.keys(P.groups).sort((a,b)=>b.length-a.length); const k=keys.find(k=>n.indexOf(k)===0); if(k&&!seenV.has('g:'+k)){ seenV.add('g:'+k); used.add(el); const d=el.parentElement; out.groups.push({el,name:k,what:P.groups[k],now:!!(d&&d.open)}); } } });
+ const names=(typeof state==='object'&&state&&Array.isArray(state.wallets))?state.wallets.slice().sort((a,b)=>b.length-a.length):[];
+ const seen=new Set(), closed=new Map(); let n=0;
+ root.querySelectorAll('button,select,input,textarea,summary').forEach(el=>{ if(used.has(el)) return; if(root===document.body) return;
+  if(el.type==='hidden'||el.closest('.g25skip')||!g25Shown(el,root)) return; if(out.known.some(k=>k.el.contains(el)||k.el===el)) return;
+  if(el.tagName==='SUMMARY'&&out.groups.some(g=>g.el===el)) return;
+  if(el.tagName==='SUMMARY'&&el.parentElement&&el.parentElement.tagName==='DETAILS'&&!el.parentElement.open){ closed.set(el.parentElement,closed.get(el.parentElement)||0); return; }
+  const d=g25Inside(el,root); if(d){ const sm=d.querySelector('summary'); if(sm&&(used.has(sm)||out.groups.some(g=>g.el===sm))) return; closed.set(d,(closed.get(d)||0)+1); return; }
+  let lab=g25Lab(el); if(!lab&&el.title) lab=el.title; if(!lab||lab.length<2&&!el.title) return;
+  if(/^(Mon|Tue|Wed|Thu|Fri|Sat|Sun) [A-Z][a-z]{2} \d{1,2} \d{4}/.test(lab)) return;
+  names.forEach(w=>{ if(w) lab=lab.split(w).join('a wallet'); }); lab=lab.slice(0,70);
+  const key=lab.toLowerCase(); if(seen.has(key)) return; seen.add(key);
+  if(++n>40){ out.more++; return; }
+  const tip=(el.title&&el.title!==lab&&g25Lab(el)!==el.title)?el.title:'';
+  out.other.push({el,name:lab,what:tip,grp:g25Grp(el,root)}); });
+ const byPar=new Map(); closed.forEach((cnt,d)=>{ const k=d.parentElement; if(!byPar.has(k)) byPar.set(k,[]); byPar.get(k).push(d); });
+ byPar.forEach((ds,par)=>{ if(ds.length<4) return; const nm=ds.map(d=>{ const sm=d.querySelector('summary'); return sm?g25Norm(g25Lab(sm)).split(' ')[0]:''; }).filter(Boolean);
+  const sm=ds[0].querySelector('summary'); ds.forEach(d=>closed.delete(d)); if(!sm) return; const g=g25Grp(sm,root);
+  out.other.push({el:sm,name:(g?g+': ':'')+ds.length+' sections to open',what:nm.slice(0,8).join(', ')+(nm.length>8?' and '+(nm.length-8)+' more':'')+'.',grp:g,closed:true}); });
+ closed.forEach((cnt,d)=>{ const sm=d.querySelector('summary'); if(!sm) return; let lab=g25Norm(g25Lab(sm)); names.forEach(w=>{ if(w) lab=lab.split(w).join('a wallet'); }); const key='closed:'+lab.toLowerCase(); if(!lab||seen.has(key)) return; seen.add(key);
+  out.other.push({el:sm,name:lab,what:cnt?cnt+' option'+(cnt===1?'':'s')+' inside. Tap it to open.':'Tap it to open.',grp:g25Grp(sm,root),closed:true}); });
+ return out; }
+function g25Grp(el,root){ const d=el.closest('details'); if(d&&root.contains(d)&&d.open){ const s=d.querySelector('summary'); if(s&&s!==el) return g25Norm(g25Lab(s)); }
+ for(let e=el.parentElement;e&&e!==root;e=e.parentElement){ const h=Array.from(e.children).find(c=>/^H[2-4]$/.test(c.tagName)||(c.classList&&c.classList.contains('card-title'))); if(h&&!h.contains(el)) return g25Norm(g25Lab(h)).replace(/([^\d\s])\d+$/,'$1').slice(0,60); }
+ return ''; }
+function g25Title(p){ const P=g25Pages()[p]; if(!P) return p; if(p==='lookup'){ const k=g25Kind(); if(k&&g25Explore(k)) return 'Explore › '+k.charAt(0).toUpperCase()+k.slice(1)+' page'; }
+ let sec=''; try{ const s=secList().find(x=>x[3].indexOf(p)>=0); if(s) sec=s[2]+' › '; }catch(e){} return sec+P.t; }
+function g25PageList(){ const L=[['everywhere','Everywhere']]; try{ secList().forEach(s=>s[3].forEach(t=>{ if(g25Pages()[t]) L.push([t,s[2]+' › '+g25Pages()[t].t]); })); }catch(e){}
+ Object.keys(g25Pages()).forEach(t=>{ if(!L.some(x=>x[0]===t)) L.push([t,g25Pages()[t].t]); }); return L; }
+var G25_; function G25(){ return G25_||(G25_={page:'',items:[],q:''}); }
+function g25Li(it,i,extra){ return '<li><b>'+esc(it.name)+'</b>'+(it.now?'<span class="g25now">'+(it.grpOpen?'open':'showing now')+'</span>':'')+(it.what?' '+esc(it.what):'')+(it.el?'<button type="button" class="linkbtn" data-g25-show="'+i+'">Show me</button>':'')+(extra||'')+'</li>'; }
+function g25Render(p){ const box=document.querySelector('#guideModal .guide-modal'); if(!box) return; const G=G25(); G.page=p; G.items=[];
+ const P=g25Pages()[p], body=$('g25Body'); const sel=$('g25Page'); if(sel) sel.value=p;
+ if(!P||!body){ return; }
+ const cur=curTabName(); const R=g25Read(p); let h='';
+ const where=(p===cur||(p==='everywhere'))?'':'<button type="button" class="secondary" data-g25-go="'+esc(p)+'">Go to this page</button>';
+ h+='<p class="g25where">'+(p===cur?'You are on <b>'+esc(g25Title(p))+'</b>.':p==='everywhere'?'':'Help for <b>'+esc(g25Title(p))+'</b>. You are on '+esc(g25Title(cur)||cur)+'.')+'</p>';
+ let intro=P.i; if(p==='lookup'){ const k=g25Kind(), x=g25Explore(k); if(x&&cur==='lookup') intro=x+' '+P.i; }
+ h+='<p>'+esc(intro)+'</p>'+where;
+ const push=(arr,label)=>{ if(!arr.length) return; h+='<div class="g25sec">'+esc(label)+'</div><ul class="g25list">'; arr.forEach(it=>{ const i=G.items.push(it)-1; h+=g25Li(it,i); }); h+='</ul>'; };
+ const nowV=R.views.filter(v=>v.now).map(v=>v.name);
+ if(nowV.length&&p===cur) h+='<p class="g25where">Showing: '+esc(nowV.join(', '))+'</p>';
+ push(R.views,p==='actions'?'Actions you can pick':p==='settings'?'Groups':p==='creator'?'Groups and tools':'Views and filters on this page');
+ R.groups.forEach(g=>{ g.grpOpen=true; }); push(R.groups,'Sections here');
+ push(R.known,p==='everywhere'?'At the top of every page':'On this page');
+ if(R.other.length){ const by=new Map(); R.other.forEach(o=>{ const k=o.grp||''; if(!by.has(k)) by.set(k,[]); by.get(k).push(o); });
+  h+='<div class="g25sec">'+(p==='actions'?'Fields and buttons of what you picked':'Also on this page')+'</div>';
+  by.forEach((arr,k)=>{ if(k) h+='<p class="g25more"><b>'+esc(k)+'</b></p>'; h+='<ul class="g25list">'; arr.forEach(it=>{ const i=G.items.push(it)-1; h+=g25Li(it,i); }); h+='</ul>'; });
+  if(R.more) h+='<p class="g25more">And '+R.more+' more on this page.</p>'; }
+ if(p!=='everywhere'&&!R.known.length&&!R.views.length&&!R.other.length) h+='<p class="g25more">This page fills in once you open it.</p>';
+ if(P.more&&(R.known.length||R.views.length)) h+='<p class="g25more">'+esc(P.more)+'</p>';
+ if(p==='everywhere'&&P.keys){ h+='<div class="g25sec">Keys</div><ul class="g25list">'+P.keys.map(k=>'<li><b>'+esc(k[0])+'</b> '+esc(k[1])+'</li>').join('')+'</ul>';
+  h+='<div class="g25sec">Help for each page</div><div class="g25pages">'+g25PageList().filter(x=>x[0]!=='everywhere').map(x=>'<button type="button" class="mk-chip" data-g25-page="'+esc(x[0])+'">'+esc(x[1])+'</button>').join('')+'</div>';
+  h+='<p class="g25more">The tracker only reads public data. Every action is built here and opened in your wallet, which test-runs it before you approve. Keys you make here stay on this device and are never saved.</p>'; }
+ body.innerHTML=h; }
+function g25SearchAll(q){ const W=String(q||'').toLowerCase().split(/\s+/).filter(Boolean); if(!W.length) return []; const P=g25Pages(), out=[];
+ const hit=t=>W.every(w=>t.toLowerCase().indexOf(w)>=0);
+ Object.keys(P).forEach(p=>{ const pg=P[p], root=g25Panel(p), T=g25Title(p);
+  if(hit(pg.t+' '+pg.i)) out.push({p,T,name:pg.t,what:pg.i});
+  (pg.c||[]).forEach(c=>{ if(hit(c[1]+' '+c[2])) out.push({p,T,name:c[1],what:c[2],sel:c[0]}); });
+  ['views','groups'].forEach(k=>{ if(pg[k]) Object.keys(pg[k]).forEach(n=>{ if(hit(n+' '+pg[k][n])) out.push({p,T,name:n,what:pg[k][n]}); }); }); });
+ return out.slice(0,40); }
+function g25RenderSearch(q){ const body=$('g25Body'); if(!body) return; const R=g25SearchAll(q); const G=G25(); G.items=[];
+ body.innerHTML=R.length?'<div class="g25sec">'+R.length+' match'+(R.length===1?'':'es')+'</div><ul class="g25list">'+R.map((r,i)=>'<li><b>'+esc(r.name)+'</b> <span class="meta">'+esc(r.T)+'</span> '+esc(r.what)+'<button type="button" class="linkbtn" data-g25-page="'+esc(r.p)+'">Help for this page</button></li>').join('')+'</ul>':'<p class="g25more">Nothing in the guide matches. The search box at the top of the page also finds settings, wallets, tokens and collections.</p>'; }
+function g25Setup(){ const m=$('guideModal'); if(!m||m.getAttribute('data-g25')) return; const box=m.querySelector('.guide-modal'); if(!box) return; m.setAttribute('data-g25','1');
+ const acts=box.querySelector('.modal-actions'); Array.from(box.children).forEach(c=>{ if(c!==acts) c.remove(); });
+ const top=document.createElement('div'); top.innerHTML='<h3>Guide</h3><div id="g25Bar"><label for="g25Page" class="meta">Help for</label><select id="g25Page" aria-label="Help for which page"></select></div><input type="search" id="g25Q" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off"><div id="g25Body" aria-live="polite"></div>';
+ Array.from(top.childNodes).forEach(c=>box.insertBefore(c,acts));
+ if(acts&&!$('g25Tour')){ const b=document.createElement('button'); b.type='button'; b.className='secondary'; b.id='g25Tour'; b.textContent='Quick tour'; acts.insertBefore(b,acts.firstChild); b.addEventListener('click',()=>{ m.classList.remove('open'); try{ openTour(); }catch(e){} }); }
+ const sel=$('g25Page'); sel.innerHTML=g25PageList().map(x=>'<option value="'+esc(x[0])+'">'+esc(x[1])+'</option>').join('');
+ sel.addEventListener('change',()=>{ const q=$('g25Q'); if(q) q.value=''; g25Render(sel.value); });
+ $('g25Q').addEventListener('input',e=>{ const v=e.target.value.trim(); if(v) g25RenderSearch(v); else g25Render(G25().page||g25Cur()); });
+ box.addEventListener('click',e=>{ const t=e.target.closest&&e.target.closest('[data-g25-show],[data-g25-page],[data-g25-go]'); if(!t) return;
+  if(t.hasAttribute('data-g25-page')){ const q=$('g25Q'); if(q) q.value=''; g25Render(t.getAttribute('data-g25-page')); box.scrollTop=0; return; }
+  if(t.hasAttribute('data-g25-go')){ const p=t.getAttribute('data-g25-go'); m.classList.remove('open'); activateTab(p); return; }
+  const it=G25().items[Number(t.getAttribute('data-g25-show'))]; if(it&&it.el) g25ShowEl(it.el); });
+ new MutationObserver(()=>{ const open=m.classList.contains('open'); if(open&&!m.__g25o){ m.__g25o=true; const q=$('g25Q'); if(q) q.value=''; g25Render(g25Cur()); } else if(!open) m.__g25o=false; }).observe(m,{attributes:true,attributeFilter:['class']});
+}
+function g25Cur(){ const c=curTabName(); return g25Pages()[c]?c:'everywhere'; }
+function g25Open(p){ g25Setup(); const m=$('guideModal'); if(!m) return; m.__g25o=true; m.classList.add('open'); const q=$('g25Q'); if(q) q.value=''; g25Render(p&&g25Pages()[p]?p:g25Cur()); }
+function g25ShowEl(el){ const m=$('guideModal'); if(m) m.classList.remove('open');
+ for(let d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details')) d.open=true;
+ if(el.tagName==='SUMMARY'&&el.parentElement&&el.parentElement.tagName==='DETAILS') el.parentElement.open=true;
+ try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){ try{ el.scrollIntoView(); }catch(x){} }
+ el.classList.add('g25hit'); setTimeout(()=>el.classList.remove('g25hit'),1800); try{ if(el.focus) el.focus({preventScroll:true}); }catch(e){} }
+try{ g25Setup(); }catch(e){}
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Guide for this page')) out.push({label:'Guide for this page',where:'Help',kind:'Help',kw:'guide help how does this work explain what does this do manual instructions page tour',run:()=>g25Open()});
+  if(!out.some(x=>x.label==='Search the guide')) out.push({label:'Search the guide',where:'Guide',kind:'Help',kw:'guide search help find explain',run:()=>{ g25Open(); setTimeout(()=>{ const q=$('g25Q'); if(q) q.focus(); },50); }}); }catch(e){} return out; }; }
 })();
 </script>
 </body>
