@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-XJV+F9kygKysY6XsgxTybMNW5sRouGJBFGXZtw1YIDI=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jmrZE1o1vz7Qi1PAEmz2GVCtcwPKVgoP1O4Y4CAug3U=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ferret Deck — WAX &amp; Antelope Wallet, Swap &amp; Recovery</title>
@@ -2553,7 +2553,7 @@ span.act-now,td .act-now{display:block}
   </div></details>
 
   <details class="settings-group"><summary>WAX price</summary><div class="panel-card-body">
-      <div class="empty" style="padding:0 0 6px">USD values are shown for WAX only. Other tokens are listed by amount. The price comes from Binance.</div>
+      <div class="empty" style="padding:0 0 6px">USD values are shown for WAX only. Other tokens are listed by amount. The price comes from Binance, or from Alcor or CoinGecko when Binance doesn’t answer.</div>
       <button class="secondary icon" id="refreshPricesBtn">Refresh WAX price</button>
   </div></details>
 
@@ -2625,7 +2625,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> (formerly WAX Tracker) is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.21b</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> (formerly WAX Tracker) is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.21c</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -3476,15 +3476,14 @@ function isStale(d){ return d&&d.loadedAt&&(Date.now()-d.loadedAt>STALE_MS); }
 function portfolioTotal(){ let t=0; for(const name of state.wallets){ const d=dataCache[name]; if(d&&d.account) t+=accountStats(d.account).total; } return t; }
 
 async function fetchWaxPrice(){
-  try{
-    const data=await fetchJSON('https://api.binance.com/api/v3/ticker/price?symbol=WAXPUSDT',null,8000);
-    if(data&&data.price){
-      waxPrice=parseFloat(data.price);
-      tokenPrices.WAX=waxPrice; try{ recordPx(waxPrice); }catch(e){}
-      $('pricePill').innerHTML='WAX ≈ <strong>$'+waxPrice.toFixed(6)+'</strong>';
-    }
-  }catch(e){
-    $('pricePill').textContent='WAX price unavailable';
+  let r=null; try{ r=await s21WaxPx(); }catch(e){}
+  const pill=$('pricePill');
+  if(r&&r.price>0){
+    waxPrice=r.price;
+    tokenPrices.WAX=waxPrice; try{ recordPx(waxPrice); }catch(e){}
+    pill.innerHTML='WAX ≈ <strong>$'+waxPrice.toFixed(6)+'</strong>'; pill.title='WAX price from '+r.src;
+  } else if(waxPrice==null){
+    pill.textContent='WAX price unavailable'; pill.title=(r&&r.err)||'';
   }
 }
 function tokenUsdValue(symbol, amount){
@@ -4676,7 +4675,7 @@ async function runSelfTest(){
     ['Hyperion: created accounts',()=>withFallback(getHyperionList(),b=>fetchJSON(b+'/v2/history/get_created_accounts?account=eosio&limit=1',null,15000)),r=>r&&(Array.isArray(r.accounts)||Array.isArray(r))?'ok':null],
     ['Light API (keys)',()=>withFallback(getLightList(),b=>fetchJSON(b+'/api/account/wax/eosio',null,12000)),r=>r&&typeof r==='object'?'ok':null],
     ['AtomicAssets',()=>fetchJSON(ATOMIC+'/atomicassets/v1/accounts/eosio',null,12000),r=>r&&r.success!==false?'ok':null],
-    ['WAX price',()=>fetchJSON('https://api.binance.com/api/v3/ticker/price?symbol=WAXPUSDT',null,8000),r=>r&&r.price?'$'+Number(r.price).toFixed(5):null],
+    ['WAX price',async()=>{ const r=await s21WaxPx(); if(!r||!r.price) throw new Error(r&&r.err||'no source answered'); return r; },r=>r&&r.price?'$'+Number(r.price).toFixed(5)+' from '+r.src:null],
     ['Browser storage',async()=>{ localStorage.setItem('wax-selftest','1'); localStorage.removeItem('wax-selftest'); return true; },()=>'ok']
   ];
   const rows=[]; const draw=()=>{ out.innerHTML=rows.join(''); };
@@ -5068,7 +5067,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.21b';
+const APP_VERSION='2026.12.21c';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -16135,7 +16134,7 @@ function sxlSumHtml(it){ const x=it&&it.sxlSum; if(!x) return ''; const n=x.n;
   return '<details class="sxl-sum"><summary>What the '+(x.deep?'deeper ':'')+'search did'+(x.stopped?' before you stopped it':'')+' · '+sxlTime(x.secs)+' · '+n.tests+' test run'+(n.tests===1?'':'s')+', '+n.passed+' passed</summary>'
     +'<div class="sxl"><div class="sxl-n">'+sxlNums(n)+'</div>'+(x.log.length?'<ul class="sxl-log">'+x.log.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>':'<p class="wa-hint">Nothing to show.</p>')+'</div></details>'; }
 function sxlPaint(force){ if(!SXL) return; const now=Date.now(); if(!force&&now-sxlT<200){ if(!SXL.pend){ SXL.pend=true; setTimeout(()=>{ if(SXL){ SXL.pend=false; sxlPaint(true); } },220); } return; } sxlT=now;
-  const b=document.getElementById('sxlBox'); if(b){ b.outerHTML=sxlHtml(); } else { try{ stRender(); }catch(e){} } }
+  const b=document.getElementById('sxlBox'); if(b){ const h=sxlHtml(); if(b.__h!==h){ b.outerHTML=h; const nb=document.getElementById('sxlBox'); if(nb) nb.__h=h; } } else { try{ stRender(); }catch(e){} } }
 document.addEventListener('click',e=>{ const b=e.target&&e.target.closest&&e.target.closest('[data-sxl-stop]'); if(!b||!SXL) return; e.preventDefault(); SXL.skip=true; sxlNote('Stop pressed: finishing the current transaction, then moving on to the next step'); sxlPaint(true); });
 async function stHeldLearn(owner,L,colls,who,it){ sxlStart(it,owner); try{ return await stHeldLearn0(owner,L,colls,who,it); } finally{ sxlEnd(); } }
 
@@ -19624,7 +19623,7 @@ function v25AggHtml(){ const O=v25Others().map(o=>Object.assign(v25Parse(o.code)
   +'<div class="toolbar"><button type="button" class="secondary" data-v25-clear>Clear shared marks</button></div>'; }
 { const _vh=l19VerHtml; l19VerHtml=function(){ let h=_vh.apply(this,arguments); try{ const A=v25Auto(), ok=l19Ok(), box=document.createElement('div'); box.innerHTML=h;
    box.querySelectorAll('.l19v').forEach(row=>{ const b=row.querySelector('[data-l19-ok]'), st=row.querySelector('.l19st'); if(!b||!st) return; const k=b.getAttribute('data-l19-ok'); if(ok[k]&&A[k]){ const sp=document.createElement('span'); sp.className='v25auto'; sp.textContent='· by itself'; sp.title=A[k]; st.appendChild(sp); } });
-   const first=box.querySelector('.meta'); if(first){ const n=document.createElement('div'); n.className='meta'; n.style.margin='0 0 6px'; n.textContent='Features now mark themselves when they finish for real here: a wallet loads from a live node, NFTs load, a transaction\u2019s details load, children are read, a floor price loads, or a transaction you signed is found on chain (swaps, multisig proposals and bid refunds too). Tick the rest yourself.'; first.insertAdjacentElement('afterend',n); }
+   const first=box.querySelector('.meta'); if(first){ const n=document.createElement('div'); n.className='meta'; n.style.margin='0 0 6px'; n.textContent='Features already confirmed on live WAX are no longer listed. Features now mark themselves when they finish for real here: children are read, a floor price loads, or a transaction you signed is found on chain (swaps, multisig proposals and bid refunds too). Tick the rest yourself.'; first.insertAdjacentElement('afterend',n); }
    h=box.innerHTML; }catch(e){} return h+v25ShareHtml(); }; }
 function v25AggPaint(){ const el=document.getElementById('v25Agg'); if(el) el.innerHTML=v25AggHtml(); }
 async function v25ReadFeedback(){ const note=document.getElementById('v25ReadNote'); if(note) note.textContent='Reading…';
@@ -20214,6 +20213,64 @@ try{ if(!L19_FEATS.some(x=>x[0]==='s20gstop')) L19_FEATS.push(['s20gstop','Stop 
 try{ const P=g25Pages; g25Pages=function(){ const o=P.apply(this,arguments); try{ const e=o.stakes.c.find(x=>x[0]==='?#s20dTop'); if(e) e[2]+=' Stop, beside Move on, ends just that search.'; }catch(e){} return o; }; }catch(e){}
 
 (function(){ const s=document.createElement('style'); s.textContent='.fd-net{flex:none;align-self:center;font-size:.68rem;font-weight:600;letter-spacing:.02em;padding:3px 8px;border-radius:999px;border:1px solid rgba(143,124,255,.45);color:var(--accent,#8f7cff);background:rgba(143,124,255,.12);white-space:nowrap}@media (max-width:420px){.fd-net{font-size:.62rem;padding:2px 6px}}'; document.head.appendChild(s); })();
+
+/* ===== 2026.12.21c: fixes from the live checks on WAX.
+   - Stop all searches stays at the top while the check's last step ("More places that may hold something for you") runs,
+     and stops that step too. A check started after Stop all searches searches normally again.
+   - Move on, Stop and the other buttons in a box that updates while a search runs no longer lose a tap when the box
+     redraws between pressing and lifting the finger, and the search box only redraws when something in it changed.
+   - The WAX price has two more sources: when Binance doesn't answer, it comes from Alcor, then CoinGecko.
+   - Verification status no longer lists the features already confirmed on live WAX.
+   Nothing here signs or sends anything. ===== */
+
+/* ---- 1. the More places step counts as a running search ---- */
+{ const _ra=r19After; r19After=async function(who){ if(!who||ST.itemsFor!==who||ST.stop) return; ST.moreBusy=true; try{ s20dPaint(); }catch(e){}
+   try{ return await _ra.apply(this,arguments); }
+   finally{ ST.moreBusy=false; try{ stRender(); }catch(e){} try{ s20dPaint(); }catch(e){} } }; }
+{ const _b=r19Backed, _p=r19Packs, _s=r19Subs;
+  r19Backed=async function(){ if(ST.stop) return; return await _b.apply(this,arguments); };
+  r19Packs=async function(){ if(ST.stop) return; return await _p.apply(this,arguments); };
+  r19Subs=async function(){ if(ST.stop) return; return await _s.apply(this,arguments); }; }
+{ const _rn=s20dRunning; s20dRunning=function(){ const L=_rn.apply(this,arguments); try{ if(ST.moreBusy&&!ST.busy) L.push('looking in more places for '+(ST.itemsFor||'the account')); }catch(e){} return L; }; }
+{ const _so=s20dSolo; s20dSolo=function(){ try{ if(ST.moreBusy) return false; }catch(e){} return _so.apply(this,arguments); }; }
+/* a new check after Stop all searches looks inside contracts again */
+{ const _sc=stCheck; stCheck=async function(){ try{ if(!ST.busy&&!SX.busy) SX.stop=false; }catch(e){} return _sc.apply(this,arguments); }; }
+
+/* ---- 2. a tap on a button that was redrawn mid-tap still counts ---- */
+var S21T=null, S21R=null;
+function s21Sig(b){ if(!b) return ''; const a=[]; for(const x of b.attributes){ if(/^data-|^aria-label$/.test(x.name)) a.push(x.name+'='+x.value); } return b.tagName+'|'+a.sort().join('&')+'|'+(b.textContent||'').trim(); }
+function s21Btn(t){ return t&&t.closest?t.closest('button,[role="button"]'):null; }
+document.addEventListener('pointerdown',e=>{ if(e.button!==0&&e.pointerType==='mouse'){ S21T=null; return; } const b=s21Btn(e.target);
+  S21T=(b&&!b.disabled)?{b,sig:s21Sig(b),x:e.clientX,y:e.clientY,t:Date.now()}:null; },true);
+document.addEventListener('pointercancel',()=>{ S21T=null; },true);
+document.addEventListener('pointerup',e=>{ const p=S21T; S21T=null; if(!p||p.b.isConnected) return; if(Date.now()-p.t>1500) return;
+  if(Math.abs(e.clientX-p.x)>12||Math.abs(e.clientY-p.y)>12) return;
+  const b=s21Btn(document.elementFromPoint(e.clientX,e.clientY)); if(!b||b.disabled||s21Sig(b)!==p.sig) return;
+  S21R={b,t:Date.now()}; setTimeout(()=>{ try{ b.click(); }catch(_){} },0); },true);
+/* the browser may still send its own click to what's left of the old button: only the redrawn button's click counts */
+document.addEventListener('click',e=>{ const r=S21R; if(!r) return; if(Date.now()-r.t>700){ S21R=null; return; }
+  if(e.isTrusted&&!r.b.contains(e.target)){ e.stopImmediatePropagation(); e.preventDefault(); } },true);
+
+/* ---- 3. WAX price: Binance, then Alcor, then CoinGecko ---- */
+async function s21WaxPx(){
+  const srcs=[['Binance',async()=>{ const d=await fetchJSON('https://api.binance.com/api/v3/ticker/price?symbol=WAXPUSDT',null,6000); const p=parseFloat(d&&d.price); return p>0?p:null; }],
+    ['Alcor',async()=>{ const j=await fetchJSON('https://wax.alcor.exchange/api/v2/tokens',null,12000); const L=Array.isArray(j)?j:[];
+      const w=L.find(t=>t&&String(t.contract)==='eosio.token'&&String(t.symbol)==='WAX'); const u=w&&Number(w.usd_price); if(u>0) return u;
+      const v=L.filter(t=>t&&/^(USDT|USDC)$/.test(String(t.symbol))&&Number(t.system_price)>0&&(t.is_trusted||Number(t.score)>0)).map(t=>1/Number(t.system_price)).sort((a,b)=>a-b);
+      return v.length?v[Math.floor(v.length/2)]:null; }],
+    ['CoinGecko',async()=>{ const d=await fetchJSON('https://api.coingecko.com/api/v3/simple/price?ids=wax&vs_currencies=usd',null,8000); const p=Number(d&&d.wax&&d.wax.usd); return p>0?p:null; }]];
+  let last=null; try{ last=localStorage.getItem('ferret-deck-price-source'); }catch(e){}
+  const order=srcs.slice().sort((a,b)=>(b[0]===last)-(a[0]===last)), errs=[];
+  for(const [n,f] of order){ try{ const p=await f(); if(p>0&&p<1000){ try{ localStorage.setItem('ferret-deck-price-source',n); }catch(e){} return {price:p,src:n}; } errs.push(n+': no price'); }
+    catch(e){ errs.push(n+': '+((e&&e.message)||'failed')); } }
+  return {price:null,src:'',err:errs.join(' · ')}; }
+
+/* ---- 4. Verification status: features already confirmed on live WAX come off the list ---- */
+try{ const DROP=['track','activity','nfts','swap','refusal']; for(let i=L19_FEATS.length-1;i>=0;i--) if(DROP.includes(L19_FEATS[i][0])) L19_FEATS.splice(i,1); }catch(e){}
+
+/* ---- search and guide ---- */
+try{ const P=g25Pages; g25Pages=function(){ const o=P.apply(this,arguments); try{
+  o.stakes.c.push(['?#s20dTop','Stop all searches covers the last step too','The bar stays at the top while a check looks in more places (packs, drops, NFTs with tokens inside and sub-accounts), and stops that too.','n']); }catch(e){} return o; }; }catch(e){}
 })();
 </script>
 </body>
