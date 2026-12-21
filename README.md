@@ -1,8 +1,10 @@
-# WAX Multi-Wallet Tracker
+# Ferret Deck
 
-A private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.
+Formerly WAX Tracker (WAX Multi-Wallet Tracker).
 
-**Version 2026.12.20b**
+Ferret Deck is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.
+
+**Version 2026.12.21b**
 
 ## Privacy and safety
 
