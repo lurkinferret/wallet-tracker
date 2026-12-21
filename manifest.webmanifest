@@ -1,7 +1,7 @@
 {
   "name": "Ferret Deck",
   "short_name": "Ferret Deck",
-  "description": "A private WAX wallet tracker that runs in your browser: balances, staking recovery, swaps, NFTs and drops. Formerly WAX Tracker.",
+  "description": "A private WAX wallet tracker that runs in your browser: balances, staking recovery, swaps, NFTs and drops.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#080a18",
