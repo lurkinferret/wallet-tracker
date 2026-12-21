@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-RpcltxjMnB1mYkyXN97l+udCCg+cRNiaiZGl7MH9muY=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/I3Af9sSc39ManvhphqSAhEvZpEAY2fF4brwf1wOyRo=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ferret Deck — WAX &amp; Antelope Wallet, Swap &amp; Recovery</title>
@@ -1053,7 +1053,7 @@ header .hdr-settings.dot::after{content:'';position:absolute;top:5px;right:5px;w
 #panel-dive #dd-status.dd-ok{color:var(--dd-green)}
 #panel-dive .dd-stage{position:relative;border:1px solid var(--dd-line);border-radius:16px;overflow:hidden;background:#0d1030}
 #panel-dive canvas{display:block;width:100%;height:560px;touch-action:none;cursor:grab}
-#panel-dive .dd-legend{position:absolute;left:12px;bottom:8px;font-size:12px;color:var(--dd-muted);pointer-events:none;display:flex;gap:12px;flex-wrap:wrap}
+#panel-dive .dd-legend{position:static;padding:2px 12px 8px;font-size:12px;color:var(--dd-muted);pointer-events:none;display:flex;gap:12px;flex-wrap:wrap}
 #panel-dive .dd-legend i{display:inline-block;width:10px;height:3px;margin-right:4px;vertical-align:middle;border-radius:2px}
 #panel-dive .dd-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--dd-muted);text-align:center;padding:20px;pointer-events:none}
 #panel-dive table{width:100%;border-collapse:collapse;font-size:13px}
@@ -2123,7 +2123,7 @@ span.act-now,td .act-now{display:block}
 
   <div class="dd-stage">
     <canvas id="dd-cv"></canvas>
-    <div class="g19leg" id="g19DdLegend"><span><i style="background:#2bb3a3;transform:rotate(45deg)"></i>DEX</span><span><i style="background:#e0a23a"></i>Market</span><span><i style="background:#4c8cf0"></i>Exchange</span><span><i style="background:#d65fb0"></i>Bridge</span><span><i style="background:#9aa3b2;border-radius:50%"></i>Your label</span><span class="dd-muted">Add your own in Settings, Safety checks.</span></div>
+    <div class="g19leg" id="g19DdLegend" style="margin:6px 12px 0"><span><i style="background:#2bb3a3;transform:rotate(45deg)"></i>DEX</span><span><i style="background:#e0a23a"></i>Market</span><span><i style="background:#4c8cf0"></i>Exchange</span><span><i style="background:#d65fb0"></i>Bridge</span><span><i style="background:#9aa3b2;border-radius:50%"></i>Your label</span><span class="dd-muted">Add your own in Settings, Safety checks.</span></div>
     <div class="dd-empty" id="dd-empty">Enter an account above and press Visualize.<br>Drag nodes · scroll to zoom · double-click a node to expand it.</div>
     <div class="dd-legend"><span><i style="background:#4fd1a1"></i>incoming to a looked-up account</span><span><i style="background:#f2655f"></i>outgoing</span><span><i style="background:#6a70c0"></i>other</span><span>thicker = more WAX</span></div>
   </div>
@@ -2625,7 +2625,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.21h</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.21i</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -2752,12 +2752,12 @@ function actPaint(){ const d=document; let bar=d.getElementById('actNow'); const
   d.querySelectorAll('[data-act]').forEach(el=>{ const t=(el.firstChild&&el.firstChild.nodeType===3?el.textContent:el.textContent).replace(/\s*Now reading .*$/,''); if(!ACT.live.size||!/…\s*$/.test(t)){ el.querySelectorAll(':scope>.act-now').forEach(x=>x.remove()); el.removeAttribute('data-act'); } });
   if(!ACT.live.size) return;
   const roots=[...d.querySelectorAll('.tab-panel.active,.modal-backdrop.open,[id$="Backdrop"].open,.cmd-backdrop.open')], cand=[]; roots.forEach(r=>r.querySelectorAll('.wa-hint,.empty,.meta,.muted,.hint,.dr-time,.bid-dim,p,div,td,li,span').forEach(x=>cand.push(x)));
-  for(let i=0,k=0;i<cand.length&&k<12;i++){ const el=cand[i]; if(el.id==='actNow'||el.classList.contains('act-now')) continue;
-    if(el.hasAttribute('data-act')){ k++; const c=actNow(Number(el.getAttribute('data-act'))||0), sub=el.querySelector(':scope>.act-now'); if(sub) sub.textContent=c?'Now reading '+c.d:''; continue; }
+  const seen=new Set(); for(let i=0,k=0;i<cand.length&&k<12;i++){ const el=cand[i]; if(el.id==='actNow'||el.classList.contains('act-now')) continue;
+    if(el.hasAttribute('data-act')){ k++; const c=actNow(Number(el.getAttribute('data-act'))||0), sub=el.querySelector(':scope>.act-now'); if(sub) sub.textContent=c&&!seen.has(c.d)?(seen.add(c.d),'Now reading '+c.d):''; continue; }
     if(el.children.length>2) continue; let txt=''; for(const n of el.childNodes){ if(n.nodeType===3) txt+=n.nodeValue; else if(n.nodeType===1&&/^(B|STRONG|EM|SPAN|I)$/.test(n.tagName)&&!n.classList.contains('act-now')) txt+=n.textContent; else if(n.nodeType===1&&n.classList.contains('spinner')) continue; else { txt=''; break; } }
     txt=txt.trim(); if(!txt||txt.length>160||!/…$/.test(txt)||/^Waiting for (your )?wallet|^Opening /i.test(txt)) continue;
     if(el.closest('button,a,select,option,label,textarea,#sxlBox,.toast,.act-bar,[hidden]')) continue; if(el.offsetParent===null&&el.getClientRects&&!el.getClientRects().length&&typeof el.offsetParent!=='undefined'&&document.documentElement.getClientRects().length) continue;
-    const at=Date.now()-2000; el.setAttribute('data-act',String(at)); const c=actNow(0), sub=d.createElement(el.tagName==='SPAN'||el.tagName==='TD'?'span':'div'); sub.className='act-now'; sub.textContent=c?'Now reading '+c.d:''; el.appendChild(sub); k++; } }
+    const at=Date.now()-2000; el.setAttribute('data-act',String(at)); const c=actNow(0), sub=d.createElement(el.tagName==='SPAN'||el.tagName==='TD'?'span':'div'); sub.className='act-now'; sub.textContent=c&&!seen.has(c.d)?(seen.add(c.d),'Now reading '+c.d):''; el.appendChild(sub); k++; } }
 /* the page's own requests go through here, so each one is named while it is open */
 const fetch=function(url,opts){ const id=actStart(url,opts); let r; try{ r=window.fetch(url,opts); }catch(e){ actEnd(id); throw e; } return Promise.resolve(r).then(x=>{ actEnd(id); return x; },e=>{ actEnd(id); throw e; }); };
 try{ document.documentElement.classList.add('js-on'); }catch(e){}
@@ -5063,7 +5063,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.21h';
+const APP_VERSION='2026.12.21i';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -6434,7 +6434,7 @@ function renderActivity(){
   const pending=activityWallets().filter(n=>dataCache[n]&&dataCache[n].account&&!(dataCache[n].xferDone&&dataCache[n].mintDone&&dataCache[n].actDone)).length;
   /* same paging as Wallet actions → Return received: show what is loaded first, then fetch older */
   const left=rows.length-actLimit;
-  if(left>0) html+='<button class="secondary" id="actShowBtn" style="width:100%;margin-top:8px">Show more · '+Math.min(100,left)+' of '+left.toLocaleString()+' more</button>';
+  if(left>0) html+='<button class="secondary" id="actShowBtn" style="width:100%;margin-top:8px">Show more · '+s21iMore(100,left)+'</button>';
   else if(pending) html+='<button class="secondary" id="actMoreBtn" style="width:100%;margin-top:8px"'+(actLoading?' disabled':'')+'>'+(actLoading?'Loading older activity…':'Load older activity')+'</button>';
   if(rows.length) html+='<div class="meta" style="text-align:center;padding:8px 0 4px">Showing '+Math.min(actLimit,rows.length).toLocaleString()+' of '+rows.length.toLocaleString()+' loaded'+(pending?'':' (all history)')+'</div>';
   if(left<=0&&!pending) html+='<div class="empty" style="text-align:center;padding:4px 0 12px">No older activity available for these wallets.</div>';
@@ -9183,7 +9183,7 @@ function waRetListHtml(){
   if(!rows.length) return status+(s2.busy&&!s2.loaded?'':'<div class="wa-hint">No incoming transfers'+(String(waVal('wa-retq')).trim()||f?' match':' found for '+esc(me))+(s2.done?'.':' in the newest '+(s2.skip||0).toLocaleString()+' transfers.')+'</div>')+more;
   return rows.slice(0,WA.retShow).map((t,i)=>'<div class="wa-won-r"><div><b>'+esc(t.quantity)+'</b> <span class="bid-dim">from</span> <b>'+esc(t.from)+'</b><span class="wa-nd">'+esc(day(waTs(t.ts)))+(t.contract?' · '+esc(t.contract):'')+(t.memo?' · memo: '+esc(s21dCut(t.memo,60)):'')+'</span></div>'
     +((t.nft&&!t.trx&&!(t.ids&&t.ids.length))?'<span class="wa-nd">no transaction ID</span>':(()=>{ const m=retMarked(t); return '<div class="wa-ret-side">'+(m?retBadge(m,retKey(t)):'')+'<button type="button" class="bid-flt" data-ret-i="'+i+'">'+(m?'Return again…':'Return…')+'</button></div>'; })())+'</div>').join('')
-    +(rows.length>WA.retShow?'<button type="button" class="secondary" data-ret-show style="width:100%;margin-top:8px">Show more · '+Math.min(WA_RET_STEP,rows.length-WA.retShow)+' of '+(rows.length-WA.retShow).toLocaleString()+' more</button>':'')
+    +(rows.length>WA.retShow?'<button type="button" class="secondary" data-ret-show style="width:100%;margin-top:8px">Show more · '+s21iMore(WA_RET_STEP,(rows.length-WA.retShow))+'</button>':'')
     +'<div class="wa-hint" style="margin-top:6px">Showing '+Math.min(WA.retShow,rows.length).toLocaleString()+' of '+rows.length.toLocaleString()+' loaded'+(s2.done?' (all history)':'')+'</div>'
     +status+(rows.length>WA.retShow?'':more);
 }
@@ -9670,7 +9670,7 @@ function mkxHtml(){ const R=mkxVisible(), names=Object.keys(MK_EXT).map(mkxName)
   h+='<div class="wa-f"><label class="anc-l" for="mkxWho">Buy as</label><input type="text" id="mkxWho" class="wa-in" maxlength="12" autocomplete="off" spellcheck="false" placeholder="your account" value="'+esc(BX.who||drClaimer())+'"></div>';
   if(!R.length){ if(!MKX.busy) h+='<div class="wa-hint">No listings for '+esc(mkCN())+(MK.tok?' paid in '+esc(MK.tok):'')+' on '+esc(names)+'.</div>'; return h; }
   h+=R.slice(0,MKX.show).map(mkxRowHtml).join('');
-  if(R.length>MKX.show) h+='<button type="button" class="secondary" data-mkx-show style="width:100%;margin-top:8px">Show more · '+Math.min(MK_STEP,R.length-MKX.show)+' of '+(R.length-MKX.show).toLocaleString()+' more</button>';
+  if(R.length>MKX.show) h+='<button type="button" class="secondary" data-mkx-show style="width:100%;margin-top:8px">Show more · '+s21iMore(MK_STEP,(R.length-MKX.show))+'</button>';
   const how=Object.keys(MKX.how).map(c=>mkxName(c)+' is read from '+MKX.how[c].src).join('; ');
   h+='<div class="wa-hint" style="margin-top:6px">'+esc(how||'')+(how?'. ':'')+'These listings are held by each site’s own contract, so they aren’t in AtomicMarket and can’t go in the cart. Buy works out how that contract takes a purchase from other people’s recent ones, then test-runs it as your account: your wallet opens only if the test shows you get this NFT and pay no more than its price. This site adds no fee.</div>';
   return h; }
@@ -9743,7 +9743,7 @@ function mkRender(){ const p=$('panel-market'); if(!p) return;
     let h=H.err?'<div class="anc-err">'+esc(H.err)+'</div>':'';
     if(!R.length) h+=H.busy?'<div class="wa-hint">Loading '+ad+nm+' for '+esc(mkCN())+'…</div>':(H.page?'<div class="wa-hint">No '+ad+nm+fl+' '+(H.rows.length?'in the '+H.rows.length.toLocaleString()+' loaded':'for '+esc(mkCN()))+'.</div>'+(!H.done&&H.rows.length?'<button type="button" class="secondary" data-mk-hmore style="width:100%;margin-top:8px"'+(H.busy?' disabled':'')+'>Load older '+nm+'</button>':''):'');
     else { const left=R.length-H.show; h+=R.slice(0,H.show).map(r=>mkHistRowHtml(MK.view,r,H)).join('');
-      if(left>0) h+='<button type="button" class="secondary" data-mk-hshow style="width:100%;margin-top:8px">Show more · '+Math.min(MK_STEP,left)+' of '+left.toLocaleString()+' more</button>';
+      if(left>0) h+='<button type="button" class="secondary" data-mk-hshow style="width:100%;margin-top:8px">Show more · '+s21iMore(MK_STEP,left)+'</button>';
       else if(!H.done) h+='<button type="button" class="secondary" data-mk-hmore style="width:100%;margin-top:8px"'+(H.busy?' disabled':'')+'>'+(H.busy?'Loading…':'Load older '+nm)+'</button>';
       h+='<div class="wa-hint" style="text-align:center;margin-top:6px">Showing '+Math.min(H.show,R.length).toLocaleString()+' of '+R.length.toLocaleString()+(R.length!==H.rows.length?' matching ('+H.rows.length.toLocaleString()+' loaded)':' loaded')+(H.done?' (all '+nm+')':'')+'</div>'; }
     box.innerHTML=h; box.scrollTop=y; return; }
@@ -9753,7 +9753,7 @@ function mkRender(){ const p=$('panel-market'); if(!p) return;
   else if(!MK.rows.length) h+=MK.busy?'<div class="wa-hint">Loading listings for '+esc(mkCN())+'…</div>':'<div class="wa-hint">No AtomicMarket listings for '+esc(mkCN())+(MKX.rows.length?'':'. Check the collection name, or nothing is for sale right now')+'.</div>';
   else { const left=MK.rows.length-MK.show;
     h+=MK.rows.slice(0,MK.show).map(mkRowHtml).join('');
-    if(left>0) h+='<button type="button" class="secondary" data-mk-show style="width:100%;margin-top:8px">Show more · '+Math.min(MK_STEP,left)+' of '+left.toLocaleString()+' more</button>';
+    if(left>0) h+='<button type="button" class="secondary" data-mk-show style="width:100%;margin-top:8px">Show more · '+s21iMore(MK_STEP,left)+'</button>';
     else if(!MK.done) h+='<button type="button" class="secondary" data-mk-more style="width:100%;margin-top:8px"'+(MK.busy?' disabled':'')+'>'+(MK.busy?'Loading…':'Load more listings')+'</button>';
     h+='<div class="wa-hint" style="text-align:center;margin-top:6px">Showing '+Math.min(MK.show,MK.rows.length).toLocaleString()+' of '+MK.rows.length.toLocaleString()+' loaded'+(MK.done?' (all listings)':'')+'</div>'; }
   h+=mkxHtml();
@@ -10037,7 +10037,7 @@ function drFmt(a){ if(a.sym==='NULL') return 'Free'; let s=a.u.toString(); if(a.
 function drUnitCost(d){ if(d.free) return {u:0n,prec:d.settle.prec,sym:d.settle.sym}; if(d.price.sym===d.settle.sym) return {u:d.price.u,prec:d.price.prec,sym:d.price.sym};
   if(d.price.sym==='USD'&&d.settle.sym==='WAX'&&DR.median>0){ const cents=d.price.u*10n**BigInt(2-d.price.prec); return {u:(cents*10n**10n+BigInt(DR.median)-1n)/BigInt(DR.median),prec:8,sym:'WAX',oracle:true}; }
   return null; }
-function drPriceTxt(d){ if(d.free) return 'Free'; const c=drUnitCost(d); return drFmt(d.price)+(c&&c.oracle?' ≈ '+drFmt(c):''); }
+function drPriceTxt(d){ if(d.free) return 'Free'; const c=drUnitCost(d); return drFmt(d.price)+(c&&c.oracle?' ≈ '+s21iShort(c):''); }
 function drWaxValue(d){ const c=drUnitCost(d); if(!c) return Infinity; return Number(c.u)/10**c.prec; }
 function drSpan(sec){ sec=Math.max(0,Math.floor(sec)); const dd=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60), s=sec%60, p=n=>String(n).padStart(2,'0');
   return dd?dd+'d '+h+'h '+p(m)+'m':h?h+'h '+p(m)+'m '+p(s)+'s':m+'m '+p(s)+'s'; }
@@ -10260,7 +10260,7 @@ function drRender(force){ const box=$('drList'); if(!box) return;
   const L=drList(), y=box.scrollTop; let h=DR.err?'<div class="anc-err">'+esc(DR.err)+'</div>':'';
   if(!DR.rows.size) h+=DR.busy?'<div class="wa-hint">Reading drops from the chain…</div>':'';
   else if(!L.length) h+='<div class="wa-hint">No drops match. '+(DR.q?'Try fewer words, ':'')+'turn on more of the chips above, or load older drops.</div>';
-  else { h+=L.slice(0,DR.show).map(d=>drCard(d,false)).join(''); const more=L.length-DR.show; if(more>0) h+='<button type="button" class="secondary" data-dr-show style="width:100%;margin-top:8px">Show more · '+Math.min(DR_STEP,more)+' of '+more.toLocaleString()+' more</button>'; }
+  else { h+=L.slice(0,DR.show).map(d=>drCard(d,false)).join(''); const more=L.length-DR.show; if(more>0) h+='<button type="button" class="secondary" data-dr-show style="width:100%;margin-top:8px">Show more · '+s21iMore(DR_STEP,more)+'</button>'; }
   if(DR.rows.size&&!DR.done) h+='<button type="button" class="secondary" data-dr-older style="width:100%;margin-top:8px"'+(DR.busy?' disabled':'')+'>'+(DR.busy?'Loading…':'Load older drops')+'</button>';
   if(DR.rows.size) h+='<div class="wa-hint" style="text-align:center;margin-top:6px">Showing '+Math.min(DR.show,L.length).toLocaleString()+' of '+L.length.toLocaleString()+' matching</div>';
   box.innerHTML=h; box.scrollTop=y; DR.statusSig=drSig(); }
@@ -11063,7 +11063,7 @@ function crHtmlAirdrop(){
     +'<option value="nft"'+(kind==='nft'?' selected':'')+'>NFT transfer (asset IDs)</option>'
     +'<option value="mint"'+(kind==='mint'?' selected':'')+'>Mint from template</option>'
     +'</select></div>';
-  h+=crField('cr-air-list','Recipients','one account per line, or account,amount / account,asset_id');
+  h+=s21iArea('cr-air-list','Recipients','one account per line, or account,amount / account,asset_id');
   h+=crField('cr-air-chunk','Actions per transaction','10','numeric');
   if(kind==='token'){
     h+=crField('cr-air-contract','Token contract','eosio.token')
@@ -11984,7 +11984,7 @@ function pkRender(){ const who=pkWho(), now=blNow();
   if(who&&!PK.busy&&!PK.mineBusy&&(!PK.mine||PK.mineFor!==who)) h+='<button type="button" class="secondary" data-pk-mine style="width:100%">Find packs held by '+esc(who)+'</button>';
   if(PK.mine&&PK.mineFor===who&&!PK.mineBusy){ if(!PK.mine.length) h+='<p class="wa-hint">'+esc(who)+' holds no NeftyBlocks or Atomic Packs packs.</p>';
     PK.mine.forEach(m=>{ const p=PK.packs.get(m.key), locked=p.unlock&&p.unlock>now, cap=Math.min(PK_MAXOPEN,m.count), q=Math.max(1,Math.min(cap,Number(PK.qty.get(m.key))||1));
-      h+='<div class="mk-r dr-r" data-pk-key="'+esc(m.key)+'"><div class="mk-main"><div class="mk-l"><span class="wa-nd">'+esc(p.coll)+' · '+PK_NAME[p.c]+'</span><div class="dr-name">'+esc(p.name||blTplName(p.tpl))+'</div>'
+      h+='<div class="mk-r dr-r" data-pk-key="'+esc(m.key)+'"><div class="mk-main"><div class="mk-l"><span class="wa-nd" data-xl-kind="collection">'+esc(p.coll)+' · '+PK_NAME[p.c]+'</span><div class="dr-name">'+esc(p.name||blTplName(p.tpl))+'</div>'
         +'<div class="dr-tags"><span class="dr-tag">'+m.count+' held</span>'+(locked?'<span class="dr-tag">Unlocks in '+esc(drSpan(p.unlock-now))+'</span>':'')+'</div></div></div>'
         +(locked?'':'<div class="dr-qty" style="margin-top:8px"><button type="button" class="secondary" data-pk-q="-1" aria-label="One fewer"'+(q<=1?' disabled':'')+'>−</button><input type="text" inputmode="numeric" maxlength="2" data-pk-qin value="'+q+'" aria-label="Packs to open" autocomplete="off"><button type="button" class="secondary" data-pk-q="1" aria-label="One more"'+(q>=cap?' disabled':'')+'>+</button><button type="button" class="secondary" data-pk-qmax>Max '+cap+'</button></div>'
         +'<button type="button" class="dr-go" data-pk-open>Open '+q+' · review in wallet</button>'+xPkRamLine(m.key,q)+k19PackBtn(m.key))+'</div>'; }); }
@@ -12221,14 +12221,14 @@ function stRender(){ const p=$('panel-stakes'); if(!p||!p.classList.contains('ac
   let h=prog?'<ul class="dr-rules">'+prog+'</ul>':'';
   if(ST.busy) h='<button type="button" class="secondary" data-st-stop style="width:100%;margin:0 0 8px"'+(ST.stop?' disabled':'')+'>'+(ST.stop?'Stopping after the current step…':'Stop checking')+'</button>'+h;
   if(ST.items&&ST.itemsFor===who&&(ST.items.length||!ST.busy)){ const cl=stAll('claim'), wd=stAll('withdraw'), order=Object.keys(ST_SRC), view=ST.items.slice().sort((a,b)=>order.indexOf(a.src)-order.indexOf(b.src));
-    h+='<p class="wa-hint" role="status">'+(ST.busy?'Still checking. '+ST.items.length+' place'+(ST.items.length>1?'s':'')+' found so far for '+esc(who)+'. Buttons show up as soon as their test run passes.':ST.items.length?ST.items.length+' place'+(ST.items.length>1?'s':'')+' hold something for '+esc(who)+'.':'Nothing staked, locked, left over or waiting for '+esc(who)+' in these contracts.')+(ST.errs.length?' Some contracts could not be checked; try again.':'')+'</p>';
+    h+='<p class="wa-hint" role="status">'+(ST.busy?'Still checking. '+ST.items.length+' place'+(ST.items.length>1?'s':'')+' found so far for '+esc(who)+'. Buttons show up as soon as their test run passes.':ST.items.length?ST.items.length+' place'+(ST.items.length>1?'s hold':' holds')+' something for '+esc(who)+'.':'Nothing staked, locked, left over or waiting for '+esc(who)+' in these contracts.')+(ST.errs.length?' Some contracts could not be checked; try again.':'')+'</p>';
     if(cl.length&&wd.length) h+='<button type="button" class="dr-go" data-st-bulk="all">Collect everything ready ('+(cl.length+wd.length)+') · review in wallet</button>';
     if(cl.length) h+='<button type="button" class="dr-go" data-st-bulk="claim">Claim all rewards ('+cl.length+') · review in wallet</button>';
     if(wd.length) h+='<button type="button" class="dr-go" data-st-bulk="withdraw">Withdraw everything ready ('+wd.length+') · review in wallet</button>';
     if(!ST.busy) h+=stLedHint(who);
     if(!ST.busy) h+='<p class="wa-hint">NFTs held by contracts: checked '+(ST.heldMore?esc(who)+'’s latest '+ST.heldN.toLocaleString():'all '+ST.heldN.toLocaleString()+' of '+esc(who)+'’s')+' NFT transfers.'+(ST.heldMore?' <button type="button" class="linkbtn" data-st-older>Look further back</button> · <button type="button" class="linkbtn" data-st-allheld>All of them</button>':'')+'</p>';
     let last='';
-    view.forEach(it=>{ if(it.src!==last){ h+='<div class="anc-l" style="margin-top:12px">'+esc(ST_SRC[it.src])+' <span class="bid-dim">'+esc(it.src)+'</span></div>'; last=it.src; }
+    view.forEach(it=>{ if(it.src!==last){ h+='<div class="anc-l" style="margin-top:12px">'+esc(ST_SRC[it.src])+'</div>'; last=it.src; }
       h+='<div class="mk-r dr-r" data-st-card="'+stUid(it)+'"><div class="dr-name">'+esc(it.title)+'</div>'+it.lines.map(l=>'<div class="dr-time">'+esc(l)+'</div>').join('')+(it.needs&&it.needs.length?'<div class="dr-time st-needs-h"><b>Steps it may need before anything comes back</b></div><ul class="dr-rules st-needs">'+it.needs.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')
         +(it.acts.length?'<div class="mk-act" style="flex-wrap:wrap;gap:6px">'+it.acts.map(a=>'<button type="button" class="bid-flt'+(a.kind==='withdraw'||a.kind==='claim'?' dr-buy':'')+'" data-st-act="'+stUid(it)+'|'+stUid(a)+'"'+(a.ready?'':' aria-disabled="true"')+'>'+esc(a.label)+(a.ready?'':' · '+esc(a.why||'not yet'))+'</button>').join('')+'</div>':'')
         +it.acts.filter(a=>a.note).map(a=>'<p class="wa-hint" style="margin:4px 0 0">'+esc(a.note)+'</p>').join('')+(SXL&&SXL.it===it?sxlHtml():sxlSumHtml(it))+(it.deep?'<div class="mk-act" style="margin-top:6px"><button type="button" class="bid-flt" data-st-deep="'+esc(it.deep.owner)+'"'+(ST.deepBusy||ST.busy?' disabled':'')+'>'+(it.deepBusy?'Searching all history…':it.deepDone?'Search deeper again':'Search deeper')+'</button></div>':'')+(it.ed?edHtml(it.ed):'')+'</div>'; }); h+=stNftList(who); }
@@ -12352,7 +12352,7 @@ async function sxLearn(c,abi,want){ want=want||{syms:new Set(),amts:new Map(),id
   const P=pays.map(p=>Object.assign({s:score(p)},p)).sort((a,b)=>b.s-a.s||b.at-a.at), pick=[], tos=new Set();
   P.forEach(p=>{ if(pick.length<sxCap(60,400)&&!tos.has(p.to)){ tos.add(p.to); pick.push(p); } }); P.forEach(p=>{ if(pick.length<sxCap(60,400)&&!pick.includes(p)) pick.push(p); });
   const wIds=new Set((want.ids||[]).map(String)), ex=[], howOf=p=>p.hist==='same'?'got this same NFT'+(p.ids.filter(i=>wIds.has(i)).length>1?'s':'')+' (#'+p.ids.filter(i=>wIds.has(i)).slice(0,3).join(', #')+') out':'got '+what(p)+' out', what=p=>p.q?drFmt(drAsset(p.q)):p.ids.length+' NFT'+(p.ids.length>1?'s':'')+(p.coll?' from '+p.coll:'');
-  const st={pays:pays.length,opened:0,self:0,by:new Map(),names:new Set(),pick:pick.length}; sxlCount('payouts',pays.length); sxlCount('of',pick.length); sxlNote('Found '+pays.length.toLocaleString()+' payout'+(pays.length===1?'':'s')+' from '+c+'; opening up to '+pick.length+' to see how each was made');
+  const st={pays:pays.length,opened:0,self:0,by:new Map(),names:new Set(),pick:pick.length}; sxlCount('payouts',pays.length); sxlCount('of',pick.length); sxlNote((sxAgain(c)?'Looking at the payouts again, this time for what its tables hold. F':'F')+'ound '+pays.length.toLocaleString()+' payout'+(pays.length===1?'':'s')+' from '+c+'; opening up to '+pick.length+' to see how each was made');
   let lastN=-1, dry=0;
   for(const p of pick){ const mN=new Set(ex.map(e=>(e.account||c)+'|'+e.name)).size; if(lastN>=0) dry=mN>lastN?0:dry+1; lastN=mN;
     if(ex.length&&dry>=sxCap(15,60)) break; if(!ex.length&&!st.self&&st.opened>=sxCap(20,400)) break; if(sxlStop()) break; sxlCur('Opening payout '+(st.opened+1)+' of up to '+pick.length+' (to '+p.to+')'); let tx; try{ tx=await getTransaction(p.tx); }catch(e){ continue; }
@@ -15968,7 +15968,7 @@ function xlHarvest(j){
   return j;
 }
 /* ---- turn those names into links wherever they are shown ---- */
-function xlSkip(el){ return !el||!el.closest||!!el.closest('a,button,input,textarea,select,option,label,summary,script,style,pre,code,svg,[contenteditable],[role="button"],.no-xl,.wallet-header,.xp-title,header,.tabs,.sec-bar,.mobile-nav,.totals,footer,.cmd-backdrop,#panel-dive,#panel-settings,.modal-backdrop:not(#txBackdrop),.toolbar,.bid-acts,.xp-chips,.mk-chips,.cr-chips'); }
+function xlSkip(el){ return !el||!el.closest||!!el.closest('a,button,input,textarea,select,option,label,summary,script,style,pre,code,svg,[contenteditable],[role="button"],.no-xl,.wallet-header,.xp-title,header,.tabs,.sec-bar,.mobile-nav,.totals,footer,.cmd-backdrop,#panel-dive,#panel-settings,.modal-backdrop:not(#txBackdrop),.toolbar,.bid-acts,.xp-chips,.mk-chips,.cr-chips,.dr-desc'); }
 function xlProse(el){ return !!(el&&el.closest&&el.closest('p,li,h1,h2,h3,h4,.empty,.hint,.wa-hint,.wa-warn,.xp-need,.guide-modal,.anc-l,.wa-gl')); }
 function xlTxt(tn){
   const s=tn.nodeValue; if(!s||s.length<3||s.length>4000) return; const par=tn.parentNode; if(!par||par.nodeType!==1||xlSkip(par)) return;
@@ -17812,7 +17812,7 @@ async function g19ToSwap(v){ const [c,s,p]=String(v).split('|'); activateTab('sw
 /* ---------- 5. Deep dive: exchanges, DEX routers, markets and bridges labelled on the graph ---------- */
 const G19_LABELS={dex:{'swap.alcor':'Alcor swap','alcordexmain':'Alcor order book','swap.box':'Defibox','swap.taco':'Taco'},
   market:{'atomicmarket':'AtomicMarket','neftyblocksd':'NeftyBlocks drops','blend.nefty':'NeftyBlocks blends','nfthivedrops':'NFTHive drops','waxdaomarket':'WaxDAO','market.rizz':'Rizz Market','atomicdropsx':'AtomicDrops','atomicpacksx':'AtomicPacks','blenderizerx':'Blenderizer','simplemarket':'SimpleMarket'},
-  exchange:{'bitfinexdep1':'Bitfinex','huobideposit':'Huobi','kucoinrise11':'KuCoin','okbtothemoon':'OKX','gateiowallet':'Gate.io'}};
+  exchange:{'bitfinexdep1':'Bitfinex','huobideposit':'Huobi','kucoinrise11':'KuCoin','okbtothemoon':'OKX','gateiowallet':'Gate.io','gateioiowaxp':'Gate.io','waxonbinance':'Binance','bittrex':'Bittrex'}};
 const G19_STYLE={dex:{c:'#2bb3a3',sh:'diamond',n:'DEX'},market:{c:'#e0a23a',sh:'square',n:'Market'},exchange:{c:'#4c8cf0',sh:'hex',n:'Exchange'},bridge:{c:'#d65fb0',sh:'tri',n:'Bridge'},own:{c:'#9aa3b2',sh:'circle',n:'Your label'}};
 function g19UserLabels(){ const L=Array.isArray(ui&&ui.g19labels)?ui.g19labels:[]; const m=new Map(); L.forEach(x=>{ if(x&&waNameOk(x.a)) m.set(x.a,{cat:G19_STYLE[x.c]?x.c:'own',label:String(x.l||'').slice(0,40)}); }); return m; }
 function g19Cat(id){ id=String(id||''); const u=g19UserLabels().get(id); if(u) return u;
@@ -18325,7 +18325,7 @@ try{ const mc=document.getElementById('mkColls'); if(mc&&!document.getElementByI
 function k19ReadyBtn(d,st){ return (st==='upcoming'||st==='live')&&!d.ro?'<button type="button" class="bid-flt" data-k19-ready="'+esc(d.id)+'">Readiness check</button>':''; }
 async function k19Ready(id){ const d=DR.rows.get(id); if(!d) return; const who=drClaimer();
   k19Modal('k19ReadyBd','Readiness check · '+(d.name||drTag(d)),'<div class="meta">Checking…</div>');
-  if(!who){ k19Body('k19ReadyBd','<div class="wa-hint">Enter the account to claim as at the top of Drops, then run the check again.</div>'); return; }
+  if(!who){ k19Body('k19ReadyBd','<div class="wa-hint">Fill in “Claim as” under this drop’s Details, then run the check again.</div>'); return; }
   const now=drNow(), st=drStatus(d,now), L=[], add=(ok,t)=>L.push('<div class="k19row"><span class="'+(ok===true?'k19ok':ok===false?'k19bad':'k19mid')+'">'+(ok===true?'✓':ok===false?'✗':'•')+'</span> '+t+'</div>');
   add(st==='live'||st==='upcoming'?true:false,st==='upcoming'?'Starts in <b>'+esc(drSpan(d.start-now))+'</b>'+(d.end?', ends '+esc(new Date(d.end*1000).toLocaleString()):''):st==='live'?'Live now'+(d.end?', ends in '+esc(drSpan(d.end-now)):''):'This drop is '+esc(DR_STATUS[st]||st).toLowerCase()+'.');
   const left=drLeft(d); add(left>0,left===Infinity?'No supply cap':'<b>'+left.toLocaleString()+'</b> left of '+d.max.toLocaleString());
@@ -18346,7 +18346,7 @@ async function k19Ready(id){ const d=DR.rows.get(id); if(!d) return; const who=d
     try{ const b=await rpcPost('/v1/chain/get_currency_balance',{code:contract,account:who,symbol:unit.sym},12000); have=(Array.isArray(b)?b:[]).map(drAsset).reduce((s,a)=>s+(a.sym===unit.sym?a.u*10n**BigInt(Math.max(0,unit.prec-a.prec)):0n),0n); }catch(e){}
     const dep=(DR.bal.get(drC(id)+'|'+who)||[]).filter(a=>a.sym===unit.sym).reduce((s,a)=>s+a.u,0n);
     if(have==null) add(null,'Balance of '+esc(unit.sym)+' could not be read right now');
-    else add(have+dep>=unit.u,'One claim costs <b>'+esc(drFmt(unit))+'</b>; '+esc(who)+' has '+esc(drFmt({u:have,prec:unit.prec,sym:unit.sym}))+(dep>0n?' plus '+esc(drFmt({u:dep,prec:unit.prec,sym:unit.sym}))+' deposited':'')); }
+    else add(have+dep>=unit.u,'One claim costs <b>'+esc(drFmt(unit))+'</b>; '+esc(who)+' has '+esc(s21iShort({u:have,prec:unit.prec,sym:unit.sym}))+(dep>0n?' plus '+esc(s21iShort({u:dep,prec:unit.prec,sym:unit.sym}))+' deposited':'')); }
   try{ const a=await accountOrNull(who); if(a){ const free=Math.max(0,(a.ram_quota||0)-(a.ram_usage||0)), nfts=Math.max(1,d.tpls.length), need=nfts*K19_NFT_BYTES, cpu=pct(a.cpu_limit&&a.cpu_limit.used,a.cpu_limit&&a.cpu_limit.max);
       add(free>=need*2?true:null,'RAM: '+free.toLocaleString()+' bytes free. If this drop makes the claimer pay for RAM, each NFT needs about '+K19_NFT_BYTES+' bytes ('+need+' for one claim).');
       add(cpu<90,'CPU at '+cpu+'%'+(cpu>=90?': stake more before the drop, or the claim may fail':'')); } else add(false,esc(who)+' was not found on WAX'); }catch(e){ add(null,'Account resources could not be read right now'); }
@@ -18371,7 +18371,7 @@ async function k19Pack(key){ const p=PK.packs.get(key); if(!p) return; const tit
   for(const t of ids){ try{ fl.set(t,await k19Floor(t)); }catch(e){ fl.set(t,null); } }
   let packFloor=null; try{ packFloor=await k19Floor(p.tpl); }catch(e){}
   let ev=0, unknown=0; const H=rolls.map((r,i)=>{ let rv=0; const rows=r.outs.map(o=>{ const ch=o.odds/r.tot, v=o.tpls.reduce((s,t)=>{ const f=fl.get(t); if(f==null){ unknown++; return s; } return s+f; },0); rv+=ch*v;
-      return '<tr><td>'+(ch*100).toFixed(ch<0.01?3:2)+'%</td><td>'+(o.tpls.length?o.tpls.map(t=>esc(blTplName(t))+' <span class="meta">#'+esc(t)+'</span>').join(', '):'<span class="meta">nothing</span>')+'</td><td class="n">'+(o.tpls.length?o.tpls.map(t=>fl.get(t)!=null?k19Fix(fl.get(t)):'—').join(' + '):'0')+'</td></tr>'; }).join('');
+      return '<tr><td>'+(ch*100).toFixed(ch<0.01?3:2)+'%</td><td>'+(o.tpls.length?o.tpls.map(t=>esc(blTplName(t))).join(', '):'<span class="meta">nothing</span>')+'</td><td class="n">'+(o.tpls.length?o.tpls.map(t=>fl.get(t)!=null?k19Fix(fl.get(t)):'—').join(' + '):'0')+'</td></tr>'; }).join('');
     ev+=rv; return '<div class="k19row"><b>Pull '+(i+1)+'</b> <span class="meta">worth about '+k19Fix(rv)+' WAX on average</span><table class="k19t"><tr><th>Chance</th><th>NFT</th><th>Floor (WAX)</th></tr>'+rows+'</table></div>'; });
   let h='<div class="k19kpi"><div><span class="meta">Expected value per pack</span><b>'+k19Fix(ev)+' WAX</b></div><div><span class="meta">The pack itself sells for</span><b>'+(packFloor!=null?k19Fix(packFloor)+' WAX':'—')+'</b></div><div><span class="meta">NFTs per pack</span><b>'+rolls.length+'</b></div></div>'
     +(unknown?'<div class="meta k19mid">'+unknown+' possible pull'+(unknown===1?' has':'s have')+' no listing right now and count as 0.</div>':'')+H.join('');
@@ -18542,7 +18542,7 @@ const K19_FEATS=[
   ['Child account tree','Children','children tree parent grandchild totals orphaned accounts',()=>{ K19.treeOn=true; activateTab('children'); k19TreePaint(); }],
   ['Floors across markets','Market','cross market floor arbitrage spread cheapest listing rizz atomicmarket median sale fees',k19At('market','k19Fl')],
   ['Drop readiness check','Drops','drop readiness preflight sniping whitelist key holder rule balance ram before it goes live simulation',k19At('drops','drList')],
-  ['Pack value and odds','Blends','pack ev expected value odds contents preview floor prices ram unbox',k19At('blends','panel-blends')],
+  ['Pack value and odds','Blends','pack ev expected value odds contents preview floor prices ram unbox',s21iPacks],
   ['Target-price swaps','Swap','limit order target price swap watcher alert notification pre-filled swap',()=>{ activateTab('swap'); setTimeout(()=>{ const d=document.querySelector('details.sw-sec[data-si="targets"]'); if(d){ d.open=true; if(typeof ssFlash==='function') ssFlash(d); } },80); }],
   ['CSV check for batch mints','Creator Studio','csv mint dry run validator recipients duplicates ram max supply error csv',k19Cr('batch')],
   ['CSV check for airdrops','Creator Studio','csv airdrop dry run validator recipients duplicates balance error csv',k19Cr('airdrop')],
@@ -20339,6 +20339,31 @@ function s21hVoteWax(w){ w=Number(w)||0; if(!(w>0)) return 0; const wk=Math.floo
 function s21hVote(w){ w=Number(w)||0; if(!(w>0)) return '0'; const x=s21hVoteWax(w);
   return '<span title="'+esc('Raw vote weight '+w.toExponential(4))+'">'+esc(formatNum(x,x<100?2:0))+' WAX</span>'; }
 const S21H_VNOTE='<div class="meta" style="margin:2px 0 6px">Votes are shown as WAX: the stake that would give the same weight if it voted this week. Older votes count for less until they are refreshed.</div>';
+/* ===== 2026.12.21i: fixes from the live checks of 21h.
+   Airdrop recipients take one line per account; history pages skip a server that is far behind the chain;
+   smaller amounts and labels read cleanly; the "Pack value and odds" search opens the Packs list. ===== */
+function s21iArea(id,label,ph){ return '<div class="wa-f"><label class="anc-l" for="'+id+'">'+label+'</label><textarea id="'+id+'" class="wa-in" rows="5" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="'+esc(ph||'')+'">'+esc(crVal(id))+'</textarea></div>'; }
+/* an amount for reading, not for maths: at most 4 decimals, or 4 significant digits below 1 */
+function s21iShort(a){ try{ const p=Number(a.prec)||0, v=Number(a.u)/Math.pow(10,p); if(!isFinite(v)) return drFmt(a);
+    const o=v!==0&&Math.abs(v)<1?{maximumSignificantDigits:4}:{maximumFractionDigits:Math.min(4,p)}; return v.toLocaleString(undefined,o)+' '+a.sym; }catch(e){ return drFmt(a); } }
+function s21iMore(step,left){ return left<=step?'the last '+left.toLocaleString():'next '+step.toLocaleString()+' of '+left.toLocaleString(); }
+function s21iPacks(){ activateTab('blends'); setTimeout(()=>{ const b=document.querySelector('#panel-blends [data-bl-src="packs"]'); if(b) b.click(); const el=document.getElementById('panel-blends'); if(el&&typeof ssFlash==='function') ssFlash(el); },60); }
+/* a second pass over the same contract's payouts says so, so its counter doesn't read as the first pass */
+function sxAgain(c){ if(typeof SXL!=='object'||!SXL) return false; SXL.lp=SXL.lp||new Set(); const a=SXL.lp.has(c); SXL.lp.add(c); return a; }
+/* account history: a server whose index is far behind the chain is skipped when another one is available */
+{ const _fj=fetchJSON; fetchJSON=async function(url){ const r=await _fj.apply(this,arguments);
+    try{ const u=String(url||''), i=u.indexOf('/v2/history/get_actions'); if(i>0&&r&&typeof r==='object'&&r.last_indexed_block_time){ const t=s21hTime(r.last_indexed_block_time);
+        if(t&&Date.now()-t>S21H_STALE){ const base=u.slice(0,i), now=Date.now(), others=getHyperionList().concat(typeof getFullHistoryList==='function'?getFullHistoryList():[]).filter(b=>b!==base&&!((S21H_BEHIND.get(b)||0)>now));
+          if(others.length&&!S21I_LAX) s21hFresh(base,t); } } }
+    catch(e){ if(/behind the chain/.test(String(e&&e.message))) throw e; }
+    return r; }; }
+/* if every server tried was behind, read again and take what they have rather than nothing */
+let S21I_LAX=0;
+{ const _wf=withFallback; withFallback=async function(urls,runner){ try{ return await _wf.apply(this,arguments); }
+    catch(e){ if(S21I_LAX||!/behind the chain/.test(String(e&&e.message))) throw e; S21I_LAX++; try{ return await _wf.call(this,urls,runner); } finally{ S21I_LAX--; } } }; }
+/* the Check button names the account as it is typed */
+(function(){ const p=$('panel-stakes'); if(!p) return; p.addEventListener('input',e=>{ const t=e.target; if(!t||t.id!=='stWhoIn') return; const b=$('stGo'); if(!b||ST.busy) return;
+  const v=String(t.value||'').trim().toLowerCase(); b.textContent='Check '+((waNameOk(v)?v:(SIGN?SIGN.actor:''))||'account'); }); })();
 })();
 </script>
 </body>
