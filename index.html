@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Rb0TtIiH8IZ2wRNz+NMVYKB9sMGyJTEUaTokId6UclE=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AXHoINgqs2WPtN9ZyTrO1i6gVw/dFWbshqGSZd4ydFA=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ferret Deck — WAX &amp; Antelope Wallet, Swap &amp; Recovery</title>
@@ -2625,7 +2625,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.21m</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.21n</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5055,7 +5055,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.21m';
+const APP_VERSION='2026.12.21n';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -20546,12 +20546,12 @@ function s21mFields(a){ a=a||{}; const D=[a.immutable_data,a.data,a.mutable_data
 /* every picture is tried once per CID or address, on each picture server in turn */
 function s21mProbe(urls,key,ctl){ const c=S21M.cache.get(key);
   if(c&&c.state==='ok') return Promise.resolve(c.url);
-  if(c&&c.state==='fail'&&Date.now()-c.t<300000) return Promise.resolve(null);
+  if(c&&c.state==='fail'&&!(ctl&&ctl.force)&&Date.now()-c.t<60000) return Promise.resolve(null);
   if(c&&c.p) return c.p;
   const e={state:'wait'}; S21M.cache.set(key,e);
   e.p=(async()=>{ for(const u of urls){ if(ctl&&ctl.cancel) return undefined;
       const ok=await new Promise(res=>{ let im=null, done=false; const fin=v=>{ if(done) return; done=true; clearTimeout(t); if(im){ im.onload=im.onerror=null; if(!v) try{ im.src=''; }catch(x){} } res(v); };
-        const t=setTimeout(()=>fin(false),S21M_TO); try{ im=new Image(); try{ im.referrerPolicy='no-referrer'; }catch(x){} im.decoding='async'; im.onload=()=>fin(true); im.onerror=()=>fin(false); if(ctl){ ctl.imgs.push(im); ctl.fins.push(()=>fin(false)); } im.src=u; }catch(x){ fin(false); } });
+        const t=setTimeout(()=>fin(false),s21nTo()); try{ im=new Image(); try{ im.referrerPolicy='no-referrer'; }catch(x){} im.decoding='async'; im.onload=()=>fin(true); im.onerror=()=>fin(false); if(ctl){ ctl.imgs.push(im); ctl.fins.push(()=>fin(false)); } im.src=u; }catch(x){ fin(false); } });
       if(ok) return u; }
     return null; })();
   e.p.then(u=>{ if(u===undefined){ S21M.cache.delete(key); return; } if(u){ S21M.cache.set(key,{state:'ok',url:u}); S21M.stats.ok++; } else { S21M.cache.set(key,{state:'fail',t:Date.now()}); S21M.stats.fail++; } s21mDiag(); });
@@ -20593,10 +20593,10 @@ function s21mRelease(keepIn){ const o=S21M.on;
   s21mDiag(); }
 async function s21mActivate(el){ const kind=el.getAttribute('data-s21m-kind')||'card'; if(kind==='batch') return s21mBatchTap(el);
   const sp=s21mSpecOf(el), id=el.getAttribute('data-s21m-id'); s21mRelease();
-  const ctl={cancel:false,imgs:[],fins:[]}; S21M.on={id,ctl,html:''}; el.classList.remove('s21m-auto'); s21mText(el,'Finding the picture…','s21m-busy'); s21mDiag();
+  const ctl={cancel:false,imgs:[],fins:[],force:true}; S21M.on={id,ctl,html:''}; el.classList.remove('s21m-auto'); s21mText(el,'Finding the picture…','s21m-busy'); s21mDiag();
   let r=null; try{ r=await s21mResolve(sp,ctl); }catch(e){ return; }
   if(ctl.cancel||!S21M.on||S21M.on.ctl!==ctl) return;
-  S21M.on.html=!r?'<span class="s21m-i" aria-hidden="true">▣</span><span class="s21m-t">Picture unavailable</span>':r.vid?s21mVidHtml(r):s21mImgHtml(r.url,kind);
+  S21M.on.html=!r?'<button type="button" class="s21m-retry s21m-play"><span class="s21m-i" aria-hidden="true">↻</span><span class="s21m-t">Picture unavailable. Tap to try again</span></button>':r.vid?s21mVidHtml(r):s21mImgHtml(r.url,kind);
   const cur=el.isConnected?[el]:s21mFind(id); cur.forEach(x=>{ x.outerHTML=s21mSlot(sp,kind); }); s21mDiag(); }
 function s21mPlay(b){ let L=[]; try{ L=JSON.parse(b.getAttribute('data-s21m-urls')||'[]'); }catch(e){} L=L.filter(u=>/^https:\/\//.test(u)); if(!L.length) return;
   const v=document.createElement('video'); v.controls=true; v.playsInline=true; v.preload='metadata'; v.className='s21m-vid'; let i=0; v.onerror=()=>{ i++; if(i<L.length) v.src=L[i]; }; v.src=L[0];
@@ -20631,21 +20631,21 @@ function s21mCrRelease(keepTpls){ const C=S21M.cr; S21M.crCtl.cancel=true; S21M.
   C.lift=false; C.pause=false; C.auto=false; C.fails=0; if(!keepTpls){ C.page=0; } s21mDiag(); }
 function s21mCrPump(){ const C=S21M.cr; if(C.pause||C.auto) return; document.querySelectorAll('button.s21m-batch:not(.s21m-q)').forEach(b=>{ b.classList.add('s21m-q'); S21M.q.push(b); }); s21mRun(); }
 function s21mRun(){ const C=S21M.cr; while(S21M.run<S21M_PAR&&S21M.q.length&&!C.pause&&!C.auto){ const b=S21M.q.shift(); if(!b.isConnected) continue; S21M.run++; s21mBatchOne(b,false).finally(()=>{ S21M.run--; s21mRun(); s21mDiag(); }); } }
-async function s21mBatchOne(b,tap){ const sp=s21mSpecOf(b), C=S21M.cr, ctl=S21M.crCtl;
+async function s21mBatchOne(b,tap){ const sp=s21mSpecOf(b), C=S21M.cr, ctl=tap?s21nTapCtl(S21M.crCtl):S21M.crCtl;
   if(!tap&&!sp.src&&sp.vid){ s21mText(b,'Video. Tap to play','s21m-tap'); return; }
   if(!tap&&s21mIsAnim(sp.src)){ s21mText(b,'Animated picture. Tap to load','s21m-tap'); return; }
   s21mText(b,'Loading…','s21m-busy'); let r=null; try{ r=await s21mResolve(sp,ctl); }catch(e){ return; }
   if(!b.isConnected||ctl.cancel) return;
   if(r&&r.vid){ C.fails=0; b.outerHTML='<div class="s21m-slot s21m-batch s21m-on" data-s21m-kind="batch"'+s21mAttr(sp)+'>'+s21mVidHtml(r)+'</div>'; return; }
   if(r){ C.fails=0; b.outerHTML='<div class="s21m-slot s21m-batch s21m-on" data-s21m-kind="batch"'+s21mAttr(sp)+'>'+s21mImgHtml(r.url,'batch')+'</div>'; return; }
-  s21mText(b,'Picture unavailable','s21m-na'); b.classList.remove('s21m-busy'); C.fails++;
+  s21mText(b,'Picture unavailable. Tap to try again','s21m-na'); b.classList.remove('s21m-busy'); C.fails++;
   if(C.fails>=4&&!C.auto&&!tap){ C.auto=true; S21M.q=[]; const box=document.getElementById('s21mCr'); if(box&&!box.querySelector('#s21mCrResume')){ const n=document.createElement('div'); n.className='wa-hint s21m-warn'; n.setAttribute('role','note'); n.innerHTML='Several pictures failed in a row, so the rest are paused. A picture server may be limiting requests. <button type="button" class="linkbtn" id="s21mCrResume">Try the rest</button>'; const g=document.getElementById('s21mCrGrid'); if(g) g.insertAdjacentElement('beforebegin',n); }
     document.querySelectorAll('button.s21m-batch.s21m-q:not(.s21m-busy):not(.s21m-na):not(.s21m-tap)').forEach(x=>{ x.classList.remove('s21m-q'); s21mText(x,'Paused. Tap to load'); }); } }
 function s21mBatchTap(b){ if(b.classList.contains('s21m-busy')) return; b.classList.add('s21m-q'); b.classList.remove('s21m-na','s21m-tap'); S21M.run++; s21mBatchOne(b,true).finally(()=>{ S21M.run--; s21mDiag(); }); }
 
 /* ---- the drops picture: each drop's picture, when chosen ---- */
 function s21mDropKey(d){ return d&&d.coll&&d.tpl?'t'+d.coll+':'+d.tpl:''; }
-function s21mFetchBlob(u){ const c=new AbortController(), t=setTimeout(()=>c.abort(),S21M_TO); return fetch(u,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal}).then(r=>{ clearTimeout(t); if(!r.ok) throw new Error('HTTP '+r.status); const ty=r.headers.get('content-type')||''; if(ty&&!/^image\//i.test(ty)) throw new Error('not a picture'); const len=Number(r.headers.get('content-length')||0); if(len>8e6) throw new Error('too big'); return r.blob(); }).then(b=>{ if(b.size>8e6) throw new Error('too big'); return b; }); }
+function s21mFetchBlob(u){ const c=new AbortController(), t=setTimeout(()=>c.abort(),s21nTo()); return fetch(u,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal}).then(r=>{ clearTimeout(t); if(!r.ok) throw new Error('HTTP '+r.status); const ty=r.headers.get('content-type')||''; if(ty&&!/^image\//i.test(ty)) throw new Error('not a picture'); const len=Number(r.headers.get('content-length')||0); if(len>8e6) throw new Error('too big'); return r.blob(); }).then(b=>{ if(b.size>8e6) throw new Error('too big'); return b; }); }
 function s21mBitmap(b){ if(typeof createImageBitmap==='function') return createImageBitmap(b); return new Promise((res,rej)=>{ const u=URL.createObjectURL(b), im=new Image(); im.onload=()=>{ res(im); setTimeout(()=>URL.revokeObjectURL(u),1000); }; im.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error('bad picture')); }; im.src=u; }); }
 async function s21mDropOne(d){ const k=s21mDropKey(d); if(!k||S21M.dpic.has(k)) return; S21M.dpic.set(k,null);
   const t=await s21mTpl(d.coll,d.tpl); if(!t) return; const f=s21mFields({immutable_data:t.immutable_data}); if(!f.img||s21mIsVid(f.img)) return;
@@ -20719,6 +20719,64 @@ try{ SS_KW.creator=(SS_KW.creator||'')+' template pictures images thumbnails bat
     if(!out.some(x=>x.label==='Image loading')) out.push({label:'Image loading',where:'Settings › Diagnostics',kind:'Setting',kw:'image loading pictures limit budget ipfs gateway servers release',run:()=>{ activateTab('settings'); setTimeout(()=>{ const d=document.getElementById('s21mDiag'); if(d){ d.open=true; d.scrollIntoView({block:'start'}); } },100); }});
     if(!out.some(x=>x.label==='Drop pictures')) out.push({label:'Drop pictures',where:'NFTs › Drop calendar',kind:'Setting',kw:'drop pictures images on the drops picture share copy',run:()=>{ activateTab('dropcal'); setTimeout(()=>{ const x=document.getElementById('d25Pics'); if(x){ x.scrollIntoView({block:'center'}); try{ x.focus(); }catch(e){} } },150); }}); }catch(e){} return out; }; }
 try{ const P=g25Pages; g25Pages=function(){ const o=P.apply(this,arguments); try{ o.creator.c.push(['?#s21mCrLoad','Template pictures','Under Provenance. Shows a collection\u2019s template pictures in batches of 12 to 48, with a counter. Lift the limit for a QA pass, or pause it. Leaving Creator Studio lets go of them.']); }catch(e){} try{ o.dropcal.c.push(['?#d25Pics','Drop pictures','Puts each drop\u2019s picture on the copied or saved picture, up to '+S21M_DROPMAX+'. Remembered on this device.']); }catch(e){} try{ o.settings.c.push(['?#s21mDiag','Image loading','Under Diagnostics. Shows the picture limits, what is loading and the picture servers, and lets go of every picture.']); }catch(e){} return o; }; }catch(e){}
+
+/* ===== 2026.12.21n: picture servers you can set. ipfs.io and dweb.link are treated as retired and are off unless you turn
+   them on as a last resort; nftstorage.link and gateway.pinata.cloud are fallbacks. Each server gets a short, settable wait.
+   Tapping a picture that failed tries again at once. Look-ups that found nothing aren't remembered, so a later try asks again. ===== */
+const S21N_DEF=['https://ipfs.filebase.io/ipfs/','https://gateway.lighthouse.storage/ipfs/','https://4everland.io/ipfs/'];
+const S21N_FB=['https://gateway.pinata.cloud/ipfs/','https://nftstorage.link/ipfs/'];
+const S21N_LEGACY=['https://ipfs.io/ipfs/','https://dweb.link/ipfs/'];
+const S21N_TOS=[3,5,8,10];
+function s21nTo(){ const v=Number(ui&&ui.s21nTo); return (S21N_TOS.includes(v)?v:5)*1000; }
+/* one server per line: a host, or an https address that ends in /ipfs/ (added if missing) */
+function s21nParse(txt){ const out=[], bad=[];
+  String(txt||'').split(/[\n,]+/).map(x=>x.trim()).filter(Boolean).forEach(l=>{ let u=l; if(!/^[a-z]+:\/\//i.test(u)) u='https://'+u;
+    let ok=null; try{ const p=new URL(u); if(p.protocol==='https:'&&/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(p.hostname)&&!p.search&&!p.hash&&!p.username&&!p.password&&!p.port){ let path=p.pathname.replace(/\/+$/,''); if(!/\/ipfs$/i.test(path)) path=path+'/ipfs'; ok='https://'+p.hostname.toLowerCase()+path+'/'; } }catch(e){}
+    if(ok){ if(!out.includes(ok)) out.push(ok); } else bad.push(l); });
+  return {list:out.slice(0,8),bad}; }
+function s21nList(){ const own=Array.isArray(ui&&ui.s21nGw)?ui.s21nGw.filter(u=>/^https:\/\/[a-z0-9.-]+\/(?:[^\s"'<>]*\/)?ipfs\/$/i.test(u)):null;
+  let L=own&&own.length?own.slice(0,8):S21N_DEF.concat(S21N_FB);
+  L=L.filter(u=>!S21N_LEGACY.includes(u)); if(ui&&ui.s21nLegacy) L=L.concat(S21N_LEGACY); return L; }
+function s21nApply(){ try{ S21M_GW.splice(0,S21M_GW.length,...s21nList()); }catch(e){} }
+try{ s21nApply(); }catch(e){}
+/* a look-up that found nothing isn't kept, so the next try asks the NFT servers again */
+{ const _t=s21mTpl; s21mTpl=function(col,tpl){ const k=col+':'+tpl, p=_t.apply(this,arguments); p.then(v=>{ if(!v&&S21M.tpl.get(k)===p) S21M.tpl.delete(k); }); return p; }; }
+{ const _a=s21mAsset; s21mAsset=function(aid){ const k='a'+aid, p=_a.apply(this,arguments); p.then(v=>{ if(!v&&S21M.tpl.get(k)===p) S21M.tpl.delete(k); }); return p; }; }
+/* a tapped retry ignores what failed before, but still stops when its batch is let go */
+function s21nTapCtl(c){ return {imgs:c.imgs,fins:c.fins,force:true,get cancel(){ return c.cancel; },set cancel(v){ c.cancel=v; }}; }
+
+/* ---- Settings › Chain & Data › Picture servers ---- */
+function s21nHtml(){ const own=Array.isArray(ui&&ui.s21nGw)&&ui.s21nGw.length, to=s21nTo()/1000, host=u=>u.replace(/^https:\/\//,'').replace(/\/ipfs\/$/,'');
+  return '<div class="meta" style="margin-bottom:6px">NFT pictures on IPFS are asked from these servers in order, '+(own?'from your list':'from the default list')+'. Each gets a short wait before the next is tried. When none has a picture, the template and the NFT are read again from your AtomicAssets servers, with backups, to find another copy.</div>'
+    +'<label class="anc-l" for="s21nGw">Picture servers, one per line</label><textarea id="s21nGw" class="wa-in" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="'+esc(S21N_DEF.concat(S21N_FB).map(host).join('\n'))+'">'+esc(own?ui.s21nGw.map(host).join('\n'):'')+'</textarea>'
+    +'<div class="meta" style="margin:4px 0 8px">Leave empty for the default list: '+esc(S21N_DEF.map(host).join(', '))+', then '+esc(S21N_FB.map(host).join(' and '))+' as fallbacks. A host is enough; /ipfs/ is added.</div>'
+    +'<div class="toolbar" style="gap:8px;align-items:center;flex-wrap:wrap"><label class="anc-l" for="s21nTo" style="margin:0">Wait per server</label><select id="s21nTo" class="wa-in" style="width:auto">'+S21N_TOS.map(s=>'<option value="'+s+'"'+(s===to?' selected':'')+'>'+s+' seconds</option>').join('')+'</select></div>'
+    +'<label style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="s21nLegacy"'+(ui&&ui.s21nLegacy?' checked':'')+'> Also try the retired ipfs.io and dweb.link servers, last</label>'
+    +'<div class="toolbar" style="gap:8px"><button type="button" id="s21nSave">Save picture servers</button><button type="button" class="secondary" id="s21nReset">Use the default list</button></div>'
+    +'<div class="meta" id="s21nNote" role="status" style="margin-top:6px"></div>'
+    +'<div class="meta" style="margin-top:6px">In use now: '+esc(S21M_GW.map(host).join(' → '))+'</div>'; }
+function s21nPaint(note){ const b=document.getElementById('s21nBody'); if(b) b.innerHTML=s21nHtml(); if(note){ const n=document.getElementById('s21nNote'); if(n) n.textContent=note; } }
+function s21nInit(){ const p=document.getElementById('panel-settings'); if(!p||document.getElementById('s21nSet')) return; try{ L19_MAP['Picture servers']='chain'; }catch(e){}
+  const d=document.createElement('details'); d.className='settings-group'; d.id='s21nSet'; d.innerHTML='<summary>Picture servers</summary><div class="panel-card-body" id="s21nBody">'+s21nHtml()+'</div>';
+  const ref=[...p.querySelectorAll('details.settings-group')].find(x=>{ try{ return l19Title(x)==='Endpoints and failover'; }catch(e){ return false; } });
+  if(ref) ref.insertAdjacentElement('afterend',d); else p.appendChild(d); try{ l19Paint(); }catch(e){} }
+try{ s21nInit(); }catch(e){}
+function s21nChanged(){ s21nApply(); S21M.cache.clear(); try{ s21mDiag(); }catch(e){} }
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return;
+  if(t.closest('#s21nSave')){ const ta=document.getElementById('s21nGw'), r=s21nParse(ta?ta.value:''), leg=r.list.filter(u=>S21N_LEGACY.includes(u)); r.list=r.list.filter(u=>!S21N_LEGACY.includes(u)); ui.s21nGw=r.list; const lg=document.getElementById('s21nLegacy'); ui.s21nLegacy=!!(lg&&lg.checked); try{ saveUi(); }catch(err){} s21nChanged();
+    s21nPaint((r.list.length?'Saved '+r.list.length+' picture server'+(r.list.length===1?'':'s')+'.':'Saved. Using the default list.')+(r.bad.length?' Left out, not a usable https server: '+r.bad.slice(0,3).join(', ')+'.':'')+(leg.length?' ipfs.io and dweb.link are retired, so they only run last with the switch below.':'')); return; }
+  if(t.closest('#s21nReset')){ ui.s21nGw=[]; ui.s21nLegacy=false; try{ saveUi(); }catch(err){} s21nChanged(); s21nPaint('Back to the default list.'); return; } });
+document.addEventListener('change',e=>{ const t=e.target; if(!t) return;
+  if(t.id==='s21nTo'){ ui.s21nTo=Number(t.value)||5; try{ saveUi(); }catch(err){} s21nChanged(); s21nPaint('Each server now gets '+(s21nTo()/1000)+' seconds.'); }
+  if(t.id==='s21nLegacy'){ ui.s21nLegacy=!!t.checked; try{ saveUi(); }catch(err){} s21nChanged(); s21nPaint(t.checked?'ipfs.io and dweb.link will be tried last.':'ipfs.io and dweb.link are off.'); } });
+/* tapping "Picture unavailable" tries again at once */
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; const b=t.closest('.s21m-retry'); if(!b) return; e.stopPropagation(); e.preventDefault();
+  const on=b.closest('.s21m-on'); if(!on) return; const id=on.getAttribute('data-s21m-id'); s21mRelease(); const nb=s21mFind(id).find(x=>x.tagName==='BUTTON'); if(nb) s21mActivate(nb); },true);
+{ const _d=s21mDiagHtml; s21mDiagHtml=function(){ return _d.apply(this,arguments).replace('<button type="button" class="secondary" id="s21mRelAll">','<div class="meta" style="margin:0 0 6px">Each server gets '+(s21nTo()/1000)+' seconds. Change the list in Settings › Chain &amp; Data › Picture servers.'+(ui&&ui.s21nLegacy?' The retired ipfs.io and dweb.link are tried last.':' The retired ipfs.io and dweb.link are off.')+'</div><button type="button" class="secondary" id="s21mRelAll">'); }; }
+/* searchable */
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{
+    if(!out.some(x=>x.label==='Picture servers')) out.push({label:'Picture servers',where:'Settings › Chain & Data',kind:'Setting',kw:'picture servers ipfs gateway gateways images nft pictures timeout wait pinata filebase lighthouse 4everland legacy',run:()=>{ activateTab('settings'); setTimeout(()=>{ const d=document.getElementById('s21nSet'); if(d){ d.open=true; d.scrollIntoView({block:'start'}); } },100); }}); }catch(e){} return out; }; }
+try{ const P=g25Pages; g25Pages=function(){ const o=P.apply(this,arguments); try{ o.settings.c.push(['?#s21nSet','Picture servers','Under Chain & Data. The IPFS servers NFT pictures come from, in order, the wait for each, and whether the retired ipfs.io and dweb.link are tried last.']); }catch(e){} return o; }; }catch(e){}
 })();
 </script>
 </body>
