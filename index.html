@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-t64DHtU4fPaG8OfNbd089eBQFEs9HTHcAGpGJzhZNqA=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Rb0TtIiH8IZ2wRNz+NMVYKB9sMGyJTEUaTokId6UclE=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ferret Deck — WAX &amp; Antelope Wallet, Swap &amp; Recovery</title>
@@ -2625,7 +2625,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.21l</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.21m</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -4175,15 +4175,7 @@ function ngMode(m){
   if(m==='bulk') ngBulkStatus();
   const dl=$('ngOwnerList'); if(dl) dl.innerHTML=(state.wallets||[]).map(n=>'<option value="'+esc(n)+'">').join('');
 }
-function ngImgUrl(a){
-  const d=Object.assign({},a.data||{},a.immutable_data||{},(a.template&&a.template.immutable_data)||{});
-  let u=d.img||d.image||d.media||d.thumbnail||'';
-  if(!u) return '';
-  u=String(u);
-  if(u.startsWith('ipfs://')) return 'https://ipfs.io/ipfs/'+u.slice(7);
-  if(/^(Qm[1-9A-Za-z]{44}|bafy[0-9a-z]{20,})/.test(u)) return 'https://ipfs.io/ipfs/'+u;
-  return u;
-}
+function ngImgUrl(a){}
 function ngTraits(a){
   const d=Object.assign({},a.data||{},a.immutable_data||{},(a.template&&a.template.immutable_data)||{});
   const skip=/^(img|image|video|audio|media|ipfs|backimg|thumbnail|url|external_url|model|glb|animation)$/i;
@@ -4266,7 +4258,7 @@ function ngRenderGallery(){
     const img=ngImgUrl(a);
     const traits=ngTraits(a).slice(0,3).map(([k,v])=>esc(k)+': '+esc(String(v))).join(' · ');
     const checked=NG.sel.has(id)?' checked':'';
-    return '<div class="ng-card" data-aid="'+esc(id)+'"><div>'+(img?'<img src="'+esc(img)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.75rem">No image</div>')+'</div><div class="ng-body"><div class="ng-name" title="'+esc(name)+'">'+esc(name)+'</div><div class="meta">#'+esc(id)+' · '+esc(coll)+'</div>'+(traits?'<div class="meta">'+traits+'</div>':'')+'<div class="meta">'+esc(a._owner||'')+'</div><label><input type="checkbox" data-ng-sel="'+esc(id)+'"'+checked+'> Select</label></div></div>';
+    return '<div class="ng-card" data-aid="'+esc(id)+'"><div>'+s21mSlot({a:a,src:img,aid:id,tpl:String((a.template&&a.template.template_id)||''),col:coll},'card')+'</div><div class="ng-body"><div class="ng-name" title="'+esc(name)+'">'+esc(name)+'</div><div class="meta">#'+esc(id)+' · '+esc(coll)+'</div>'+(traits?'<div class="meta">'+traits+'</div>':'')+'<div class="meta">'+esc(a._owner||'')+'</div><label><input type="checkbox" data-ng-sel="'+esc(id)+'"'+checked+'> Select</label></div></div>';
   }).join('');
   ngBulkStatus();
 }
@@ -5063,7 +5055,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.21l';
+const APP_VERSION='2026.12.21m';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -14371,7 +14363,7 @@ function xIdxPaint(){ const g=$('xIdxGrid'); if(!g||!X_IDX) return; const L=X_ID
   const sp=g.querySelector('.x-vspace'); sp.style.height=(rows*ch)+'px'; const top=g.scrollTop||0, vh=g.clientHeight||480; const r0=Math.max(0,Math.floor(top/ch)-2), r1=Math.min(rows,Math.ceil((top+vh)/ch)+2);
   let h=''; for(let r=r0;r<r1;r++) for(let c=0;c<cols;c++){ const a=L[r*cols+c]; if(!a) break;
     h+='<div class="x-tile" style="transform:translate('+(c*cw)+'px,'+(r*ch)+'px)"><label class="x-tsel"><input type="checkbox" data-x-isel="'+esc(a.asset_id)+'"'+(X_IDX.sel.has(a.asset_id)?' checked':'')+(a.transferable?'':' disabled')+' aria-label="Select '+esc(a.name)+'"></label>'
-      +(a.img?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="'+esc(a.img)+'">':'<div class="x-noimg">▣</div>')
+      +s21mSlot({src:a.img,aid:a.asset_id,tpl:a.tpl||'',col:a.coll},'tile')
       +'<div class="x-tname" title="'+esc(a.name)+'">'+esc(a.name)+'</div><div class="meta">'+esc(a.coll)+(a.mint?' · #'+esc(a.mint):'')+'</div><div class="meta">'+esc(a.owner)+'</div></div>'; }
   sp.innerHTML=h; }
 function xIdxSelInfo(){ const el=$('xIdxSel'); if(el&&X_IDX) el.textContent=X_IDX.sel.size+' selected'; }
@@ -15193,7 +15185,7 @@ async function xpTblScopes(){ const T=xpTblRead(); if(!T) return; const box=$('x
 
 /* ---- NFT pages (AtomicAssets) ---- */
 function xpAttrs(d){ const skip=/^(img|image|video|audio|backimg|model|glb|animation)$/i; return Object.keys(d||{}).filter(k=>!skip.test(k)).map(k=>xpKv(k,esc(xpShort(xpVal(d[k]),300)))).join(''); }
-function xpImg(a){ let u=''; try{ u=ngImgUrl(a); }catch(e){} return /^https:\/\//.test(u)?'<img class="xp-img" alt="" loading="lazy" referrerpolicy="no-referrer" src="'+esc(u)+'">':''; }
+function xpImg(a){ try{ return s21mSlot({a:a,aid:String(a.asset_id||''),tpl:String(a.template_id||(a.template&&a.template.template_id)||''),col:String(a.collection_name||(a.collection&&a.collection.collection_name)||'')},'xp',true); }catch(e){ return ''; } }
 function xpLogLine(l){ const d=l.data||{}, n=String(l.name||''); let s='';
   if(n==='logtransfer') s=xpAcctLink(d.from)+' → '+xpAcctLink(d.to)+(d.memo?' <span class="meta">'+esc(xpShort(d.memo,60))+'</span>':'');
   else if(n==='logmint') s='minted by '+xpAcctLink(d.authorized_minter)+' to '+xpAcctLink(d.new_asset_owner);
@@ -19685,7 +19677,7 @@ function d25DrawWeekCols(drops,o){
     const used=out.join(' ').split(/\s+/).length; if(used<words.length&&out.length){ let l=out[out.length-1]; while(l.length>1&&ctx.measureText(l+'…').width>max) l=l.slice(0,-1); out[out.length-1]=l+'…'; }
     return out.map(l=>{ while(l.length>1&&ctx.measureText(l).width>max) l=l.slice(0,-2)+'…'; return l; }); };
   mc.font='600 21px '+F; const IN=COL-28;
-  const cardH=d=>{ const nl=wrap(mc,d.name||('Drop #'+d.num),IN,2).length; return 18+28+nl*26+6+22+22+28+(d.end?26:0)+14; };
+  const cardH=d=>{ const nl=wrap(mc,d.name||('Drop #'+d.num),IN,2).length; return 18+28+nl*26+6+22+22+28+(d.end?26:0)+14+(o.pic&&o.pic(d)?166:0); };
   const colH=g=>g.L.reduce((s,d)=>s+cardH(d)+10,0);
   const rowH=[]; for(let r=0;r<NR;r++) rowH.push(Math.max(120,...days.slice(r*NC,r*NC+NC).map(colH)));
   const maxH=rowH.reduce((a,b)=>a+b,0)+(NR-1)*(DAYH+20);
@@ -19705,7 +19697,7 @@ function d25DrawWeekCols(drops,o){
     y+=DAYH;
     if(!g.L.length){ c.fillStyle='#5d678f'; c.font='400 18px '+F; c.fillText('No drops',x+14,y+24); }
     g.L.forEach(d=>{ const h=cardH(d); rr(x,y,COL,h,14); c.fillStyle='rgba(255,255,255,.055)'; c.fill(); c.strokeStyle='rgba(143,162,255,.22)'; c.lineWidth=1.5; c.stroke();
-      let yy=y+18+22; c.fillStyle='#ffffff'; c.font='700 24px '+F; const tt=hm(d.start*1000); c.fillText(tt,x+14,yy); const tw=c.measureText(tt).width;
+      let yy=y+18+22; { const pb=o.pic&&o.pic(d); if(pb){ s21mDrawPic(c,pb,x+14,y+14,COL-28,156); yy+=166; } } c.fillStyle='#ffffff'; c.font='700 24px '+F; const tt=hm(d.start*1000); c.fillText(tt,x+14,yy); const tw=c.measureText(tt).width;
       c.fillStyle='#8a93bd'; c.font='500 15px '+F; c.fillText(utc?'UTC':(o.zoneShort||'local'),x+14+tw+8,yy);
       const isFree=/^free$/i.test(d.price); c.font='700 21px '+F; const pr=fit(d.price,COL-28-tw-60); const pw=c.measureText(pr).width; c.fillStyle=isFree?'#5fe3a1':'#ffd479'; c.fillText(pr,x+COL-14-pw,yy);
       yy+=6; c.fillStyle='#ffffff'; c.font='600 21px '+F; wrap(c,d.name||('Drop #'+d.num),IN,2).forEach(l=>{ yy+=26; c.fillText(l,x+14,yy); });
@@ -19729,7 +19721,7 @@ function d25From(){ const off=D25().wk|0; if(d25Tz()==='utc'){ const n=new Date(
 function d25Zone(){ let n='local time', s='local'; try{ const z=Intl.DateTimeFormat().resolvedOptions().timeZone||''; const c=z.split('/').pop().replace(/_/g,' '); s=new Date().toLocaleTimeString('en-US',{timeZoneName:'short'}).split(' ').pop()||'local'; n=c?c+' time ('+s+')':s; }catch(e){} return {n,s}; }
 function d25Price(d){ return d.free?'Free':d.pu?'Price on '+((DR_SRC[d.src]||{}).site||'its site'):drFmt(d.price); }
 function d25Drops(from){ const utc=d25Tz()==='utc', dk=t=>{ const x=new Date(t); return utc?x.getUTCFullYear()+'-'+x.getUTCMonth()+'-'+x.getUTCDate():x.getFullYear()+'-'+x.getMonth()+'-'+x.getDate(); }, K=new Set(); for(let i=0;i<7;i++) K.add(dk(from+i*864e5+3600e3));
- return p23List().filter(d=>d.start&&K.has(dk(d.start*1000))).map(d=>({name:d.name||'',coll:d.coll,src:d.src,num:d.num||d.id,start:d.start,end:d.end||0,price:d25Price(d),max:d.max||0,claimed:d.claimed||0,acctLimit:d.limit||0})); }
+ return p23List().filter(d=>d.start&&K.has(dk(d.start*1000))).map(d=>({name:d.name||'',coll:d.coll,src:d.src,num:d.num||d.id,start:d.start,end:d.end||0,price:d25Price(d),max:d.max||0,claimed:d.claimed||0,acctLimit:d.limit||0,tpl:(d.tpls&&d.tpls[0]&&d.tpls[0].id)||''})); }
 function d25Mk(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
 function d25Canvas(){ const from=d25From(), z=d25Zone(); let made=0; try{ Object.values(P23.meta||{}).forEach(m=>{ if(m&&m.at>made) made=m.at; }); }catch(e){} 
  const cv=d25DrawWeekCols(d25Drops(from),{from,tz:d25Tz(),zoneName:z.n,zoneShort:z.s,made:made||Date.now(),srcName:drSrcName,mk:d25Mk,scale:1.4,kicker:'WAX NFT DROPS'});
@@ -20494,7 +20486,7 @@ function s21lDays(){ const from=d25From(), utc=d25Tz()==='utc', n=s21jDays()||7,
 function s21lKept(){ const off=s21lOff(), busy=s21lOnlyBusy(); return s21lDays().filter(x=>!(busy&&!x.n)&&!off.has(x.k)); }
 { const _w=d25DrawWeekCols; d25DrawWeekCols=function(drops,o){ if(o&&o.kicker==='WAX NFT DROPS'&&!o.keep) o=Object.assign({},o,{keep:s21lKeep(o.tz==='utc')}); const cv=_w.call(this,drops,o); try{ if(cv) cv.__s21jHead=Math.round(190*((o&&o.scale)||2)); }catch(e){} return cv; }; }
 function s21lHtml(){ const ds=s21lDays(), off=s21lOff(), busy=s21lOnlyBusy(), utc=d25Tz()==='utc', kept=s21lKept().length;
-  const lab=x=>new Date(x.t+3600e3).toLocaleDateString('en-US',Object.assign(utc?{timeZone:'UTC'}:{},{weekday:'short',day:'numeric'}));
+  const lab=x=>{ const z=utc?{timeZone:'UTC'}:{}, d=new Date(x.t+3600e3); return d.toLocaleDateString('en-US',Object.assign({weekday:'short'},z))+' '+d.toLocaleDateString('en-US',Object.assign({day:'numeric'},z)); };
   let h='<div class="s21lday" style="margin:6px 0"><div class="meta" style="margin:4px 0 2px">Days in the picture. Tap a day to leave it out or bring it back, so the picture takes less space.</div>'
     +'<div class="mk-chips" role="group" aria-label="Days in the picture"><button type="button" class="mk-chip'+(busy?' on':'')+'" id="d25Busy" aria-pressed="'+busy+'">Only days with drops</button></div>'
     +'<div class="mk-chips" role="group" aria-label="Days in the picture" style="margin-top:4px">'+ds.map(x=>{ const on=!(busy&&!x.n)&&!off.has(x.k); return '<button type="button" class="mk-chip'+(on?' on':'')+'" data-d25-day="'+esc(x.k)+'" aria-pressed="'+on+'"'+(busy&&!x.n?' disabled title="No drops on this day"':'')+'>'+esc(lab(x))+' · '+x.n+'</button>'; }).join('')+'</div>';
@@ -20512,6 +20504,221 @@ try{ SS_KW.dropcal=(SS_KW.dropcal||'')+' leave out days hide empty days only day
 { const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{
     if(!out.some(x=>x.label==='Days in the drops picture')) out.push({label:'Days in the drops picture',where:'NFTs › Drop calendar',kind:'Setting',kw:'leave out days hide empty days only days with drops smaller picture image share copy',run:()=>{ activateTab('dropcal'); setTimeout(()=>{ const x=document.getElementById('d25Busy'); if(x){ x.scrollIntoView({block:'center'}); try{ x.focus(); }catch(e){} } },150); }}); }catch(e){} return out; }; }
 try{ const P=g25Pages; g25Pages=function(){ const o=P.apply(this,arguments); try{ o.dropcal.c.push(['?#d25Busy','Days in the picture','Only days with drops, or tap a day to leave it out of the drops picture, so the picture takes less space. Remembered on this device.']); }catch(e){} return o; }; }catch(e){}
+
+/* ===== 2026.12.21m: NFT pictures with limits. Outside Creator Studio one picture shows at a time, and only when you tap it
+   (a look-up page shows its own one). Creator Studio shows template pictures in batches with a counter, a batch size, and a
+   way to lift or pause the limit for a QA pass; leaving Creator Studio lets go of them. Every picture is looked up once per
+   IPFS CID or template, tries backup picture servers and backup NFT servers before giving up, and videos and animated
+   pictures wait for a tap. The drops picture can carry each drop's picture. Diagnostics shows what is loaded. ===== */
+const S21M_GW=['https://ipfs.io/ipfs/','https://dweb.link/ipfs/','https://nftstorage.link/ipfs/','https://gateway.pinata.cloud/ipfs/'];
+const S21M_IMGK=['img','image','thumbnail','thumb','cover','preview','backimg','picture','icon','logo','media'];
+const S21M_VIDK=['video','animation','animation_url','mp4','webm'];
+const S21M_SIZES=[12,24,36,48], S21M_PAR=4, S21M_TO=10000, S21M_TPLMAX=300, S21M_DROPMAX=24;
+const S21M={on:null,cache:new Map(),tpl:new Map(),q:[],run:0,stats:{ok:0,fail:0,look:0},crCtl:{cancel:false,imgs:[],fins:[]},
+  cr:{page:0,lift:false,pause:false,auto:false,fails:0,tpls:null,col:'',busy:false,err:''},dpic:new Map(),dbusy:false};
+function s21mCrSize(){ const v=Number(ui&&ui.s21mCrSize); return S21M_SIZES.includes(v)?v:24; }
+
+/* ---- finding a picture: which field holds it, and every way to reach it ---- */
+const S21M_CID=/^(Qm[1-9A-HJ-NP-Za-km-z]{44}|baf[a-z2-7]{20,}|[a-zA-Z0-9]{46,100})$/;
+function s21mNorm(v){ let u=String(v||'').trim(); if(!u||u.length>2000) return null; let m;
+  if(u.startsWith('//')) u='https:'+u;
+  const cid=(c,p)=>S21M_CID.test(c)?{cid:c,path:(p||'').replace(/[?#].*$/,'')}:null;
+  if((m=u.match(/^ipfs:\/\/(?:ipfs\/)?([^/?#]+)(\/[^?#]*)?/i))) return cid(m[1],m[2]);
+  if((m=u.match(/^\/?ipfs\/([^/?#]+)(\/[^?#]*)?/i))) return cid(m[1],m[2]);
+  if((m=u.match(/^([A-Za-z0-9]{46,100})(\/[^?#]*)?$/))) return cid(m[1],m[2]);
+  if((m=u.match(/^https?:\/\/[^/]+\/ipfs\/([^/?#]+)(\/[^?#]*)?/i))) return cid(m[1],m[2])||{url:u.replace(/^http:/i,'https:')};
+  if((m=u.match(/^https?:\/\/([a-z0-9]{46,100})\.ipfs\.[^/]+(\/[^?#]*)?/i))) return cid(m[1],m[2])||{url:u.replace(/^http:/i,'https:')};
+  if((m=u.match(/^ar:\/\/([A-Za-z0-9_-]{20,})(\/[^?#]*)?$/))) return {url:'https://arweave.net/'+m[1]+(m[2]||'')};
+  if(/^https?:\/\/[^\s"'<>]+$/i.test(u)) return {url:u.replace(/^http:/i,'https:')};
+  return null; }
+function s21mUrls(n){ return !n?[]:n.cid?S21M_GW.map(g=>g+n.cid+n.path):[n.url]; }
+function s21mKey(n){ return !n?'':n.cid?'cid:'+n.cid+n.path:'url:'+n.url; }
+function s21mIsVid(n,k){ return S21M_VIDK.includes(String(k||'').toLowerCase())||/\.(mp4|webm|mov|m4v|ogv)$/i.test(n&&(n.path||n.url)||''); }
+function s21mIsAnim(u){ return /\.gif$/i.test(String(u||'').replace(/[?#].*$/,'')); }
+/* step 1: look through every data field an NFT or template can carry, pictures first, then videos */
+function s21mFields(a){ a=a||{}; const D=[a.immutable_data,a.data,a.mutable_data,a.template&&a.template.immutable_data].filter(x=>x&&typeof x==='object');
+  const get=k=>{ for(const d of D){ for(const kk of Object.keys(d)){ if(kk.toLowerCase()===k&&d[kk]) return d[kk]; } } return ''; };
+  let img=null, vid=null;
+  for(const k of S21M_IMGK){ const n=s21mNorm(get(k)); if(!n) continue; if(s21mIsVid(n,k)){ if(!vid) vid=n; continue; } img=n; break; }
+  for(const k of S21M_VIDK){ if(vid) break; const n=s21mNorm(get(k)); if(n) vid=n; }
+  if(!img) for(const d of D){ for(const [k,v] of Object.entries(d)){ if(S21M_VIDK.includes(k.toLowerCase())||typeof v!=='string') continue; const n=s21mNorm(v); if(n&&(n.cid||/arweave\.net|\.(png|jpe?g|webp|gif|avif|svg)$/i.test(n.url||''))&&!s21mIsVid(n,k)){ img=n; break; } } if(img) break; }
+  return {img,vid}; }
+/* every picture is tried once per CID or address, on each picture server in turn */
+function s21mProbe(urls,key,ctl){ const c=S21M.cache.get(key);
+  if(c&&c.state==='ok') return Promise.resolve(c.url);
+  if(c&&c.state==='fail'&&Date.now()-c.t<300000) return Promise.resolve(null);
+  if(c&&c.p) return c.p;
+  const e={state:'wait'}; S21M.cache.set(key,e);
+  e.p=(async()=>{ for(const u of urls){ if(ctl&&ctl.cancel) return undefined;
+      const ok=await new Promise(res=>{ let im=null, done=false; const fin=v=>{ if(done) return; done=true; clearTimeout(t); if(im){ im.onload=im.onerror=null; if(!v) try{ im.src=''; }catch(x){} } res(v); };
+        const t=setTimeout(()=>fin(false),S21M_TO); try{ im=new Image(); try{ im.referrerPolicy='no-referrer'; }catch(x){} im.decoding='async'; im.onload=()=>fin(true); im.onerror=()=>fin(false); if(ctl){ ctl.imgs.push(im); ctl.fins.push(()=>fin(false)); } im.src=u; }catch(x){ fin(false); } });
+      if(ok) return u; }
+    return null; })();
+  e.p.then(u=>{ if(u===undefined){ S21M.cache.delete(key); return; } if(u){ S21M.cache.set(key,{state:'ok',url:u}); S21M.stats.ok++; } else { S21M.cache.set(key,{state:'fail',t:Date.now()}); S21M.stats.fail++; } s21mDiag(); });
+  return e.p; }
+/* step 2 and 3: when the picture on hand fails or is missing, read the template, then the NFT itself, from the main or a backup NFT server */
+const S21M_AA=['https://wax.api.atomicassets.io','https://wax.eosusa.io','https://atomic.wax.detroitledger.tech','https://api.waxsweden.org','https://wax-atomic.alcor.exchange','https://atomic.wax.eosrio.io','https://wax-atomic-api.eosphere.io','https://wax-aa.eu.eosamsterdam.net'];
+function s21mAtomicHosts(){ let L=[]; try{ if(typeof POOLS!=='undefined'&&POOLS.atomic) L=POOLS.atomic.nodes.filter(n=>{ try{ return isEnabled('atomic',n); }catch(e){ return n.tier==='primary'; } }).map(n=>n.u); }catch(e){} return [...new Set([ATOMIC].concat(L,S21M_AA).map(u=>String(u).replace(/\/$/,'')))]; }
+function s21mAtomic(path){ return withFallback(s21mAtomicHosts(),b=>fetchJSON(b+path,null,12000)); }
+function s21mTpl(col,tpl){ const k=col+':'+tpl; if(!S21M.tpl.has(k)){ S21M.stats.look++; S21M.tpl.set(k,s21mAtomic('/atomicassets/v1/templates/'+encodeURIComponent(col)+'/'+encodeURIComponent(tpl)).then(j=>(j&&j.data)||null).catch(()=>null)); } return S21M.tpl.get(k); }
+function s21mAsset(aid){ const k='a'+aid; if(!S21M.tpl.has(k)){ S21M.stats.look++; S21M.tpl.set(k,s21mAtomic('/atomicassets/v1/assets/'+encodeURIComponent(aid)).then(j=>(j&&j.data)||null).catch(()=>null)); } return S21M.tpl.get(k); }
+async function s21mResolve(sp,ctl){ const tried=new Set(); let vid=sp.vid?s21mNorm(sp.vid):null;
+  const tryN=async n=>{ if(!n) return null; const k=s21mKey(n); if(tried.has(k)) return null; tried.add(k); const u=await s21mProbe(s21mUrls(n),k,ctl); if(u===undefined) throw new Error('cancelled'); return u?{url:u,key:k}:null; };
+  let r=await tryN(sp.src?s21mNorm(sp.src):null); if(r) return r;
+  if(sp.col&&/^\d+$/.test(sp.tpl||'')){ const t=await s21mTpl(sp.col,sp.tpl); if(ctl&&ctl.cancel) throw new Error('cancelled'); if(t){ const f=s21mFields({template:t,immutable_data:t.immutable_data}); r=await tryN(f.img); if(r) return r; if(!vid) vid=f.vid; } }
+  if(/^\d+$/.test(sp.aid||'')){ const a=await s21mAsset(sp.aid); if(ctl&&ctl.cancel) throw new Error('cancelled'); if(a){ const f=s21mFields(a); r=await tryN(f.img); if(r) return r; if(!vid) vid=f.vid; if(!sp.col&&a.collection&&a.template){ const t2=await s21mTpl(a.collection.collection_name,String(a.template.template_id)); if(t2){ const f2=s21mFields({immutable_data:t2.immutable_data}); r=await tryN(f2.img); if(r) return r; if(!vid) vid=f2.vid; } } } }
+  return vid?{vid:true,urls:s21mUrls(vid),key:s21mKey(vid)}:null; }
+
+/* ---- the picture slot: a button until it is the one picture showing ---- */
+function s21mAttr(sp){ return ' data-s21m-src="'+esc(sp.src||'')+'" data-s21m-vid="'+esc(sp.vid||'')+'" data-s21m-aid="'+esc(sp.aid||'')+'" data-s21m-tpl="'+esc(sp.tpl||'')+'" data-s21m-col="'+esc(sp.col||'')+'"'; }
+function s21mSpecOf(el){ const g=k=>el.getAttribute('data-s21m-'+k)||''; return {src:g('src'),vid:g('vid'),aid:g('aid'),tpl:g('tpl'),col:g('col')}; }
+function s21mId(sp){ return sp.aid?'a'+sp.aid:sp.tpl?'t'+sp.col+':'+sp.tpl:'s'+(sp.src||sp.vid||''); }
+function s21mImgHtml(u,kind){ return '<img class="s21m-img'+(kind==='xp'?' xp-img':'')+'" alt="" decoding="async" referrerpolicy="no-referrer" src="'+esc(u)+'">'; }
+function s21mVidHtml(r){ return '<button type="button" class="s21m-play" data-s21m-urls="'+esc(JSON.stringify(r.urls))+'"><span class="s21m-i" aria-hidden="true">▶</span><span class="s21m-t">Video. Tap to play</span></button>'; }
+function s21mSlot(sp,kind,auto){ sp=Object.assign({},sp); if(sp.a){ const f=s21mFields(sp.a); if(f.img) sp.src=s21mUrls(f.img)[0]; else if(sp.src&&s21mIsVid(s21mNorm(sp.src))) sp.src=''; if(f.vid) sp.vid=s21mUrls(f.vid)[0]; delete sp.a; }
+  const id=s21mId(sp), cls='s21m-slot s21m-'+kind+(kind==='xp'?' xp-img':''), at=' data-s21m-id="'+esc(id)+'" data-s21m-kind="'+kind+'"'+s21mAttr(sp);
+  if(kind!=='batch'&&S21M.on&&S21M.on.id===id&&S21M.on.html) return '<div class="'+cls+' s21m-on"'+at+'>'+S21M.on.html+'</div>';
+  if(kind==='batch'){ const n=sp.src?s21mNorm(sp.src):null, c=n&&S21M.cache.get(s21mKey(n)); if(c&&c.state==='ok') return '<div class="'+cls+' s21m-on"'+at+'>'+s21mImgHtml(c.url,kind)+'</div>'; }
+  const any=!!(sp.src||sp.vid||sp.tpl||sp.aid); if(kind==='xp'&&!any) return '';
+  const t=kind==='batch'?(S21M.cr.pause||S21M.cr.auto?'Paused. Tap to load':'Waiting…'):(any?'Tap to preview':'No picture listed');
+  return '<button type="button" class="'+cls+(auto?' s21m-auto':'')+'"'+at+' aria-label="'+(any?'Show the picture':'No picture listed')+'"><span class="s21m-i" aria-hidden="true">▣</span><span class="s21m-t">'+t+'</span></button>'; }
+function s21mFind(id){ return [...document.querySelectorAll('[data-s21m-id]')].filter(x=>x.getAttribute('data-s21m-id')===id); }
+function s21mText(el,t,cls){ const s=el.querySelector('.s21m-t'); if(s) s.textContent=t; if(cls) el.classList.add(cls); }
+/* one picture at a time: showing a new one lets go of the last, and stops it loading */
+function s21mRelease(keepIn){ const o=S21M.on;
+  const els=[...document.querySelectorAll('.s21m-on:not(.s21m-batch),.s21m-busy:not(.s21m-batch)')];
+  if(keepIn&&els.length&&els.every(x=>keepIn.contains(x))) return;
+  S21M.on=null; if(o&&o.ctl){ o.ctl.cancel=true; o.ctl.fins.forEach(f=>f()); o.ctl.imgs.forEach(i=>{ try{ i.src=''; }catch(e){} }); }
+  els.forEach(d=>{ d.querySelectorAll('img,video').forEach(m=>{ try{ m.pause&&m.pause(); m.removeAttribute('src'); m.load&&m.load(); }catch(e){} }); const k=d.getAttribute('data-s21m-kind')||'card'; d.outerHTML=s21mSlot(s21mSpecOf(d),k); });
+  s21mDiag(); }
+async function s21mActivate(el){ const kind=el.getAttribute('data-s21m-kind')||'card'; if(kind==='batch') return s21mBatchTap(el);
+  const sp=s21mSpecOf(el), id=el.getAttribute('data-s21m-id'); s21mRelease();
+  const ctl={cancel:false,imgs:[],fins:[]}; S21M.on={id,ctl,html:''}; el.classList.remove('s21m-auto'); s21mText(el,'Finding the picture…','s21m-busy'); s21mDiag();
+  let r=null; try{ r=await s21mResolve(sp,ctl); }catch(e){ return; }
+  if(ctl.cancel||!S21M.on||S21M.on.ctl!==ctl) return;
+  S21M.on.html=!r?'<span class="s21m-i" aria-hidden="true">▣</span><span class="s21m-t">Picture unavailable</span>':r.vid?s21mVidHtml(r):s21mImgHtml(r.url,kind);
+  const cur=el.isConnected?[el]:s21mFind(id); cur.forEach(x=>{ x.outerHTML=s21mSlot(sp,kind); }); s21mDiag(); }
+function s21mPlay(b){ let L=[]; try{ L=JSON.parse(b.getAttribute('data-s21m-urls')||'[]'); }catch(e){} L=L.filter(u=>/^https:\/\//.test(u)); if(!L.length) return;
+  const v=document.createElement('video'); v.controls=true; v.playsInline=true; v.preload='metadata'; v.className='s21m-vid'; let i=0; v.onerror=()=>{ i++; if(i<L.length) v.src=L[i]; }; v.src=L[0];
+  const on=b.closest('.s21m-on'); b.replaceWith(v); if(on&&!on.classList.contains('s21m-batch')&&S21M.on) S21M.on.html=on.innerHTML; }
+
+/* ---- Creator Studio: template pictures in batches ---- */
+function s21mCrShown(){ const T=S21M.cr.tpls||[], n=s21mCrSize(); if(S21M.cr.lift) return {L:T,a:T.length?1:0,b:T.length}; const p=Math.max(0,Math.min(S21M.cr.page,Math.max(0,Math.ceil(T.length/n)-1))); S21M.cr.page=p; return {L:T.slice(p*n,p*n+n),a:T.length?p*n+1:0,b:Math.min(T.length,p*n+n)}; }
+function s21mCrHtml(){ const C=S21M.cr, n=s21mCrSize(), T=C.tpls;
+  let h='<div class="s21m-cr" id="s21mCr"><div style="margin-top:14px"><b>Template pictures</b></div><div class="wa-hint">Shows the collection\u2019s template pictures in batches, so public IPFS servers aren\u2019t asked for hundreds of pictures at once. Uses the collection above.</div>'
+    +'<div class="toolbar" style="margin:8px 0;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" id="s21mCrLoad"'+(C.busy?' disabled':'')+'>'+(C.busy?'Loading templates…':'Load template pictures')+'</button>'
+    +'<label class="anc-l" for="s21mCrSize" style="margin:0">Pictures per batch</label><select id="s21mCrSize" class="wa-in" style="width:auto">'+S21M_SIZES.map(s=>'<option value="'+s+'"'+(s===n?' selected':'')+'>'+s+'</option>').join('')+'</select>'
+    +'<span class="mk-chips" role="group" aria-label="Batch limit">'+[['batch','Batches'],['all','Lift the limit'],['pause','Pause']].map(x=>{ const on=x[0]==='all'?C.lift:x[0]==='pause'?C.pause:(!C.lift&&!C.pause); return '<button type="button" class="mk-chip'+(on?' on':'')+'" data-s21m-crm="'+x[0]+'" aria-pressed="'+on+'">'+x[1]+'</button>'; }).join('')+'</span></div>';
+  if(C.lift) h+='<div class="wa-hint s21m-warn" role="note">The limit is lifted, so every loaded template picture loads, 4 at a time. Public IPFS servers may start refusing requests, and a big collection can use a lot of memory. Leaving Creator Studio goes back to batches.</div>';
+  if(C.auto) h+='<div class="wa-hint s21m-warn" role="note">Several pictures failed in a row, so the rest are paused. A picture server may be limiting requests. <button type="button" class="linkbtn" id="s21mCrResume">Try the rest</button></div>';
+  if(C.err) h+='<div class="wa-hint">'+esc(C.err)+'</div>';
+  if(T&&T.length){ const S=s21mCrShown();
+    h+='<div class="toolbar" style="margin:6px 0;gap:8px;align-items:center"><span class="meta" id="s21mCrCount">'+(C.lift?'Showing all '+T.length.toLocaleString()+' (limit lifted)':'Showing '+S.a+'–'+S.b+' of '+T.length.toLocaleString()+' (soft limit '+n+')')+(C.pause?' · paused':'')+'</span>'
+      +(C.lift?'':'<button type="button" class="secondary" id="s21mCrPrev"'+(S.a<=1?' disabled':'')+' aria-label="Previous batch">\u2039</button><button type="button" class="secondary" id="s21mCrNext"'+(S.b>=T.length?' disabled':'')+' aria-label="Next batch">\u203A</button>')+'</div>'
+      +'<div class="s21m-grid" id="s21mCrGrid">'+S.L.map(t=>'<div class="s21m-ct">'+s21mSlot({src:t.src,vid:t.vid,tpl:t.id,col:t.col},'batch')+'<div class="meta" title="'+esc(t.name)+'">#'+esc(t.id)+' '+esc(t.name)+'</div></div>').join('')+'</div>'; }
+  else if(T) h+='<div class="meta">No templates in that collection.</div>';
+  return h+'</div>'; }
+async function s21mCrLoad(){ const inp=document.getElementById('cr-media-col'), col=String((inp&&inp.value)||crVal('cr-media-col')||'').trim().toLowerCase();
+  if(!waNameOk(col)){ S21M.cr.err='Enter a collection name above first.'; crRender(); return; }
+  s21mCrRelease(true); Object.assign(S21M.cr,{busy:true,err:'',col,page:0,tpls:null}); try{ CR.v['cr-media-col']=col; }catch(e){} crRender();
+  const out=[]; try{ for(let page=1;page<=3&&out.length<S21M_TPLMAX;page++){ const j=await s21mAtomic('/atomicassets/v1/templates?collection_name='+encodeURIComponent(col)+'&page='+page+'&limit=100&order=desc&sort=created'); const L=(j&&j.data)||[];
+      L.forEach(t=>{ const f=s21mFields({immutable_data:t.immutable_data}); out.push({id:String(t.template_id),col,name:String((t.immutable_data&&t.immutable_data.name)||''),src:f.img?s21mUrls(f.img)[0]:'',vid:f.vid?s21mUrls(f.vid)[0]:''}); }); if(L.length<100) break; } }
+  catch(e){ S21M.cr.err='Couldn\u2019t read the templates: '+String((e&&e.message)||e).slice(0,80); }
+  S21M.cr.tpls=out.slice(0,S21M_TPLMAX); S21M.cr.busy=false; if(out.length>=S21M_TPLMAX&&!S21M.cr.err) S21M.cr.err='Showing the newest '+S21M_TPLMAX+' templates.'; crRender(); s21mDiag(); }
+function s21mCrRelease(keepTpls){ const C=S21M.cr; S21M.crCtl.cancel=true; S21M.crCtl.fins.forEach(f=>f()); S21M.crCtl.imgs.forEach(i=>{ try{ i.src=''; }catch(e){} }); S21M.crCtl={cancel:false,imgs:[],fins:[]}; S21M.q=[];
+  document.querySelectorAll('.s21m-batch img,.s21m-batch video').forEach(m=>{ try{ m.pause&&m.pause(); m.removeAttribute('src'); m.load&&m.load(); }catch(e){} });
+  const g=document.getElementById('s21mCrGrid'); if(g) g.innerHTML='';
+  C.lift=false; C.pause=false; C.auto=false; C.fails=0; if(!keepTpls){ C.page=0; } s21mDiag(); }
+function s21mCrPump(){ const C=S21M.cr; if(C.pause||C.auto) return; document.querySelectorAll('button.s21m-batch:not(.s21m-q)').forEach(b=>{ b.classList.add('s21m-q'); S21M.q.push(b); }); s21mRun(); }
+function s21mRun(){ const C=S21M.cr; while(S21M.run<S21M_PAR&&S21M.q.length&&!C.pause&&!C.auto){ const b=S21M.q.shift(); if(!b.isConnected) continue; S21M.run++; s21mBatchOne(b,false).finally(()=>{ S21M.run--; s21mRun(); s21mDiag(); }); } }
+async function s21mBatchOne(b,tap){ const sp=s21mSpecOf(b), C=S21M.cr, ctl=S21M.crCtl;
+  if(!tap&&!sp.src&&sp.vid){ s21mText(b,'Video. Tap to play','s21m-tap'); return; }
+  if(!tap&&s21mIsAnim(sp.src)){ s21mText(b,'Animated picture. Tap to load','s21m-tap'); return; }
+  s21mText(b,'Loading…','s21m-busy'); let r=null; try{ r=await s21mResolve(sp,ctl); }catch(e){ return; }
+  if(!b.isConnected||ctl.cancel) return;
+  if(r&&r.vid){ C.fails=0; b.outerHTML='<div class="s21m-slot s21m-batch s21m-on" data-s21m-kind="batch"'+s21mAttr(sp)+'>'+s21mVidHtml(r)+'</div>'; return; }
+  if(r){ C.fails=0; b.outerHTML='<div class="s21m-slot s21m-batch s21m-on" data-s21m-kind="batch"'+s21mAttr(sp)+'>'+s21mImgHtml(r.url,'batch')+'</div>'; return; }
+  s21mText(b,'Picture unavailable','s21m-na'); b.classList.remove('s21m-busy'); C.fails++;
+  if(C.fails>=4&&!C.auto&&!tap){ C.auto=true; S21M.q=[]; const box=document.getElementById('s21mCr'); if(box&&!box.querySelector('#s21mCrResume')){ const n=document.createElement('div'); n.className='wa-hint s21m-warn'; n.setAttribute('role','note'); n.innerHTML='Several pictures failed in a row, so the rest are paused. A picture server may be limiting requests. <button type="button" class="linkbtn" id="s21mCrResume">Try the rest</button>'; const g=document.getElementById('s21mCrGrid'); if(g) g.insertAdjacentElement('beforebegin',n); }
+    document.querySelectorAll('button.s21m-batch.s21m-q:not(.s21m-busy):not(.s21m-na):not(.s21m-tap)').forEach(x=>{ x.classList.remove('s21m-q'); s21mText(x,'Paused. Tap to load'); }); } }
+function s21mBatchTap(b){ if(b.classList.contains('s21m-busy')) return; b.classList.add('s21m-q'); b.classList.remove('s21m-na','s21m-tap'); S21M.run++; s21mBatchOne(b,true).finally(()=>{ S21M.run--; s21mDiag(); }); }
+
+/* ---- the drops picture: each drop's picture, when chosen ---- */
+function s21mDropKey(d){ return d&&d.coll&&d.tpl?'t'+d.coll+':'+d.tpl:''; }
+function s21mFetchBlob(u){ const c=new AbortController(), t=setTimeout(()=>c.abort(),S21M_TO); return fetch(u,{mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal}).then(r=>{ clearTimeout(t); if(!r.ok) throw new Error('HTTP '+r.status); const ty=r.headers.get('content-type')||''; if(ty&&!/^image\//i.test(ty)) throw new Error('not a picture'); const len=Number(r.headers.get('content-length')||0); if(len>8e6) throw new Error('too big'); return r.blob(); }).then(b=>{ if(b.size>8e6) throw new Error('too big'); return b; }); }
+function s21mBitmap(b){ if(typeof createImageBitmap==='function') return createImageBitmap(b); return new Promise((res,rej)=>{ const u=URL.createObjectURL(b), im=new Image(); im.onload=()=>{ res(im); setTimeout(()=>URL.revokeObjectURL(u),1000); }; im.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error('bad picture')); }; im.src=u; }); }
+async function s21mDropOne(d){ const k=s21mDropKey(d); if(!k||S21M.dpic.has(k)) return; S21M.dpic.set(k,null);
+  const t=await s21mTpl(d.coll,d.tpl); if(!t) return; const f=s21mFields({immutable_data:t.immutable_data}); if(!f.img||s21mIsVid(f.img)) return;
+  for(const u of s21mUrls(f.img)){ try{ const bm=await s21mBitmap(await s21mFetchBlob(u)); S21M.dpic.set(k,bm); S21M.stats.ok++; return; }catch(e){} } S21M.stats.fail++; }
+async function s21mDropPrep(){ if(!(ui&&ui.d25pics)) return 0; let L=[]; try{ const keep=new Set(s21lKept().map(x=>x.k)), utc=d25Tz()==='utc'; L=d25Drops(d25From()).filter(d=>keep.has(s21lKey(d.start*1000-3600e3,utc))); }catch(e){ try{ L=d25Drops(d25From()); }catch(x){} }
+  L=L.filter(d=>s21mDropKey(d)).sort((a,b)=>a.start-b.start); const seen=new Set(), todo=[]; L.forEach(d=>{ const k=s21mDropKey(d); if(!seen.has(k)&&todo.length<S21M_DROPMAX){ seen.add(k); todo.push(d); } });
+  S21M.dbusy=true; s21mDiag(); let i=0; await Promise.all(Array.from({length:Math.min(S21M_PAR,todo.length)},async()=>{ while(i<todo.length){ const d=todo[i++]; try{ await s21mDropOne(d); }catch(e){} } }));
+  S21M.dbusy=false; s21mDiag(); return todo.length; }
+function s21mDropFree(){ S21M.dpic.forEach(b=>{ try{ b&&b.close&&b.close(); }catch(e){} }); S21M.dpic.clear(); s21mDiag(); }
+function s21mDrawPic(c,b,x,y,w,h){ try{ const iw=b.width||b.naturalWidth, ih=b.height||b.naturalHeight; if(!iw||!ih) return; const s=Math.min(w/iw,h/ih), dw=iw*s, dh=ih*s;
+    c.save(); c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); if(c.roundRect) c.roundRect(x,y,w,h,10); else c.rect(x,y,w,h); c.fill(); c.clip(); c.drawImage(b,x+(w-dw)/2,y+(h-dh)/2,dw,dh); c.restore(); }catch(e){} }
+{ const _w=d25DrawWeekCols; d25DrawWeekCols=function(drops,o){ if(o&&o.kicker==='WAX NFT DROPS'&&ui&&ui.d25pics&&!o.pic) o=Object.assign({},o,{pic:d=>S21M.dpic.get(s21mDropKey(d))||null}); return _w.call(this,drops,o); }; }
+{ const _b=d25Blob; d25Blob=function(cv){ if(!(ui&&ui.d25pics)) return _b.apply(this,arguments); const self=this; try{ toast('Getting drop pictures…'); }catch(e){}
+    return s21mDropPrep().then(()=>{ let c2=cv; try{ c2=d25Canvas()||cv; }catch(e){} return _b.call(self,c2); }).then(b=>{ s21mDropFree(); return b; },e=>{ s21mDropFree(); throw e; }); }; }
+{ const _h=d25Html; d25Html=function(){ const h=_h.apply(this,arguments), on=!!(ui&&ui.d25pics);
+    const add='<div class="s21m-dp" style="margin:6px 0"><div class="mk-chips" role="group" aria-label="Drop pictures"><button type="button" class="mk-chip'+(on?' on':'')+'" id="d25Pics" aria-pressed="'+on+'">Drop pictures</button></div>'
+      +'<div class="meta">'+(on?'Each drop\u2019s picture goes on the copied or saved picture: up to '+S21M_DROPMAX+' pictures, 4 at a time, with backup servers if one fails. A drop with no picture found is shown without one.':'Turn on to put each drop\u2019s picture on the copied or saved picture.')+'</div></div>';
+    const i=h.indexOf('<div class="meta" id="d25Note">'); return i>=0?h.slice(0,i)+add+h.slice(i):h+add; }; }
+
+/* ---- Diagnostics: what is loaded right now ---- */
+function s21mDiagHtml(){ const C=S21M.cr, n=s21mCrSize(), on=document.querySelectorAll('.s21m-on:not(.s21m-batch)').length, bon=document.querySelectorAll('.s21m-batch.s21m-on').length, wait=document.querySelectorAll('button.s21m-batch.s21m-q:not(.s21m-busy):not(.s21m-na):not(.s21m-tap)').length;
+  const mode=C.lift?'limit lifted':C.pause?'paused':C.auto?'paused after failures':'batches of '+n;
+  return '<div class="l19v"><span>Outside Creator Studio</span><span>1 picture at a time · '+(S21M.on?(on?'1 showing':'1 loading'):'none showing')+'</span></div>'
+    +'<div class="l19v"><span>Creator Studio template pictures</span><span>'+esc(mode)+' · '+bon+' on screen · '+(S21M.run)+' loading · '+wait+' waiting</span></div>'
+    +'<div class="l19v"><span>Drop pictures on the drops picture</span><span>'+(ui&&ui.d25pics?'on, up to '+S21M_DROPMAX+(S21M.dbusy?' · getting them now':''):'off')+'</span></div>'
+    +'<div class="l19v"><span>This session</span><span>'+S21M.stats.ok+' found · '+S21M.stats.fail+' unavailable · '+S21M.stats.look+' template or NFT look-ups</span></div>'
+    +'<div class="meta" style="margin:6px 0">Picture servers, in order: '+S21M_GW.map(g=>esc(g.replace(/^https:\/\//,'').replace(/\/ipfs\/$/,''))).join(', ')+'. Template and NFT look-ups use your AtomicAssets servers, with backups. Videos and animated pictures load only when tapped.</div>'
+    +'<button type="button" class="secondary" id="s21mRelAll">Let go of every picture</button>'; }
+let s21mDT=0; function s21mDiag(){ clearTimeout(s21mDT); s21mDT=setTimeout(()=>{ const d=document.getElementById('s21mDiag'); if(d&&d.open){ const b=document.getElementById('s21mDiagBody'); if(b) b.innerHTML=s21mDiagHtml(); } },60); }
+function s21mDiagInit(){ const p=document.getElementById('panel-settings'); if(!p||document.getElementById('s21mDiag')) return; try{ L19_MAP['Image loading']='diag'; }catch(e){}
+  const d=document.createElement('details'); d.className='settings-group'; d.id='s21mDiag'; d.innerHTML='<summary>Image loading</summary><div class="panel-card-body" id="s21mDiagBody">'+s21mDiagHtml()+'</div>';
+  const ref=document.getElementById('l19Ver'); if(ref) ref.insertAdjacentElement('afterend',d); else p.appendChild(d); try{ l19Paint(); }catch(e){} }
+try{ s21mDiagInit(); }catch(e){}
+document.addEventListener('toggle',e=>{ if(e.target&&e.target.id==='s21mDiag'&&e.target.open) s21mDiag(); },true);
+
+/* ---- hooks: tabs, Creator Studio, new slots, taps ---- */
+{ const _at=activateTab; activateTab=function(name){ const was=curTabName(); const r=_at.apply(this,arguments);
+    try{ if(was!==name){ s21mRelease(name==='lookup'?(document.getElementById('acctBackdrop')||document.getElementById('panel-lookup')):document.getElementById('panel-'+name)); if(name!=='creator') s21mCrRelease(true); } }catch(e){} return r; }; }
+{ const _m=crHtmlMedia; crHtmlMedia=function(){ return _m.apply(this,arguments)+s21mCrHtml(); }; }
+{ const _r=crRender; crRender=function(){ if(CR.mode!=='media') try{ s21mCrRelease(true); }catch(e){} const r=_r.apply(this,arguments); setTimeout(s21mCrPump,0); return r; }; }
+ngImgUrl=function(a){ const f=s21mFields(a); return f.img?s21mUrls(f.img)[0]:''; };
+try{ new MutationObserver(M=>{ let auto=null, batch=false; for(const m of M) for(const n of m.addedNodes){ if(n.nodeType!==1) continue;
+    if(n.classList&&n.classList.contains('s21m-auto')) auto=n; else if(n.getElementsByClassName){ const a=n.getElementsByClassName('s21m-auto'); if(a.length) auto=a[a.length-1]; }
+    if(!batch&&((n.classList&&n.classList.contains('s21m-batch'))||(n.getElementsByClassName&&n.getElementsByClassName('s21m-batch').length))) batch=true; }
+  if(auto&&auto.isConnected) s21mActivate(auto); if(batch) s21mCrPump(); }).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b;
+  if((b=t.closest('.s21m-play'))){ e.stopPropagation(); e.preventDefault(); s21mPlay(b); return; }
+  if((b=t.closest('button.s21m-slot'))){ e.stopPropagation(); e.preventDefault(); if(b.getAttribute('aria-label')==='No picture listed') return; s21mActivate(b); return; }
+  if(t.closest('.s21m-on')&&t.closest('.ng-card,.x-tile')){ e.stopPropagation(); return; } },true);
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; let b; const C=S21M.cr;
+  if(t.closest('#s21mCrLoad')){ s21mCrLoad(); return; }
+  if(t.closest('#s21mCrPrev')){ s21mCrRelease(true); C.page=Math.max(0,C.page-1); crRender(); return; }
+  if(t.closest('#s21mCrNext')){ s21mCrRelease(true); C.page++; crRender(); return; }
+  if(t.closest('#s21mCrResume')){ C.auto=false; C.fails=0; crRender(); return; }
+  if((b=t.closest('[data-s21m-crm]'))){ const m=b.getAttribute('data-s21m-crm'), pg=C.page; s21mCrRelease(true); C.page=pg; if(m==='all') C.lift=true; else if(m==='pause') C.pause=true; crRender(); return; }
+  if(t.closest('#s21mRelAll')){ s21mRelease(); s21mCrRelease(true); s21mDropFree(); try{ if(CR.mode==='media'&&curTabName()==='creator') crRender(); }catch(err){} s21mDiag(); toast('Let go of every picture.'); return; }
+  if(t.closest('#d25Pics')){ ui.d25pics=!(ui&&ui.d25pics); try{ saveUi(); }catch(err){} p23Paint(); return; } });
+document.addEventListener('change',e=>{ const t=e.target; if(t&&t.id==='s21mCrSize'){ ui.s21mCrSize=Number(t.value)||24; try{ saveUi(); }catch(err){} s21mCrRelease(true); S21M.cr.page=0; crRender(); } });
+(function(){ try{ const st=document.createElement('style'); st.textContent='.s21m-slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;aspect-ratio:1;border:0;margin:0;padding:6px;background:var(--surface2,rgba(255,255,255,.04));color:var(--muted);font:inherit;font-size:.72rem;cursor:pointer;text-align:center}'
+  +'div.s21m-slot{cursor:default;padding:0}.s21m-slot .s21m-i{font-size:1.4rem;line-height:1}.s21m-slot img,.s21m-slot video{width:100%;height:100%;object-fit:contain;display:block;background:#111}'
+  +'.x-tile .s21m-slot{height:110px;aspect-ratio:auto;border-radius:6px}.s21m-xp{max-width:180px;border-radius:12px}.s21m-busy{opacity:.75}'
+  +'.s21m-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:6px}.s21m-ct{border:1px solid var(--border-soft);border-radius:10px;overflow:hidden;background:var(--surface2)}.s21m-ct .meta{padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+  +'.s21m-play{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;height:100%;border:0;background:transparent;color:var(--muted);font:inherit;font-size:.72rem;cursor:pointer}'
+  +'.s21m-warn{border-left:3px solid var(--warn,#d9a400);padding-left:8px}';
+  document.head.appendChild(st); }catch(e){} })();
+
+/* searchable */
+try{ SS_KW.creator=(SS_KW.creator||'')+' template pictures images thumbnails batch limit qa'; }catch(e){}
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{
+    if(!out.some(x=>x.label==='Template pictures')) out.push({label:'Template pictures',where:'Creator Studio › Provenance',kind:'Tool',kw:'template pictures images thumbnails batch soft limit lift pause qa ipfs',run:()=>{ activateTab('creator'); setTimeout(()=>{ const c=document.querySelector('#crMode [data-cr-mode="media"]'); if(c&&CR.mode!=='media') c.click(); setTimeout(()=>{ const x=document.getElementById('s21mCrLoad'); if(x){ x.scrollIntoView({block:'center'}); try{ x.focus(); }catch(e){} } },150); },100); }});
+    if(!out.some(x=>x.label==='Image loading')) out.push({label:'Image loading',where:'Settings › Diagnostics',kind:'Setting',kw:'image loading pictures limit budget ipfs gateway servers release',run:()=>{ activateTab('settings'); setTimeout(()=>{ const d=document.getElementById('s21mDiag'); if(d){ d.open=true; d.scrollIntoView({block:'start'}); } },100); }});
+    if(!out.some(x=>x.label==='Drop pictures')) out.push({label:'Drop pictures',where:'NFTs › Drop calendar',kind:'Setting',kw:'drop pictures images on the drops picture share copy',run:()=>{ activateTab('dropcal'); setTimeout(()=>{ const x=document.getElementById('d25Pics'); if(x){ x.scrollIntoView({block:'center'}); try{ x.focus(); }catch(e){} } },150); }}); }catch(e){} return out; }; }
+try{ const P=g25Pages; g25Pages=function(){ const o=P.apply(this,arguments); try{ o.creator.c.push(['?#s21mCrLoad','Template pictures','Under Provenance. Shows a collection\u2019s template pictures in batches of 12 to 48, with a counter. Lift the limit for a QA pass, or pause it. Leaving Creator Studio lets go of them.']); }catch(e){} try{ o.dropcal.c.push(['?#d25Pics','Drop pictures','Puts each drop\u2019s picture on the copied or saved picture, up to '+S21M_DROPMAX+'. Remembered on this device.']); }catch(e){} try{ o.settings.c.push(['?#s21mDiag','Image loading','Under Diagnostics. Shows the picture limits, what is loading and the picture servers, and lets go of every picture.']); }catch(e){} return o; }; }catch(e){}
 })();
 </script>
 </body>
