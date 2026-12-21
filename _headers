@@ -1,7 +1,7 @@
 # Optional: response headers for hosts that read a _headers file (Netlify, Cloudflare Pages).
 # GitHub Pages ignores this file; the CSP meta tag in index.html still applies there.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-eKUOJOy4mFgPEAobtf+Z907FvuHn1CC6c414a5dqhuc=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-CjaIU48BitDjy9gPUR+YJB3bl6+bWoQGYk+7G1j7sog=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
