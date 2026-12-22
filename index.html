@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-FpZGgV2eWWKp1r5c0vLV8Nh1FpWHPGYpXdsjt21dUvA=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MpNRx7Rr/4iHGJnTfzZQJ7PIjHHmwXrRJ4q09d5A62w=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ferret Deck — WAX &amp; Antelope Wallet, Swap &amp; Recovery</title>
@@ -2633,7 +2633,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.22f</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.22g</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5063,7 +5063,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.22f';
+const APP_VERSION='2026.12.22g';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -12220,7 +12220,7 @@ function stRender(){ const p=$('panel-stakes'); if(!p||!p.classList.contains('ac
     if(cl.length) h+='<button type="button" class="dr-go" data-st-bulk="claim">Claim all rewards ('+cl.length+') · review in wallet</button>';
     if(wd.length) h+='<button type="button" class="dr-go" data-st-bulk="withdraw">Withdraw everything ready ('+wd.length+') · review in wallet</button>';
     if(!ST.busy) h+=stLedHint(who);
-    if(!ST.busy) h+='<p class="wa-hint">NFTs held by contracts: checked '+(ST.heldMore?esc(who)+'’s latest '+ST.heldN.toLocaleString():'all '+ST.heldN.toLocaleString()+' of '+esc(who)+'’s')+' NFT transfers.'+(ST.heldUnsure?' '+ST.heldUnsure.toLocaleString()+' NFT'+(ST.heldUnsure>1?'s':'')+' that moved on could not be followed just now, so '+(ST.heldUnsure>1?'they are':'it is')+' not counted. Check again later to include '+(ST.heldUnsure>1?'them':'it')+'.':'')+(ST.heldMore?' <button type="button" class="linkbtn" data-st-older>Look further back</button> · <button type="button" class="linkbtn" data-st-allheld>All of them</button>':'')+'</p>';
+    if(!ST.busy) h+='<p class="wa-hint">NFTs held by contracts: checked '+(ST.heldMore?esc(who)+'’s latest '+ST.heldN.toLocaleString():'all '+ST.heldN.toLocaleString()+' of '+esc(who)+'’s')+' NFT transfers.'+(ST.heldUnsure?' '+ST.heldUnsure.toLocaleString()+' NFT'+(ST.heldUnsure>1?'s':'')+' now in a contract could not be followed just now, so '+(ST.heldUnsure>1?'they are':'it is')+' not counted. Check again later to include '+(ST.heldUnsure>1?'them':'it')+'.':'')+(ST.heldMore?' <button type="button" class="linkbtn" data-st-older>Look further back</button> · <button type="button" class="linkbtn" data-st-allheld>All of them</button>':'')+'</p>';
     let last='';
     view.forEach(it=>{ if(it.src!==last){ h+='<div class="anc-l" style="margin-top:12px">'+esc(ST_SRC[it.src])+'</div>'; last=it.src; }
       h+='<div class="mk-r dr-r" data-st-card="'+stUid(it)+'"><div class="dr-name">'+esc(it.title)+'</div>'+it.lines.map(l=>'<div class="dr-time">'+esc(l)+'</div>').join('')+(it.needs&&it.needs.length?'<div class="dr-time st-needs-h"><b>Steps it may need before anything comes back</b></div><ul class="dr-rules st-needs">'+it.needs.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>':'')
@@ -15703,20 +15703,8 @@ async function xpNaCheck(){ const N=XP.na; if(!N||XP.kind!=='newaccount') return
   xpNaPaint(); }
 function xpNaKey(){ const N=XP.na; if(!N) return null; if(N.mode==='own'){ const k=waKey(N.pub); return k?{pub:k.str,ok:true}:{ok:false,t:N.pub?'That is not a valid public key. A typo is caught by its checksum.':'Paste the public key from your wallet.'}; }
   const K=XP_KG; if(!K) return {ok:false,t:'Make a key pair above.'}; if(!K.saved) return {ok:false,t:'Save the private key, then type its last 4 characters above.'}; return {pub:K.pub,ok:true}; }
-function xpNaCost(){ const N=XP.na, C=N.chk||{}; const ram=Math.floor(Number(N.ram)), cpu=Number(N.cpu)||0, net=Number(N.net)||0; return {ram,cpu,net,ramWax:C.price?ram*C.price*1.01:0}; }
-function xpNaPaint(){ const N=XP.na, el=$('xp-na-steps'); if(!N||!el) return; const C=N.chk||{}; const k=xpNaKey(), c=xpNaCost();
-  const s1=C.busy&&!C.name?'wait':C.name?C.name.st:'todo', s2=k&&k.ok?'ok':'bad';
-  let s3='todo', t3=''; const badAmt=!(c.ram>=3000&&c.ram<=1000000)||!(c.cpu>=0)||!(c.net>=0);
-  if(badAmt){ s3='bad'; t3='RAM must be 3,000 to 1,000,000 bytes, and stakes 0 or more.'; }
-  else if(!NAME_RE.test(N.creator)){ s3='bad'; t3='Type the account that pays.'; }
-  else if(C.busy) s3='wait';
-  else if(!C.creator){ s3='bad'; t3=N.creator+' does not exist, or could not be checked.'; }
-  else { const liq=xpWax(C.creator.core_liquid_balance), need=c.ramWax+c.cpu+c.net; t3=esc(N.creator)+' has '+xpNum(liq,4)+' WAX. This needs about '+xpNum(need,4)+' WAX'+(c.ramWax?' ('+xpNum(c.ramWax,4)+' for RAM, '+xpNum(c.cpu+c.net,4)+' to stake)':'')+'.'; s3=liq>=need?'ok':'bad'; if(s3==='bad') t3+=' Add WAX to '+esc(N.creator)+' or lower the stake.'; }
-  const ready=s1==='ok'&&s2==='ok'&&s3==='ok', done=C.done;
-  el.innerHTML=xpStep(1,s1,'Pick a free name',C.name?esc(C.name.t):'Type a name and tap Check.')+xpStep(2,s2,'Have a key',k&&k.ok?'The account will use '+esc(xpShort(k.pub,30))+' for owner and active.':esc(k?k.t:''))+
-    xpStep(3,s3,'Pay for it',t3)+
-    xpStep(4,done?'ok':ready?'todo':'lock','Create the account',done?esc(N.name)+' exists now. Add it to your wallet with the private key you saved (in Anchor: Add an existing account, then paste the private key).':'Your wallet signs as '+esc(N.creator||'the payer')+'. The page never sees the private key.',
-      done?'<button type="button" data-xp-go="account" data-xp-arg="'+esc(N.name)+'">Open '+esc(N.name)+'</button><button type="button" class="secondary" id="xp-na-track">Track it in Wallets</button><button type="button" class="secondary" data-xp-go="newtoken">Create a token with it</button>':'<button type="button" id="xp-na-go">Create '+esc(N.name||'account')+'</button>'); }
+function xpNaCost(){}
+function xpNaPaint(){}
 function xpNaGo(){ const N=XP.na; if(!N) return; xpNaRead(); const k=xpNaKey(), c=xpNaCost(), C=N.chk||{};
   if(!(C.name&&C.name.st==='ok')||!(k&&k.ok)){ toast('Finish the steps above first.'); return; }
   const kk=waKey(k.pub); const toU=v=>waUnits(String(v),8)||0n; const cpu={u:toU(N.cpu),prec:8,sym:'WAX'}, net={u:toU(N.net),prec:8,sym:'WAX'};
@@ -16316,10 +16304,10 @@ async function stHeldWhere(who,ids,last,held){ ST.gone=[]; ST.heldBy=new Map(); 
   /* an NFT that moved on counts only if every account it went through, from the one you sent it to onwards, is a contract (not sold or given to a person), and only when its path could be read */
   for(let i=0;i<moved.length&&!ST.stop;i+=50){ const part=moved.slice(i,i+50), byId=new Map(part.map(m=>[m.id,m])), path=new Map(part.map(m=>[m.id,[]])), after=Math.min(...part.map(m=>m.at||0));
     ST.prog[ST_HELD]='following '+moved.length.toLocaleString()+' NFT'+(moved.length>1?'s':'')+' that moved on from where you sent them…'; stSoon();
-    for(let pg=1;!ST.stop;pg++){ let j=null; try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?asset_id='+part.map(m=>m.id).join(',')+(after?'&after='+Math.max(0,after-1):'')+'&page='+pg+'&limit=100&order=asc&sort=created',null,25000); }catch(e){ part.forEach(m=>{ m.q22fUnsure=true; }); break; }
+    for(let pg=1;!ST.stop;pg++){ let j=null; try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?asset_id='+part.map(m=>m.id).join(',')+(after?'&after='+Math.max(0,after-1):'')+'&page='+pg+'&limit=100&order=asc&sort=created',null,25000); }catch(e){ ST.prog[ST_HELD]='reading the rest of the NFTs that moved on in smaller groups…'; stSoon(); await q22gRetry(part,path); break; }
       const L=(j&&Array.isArray(j.data))?j.data:[]; L.forEach(t=>{ const at=Number(t.created_at_time)||0; (t.assets||[]).forEach(a=>{ const id=String(a.asset_id), m=byId.get(id); if(m&&at>m.at) path.get(id).push(String(t.recipient_name||'')); }); });
       if(L.length<100) break; }
-    for(const m of part){ const P=[...new Set([m.to].concat(path.get(m.id)).filter(Boolean).concat([m.now]))]; let ok=!m.q22fUnsure; if(m.q22fUnsure){ ST.heldUnsure=(ST.heldUnsure||0)+1; continue; } for(const r of P){ if(!(await stIsContract(r))){ ok=false; break; } }
+    for(const m of part){ const P=[...new Set([m.to].concat(path.get(m.id)).filter(Boolean).concat([m.now]))]; let ok=!m.q22fUnsure; if(m.q22fUnsure){ if((await stIsContract(m.to))&&(await stIsContract(m.now))) ST.heldUnsure=(ST.heldUnsure||0)+1; continue; } for(const r of P){ if(!(await stIsContract(r))){ ok=false; break; } }
       if(ok){ if(!held.has(m.now)) held.set(m.now,[]); held.get(m.now).push(Object.assign({},m,{via:m.to})); } } }
   for(const g of gone){ if(ST.stop) break; if(g.to&&(await stIsContract(g.to))) ST.gone.push(g); } }
 function stHeldNote(it,owner,L){ it.nftOwner=owner; it.nfts=L.map(x=>({id:String(x.id),name:x.name||'',via:x.via||''}));
@@ -21370,6 +21358,102 @@ waXTest=async function(){ const out=$('waXTest'), say=t=>{ WA.xtest=t; if(out) o
   const r=await sxRehearse(plan.actions,actor);
   const head=other?'<b>Test only.</b> '+esc(actor)+from+' isn’t one of your accounts, so this shows what would happen if it signed. Review in wallet signs as your own account, not as '+esc(actor)+'. Add it under Wallets or sign in with it if it is yours.<br>':'';
   say(head+(r.ok?'✓ The chain would accept this from '+esc(actor)+(r.gets&&r.gets.length?' and send '+who+' <b>'+esc(r.gets.join(' + '))+'</b>.':'. It sent nothing in the test.'):r.ok===false?'✗ Would fail'+(other?' as '+esc(actor):'')+': '+esc((r.msg||'').slice(0,200)):'No node would run a test right now. You can still review and sign.')); };
+/* 22g: read the path of NFTs that moved on in small groups, with one retry, when a bigger read fails */
+async function q22gPathOf(ms){ const byId=new Map(ms.map(m=>[m.id,m])), path=new Map(ms.map(m=>[m.id,[]])), after=Math.min(...ms.map(m=>m.at||0));
+  for(let pg=1;!ST.stop;pg++){ let j=null, ok=false;
+    for(let k=0;k<2&&!ok&&!ST.stop;k++){ try{ j=await fetchJSON(ATOMIC+'/atomicassets/v1/transfers?asset_id='+ms.map(m=>m.id).join(',')+(after?'&after='+Math.max(0,after-1):'')+'&page='+pg+'&limit=100&order=asc&sort=created',null,25000); ok=true; }catch(e){ if(k===0) await new Promise(z=>setTimeout(z,1500)); } }
+    if(!ok) return null;
+    const L=(j&&Array.isArray(j.data))?j.data:[]; L.forEach(t=>{ const at=Number(t.created_at_time)||0; (t.assets||[]).forEach(a=>{ const id=String(a.asset_id), m=byId.get(id); if(m&&at>m.at) path.get(id).push(String(t.recipient_name||'')); }); });
+    if(L.length<100) break; }
+  return path; }
+async function q22gRetry(part,path){ for(let c=0;c<part.length&&!ST.stop;c+=10){ const sub=part.slice(c,c+10), pp=await q22gPathOf(sub);
+    if(pp) pp.forEach((v,k)=>path.set(k,v)); else sub.forEach(m=>{ m.q22fUnsure=true; }); } }
+
+/* 22g: Create an account, with what Ferret Wallet does: the exact RAM price from the chain's RAM market,
+   a cost list with no memo, "another wallet pays" as a request any wallet fills in with its own account,
+   the steps written out for doing it by hand, and a watch that notices when the account exists. */
+const Q22G_PH='............1', Q22G_PP='............2';
+async function q22gRamMkt(){ try{ const r=await tableRows({code:'eosio',scope:'eosio',table:'rammarket',limit:1},10000); const R=r&&Array.isArray(r.rows)&&r.rows[0]; if(!R||!R.base||!R.quote) return null;
+    const b=xpWax(R.base.balance), q=xpWax(R.quote.balance); return b>0&&q>0?{b,q}:null; }catch(e){ return null; } }
+/* WAX for `bytes` of RAM: the market's own formula, plus its 0.5% fee, plus 1% in case the price moves before it lands */
+function q22gRamWax(m,bytes){ if(!m||!(bytes>0)||bytes>=m.b) return 0; return (m.q*bytes/(m.b-bytes))/(1-0.005)*1.01; }
+xpNaCost=function(){ const N=XP.na, C=N.chk||{}; const ram=Math.floor(Number(N.ram)), cpu=Number(N.cpu)||0, net=Number(N.net)||0;
+  return {ram,cpu,net,ramWax:C.mkt?q22gRamWax(C.mkt,ram):(C.price?ram*C.price*1.01:0)}; };
+const q22gNaCheck0=xpNaCheck;
+xpNaCheck=async function(){ const N=XP.na; await q22gNaCheck0(); if(!N||XP.na!==N) return; const m=await q22gRamMkt(); if(XP.na!==N) return; if(m){ (N.chk=N.chk||{}).mkt=m; } xpNaPaint(); };
+const q22gNaPage0=xpNaPage;
+xpNaPage=function(){ let h=q22gNaPage0(); const N=XP.na; if(N.payby==null) N.payby='me';
+  const how='<details class="xp-sec" style="margin-top:8px"><summary>How WAX accounts work</summary><div class="xp-sec-b meta">An account is a name on the chain, like myferret1234. A key pair controls it, not a username and password. The public key is set on the account when it is created, and it is safe to share. The private key signs for the account. Keep it to yourself: anyone with it controls the account, and nobody can get it back for you. This page never stores a private key.</div></details>';
+  const pay='<div class="section-title" style="margin-top:10px">Who pays</div><div class="toolbar" style="flex-wrap:wrap;gap:6px"><label class="meta"><input type="radio" name="xp-na-payby" value="me"'+(N.payby!=='other'?' checked':'')+'> An account I name (signs and pays)</label><label class="meta"><input type="radio" name="xp-na-payby" value="other"'+(N.payby==='other'?' checked':'')+'> Another wallet: it fills in its own account when it signs</label></div>';
+  h=h.replace('<div class="section-title" style="margin-top:10px">Key</div>',pay+'<div class="section-title" style="margin-top:10px">Key</div>');
+  return h.replace('<div class="toolbar" style="margin:10px 0"><button type="button" id="xp-na-check">',how+'<div class="toolbar" style="margin:10px 0"><button type="button" id="xp-na-check">'); };
+function q22gNaActs(N,k,c,payer){ const kk=waKey(k.pub); const toU=v=>waUnits(String(v),8)||0n; const cpu={u:toU(N.cpu),prec:8,sym:'WAX'}, net={u:toU(N.net),prec:8,sym:'WAX'};
+  const acts=[{account:'eosio',name:'newaccount',fields:[['creator','name',payer],['name','name',N.name],['owner','authority',{key:kk}],['active','authority',{key:kk}]]},
+    {account:'eosio',name:'buyrambytes',fields:[['payer','name',payer],['receiver','name',N.name],['bytes','uint32',c.ram]]}];
+  if(cpu.u+net.u>0n) acts.push({account:'eosio',name:'delegatebw',fields:[['from','name',payer],['receiver','name',N.name],['stake_net_quantity','asset',net],['stake_cpu_quantity','asset',cpu],['transfer','bool',!!N.xfer]]});
+  return {acts,cpu,net}; }
+/* a request any wallet can sign: the signer and payer are placeholders the paying wallet fills in with its own account */
+function q22gEsrAny(actions){
+  const enc=a=>{ const data=[].concat(...a.fields.map(f=>waBin(f[1],f[2]))); return [].concat(esrU64(esrName(a.account)),esrU64(esrName(a.name)),esrVar(1),esrU64(esrName(Q22G_PH)),esrU64(esrName(Q22G_PP)),esrVar(data.length),data); };
+  const chain=ESR_WAX_CHAIN.match(/../g).map(h=>parseInt(h,16));
+  const req=actions.length===1?[0].concat(enc(actions[0])):[1].concat(esrVar(actions.length),...actions.map(enc));
+  const bytes=[2,1].concat(chain,req,[1,0,0]); let bin=''; bytes.forEach(b=>{ bin+=String.fromCharCode(b); });
+  return 'esr://'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function q22gCostRows(N,c){ const t=c.ramWax+c.cpu+c.net, f=v=>xpNum(v,4)+' WAX';
+  return '<table class="anc-t" style="margin-top:6px"><tr><td>RAM ('+xpNum(c.ram,0)+' bytes)</td><td>'+(c.ramWax?f(c.ramWax):'…')+'<div class="meta">Pays for the account’s storage. Price from the chain’s RAM market now, with its 0.5% fee and 1% room in case it moves.</div></td></tr>'+
+    '<tr><td>CPU stake</td><td>'+f(c.cpu)+(N.xfer?'<div class="meta">Moves to the new account. It can unstake it later.</div>':'<div class="meta">Stays yours.</div>')+'</td></tr><tr><td>NET stake</td><td>'+f(c.net)+'</td></tr>'+
+    '<tr><td><b>Total from the paying account</b></td><td><b>'+(c.ramWax?f(t):'…')+'</b></td></tr><tr><td>Memo</td><td>None. Creating an account is not a transfer.</td></tr></table>'+
+    '<div class="meta" style="margin-top:4px">The paying account also needs a little CPU of its own to send this. Don’t send WAX to the new name before it exists: a transfer to an account that doesn’t exist yet fails.</div>'; }
+function q22gManual(N,k,c){ const q=v=>(Math.max(0,Number(v)||0)).toFixed(8)+' WAX';
+  return '<details class="xp-sec" style="margin-top:8px"'+(N.manualOpen?' open':'')+' id="q22g-man"><summary>Or do it by hand on another device</summary><div class="xp-sec-b meta">Send these from the paying account, in this order, in one transaction if your tool allows it. Contract: eosio. No memo anywhere.<ol style="margin:6px 0 6px 18px;padding:0">'+
+    '<li><b>newaccount</b>: creator = the paying account · name = '+esc(N.name)+' · owner and active = your public key, weight 1, threshold 1</li>'+
+    '<li><b>buyrambytes</b>: payer = the paying account · receiver = '+esc(N.name)+' · bytes = '+esc(String(c.ram))+'</li>'+
+    (c.cpu+c.net>0?'<li><b>delegatebw</b>: from = the paying account · receiver = '+esc(N.name)+' · stake_net_quantity = '+esc(q(c.net))+' · stake_cpu_quantity = '+esc(q(c.cpu))+' · transfer = '+(N.xfer?'true':'false')+'</li>':'')+
+    '</ol>Public key: <span class="mono">'+esc(k.pub)+'</span><div class="toolbar" style="margin-top:6px;flex-wrap:wrap;gap:6px"><button type="button" class="secondary" id="q22g-cpk">Copy public key</button><button type="button" class="secondary" id="q22g-cnm">Copy account name</button>'+
+    (N.watching?'':'<button type="button" class="secondary" id="q22g-watch">I’m sending it now: watch for it</button>')+'</div></div></details>'; }
+xpNaPaint=function(){ const N=XP.na, el=$('xp-na-steps'); if(!N||!el) return; const C=N.chk||{}; const k=xpNaKey(), c=xpNaCost(), other=N.payby==='other';
+  const s1=C.busy&&!C.name?'wait':C.name?C.name.st:'todo', s2=k&&k.ok?'ok':'bad';
+  let s3='todo', t3=''; const badAmt=!(c.ram>=3000&&c.ram<=1000000)||!(c.cpu>=0)||!(c.net>=0);
+  if(badAmt){ s3='bad'; t3='RAM must be 3,000 to 1,000,000 bytes, and stakes 0 or more.'; }
+  else if(other){ s3=C.busy?'wait':(c.ramWax?'ok':'todo'); t3='Another wallet pays and fills in its own account as the payer when it signs.'+(c.ramWax?'':' Tap Check to read the RAM price.'); }
+  else if(!NAME_RE.test(N.creator)){ s3='bad'; t3='Type the account that pays.'; }
+  else if(C.busy) s3='wait';
+  else if(!C.creator){ s3='bad'; t3=esc(N.creator)+' does not exist, or could not be checked.'; }
+  else { const liq=xpWax(C.creator.core_liquid_balance), need=c.ramWax+c.cpu+c.net; t3=esc(N.creator)+' has '+xpNum(liq,4)+' WAX. This needs about '+xpNum(need,4)+' WAX.'; s3=liq>=need?'ok':'bad'; if(s3==='bad') t3+=' Add WAX to '+esc(N.creator)+' or lower the stake.'; }
+  if(!badAmt&&(s3==='ok'||s3==='bad'||other)) t3+=q22gCostRows(N,c);
+  const ready=s1==='ok'&&s2==='ok'&&s3==='ok', done=C.done;
+  let b4;
+  if(done) b4='<button type="button" data-xp-go="account" data-xp-arg="'+esc(N.name)+'">Open '+esc(N.name)+'</button><button type="button" class="secondary" id="xp-na-track">Track it in Wallets</button><button type="button" class="secondary" data-xp-go="newtoken">Create a token with it</button>';
+  else if(other) b4='<button type="button" id="q22g-req">'+(N.req?'Make the request again':'Make the request')+'</button>';
+  else b4='<button type="button" id="xp-na-go">Create '+esc(N.name||'account')+'</button>';
+  let t4=done?esc(N.name)+' exists now. Add it to your wallet with the private key you saved (in Anchor: Add an existing account, then paste the private key).':other?'The paying wallet (Anchor or any wallet that reads these codes) signs and pays. Nothing else is needed: no memo, no transfer.':'Your wallet signs as '+esc(N.creator||'the payer')+'. The page never sees the private key.';
+  if(!done&&other&&N.req) t4+='<div style="margin-top:8px;text-align:center"><canvas id="q22g-qr" style="width:100%;max-width:260px;height:auto;border-radius:8px;image-rendering:pixelated" role="img" aria-label="QR code of the request to create '+esc(N.name)+'"></canvas><div class="meta">Scan it with the paying wallet, or copy or open the link on the same device.</div><div class="toolbar" style="justify-content:center;margin-top:6px;flex-wrap:wrap;gap:6px"><button type="button" class="secondary" id="q22g-copy">Copy link</button><button type="button" class="secondary" id="q22g-open">Open in my wallet app</button></div></div>';
+  if(!done&&N.watching) t4+='<div class="meta" style="margin-top:6px">Waiting for '+esc(N.name)+' to appear on WAX. This page checks every 5 seconds for 30 minutes.</div>';
+  if(!done&&other&&ready) t4+=q22gManual(N,k,c);
+  el.innerHTML=xpStep(1,s1,'Pick a free name',C.name?esc(C.name.t):'Type a name and tap Check.')+xpStep(2,s2,'Have a key',k&&k.ok?'The account will use '+esc(xpShort(k.pub,30))+' for owner and active.':esc(k?k.t:''))+
+    xpStep(3,s3,'Pay for it',t3)+xpStep(4,done?'ok':ready?'todo':'lock','Create the account',t4,b4);
+  if(!done&&other&&N.req) q22gQr(N.req); };
+async function q22gQr(link){ try{ const f=await qrLib(), cv=$('q22g-qr'); if(cv) qrDraw(cv,f,link); }catch(e){} }
+function q22gWatch(N){ if(N.watching) return; N.watching=true; const name=N.name, t0=Date.now(); xpNaPaint();
+  const tick=async()=>{ if(XP.na!==N||N.name!==name||N.chk&&N.chk.done){ N.watching=false; return; }
+    if(Date.now()-t0>30*60000){ N.watching=false; xpNaPaint(); return; }
+    try{ const a=await getAccount(name); if(a&&a.account_name===name){ N.watching=false; (N.chk=N.chk||{}).done=true; xpNaPaint(); toast(name+' exists on WAX now.'); return; } }catch(e){}
+    N.watchT=setTimeout(tick,5000); };
+  N.watchT=setTimeout(tick,5000); }
+function q22gReq(){ const N=XP.na; if(!N) return; xpNaRead(); const k=xpNaKey(), c=xpNaCost(), C=N.chk||{};
+  if(!(C.name&&C.name.st==='ok')||!(k&&k.ok)||!c.ramWax){ toast('Finish the steps above first.'); return; }
+  N.req=q22gEsrAny(q22gNaActs(N,k,c,Q22G_PH).acts); N.reqFor=N.name; q22gWatch(N); xpNaPaint(); }
+document.addEventListener('change',e=>{ const t=e.target; if(t&&t.name==='xp-na-payby'&&XP.na){ xpNaRead(); XP.na.payby=t.value; XP.na.req=''; xpNaPaint(); } });
+document.addEventListener('input',e=>{ const t=e.target; if(t&&/^xp-na-/.test(t.id||'')&&XP.na&&XP.na.req){ XP.na.req=''; } });
+document.addEventListener('toggle',e=>{ const t=e.target; if(t&&t.id==='q22g-man'&&XP.na) XP.na.manualOpen=t.open; },true);
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target.closest('button'):null; if(!t||!XP.na) return; const N=XP.na;
+  if(t.id==='q22g-req'){ q22gReq(); return; }
+  if(t.id==='q22g-copy'&&N.req){ copyText(N.req,'Request link copied.'); return; }
+  if(t.id==='q22g-open'&&N.req){ location.href=N.req; return; }
+  if(t.id==='q22g-cpk'){ const k=xpNaKey(); if(k&&k.ok) copyText(k.pub,'Public key copied.'); return; }
+  if(t.id==='q22g-cnm'){ copyText(N.name,'Account name copied.'); return; }
+  if(t.id==='q22g-watch'){ q22gWatch(N); return; } });
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Create an account another wallet pays for')) out.push({label:'Create an account another wallet pays for',where:'Create › Wallet tools › Create an account',kind:'Feature',kw:'new account create another wallet pays request qr link anchor ram price cost memo by hand manual watch',run:()=>{ try{ xpGo('newaccount',''); }catch(e){} }}); }catch(e){} return out; }; }
 })();
 </script>
 </body>
