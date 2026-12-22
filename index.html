@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-lMGpst+y2UDzKDb8mThbSvYhOnOLXxXVNgHHXDJGAsE=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uGN+zUpQOoAgP8MHTC38WcZLZIZrEwI49QLChksfEGg=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ferret Deck — WAX &amp; Antelope Wallet, Swap &amp; Recovery</title>
@@ -2625,7 +2625,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.21o</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.21p</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5055,7 +5055,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.21o';
+const APP_VERSION='2026.12.21p';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -11889,14 +11889,12 @@ const PK={packs:new Map(),byId:new Map(),byRecipe:new Map(),loaded:false,busy:fa
   watch:new Map(),pollT:null};
 const pkWho=()=>blWho();
 const pkName=s=>{ try{ const d=JSON.parse(s||'{}'); return String(d.name||'').slice(0,120); }catch(e){ return ''; } };
-async function pkScan(code,table,onRow,lbField){ let lb=''; for(let guard=0;guard<300;guard++){ const q={code,scope:code,table,limit:1000}; if(lb!=='') q.lower_bound=lb;
-    const r=await tableRows(q,20000), L=r.rows||[]; L.forEach(onRow); if(!r.more||!L.length) break;
-    lb=r.next_key!=null&&r.next_key!==''?String(r.next_key):(BigInt(String(L[L.length-1][lbField]))+1n).toString(); } }
+async function pkScan(code,table,onRow,lbField){}
 
 /* ---- every pack both contracts know, keyed by the pack NFT's template ---- */
 async function pkLoad(){ if(PK.loaded||PK.busy) return; PK.busy=true; PK.err=''; blRender();
-  try{ for(const c of [PK_NP,PK_AH]) await pkScan(c,'packs',x=>{ const p={c,packId:String(x.pack_id),coll:String(x.collection_name||''),tpl:String(x.pack_template_id||''),unlock:Number(x.unlock_time)||0,name:pkName(x.display_data)};
-        if(p.tpl&&p.tpl!=='-1'&&p.tpl!=='0') PK.packs.set(c+'|'+p.tpl,p); PK.byId.set(c+'|'+p.packId,p); if(c===PK_NP&&x.recipe_id!=null) PK.byRecipe.set(String(x.recipe_id),p); PK.n++; if(PK.n%500===0) blRender(); },'pack_id');
+  try{ await Promise.all([PK_NP,PK_AH].map(c=>pkScan(c,'packs',x=>{ const p={c,packId:String(x.pack_id),coll:String(x.collection_name||''),tpl:String(x.pack_template_id||''),unlock:Number(x.unlock_time)||0,name:pkName(x.display_data)};
+        if(p.tpl&&p.tpl!=='-1'&&p.tpl!=='0') PK.packs.set(c+'|'+p.tpl,p); PK.byId.set(c+'|'+p.packId,p); if(c===PK_NP&&x.recipe_id!=null) PK.byRecipe.set(String(x.recipe_id),p); PK.n++; if(PK.n%100===0) blRender(); },'pack_id')));
     PK.loaded=true; }catch(e){ PK.err='Could not read the pack lists right now. Try again in a moment.'; }
   PK.busy=false; blRender(); }
 /* ---- which packs this account holds: one call for its template counts ---- */
@@ -15175,7 +15173,7 @@ function xpTblHtml(T){
   const cols=[]; rows.slice(0,50).forEach(r=>{ if(r&&typeof r==='object') Object.keys(r).forEach(k=>{ if(cols.indexOf(k)<0&&cols.length<14) cols.push(k); }); });
   const cell=v=>{ const s=xpVal(v); return '<td title="'+esc(xpShort(s,600))+'">'+(typeof v==='string'&&NAME_RE.test(v)&&v.length>=3&&!/^\d+$/.test(v)?xpAcctLink(v):esc(xpShort(s,90)))+'</td>'; };
   return '<div class="meta" style="margin:4px 0">'+rows.length+' row'+(rows.length===1?'':'s')+(T.page?' · page '+(T.page+1):'')+(T.more?' · more after this page':'')+'</div>'+
-    '<div class="xp-tbl-wrap"><table class="xp-tbl"><thead><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+(r&&typeof r==='object'?cols.map(c=>cell(r[c])):'<td colspan="'+cols.length+'">'+esc(xpVal(r))+'</td>')+'</tr>').join('')+'</tbody></table></div>'+
+    '<div class="xp-tbl-wrap"><table class="xp-tbl"><thead><tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+(r&&typeof r==='object'?cols.map(c=>cell(r[c])).join(''):'<td colspan="'+cols.length+'">'+esc(xpVal(r))+'</td>')+'</tr>').join('')+'</tbody></table></div>'+
     '<div class="toolbar" style="margin:8px 0">'+(T.more&&T.next?'<button type="button" class="secondary icon" id="xp-t-next">Next page</button>':'')+'<button type="button" class="secondary icon" id="xp-t-copy">Copy rows as JSON</button></div>';
 }
 async function xpTblScopes(){ const T=xpTblRead(); if(!T) return; const box=$('xp-t-scopelist'); if(!box) return; box.innerHTML=skelRows(2);
@@ -15198,14 +15196,14 @@ async function xpAssetPage(id){
   if(!/^\d{1,20}$/.test(id)) throw new Error('An asset ID is digits only.');
   const a=await xpAA('/atomicassets/v1/assets/'+encodeURIComponent(id)); if(!a||!a.asset_id) throw new Error('AtomicAssets has no asset '+id+'.');
   const col=(a.collection&&a.collection.collection_name)||'', sch=(a.schema&&a.schema.schema_name)||'', tpl=a.template||null;
-  const [logs,sales]=await Promise.all([xpAA('/atomicassets/v1/assets/'+encodeURIComponent(id)+'/logs?page=1&limit=100&order=desc').catch(()=>null),xpAA('/atomicmarket/v1/sales?asset_id='+encodeURIComponent(id)+'&state=3&page=1&limit=50&order=desc&sort=updated').catch(()=>null)]);
+  const [logs,sales]=await Promise.all([s21pLogs(id).catch(()=>null),xpAA('/atomicmarket/v1/sales?asset_id='+encodeURIComponent(id)+'&state=3&page=1&limit=50&order=desc&sort=updated').catch(()=>null)]);
   const name=a.name||(a.data&&a.data.name)||('#'+id);
   const back=Array.isArray(a.backed_tokens)&&a.backed_tokens.length?a.backed_tokens.map(t=>xpAsset(t)).join(', '):'none';
   const salesH=Array.isArray(sales)?(sales.map(s=>'<div class="tx-row"><div style="min-width:0;flex:1"><b>'+xpAsset(s.price||{})+'</b> '+xpAcctLink(s.seller)+' → '+xpAcctLink(s.buyer)+'<div class="meta">'+xpTime(s.updated_at_time)+(s.sale_id?' · sale '+esc(s.sale_id):'')+'</div></div></div>').join('')||'<div class="empty">No sales on AtomicMarket.</div>'):'<div class="empty">Sales history did not load.</div>';
   return xpHead('asset',id,name,esc(col)+(sch?' · '+esc(sch):''))+'<div class="xp-split"><div>'+xpImg(a)+'</div><div>'+
     xpKv('Asset ID',esc(id)+' <button type="button" class="cp" data-cp="'+esc(id)+'" aria-label="Copy" title="Copy">⧉</button>')+
     xpKv('Owner',a.owner?xpAcctLink(a.owner):'<span class="meta">burned'+(a.burned_by_account?' by '+xpAcctLink(a.burned_by_account):'')+'</span>')+
-    (a.owner?'<div class="xl-tools">'+xlToolsHtml('asset',id,a.owner)+'</div>':'')+
+    (a.owner&&s21pOwns(a.owner)?'<div class="xl-tools">'+xlToolsHtml('asset',id,a.owner)+'</div>':'')+
     xpKv('Mint number',a.template_mint?'#'+esc(a.template_mint)+(tpl?' <span class="meta">of '+esc(tpl.issued_supply||'?')+' minted'+(Number(tpl.max_supply)>0?', max '+esc(tpl.max_supply):', no max')+'</span>':''):'<span class="meta">not numbered</span>')+
     xpKv('Collection',col?xpA('collection',col,col):'—')+xpKv('Schema',sch?xpA('schema',col+':'+sch,sch):'—')+xpKv('Template',tpl&&tpl.template_id?xpA('template',col+':'+tpl.template_id,'#'+tpl.template_id):'none')+
     xpKv('Backed tokens',back)+xpKv('Transferable',a.is_transferable===false?'no':'yes')+xpKv('Burnable',a.is_burnable===false?'no':'yes')+
@@ -18356,14 +18354,14 @@ function k19RollsOf(L){ const R=[]; (L||[]).forEach(r=>{ if(!r||!Array.isArray(r
 async function k19Pack(key){ const p=PK.packs.get(key); if(!p) return; const title=p.name||blTplName(p.tpl);
   k19Modal('k19PackBd','Value and odds · '+title,'<div class="meta">Reading the pack’s odds and current prices…</div>');
   let rolls=[]; try{ if(p.c===PK_AH){ const r=await tableRows({code:PK_AH,scope:p.packId,table:'packrolls',limit:100},15000); rolls=k19RollsOf(r.rows||[]); }
-    else { const r=await tableRows({code:p.c,scope:p.c,table:'packs',lower_bound:p.packId,upper_bound:p.packId,limit:1},15000), x=(r.rows||[])[0]; rolls=k19RollsOf(x&&(x.rolls||x.roll||[])); } }catch(e){}
+    else { rolls=await s21pNeftyRolls(p); } }catch(e){}
   if(!rolls.length){ k19Body('k19PackBd','<div class="wa-hint">This pack’s odds aren’t published on-chain in a form this page can read, so its value can’t be estimated here.</div>'); return; }
   const ids=[...new Set(rolls.flatMap(r=>r.outs.flatMap(o=>o.tpls)))].slice(0,40), fl=new Map();
   try{ blTplNames(ids.concat([p.tpl])); }catch(e){}
   for(const t of ids){ try{ fl.set(t,await k19Floor(t)); }catch(e){ fl.set(t,null); } }
   let packFloor=null; try{ packFloor=await k19Floor(p.tpl); }catch(e){}
   let ev=0, unknown=0; const H=rolls.map((r,i)=>{ let rv=0; const rows=r.outs.map(o=>{ const ch=o.odds/r.tot, v=o.tpls.reduce((s,t)=>{ const f=fl.get(t); if(f==null){ unknown++; return s; } return s+f; },0); rv+=ch*v;
-      return '<tr><td>'+(ch*100).toFixed(ch<0.01?3:2)+'%</td><td>'+(o.tpls.length?o.tpls.map(t=>esc(blTplName(t))).join(', '):'<span class="meta">nothing</span>')+'</td><td class="n">'+(o.tpls.length?o.tpls.map(t=>fl.get(t)!=null?k19Fix(fl.get(t)):'—').join(' + '):'0')+'</td></tr>'; }).join('');
+      return '<tr><td>'+(ch*100).toFixed(ch<0.01?3:2)+'%</td><td>'+(o.tpls.length?o.tpls.map(t=>esc(s21pTplName(t))).join(', '):'<span class="meta">nothing</span>')+'</td><td class="n">'+(o.tpls.length?o.tpls.map(t=>fl.get(t)!=null?k19Fix(fl.get(t)):'—').join(' + '):'0')+'</td></tr>'; }).join('');
     ev+=rv; return '<div class="k19row"><b>Pull '+(i+1)+'</b> <span class="meta">worth about '+k19Fix(rv)+' WAX on average</span><table class="k19t"><tr><th>Chance</th><th>NFT</th><th>Floor (WAX)</th></tr>'+rows+'</table></div>'; });
   let h='<div class="k19kpi"><div><span class="meta">Expected value per pack</span><b>'+k19Fix(ev)+' WAX</b></div><div><span class="meta">The pack itself sells for</span><b>'+(packFloor!=null?k19Fix(packFloor)+' WAX':'—')+'</b></div><div><span class="meta">NFTs per pack</span><b>'+rolls.length+'</b></div></div>'
     +(unknown?'<div class="meta k19mid">'+unknown+' possible pull'+(unknown===1?' has':'s have')+' no listing right now and count as 0.</div>':'')+H.join('');
@@ -18691,7 +18689,7 @@ function m20Empty(){ const box=$('siteSug'), q=$('siteQ'); if(!box||!q||q.value.
 { const _sg=ssGo; ssGo=function(i){ const it=(SS.res||[])[i]; try{ if(it&&it.kind!=='Account'&&it.kind!=='Explorer'&&it.label){ const L=m20List('m20recent').filter(x=>m20Key(x)!==m20Key(it)); L.unshift({label:it.label,where:it.where||'',kind:it.kind||''}); ui.m20recent=L.slice(0,12); saveUi(); } }catch(e){} return _sg.apply(this,arguments); }; }
 function m20PinToggle(key){ const it=(SS.res||[]).find(x=>m20Key(x)===key); const L=m20List('m20pin'), on=L.some(x=>m20Key(x)===key);
   ui.m20pin=on?L.filter(x=>m20Key(x)!==key):(it?[{label:it.label,where:it.where||'',kind:it.kind||''}].concat(L).slice(0,12):L); try{ saveUi(); }catch(e){}
-  toast(on?'Unpinned.':'Pinned. It shows when you tap the empty search box.'); ssPaint(); }
+  toast(on?'Unpinned.':'Pinned. It shows at the top when the search box is empty.'); s21pSugRefresh(); }
 try{ const q=$('siteQ'), box=$('siteSug');
   if(q) q.addEventListener('focus',()=>{ if(!q.value.trim()) setTimeout(()=>{ try{ m20Empty(); }catch(e){} },0); });
   if(box) box.addEventListener('click',e=>{ const p=e.target.closest&&e.target.closest('[data-m20-pin]'); if(!p) return; e.stopPropagation(); e.preventDefault(); m20PinToggle(p.getAttribute('data-m20-pin')); },true); }catch(e){}
@@ -19725,7 +19723,7 @@ function d25Drops(from){ const utc=d25Tz()==='utc', dk=t=>{ const x=new Date(t);
 function d25Mk(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
 function d25Canvas(){ const from=d25From(), z=d25Zone(); let made=0; try{ Object.values(P23.meta||{}).forEach(m=>{ if(m&&m.at>made) made=m.at; }); }catch(e){} 
  const cv=d25DrawWeekCols(d25Drops(from),{from,tz:d25Tz(),zoneName:z.n,zoneShort:z.s,made:made||Date.now(),srcName:drSrcName,mk:d25Mk,scale:1.4,kicker:'WAX NFT DROPS'});
- return cv; }
+ try{ if(cv) cv.__d25=1; }catch(e){} return cv; }
 function d25Label(){ const from=d25From(), utc=d25Tz()==='utc', f=(t,o)=>new Date(t+3600e3).toLocaleDateString('en-US',Object.assign(utc?{timeZone:'UTC'}:{},o)); return f(from,{month:'short',day:'numeric'})+' – '+f(from+6*864e5,{month:'short',day:'numeric'}); }
 function d25Html(){ const n=d25Drops(d25From()).length;
  return '<div class="d25wk" id="d25Wk"><b>Week image</b><span class="meta">The week\u2019s drops as one picture, days side by side, using the filters above.</span>'
@@ -20647,7 +20645,7 @@ function s21mDropFree(){ S21M.dpic.forEach(b=>{ try{ b&&b.close&&b.close(); }cat
 function s21mDrawPic(c,b,x,y,w,h){ try{ const iw=b.width||b.naturalWidth, ih=b.height||b.naturalHeight; if(!iw||!ih) return; const s=Math.min(w/iw,h/ih), dw=iw*s, dh=ih*s;
     c.save(); c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); if(c.roundRect) c.roundRect(x,y,w,h,10); else c.rect(x,y,w,h); c.fill(); c.clip(); c.drawImage(b,x+(w-dw)/2,y+(h-dh)/2,dw,dh); c.restore(); }catch(e){} }
 { const _w=d25DrawWeekCols; d25DrawWeekCols=function(drops,o){ if(o&&o.kicker==='WAX NFT DROPS'&&ui&&ui.d25pics&&!o.pic) o=Object.assign({},o,{pic:d=>S21M.dpic.get(s21mDropKey(d))||null}); return _w.call(this,drops,o); }; }
-{ const _b=d25Blob; d25Blob=function(cv){ if(!(ui&&ui.d25pics)) return _b.apply(this,arguments); const self=this; try{ toast('Getting drop pictures…'); }catch(e){}
+{ const _b=d25Blob; d25Blob=function(cv){ if(!(ui&&ui.d25pics)||!(cv&&cv.__d25)) return _b.apply(this,arguments); const self=this; try{ toast('Getting drop pictures…'); }catch(e){}
     return s21mDropPrep().then(()=>{ let c2=cv; try{ c2=d25Canvas()||cv; }catch(e){} return _b.call(self,c2); }).then(b=>{ s21mDropFree(); return b; },e=>{ s21mDropFree(); throw e; }); }; }
 { const _h=d25Html; d25Html=function(){ const h=_h.apply(this,arguments), on=!!(ui&&ui.d25pics);
     const add='<div class="s21m-dp" style="margin:6px 0"><div class="mk-chips" role="group" aria-label="Drop pictures"><button type="button" class="mk-chip'+(on?' on':'')+'" id="d25Pics" aria-pressed="'+on+'">Drop pictures</button></div>'
@@ -20812,6 +20810,88 @@ function s21oRetryBatch(){ const C=S21M.cr; if(S21M.run||S21M.q.length||C.pause|
 function s21oTabText(b){ try{ const c=b.cloneNode(true); c.querySelectorAll('.x-badge,.badge,[hidden],[aria-hidden="true"]').forEach(x=>x.remove()); return c.textContent.trim().replace(/\s+/g,' '); }catch(e){ return (b.textContent||'').trim().replace(/\s+/g,' '); } }
 
 { const _d=s21mDiagHtml; s21mDiagHtml=function(){ return _d.apply(this,arguments).replace('<button type="button" class="secondary" id="s21mRelAll">','<div class="meta" style="margin:0 0 6px">A slow server keeps loading while the next is asked, and the first picture to arrive is used. In Creator Studio, pictures that failed are tried once more when the batch ends'+(S21O.re?' ('+S21O.re+' tried again this session)':'')+'.</div><button type="button" class="secondary" id="s21mRelAll">'); }; }
+
+/* ==== 2026.12.21p: fixes from the live checks of 21o ====
+   1. The marks picture never turns into the drops picture (the drop-pictures step only runs for the week picture).
+   2. Pack lists load in smaller pages, both contracts at once, and a slow page is retried smaller.
+   3. NFT owner history includes transfers, not only the mint.
+   4. Send this NFT shows only when the owner is one of your wallets or the signed-in account.
+   5. Pinning in search keeps the list open; tapping the empty search box always shows Pinned and Recent.
+   6. NeftyBlocks pack odds: read through the collection's recipe, result, pool and proxy pool tables. */
+
+const S21P={pool:new Map(),node:new Map(),names:new Map()};
+
+/* ---- 2. pack lists: pages of 200 rows, halved on a slow page, both contracts in parallel ---- */
+pkScan=async function(code,table,onRow,lbField){ let lb='', lim=200, fails=0;
+  for(let guard=0;guard<2000;guard++){ const q={code,scope:code,table,limit:lim}; if(lb!=='') q.lower_bound=lb; let r;
+    try{ r=await tableRows(q,12000); fails=0; }
+    catch(e){ if(++fails>4) throw e; lim=Math.max(25,lim>>1); continue; }
+    const L=(r&&r.rows)||[]; L.forEach(onRow); if(!r.more||!L.length) break;
+    lb=r.next_key!=null&&r.next_key!==''?String(r.next_key):(BigInt(String(L[L.length-1][lbField]))+1n).toString();
+    if(lim<200) lim=Math.min(200,lim*2); } };
+
+/* ---- 3. owner history: asset logs plus every transfer of the asset ---- */
+async function s21pLogs(id){ const enc=encodeURIComponent(id);
+  const [logs,tr]=await Promise.all([xpAA('/atomicassets/v1/assets/'+enc+'/logs?page=1&limit=100&order=desc').catch(()=>null),
+    xpAA('/atomicassets/v1/transfers?asset_id='+enc+'&page=1&limit=100&order=desc&sort=created').catch(()=>null)]);
+  if(!Array.isArray(logs)&&!Array.isArray(tr)) return null;
+  const L=Array.isArray(logs)?logs.slice():[], seen=new Set(L.filter(l=>l&&l.name==='logtransfer').map(l=>String(l.txid||'')));
+  (Array.isArray(tr)?tr:[]).forEach(t=>{ if(!t) return; const tx=String(t.txid||''); if(tx&&seen.has(tx)) return;
+    L.push({name:'logtransfer',txid:tx,created_at_time:t.created_at_time,data:{from:t.sender_name,to:t.recipient_name,memo:t.memo||''}}); });
+  return L.sort((a,b)=>Number(b.created_at_time||0)-Number(a.created_at_time||0)); }
+
+/* ---- 4. Send this NFT only for the owner's own accounts ---- */
+function s21pOwns(n){ n=String(n||''); if(!n) return false; try{ if(typeof SIGN!=='undefined'&&SIGN&&SIGN.actor===n) return true; }catch(e){} try{ return xIsMine(n); }catch(e){ return false; } }
+
+/* ---- 5. search: stay open after pinning, reopen on tap ---- */
+function s21pSugRefresh(){ const q=$('siteQ'); if(!q) return; if(!q.value.trim()){ try{ m20Empty(); }catch(e){} } else ssPaint(); }
+try{ const q=$('siteQ'); if(q) q.addEventListener('click',()=>{ const b=$('siteSug'); if(!q.value.trim()&&b&&b.hidden){ try{ if(!SS.items.length) SS.items=ssIndex(); }catch(e){} try{ m20Empty(); }catch(e){} } }); }catch(e){}
+
+/* ---- 6. NeftyBlocks pack odds ---- */
+async function s21pRow(coll,table,key){ const r=await tableRows({code:PK_NP,scope:coll,table,lower_bound:String(key),upper_bound:String(key),key_type:'name',limit:1},15000); const x=(r&&r.rows||[])[0]; return x||null; }
+async function s21pRowId(coll,table,key){ const r=await tableRows({code:PK_NP,scope:coll,table,lower_bound:String(key),upper_bound:String(key),limit:1},15000); return (r&&r.rows||[])[0]||null; }
+function s21pVar(v){ if(Array.isArray(v)&&typeof v[0]==='string') return {t:v[0],d:v[1]||{}}; if(v&&typeof v==='object'&&typeof v.type==='string') return {t:v.type,d:v.data||v}; return {t:'',d:v||{}}; }
+async function s21pPoolKey(coll,name){ const k='pool:'+coll+':'+name; if(S21P.pool.has(k)) return k;
+  let row=null; try{ row=await s21pRow(coll,'pools',name); }catch(e){}
+  const T=(row&&Array.isArray(row.templates)?row.templates:[]).map(String).filter(t=>/^\d+$/.test(t)&&t!=='0');
+  S21P.pool.set(k,{name,tpls:T,count:row?Number(row.count)||0:0}); return k; }
+async function s21pRolls(coll,rolls,depth){ const R=[];
+  for(const r of (Array.isArray(rolls)?rolls:[])){ if(!r||!Array.isArray(r.outcomes)) continue; const outs=[];
+    for(const o of r.outcomes){ const tpls=[];
+      for(const v of (Array.isArray(o&&o.results)?o.results:[])){ const {t,d}=s21pVar(v);
+        try{
+          if(/^ON_DEMAND_NFT_RESULT/.test(t)){ const id=String(d.template_id||''); if(/^\d+$/.test(id)&&id!=='0') tpls.push(id); }
+          else if(t==='POOL_NFT_RESULT'&&d.pool_name) tpls.push(await s21pPoolKey(coll,d.pool_name));
+          else if(t==='PROXY_POOL_NFT_RESULT'&&d.proxy_pool_name){ const pp=await s21pRow(coll,'proxypools',d.proxy_pool_name); if(pp&&pp.pool_name) tpls.push(await s21pPoolKey(coll,pp.pool_name)); }
+          else if(t==='NODE_RESULT'&&d.result_name&&depth<3){ const k='node:'+coll+':'+d.result_name; if(!S21P.node.has(k)){ const sub=await s21pRow(coll,'results',d.result_name); S21P.node.set(k,{name:d.result_name,rolls:sub?await s21pRolls(coll,sub.rolls,depth+1):[]}); } tpls.push(k); }
+          else if(t==='FT_RESULT'&&d.amount){ const a=d.amount, q=String(a.quantity||''), c=String(a.contract||''); const k='ft:'+c+':'+q; S21P.names.set(k,q+(c&&c!=='eosio.token'?' ('+c+')':'')); tpls.push(k); }
+        }catch(e){} }
+      outs.push({odds:Number(o&&o.odds)||0,tpls}); }
+    const tot=Number(r.total_odds)||outs.reduce((s,o)=>s+o.odds,0); if(tot>0) R.push({tot,outs}); }
+  return R; }
+async function s21pNeftyRolls(p){
+  const pk=await s21pRowId(PK_NP,'packs',p.packId); if(!pk) return [];
+  if(Array.isArray(pk.rolls)||Array.isArray(pk.roll)) return k19RollsOf(pk.rolls||pk.roll);
+  const coll=String(pk.collection_name||p.coll||''); if(!coll||pk.recipe_id==null) return [];
+  const rec=await s21pRowId(coll,'recipes',String(pk.recipe_id)); if(!rec||!rec.result_name) return [];
+  const res=await s21pRow(coll,'results',rec.result_name); if(!res) return [];
+  return s21pRolls(coll,res.rolls,0); }
+function s21pTplName(t){ t=String(t);
+  if(t.startsWith('pool:')){ const P=S21P.pool.get(t); const n=P?P.tpls.length:0, kinds=n?new Set(P.tpls).size:0;
+    return 'one NFT from the pool '+(P?P.name:t.split(':').pop())+(kinds?' ('+kinds+' kind'+(kinds===1?'':'s')+')':''); }
+  if(t.startsWith('node:')) return 'the extra pulls in '+t.split(':').pop();
+  if(t.startsWith('ft:')) return S21P.names.get(t)||t.slice(3);
+  return blTplName(t); }
+{ const _f=k19Floor; k19Floor=async function(t){ t=String(t);
+    if(t.startsWith('pool:')){ const P=S21P.pool.get(t); if(!P||!P.tpls.length) return null; const w=new Map(); P.tpls.forEach(x=>w.set(x,(w.get(x)||0)+1));
+      const top=[...w.entries()].sort((a,b)=>b[1]-a[1]).slice(0,20); let sum=0, n=0, i=0;
+      await Promise.all(Array.from({length:Math.min(4,top.length)},async()=>{ while(i<top.length){ const [id,c]=top[i++]; let f=null; try{ f=await _f(id); }catch(e){} if(f!=null){ sum+=f*c; n+=c; } } }));
+      return n?sum/n:null; }
+    if(t.startsWith('node:')){ const N=S21P.node.get(t); if(!N||!N.rolls.length) return null; let ev=0;
+      for(const r of N.rolls){ for(const o of r.outs){ let v=0; for(const x of o.tpls){ let f=null; try{ f=await k19Floor(x); }catch(e){} if(f!=null) v+=f; } ev+=o.odds/r.tot*v; } } return ev; }
+    if(t.startsWith('ft:')){ const p=t.split(':'), q=p.slice(2).join(':'), m=/^([\d.]+)\s+WAX$/.exec(q); return p[1]==='eosio.token'&&m?Number(m[1]):null; }
+    return _f.apply(this,arguments); }; }
+{ const _n=blTplNames; blTplNames=function(extra){ return _n.call(this,(extra||[]).filter(t=>/^\d+$/.test(String(t)))); }; }
 })();
 </script>
 </body>
