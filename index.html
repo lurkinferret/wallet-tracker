@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-p6uBbrdUcH7o4m+g0WsQ5tq4SGuug4WffZdJy/ihH1w=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ecu3ylQkqsx/q9dBNDmAaJXPqzvOY0DQMO9wIz4REI8=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ferret Deck — WAX &amp; Antelope Wallet, Swap &amp; Recovery</title>
@@ -2397,7 +2397,7 @@ span.act-now,td .act-now{display:block}
           <option value="tok_below">Token price below (WAX)</option><option value="tok_above">Token price above (WAX)</option>
           <option value="floor_below">Collection floor below (WAX)</option><option value="tpl_below">Template listed at or below (WAX)</option>
           <option value="inflow">Incoming transfer of at least (amount)</option><option value="bal_below">WAX balance below</option>
-          <option value="res_above">CPU, NET or RAM use above (%)</option><option value="offer_in">New incoming NFT trade offer</option></select></div>
+          <option value="res_above">CPU, NET or RAM use above (%)</option><option value="offer_in">New incoming NFT trade offer</option><option value="mint_in">New NFT minted to my wallets</option></select></div>
         <div class="wa-f"><label class="anc-l" for="xRuleTarget">Token, collection, template or wallet</label><input type="text" id="xRuleTarget" class="wa-in" placeholder="TLM@alien.worlds, coll, 123456 or wallet (empty = all)" autocomplete="off" spellcheck="false"></div>
       </div>
       <div class="toolbar" style="flex-wrap:wrap;gap:8px;margin:6px 0"><label class="meta">Value <input type="number" id="xRuleValue" class="wa-in" step="any" style="max-width:110px"></label>
@@ -2633,7 +2633,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.22a</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.22c</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -3430,7 +3430,7 @@ async function getNftSummary(name){
 }
 /* one Hyperion transfer action -> the page's transfer row (tokens, or NFTs counted) */
 function transferRow(a){ const d=(a.act&&a.act.data)||{}; const q=typeof d.quantity==='string'?d.quantity:(Array.isArray(d.asset_ids)?d.asset_ids.length+' NFT'+(d.asset_ids.length===1?'':'s'):'');
-  return {from:d.from,to:d.to,quantity:q,memo:d.memo||'',ts:a.timestamp||a['@timestamp']||null,contract:(a.act&&a.act.account)||'',nft:Array.isArray(d.asset_ids),trx:/^[0-9a-f]{64}$/.test(String(a.trx_id||''))?String(a.trx_id):'',blk:a.block_num||0}; }
+  return {from:d.from,to:d.to,quantity:q,memo:d.memo||'',ts:a.timestamp||a['@timestamp']||null,contract:(a.act&&a.act.account)||'',nft:Array.isArray(d.asset_ids),ids:Array.isArray(d.asset_ids)?d.asset_ids.slice(0,50).map(String):undefined,trx:/^[0-9a-f]{64}$/.test(String(a.trx_id||''))?String(a.trx_id):'',blk:a.block_num||0}; }
 async function getRecentTransfers(name){
   if(!state.showTransfers) return [];
   try{
@@ -5063,7 +5063,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.22a';
+const APP_VERSION='2026.12.22c';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -6225,7 +6225,7 @@ async function openTx(id){
   bd.classList.add('open'); body.innerHTML=skelRows(5);
   try{
     const res=await getTransaction(id);
-    body.innerHTML=txBodyLoaded(res||{},id)+(/^[0-9a-f]{64}$/.test(id)?'<div class="tx-note-box"><label for="txNoteInput">Your note or tag</label><div class="toolbar" style="margin:4px 0 0;flex-wrap:nowrap"><input type="text" id="txNoteInput" class="mini-input" maxlength="160" placeholder="e.g. rent, swap #tax" value="'+esc(txNote(id))+'" data-trx="'+esc(id)+'" style="flex:1;min-width:0" /><button type="button" class="secondary" data-tx-note-save="'+esc(id)+'">Save</button></div><div class="meta" style="margin-top:4px">Only on this device. It shows on the transfer rows and is searchable.</div></div>':'')+'<div class="toolbar" style="margin:10px 0 0"><button type="button" class="secondary icon" data-tx-copy="'+esc(id)+'">Copy ID</button>'+(explorerTpl()?'<button type="button" class="secondary icon" data-tx-link="'+esc(id)+'">Copy link</button><button type="button" class="secondary icon" data-tx-ext="'+esc(id)+'">Open in explorer ↗</button>':'')+((res&&Array.isArray(res.actions)&&res.actions.length)?'<button type="button" class="secondary icon" data-tx-pic="'+esc(id)+'">Save picture</button>':'')+'</div>';
+    body.innerHTML=txBodyLoaded(res||{},id)+(/^[0-9a-f]{64}$/.test(id)?'<div class="tx-note-box"><label for="txNoteInput">Your note or tag</label><div class="toolbar" style="margin:4px 0 0;flex-wrap:nowrap"><input type="text" id="txNoteInput" class="mini-input" maxlength="160" placeholder="e.g. rent, swap #tax" value="'+esc(txNote(id))+'" data-trx="'+esc(id)+'" style="flex:1;min-width:0" /><button type="button" class="secondary" data-tx-note-save="'+esc(id)+'">Save</button></div><div class="meta" style="margin-top:4px">Only on this device. It shows on the transfer rows and is searchable.</div></div>':'')+'<div class="toolbar" style="margin:10px 0 0">'+(/^[0-9a-f]{64}$/.test(id)?'<button type="button" class="secondary" data-q22-tx="'+esc(id)+'">Test-run with your account</button>':'')+'<button type="button" class="secondary icon" data-tx-copy="'+esc(id)+'">Copy ID</button>'+(explorerTpl()?'<button type="button" class="secondary icon" data-tx-link="'+esc(id)+'">Copy link</button><button type="button" class="secondary icon" data-tx-ext="'+esc(id)+'">Open in explorer ↗</button>':'')+((res&&Array.isArray(res.actions)&&res.actions.length)?'<button type="button" class="secondary icon" data-tx-pic="'+esc(id)+'">Save picture</button>':'')+'</div>';
     fillTxNfts(body);
   }catch(e){
     body.innerHTML='<div class="empty" style="text-align:center;padding:20px 0">'+esc(friendlyError(e&&e.message))+'</div><div class="toolbar" style="justify-content:center"><button type="button" class="secondary icon" data-tx-full="'+esc(id)+'">Try again</button></div>';
@@ -12492,7 +12492,7 @@ async function sxTry(c,abi,row,who,examples,cap,want,onPass){ want=want||{syms:n
   Q.forEach(g=>{ g.i=0; g.tries=0; g.best=null; g.lastFail=null; g.failPrev=null; g.done=false; });
   const step=async(g,max)=>{ let k=0; while(g.i<g.cands.length&&k<max&&!g.done){ const {o,e}=g.cands[g.i++]; if(g.learned&&!(await sxNoOthers(o,who,g.acct))) continue; const act=sxRaw(g.acct,g.ab,g.name,o); if(!act) continue;
       if(sxlStop()){ g.done=true; break; } const dup=sxIsDup(act,who); if(!dup){ if(++g.tries>sxCap(6,24)){ g.done=true; break; } k++; }
-      const {test}=await sxTest1(act,who,g.name,e), cand={act,test,learned:g.learned,ex:e||null}; if(!dup&&onPass&&test.ok===true) try{ onPass(cand); }catch(_){}
+      const {test}=await sxTest1(act,who,g.name,e), cand=Object.assign({act,test,learned:g.learned,ex:e||null},test.q22cActs?{acts:test.q22cActs}:{}); if(!dup&&onPass&&test.ok===true) try{ onPass(cand); }catch(_){}
       if(test.ok){ if(!g.best||!g.best.test.ok||(test.gets&&test.gets.length&&!(g.best.test.gets||[]).length)) g.best=cand; if(test.gets&&test.gets.length) g.done=true; }
       else if(test.ok===null){ if(!g.best) g.best=cand; }
       else { g.lastFail=cand; if(e&&e.prev&&e.prev.length&&!g.failPrev) g.failPrev=cand; } } };
@@ -12621,13 +12621,13 @@ function sxRender(){ const el=$('sxOut'); if(!el) return; if(stTyping('sxOut')){
   if(SX.busy) h+='<p class="wa-hint" role="status">'+SX.prog+'</p>';
   if(SX.note) h+='<p class="wa-hint" role="status">'+esc(SX.note)+'</p>';
   if(SX.res&&SX.resFor===who&&(SX.res.length||SX.listFor===who)){ const hits=SX.res.filter(r=>r.found.length), quiet=SX.busy?[]:SX.res.filter(r=>!r.found.length), left=SX.busy?[]:SX.listFor===who?SX.list.slice(SX.pos).filter(x=>!x.done):[];
-    SX.view=hits.map(r=>({x:r.x,found:r.found.map(f=>Object.assign(Object.create(f),{sugg:f.sugg.slice()}))}));
+    SX.view=hits.map(r=>({x:r.x,found:q22cDedupe(r.found.map(f=>Object.assign(Object.create(f),{sugg:f.sugg.slice()})))}));
     if(SX.busy&&hits.length) h+='<p class="wa-hint" role="status">'+hits.length+' contract'+(hits.length>1?'s hold':' holds')+' something so far. Each button shows up as soon as its test run passes, and the search keeps checking the rest.</p>';
     if(SX.listFor===who&&!SX.busy) h+='<p class="wa-hint" role="status">Read '+(SX.complete?'all ':'')+SX.actions.toLocaleString()+' actions'+(SX.span?' ('+esc(SX.span)+')':'')+(SX.complete?', back to the account’s first one,':SX.all?'':' (the most recent ones)')+' and '+SX.nfts.toLocaleString()+' NFT transfers. Found '+SX.list.length.toLocaleString()+' contract'+(SX.list.length===1?'':'s')+' it has used, sent to or been paid by, and looked inside '+SX.res.length+'. '+(hits.length?hits.length+' hold something for it.':'None of those hold anything for it that this search can see.')+'</p>';
     if(left.length) h+='<button type="button" class="secondary" data-sx-more style="width:100%;margin-top:6px">Look inside the next '+Math.min(SX_NEXT,left.length)+' contracts ('+left.length.toLocaleString()+' not looked inside yet)</button>';
-    hits.forEach((r,ci)=>{ h+='<div class="anc-l" style="margin-top:12px">'+esc(r.x.c)+' <span class="bid-dim">'+esc([...r.x.how].join(', '))+'</span></div>'+(r.x.lessons?'<p class="wa-hint" style="margin:2px 0 0">Studied '+r.x.lessons+' recent payout'+(r.x.lessons>1?'s':'')+' by '+esc(r.x.c)+(r.x.same?', '+r.x.same+' of the same token or collection you have there':'')+'.</p>':'');
+    SX.view.forEach((r,ci)=>{ h+='<div class="anc-l" style="margin-top:12px">'+esc(r.x.c)+' <span class="bid-dim">'+esc([...r.x.how].join(', '))+'</span></div>'+(r.x.lessons?'<p class="wa-hint" style="margin:2px 0 0">Studied '+r.x.lessons+' recent payout'+(r.x.lessons>1?'s':'')+' by '+esc(r.x.c)+(r.x.same?', '+r.x.same+' of the same token or collection you have there':'')+'.</p>':'');
       r.found.forEach((f,fi)=>{ const show=f.sugg.filter(x=>x.test.ok!==false), fail=f.sugg.filter(x=>x.test.ok===false);
-        h+='<div class="mk-r dr-r"><div class="dr-name">'+esc(f.table)+' <span class="bid-dim">· '+esc(f.how)+'</span></div>'+f.val.map(v=>'<div class="dr-time">'+esc(v)+'</div>').join('')+(f.live?'<div class="dr-time">Still test-running the other possible transactions for this…</div>':'')
+        h+='<div class="mk-r dr-r"><div class="dr-name">'+esc(f.table)+' <span class="bid-dim">· '+esc(f.how)+'</span></div>'+f.val.map(v=>'<div class="dr-time">'+esc(v)+'</div>').join('')+(f.q22cAlso&&f.q22cAlso.length?'<div class="dr-time">'+esc('Same claims as the row above: '+f.q22cAlso.join(', ')+'.')+'</div>':'')+(f.live?'<div class="dr-time">Still test-running the other possible transactions for this…</div>':'')
           +(show.length?'<div class="mk-act" style="flex-wrap:wrap;gap:6px">'+show.map(x=>x.test.ok?'<button type="button" class="bid-flt dr-buy" data-sx-act="'+ci+'|'+fi+'|'+f.sugg.indexOf(x)+'">'+esc(sxNm(x))+(x.test.gets&&x.test.gets.length?' ✓ sends you '+esc(x.test.gets.join(' + ')):' ✓ test passed')+'</button>':'<button type="button" class="bid-flt" data-sx-retest="'+ci+'|'+fi+'|'+f.sugg.indexOf(x)+'">'+esc(sxNm(x))+' · test run again</button>').join('')+'</div>':'')
           +show.map(x=>'<p class="wa-hint" style="margin:4px 0 0">'+esc(sxNm(x))+': '+sxFrom(x,r.x.c)+(sxStepNote(x)?' '+esc(sxStepNote(x)):'')+(x.test.ok?'':' The test run could not be done, so it has no sign button yet.')+'</p>').join('')
           +(fail.length&&!show.length?'<p class="wa-hint" style="margin:4px 0 0">'+fail.map(x=>esc(sxNm(x))+' would fail now'+(x.test.msg?'. The chain said: “'+esc(x.test.msg.slice(0,200))+'”':'')+(sxStepNote(x)?' '+esc(sxStepNote(x)):'')).join('<br>')+'</p>':'')
@@ -14053,7 +14053,7 @@ async function xCheckWish(){ const lines=Array.isArray(al.wish)?al.wish:[];
 
 /* ---------- alert drawer, notifications and webhook ---------- */
 function xAlertHook(key,title,body){ const c=xc(); c.unread.unshift({t:Date.now(),key:String(key).slice(0,120),title:String(title).slice(0,140),body:String(body).slice(0,400),read:false}); c.unread=c.unread.slice(0,50); xCfgSave(); xBell();
-  if(c.hook.on&&xHttpsOk(c.hook.url)){ try{ fetch(c.hook.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source:'ferret-deck',app:'Ferret Deck',chain:'WAX',title:'[Ferret Deck · WAX] '+String(title),text:String(body),at:new Date().toISOString()}),referrerPolicy:'no-referrer',credentials:'omit',mode:'cors'}).catch(()=>{}); }catch(e){} } }
+  if(c.hook.on&&xHttpsOk(c.hook.url)){ try{ q22bPost(c.hook.url,title,body).catch(()=>{}); }catch(e){} } }
 function xBell(){ const n=xc().unread.filter(x=>!x.read).length, b=$('hdrAlertsN'); if(b){ b.hidden=!n; b.textContent=n>9?'9+':String(n); } const h=$('hdrAlerts'); if(h) h.setAttribute('aria-label',n?n+' unread alerts':'Alerts'); }
 function xDrawerOpen(){ let bd=$('xDrawerBd');
   if(!bd){ bd=document.createElement('div'); bd.className='modal-backdrop'; bd.id='xDrawerBd';
@@ -14069,16 +14069,16 @@ function xDrawerRender(){ const box=$('xDrawerList'); if(!box) return; const L=x
 var X_RULE_TYPES={wax_below:'WAX price below',wax_above:'WAX price above',tok_below:'Token price below',tok_above:'Token price above',floor_below:'Collection floor at or below',tpl_below:'Template listed at or below',inflow:'Incoming transfer of at least',bal_below:'WAX balance below',res_above:'Resource use above',offer_in:'New incoming trade offer'};
 function xRuleOk(r){ return r&&typeof r==='object'&&X_RULE_TYPES[r.type]&&typeof r.id==='string'&&r.id.length<40&&(r.value==null||Number.isFinite(Number(r.value)))&&String(r.target||'').length<=80; }
 function xRuleDesc(r){ const v=r.value; const u={wax_below:' USD',wax_above:' USD',tok_below:' WAX',tok_above:' WAX',floor_below:' WAX',tpl_below:' WAX',bal_below:' WAX',res_above:'%'}[r.type]||'';
-  return X_RULE_TYPES[r.type]+(r.type==='offer_in'?'':' '+formatNum(v,8)+u)+(r.target?' · '+r.target:' · all wallets')+' · cooldown '+(r.cool>=60?(r.cool/60)+' h':r.cool+' min'); }
+  return X_RULE_TYPES[r.type]+(r.type==='offer_in'||r.type==='mint_in'?'':' '+formatNum(v,8)+u)+(r.target?' · '+r.target:' · all wallets')+' · cooldown '+(r.cool>=60?(r.cool/60)+' h':r.cool+' min'); }
 function xRulesRender(){ const box=$('xRuleList'); if(!box) return; const L=xc().rules;
   box.innerHTML=L.length?L.map(r=>'<div class="mk-r"><div class="mk-main">'+esc(xRuleDesc(r))+(r.type.startsWith('tok_')&&!xc().alcor?'<div class="meta">Needs Alcor token prices, which are turned off.</div>':'')+'</div><div class="toolbar"><label class="meta"><input type="checkbox" data-x-rule-on="'+esc(r.id)+'"'+(r.on!==false?' checked':'')+'> on</label><button type="button" class="linkbtn" data-x-rule-del="'+esc(r.id)+'">Remove</button></div></div>').join(''):'<div class="wa-hint">No rules yet.</div>'; }
 function xRuleAdd(){ const type=$('xRuleType').value, target=String($('xRuleTarget').value||'').trim().slice(0,80), value=xNum($('xRuleValue').value), cool=Number($('xRuleCool').value)||60;
   if(!X_RULE_TYPES[type]){ toast('Pick a rule.'); return; }
-  if(type!=='offer_in'&&value==null){ toast('Enter a value for the rule.'); return; }
+  if(type!=='offer_in'&&type!=='mint_in'&&value==null){ toast('Enter a value for the rule.'); return; }
   if((type==='tok_below'||type==='tok_above')&&!/^[A-Z]{1,7}@[a-z1-5.]{1,12}$/.test(target)){ toast('Write the token as SYMBOL@contract, for example TLM@alien.worlds.'); return; }
   if(type==='tpl_below'&&!/^\d{1,12}$/.test(target)){ toast('Enter a template number.'); return; }
   if(type==='floor_below'&&!/^[a-z1-5.]{1,12}$/.test(target)){ toast('Enter a collection name.'); return; }
-  if(['inflow','bal_below','res_above','offer_in'].includes(type)&&target&&!xIsMine(target)){ toast('Leave the wallet empty for all, or enter one of your tracked wallets.'); return; }
+  if(['inflow','bal_below','res_above','offer_in','mint_in'].includes(type)&&target&&!xIsMine(target)){ toast('Leave the wallet empty for all, or enter one of your tracked wallets.'); return; }
   if(xc().rules.length>=60){ toast('Up to 60 rules.'); return; }
   xc().rules.push({id:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),type,target,value:value==null?null:value,cool,on:true}); xCfgSave(); xRulesRender();
   $('xRuleValue').value=''; toast('Rule added.'); if((type==='tok_below'||type==='tok_above')&&!xc().alcor) toast('Rule added. Turn on Alcor prices below for token price rules to work.'); }
@@ -14096,9 +14096,8 @@ async function xRulesRun(){ const c=xc(); if(X_RULES_BUSY||!c.rules.some(r=>r.on
         else if(r.type==='tok_below'||r.type==='tok_above'){ const [sym,con]=String(r.target).split('@'); const p=xPxWax(px,con,sym); if(p==null) continue;
           if(r.type==='tok_below'?p<v:p>v) fire(r,'',sym+' price '+(r.type==='tok_below'?'below ':'above ')+v+' WAX',sym+' is '+formatNum(p,8)+' WAX on Alcor'); }
         else if(r.type==='floor_below'||r.type==='tpl_below'){ const f=await xCheapest(r.type==='floor_below'?{coll:r.target}:{tpl:r.target}); if(f&&f.price<=v) fire(r,'',(r.type==='floor_below'?'Floor: '+r.target:'Template #'+r.target)+' at '+formatNum(f.price,4)+' WAX',(f.name?f.name+' · ':'')+'sale '+f.sale+' (your limit '+v+' WAX)'); }
-        else if(r.type==='inflow'){ const seen=Number(c.ruleSeen[r.id])||now-3600000; let newest=seen;
-          wallets(r).forEach(n=>{ const d=dataCache[n]; ((d&&d.transfers)||[]).forEach(t=>{ const ts=t.ts?new Date(t.ts).getTime():0; const amt=parseFloat(String(t.quantity||t.amount||'').split(' ')[0]); if(t.to!==n||!ts||ts<=seen||!(amt>=v)) return; if(t.from&&xIsMine(t.from)) return; newest=Math.max(newest,ts); fire(r,n+':'+ts,'Incoming to '+n,String(t.quantity||amt)+' from '+(t.from||'?')); }); });
-          c.ruleSeen[r.id]=newest; }
+        else if(r.type==='inflow'){ await q22bInflow(c,r,wallets(r),fire,v,now); }
+        else if(r.type==='mint_in'){ await q22bMint(c,r,wallets(r),fire,now); }
         else if(r.type==='bal_below'){ wallets(r).forEach(n=>{ const d=dataCache[n]; if(!d||!d.account) return; const s=accountStats(d.account); if(s.liquid<v) fire(r,n,'Low balance: '+n,formatNum(s.liquid,4)+' WAX liquid (limit '+v+')'); }); }
         else if(r.type==='res_above'){ wallets(r).forEach(n=>{ const d=dataCache[n]; if(!d||!d.account) return; const p=xResPct(d.account); ['cpu','net','ram'].forEach(k=>{ if(p[k]!=null&&p[k]>v) fire(r,n+':'+k,n+' '+k.toUpperCase()+' at '+p[k].toFixed(0)+'%','Above your '+v+'% limit'); }); }); }
         else if(r.type==='offer_in'){ const L=await xOffersIncoming(r.target?[r.target]:null); const seen=new Set(c.seenOffers); L.forEach(o=>{ if(seen.has(o.id)) return; c.seenOffers.unshift(o.id); fire(r,o.id,'New trade offer to '+o.recipient,'From '+o.sender+': gives '+o.gives+', asks '+o.asks); }); c.seenOffers=c.seenOffers.slice(0,500); }
@@ -14671,7 +14670,7 @@ function xAfterRefresh(){ xScaleMode(); xTaxFormFill();
   on('xNotifyChk','change',async e=>{ const c=xc(); if(e.target.checked&&typeof Notification!=='undefined'&&Notification.permission!=='granted'){ let p='denied'; try{ p=await Notification.requestPermission(); }catch(x){} if(p!=='granted'){ e.target.checked=false; toast('Notifications are blocked in this browser.'); return; } } c.notify=!!e.target.checked; xCfgSave(); });
   on('xAlcorChk','change',e=>{ xc().alcor=!!e.target.checked; X_PRICE=null; xCfgSave(); xRulesRender(); toast(e.target.checked?'Alcor prices on. The page now reads Alcor’s public token list.':'Alcor prices off.'); });
   on('xHookSave','click',()=>{ const u=String(($('xHookUrl')||{}).value||'').trim(); const c=xc(); if(u&&!xHttpsOk(u)){ toast('The webhook must be an https address.'); return; } c.hook={url:u,on:!!(($('xHookChk')||{}).checked)&&!!u}; xCfgSave(); xSettingsFill(); toast('Webhook saved.'); });
-  on('xHookTest','click',()=>{ const c=xc(); if(!c.hook.on||!xHttpsOk(c.hook.url)){ toast('Save an https webhook and turn it on first.'); return; } xAlertHook('test:'+Date.now(),'Test alert','This is a test from Ferret Deck.'); toast('Test sent to the webhook.'); });
+  on('xHookTest','click',()=>{ q22bTest(); });
   on('xWsAdd','click',xWsAdd); on('xWsSwitch','click',xWsSwitch); on('xWsExport','click',xWsExport); on('xWsDelete','click',xWsDelete);
   on('xWsImport','click',()=>{ const f=$('xWsFile'); if(f) f.click(); }); on('xWsFile','change',()=>{ const f=$('xWsFile'); const x=f.files&&f.files[0]; f.value=''; if(x) xWsImport(x); });
   on('xStaffJson','click',()=>xDownload('ferret-deck-staff-report.json',JSON.stringify(xStaffData(),null,2)));
@@ -19962,7 +19961,7 @@ function c20UnresSet(k,v){ const U=Object.assign({},c20Unres()); if(v) U[k]=v; e
 { const _sr=sxRender; sxRender=function(){ const r=_sr.apply(this,arguments); try{ c20Decorate(); }catch(e){} return r; }; }
 function c20Decorate(){ const el=$('sxOut'); if(!el) return; const who=SX.resFor, H=(typeof sxHits==='function'?sxHits():[]), cards=[...el.querySelectorAll('.mk-r.dr-r')]; let i=0;
  H.forEach(r=>{ const rel=r.x.c20relay, rt=c20RelayText(r.x.c,rel);
-  r.found.forEach(f=>{ const card=cards[i++]; const pass=(f.sugg||[]).some(s=>s.test&&s.test.ok===true), fails=(f.sugg||[]).filter(s=>s.test&&s.test.ok===false), key=who+'|'+r.x.c+'|'+f.table;
+  r.found.forEach(f=>{ const card=cards[i++]; const pass=!!f.q22cPass||(f.sugg||[]).some(s=>s.test&&s.test.ok===true), fails=(f.sugg||[]).filter(s=>s.test&&s.test.ok===false), key=who+'|'+r.x.c+'|'+f.table;
    if(!f.live&&who){ if(pass) c20UnresSet(key,null); else { const why=fails.length?c20Class(fails[0].test.msg,rel):(rt?{k:rel&&rel.relayed?'auth':'escrow',t:rel&&rel.relayed?'Signed by the project\u2019s server':'Held off-chain by the project'}:{k:'args',t:'No claim could be built yet'});
       const prev=c20Unres()[key]; const v={who,c:r.x.c,table:f.table,what:(f.val||[]).slice(0,2).join('; ').slice(0,200),why:why.t,k:why.k,at:(prev&&prev.at)||Date.now()}; if(!prev||prev.why!==v.why||prev.what!==v.what) c20UnresSet(key,v); } }
    if(!card||card.querySelector('.c20why')) return; let h='';
@@ -20953,7 +20952,7 @@ function q22ResHtml(){ const r=Q22.res; if(!r) return '';
   if(r.wait) return '<div class="wa-hint">Test-running it on the chain… nothing is sent.</div>';
   if(r.local) return '<div class="wa-warn">'+esc(r.local)+'</div>';
   const lines=(r.tr||[]).filter(t=>!t.receiver||!t.act||t.receiver===t.act.account).map(xTraceLine).filter(Boolean).slice(0,12);
-  return '<div class="'+(r.ok===true?'wa-hint':'wa-warn')+'" style="margin-top:8px">'+(r.ok===true?'✓ The test run passed as <b>'+esc(r.who)+'</b>. Nothing was sent.':r.ok===false?'✗ The test run failed as <b>'+esc(r.who)+'</b>'+(r.msg?': '+esc(r.msg):'.')+' Nothing was sent.':'The test run could not be done right now. Try again in a moment.')
+  return '<div class="'+(r.ok===true?'wa-hint':'wa-warn')+'" style="margin-top:8px">'+(r.ok===true?'✓ The test run passed as <b>'+esc(r.who)+'</b>. Nothing was sent.':r.ok===false?'✗ The test run failed as <b>'+esc(r.who)+'</b>'+(r.msg?': '+esc(String(r.msg).replace(/[\s.!?]*$/,''))+'.':'.')+' Nothing was sent.':'The test run could not be done right now. Try again in a moment.')
     +(r.ok===true&&r.gets&&r.gets.length?'<br>Would send you <b>'+esc(r.gets.join(' + '))+'</b>.':'')
     +(r.swapped?'<br>Your account went in place of '+esc(Q22.orig)+' in '+r.swapped+' place'+(r.swapped>1?'s':'')+'.':'')
     +(lines.length?'<ul class="dr-rules" style="margin:6px 0 0">'+lines.map(l=>'<li>'+l+'</li>').join('')+'</ul>':'')
@@ -20979,7 +20978,7 @@ document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) retu
   if(t.closest('#q22Test')){ q22Test(false); return; }
   if(t.closest('#q22Sign')){ q22Test(true); return; }
   if((b=t.closest('[data-q22-cu]'))){ const a=Q22.acts[+b.getAttribute('data-q22-cu')]; if(!a) return; (async()=>{ const ab=await sxAbi(a.account), ty=ab&&waAbiActType(ab,a.name), d={}; if(ty) waAbiFields(ab,ty).forEach(f=>{ try{ d[f.name]=edParse(ab,f.type,a.text[f.name]); }catch(err){} }); sxCustom(a.account,a.name,d); })(); return; }
-  if((b=t.closest('[data-q22-tx]'))){ q22Open(b.getAttribute('data-q22-tx')); return; } });
+  if((b=t.closest('[data-q22-tx]'))){ const tb=b.closest('#txBackdrop'); if(tb) tb.classList.remove('open'); q22Open(b.getAttribute('data-q22-tx')); return; } });
 document.addEventListener('input',e=>{ const t=e.target; if(!t||!t.getAttribute) return; const f=t.getAttribute('data-q22-f');
   if(f){ const k=f.indexOf('|'), a=Q22.acts[+f.slice(0,k)]; if(a) a.text[f.slice(k+1)]=t.value; Q22.res=null; q22PaintRes(); return; }
   if(t.id==='q22Who'){ Q22.who=t.value.trim().toLowerCase(); Q22.res=null; q22PaintRes(); } });
@@ -20992,6 +20991,133 @@ document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target&&e.target.
 /* searchable */
 { const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Test-run a transaction')) out.push({label:'Test-run a transaction',where:'Wallet actions',kind:'Feature',kw:'paste transaction link id copy repeat replay test run simulate compute same steps',run:()=>q22Open('')}); }catch(e){} return out; }; }
 try{ if(typeof SS==='object'&&SS) SS.t=0; }catch(e){}
+
+/* ===== 22b: mint alerts, values in alerts, Discord webhooks, collection names open Market ===== */
+X_RULE_TYPES.mint_in='New NFT minted to my wallets';
+function q22bUsd(v){ if(v==null||!Number.isFinite(v)) return ''; if(v>0&&v<0.01) return 'under $0.01'; return '≈ $'+v.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function q22bWax(v){ return formatNum(v,v>=100?2:v>=1?4:8); }
+/* "≈ 12.5 WAX (≈ $0.04)" for a token amount; WAX itself shows only the dollars; nothing when no price is known */
+async function q22bTokVal(quantity,contract){ const m=String(quantity||'').trim().match(/^(-?[\d.]+)\s+([A-Z][A-Z0-9]{0,6})$/); if(!m) return ''; const amt=Number(m[1]), sym=m[2]; if(!Number.isFinite(amt)) return '';
+  const isWax=sym==='WAX'&&(!contract||contract==='eosio.token'); let p=isWax?1:null;
+  if(!isWax){ let px=null; try{ px=await xPrices(); }catch(e){} p=xPxWax(px,contract||'',sym); }
+  if(p==null||!Number.isFinite(p)) return ''; const wax=amt*p, usd=(typeof waxPrice==='number'&&waxPrice>0)?wax*waxPrice:null;
+  if(isWax) return usd!=null?q22bUsd(usd):''; return '≈ '+q22bWax(wax)+' WAX'+(usd!=null?' ('+q22bUsd(usd)+')':''); }
+/* names, collections and templates of some NFTs, in one read */
+async function q22bAssets(ids){ const out=new Map(), L=[...new Set((ids||[]).map(String).filter(x=>/^\d{1,20}$/.test(x)))].slice(0,50); if(!L.length) return out;
+  try{ const j=await fetchJSON(ATOMIC+'/atomicassets/v1/assets?ids='+L.join(',')+'&limit=100',null,15000); (j&&Array.isArray(j.data)?j.data:[]).forEach(a=>{ out.set(String(a.asset_id),{name:String(a.name||(a.data&&a.data.name)||'').slice(0,60),coll:String((a.collection&&a.collection.collection_name)||''),tpl:a.template&&a.template.template_id!=null?String(a.template.template_id):''}); }); }catch(e){}
+  return out; }
+/* the cheapest WAX listing of each template, labelled as a floor price */
+async function q22bFloors(tpls){ const out=new Map(); for(const t of [...new Set(tpls.filter(Boolean))].slice(0,10)){ try{ const f=await xCheapest({tpl:t}); if(f&&Number.isFinite(f.price)) out.set(t,f.price); }catch(e){} } return out; }
+function q22bFloorText(sum,priced,all){ if(!priced) return ''; const usd=(typeof waxPrice==='number'&&waxPrice>0)?sum*waxPrice:null;
+  return 'floor price ≈ '+q22bWax(sum)+' WAX'+(usd!=null?' ('+q22bUsd(usd)+')':'')+(priced<all?' for '+priced+' of '+all:''); }
+async function q22bNftVal(ids){ const A=await q22bAssets(ids), F=await q22bFloors([...A.values()].map(a=>a.tpl)); let sum=0, priced=0; const names=[];
+  (ids||[]).forEach(i=>{ const a=A.get(String(i)); if(!a) return; if(a.name&&names.length<3) names.push(a.name); const f=a.tpl?F.get(a.tpl):undefined; if(f!=null){ sum+=f; priced++; } });
+  return {names,val:q22bFloorText(sum,priced,(ids||[]).length)}; }
+/* incoming transfers: same rule as before, now with what they are worth */
+async function q22bInflow(c,r,wallets,fire,v,now){ const seen=Number(c.ruleSeen[r.id])||now-3600000; let newest=seen; const hits=[];
+  wallets.forEach(n=>{ const d=dataCache[n]; ((d&&d.transfers)||[]).forEach(t=>{ const ts=t.ts?new Date(t.ts).getTime():0; const amt=parseFloat(String(t.quantity||t.amount||'').split(' ')[0]); if(t.to!==n||!ts||ts<=seen||!(amt>=v)) return; if(t.from&&xIsMine(t.from)) return; newest=Math.max(newest,ts); hits.push({n,t,ts,amt}); }); });
+  hits.sort((a,b)=>a.ts-b.ts);
+  for(let i=0;i<hits.length;i++){ const {n,t,ts,amt}=hits[i]; let q=String(t.quantity||amt), val='';
+    if(i<20){ try{ if(t.nft&&Array.isArray(t.ids)&&t.ids.length){ const o=await q22bNftVal(t.ids); if(o.names.length) q+=' ('+o.names.join(', ')+(t.ids.length>o.names.length?' and more':'')+')'; val=o.val; } else if(!t.nft) val=await q22bTokVal(t.quantity,t.contract); }catch(e){} }
+    fire(r,n+':'+ts,'Incoming to '+n,q+(val?' '+(t.nft?'· ':'')+val:'')+' from '+(t.from||'?')); }
+  c.ruleSeen[r.id]=newest; }
+/* NFTs minted to your wallets */
+async function q22bMint(c,r,wallets,fire,now){ const seen=Number(c.ruleSeen[r.id])||now-3600000; let newest=seen; const hits=[];
+  wallets.forEach(n=>{ const d=dataCache[n]; ((d&&d.mints)||[]).forEach(m=>{ const ts=m.ts?new Date(String(m.ts).replace(/Z?$/,'Z')).getTime():0; if(m.to!==n||!ts||ts<=seen) return; newest=Math.max(newest,ts); hits.push({n,m,ts}); }); });
+  hits.sort((a,b)=>a.ts-b.ts); const H=hits.slice(-20);
+  const need=H.filter(h=>!h.m.name||!h.m.template).map(h=>h.m.assetId), A=await q22bAssets(need);
+  const F=await q22bFloors(H.map(h=>h.m.template||(A.get(h.m.assetId)||{}).tpl||''));
+  H.forEach(({n,m,ts})=>{ const a=A.get(m.assetId)||{}, nm=m.name||a.name||'NFT', coll=m.collection||a.coll||'', tpl=m.template||a.tpl||'', f=tpl?F.get(tpl):undefined;
+    fire(r,n+':'+(m.assetId||ts),'New NFT minted to '+n,nm+(m.assetId?' #'+m.assetId:'')+(coll?' · '+coll:'')+(f!=null?' · '+q22bFloorText(f,1,1):'')+(m.from&&m.from!==coll?' · minted by '+m.from:'')); });
+  c.ruleSeen[r.id]=newest; }
+/* ---------- webhooks: Discord gets Discord's own format ---------- */
+function q22bDiscord(u){ try{ const x=new URL(String(u||'')); if(x.protocol!=='https:'||!/^(?:(?:ptb|canary)\.)?discord(?:app)?\.com$/.test(x.hostname)||!/^\/api(?:\/v\d+)?\/webhooks\/\d+\/[A-Za-z0-9_\-]+(?:\/slack|\/github)?\/?$/.test(x.pathname)) return null;
+    x.pathname=x.pathname.replace(/\/(?:slack|github)\/?$/,'').replace(/\/$/,''); return x.toString(); }catch(e){ return null; } }
+/* other people's words (NFT names, memos) can't ping anyone, make links or format the message */
+function q22bDc(s){ return String(s==null?'':s).replace(/[\u0000-\u0009\u000b-\u001f]/g,' ').replace(/h(tt)(ps?:\/\/)/gi,'hxx$2').replace(/([\\*_~`|>\[\]()#<:])/g,'\\$1').replace(/@/g,'@\u200b').replace(/^([-+]|\d+\.)\s/gm,'\\$1 '); }
+function q22bBody(url,title,body){ const d=q22bDiscord(url);
+  if(d) return {url:d,body:JSON.stringify({username:'Ferret Deck',content:('**'+q22bDc(title)+'**\n'+q22bDc(body)).slice(0,1990),allowed_mentions:{parse:[]},flags:4})};
+  return {url:String(url),body:JSON.stringify({source:'ferret-deck',app:'Ferret Deck',chain:'WAX',title:'[Ferret Deck · WAX] '+String(title),text:String(body),at:new Date().toISOString()})}; }
+async function q22bPost(url,title,body){ const p=q22bBody(url,title,body);
+  const res=await fetch(p.url,{method:'POST',headers:{'Content-Type':'application/json'},body:p.body,referrerPolicy:'no-referrer',credentials:'omit',mode:'cors'});
+  let why=''; if(!res.ok){ try{ const j=await res.json(); why=String((j&&(j.message||j.error))||'').slice(0,120); }catch(e){} }
+  return {ok:res.ok,status:res.status,why,discord:!!q22bDiscord(url)}; }
+async function q22bTest(){ const c=xc(); if(!c.hook.on||!xHttpsOk(c.hook.url)){ toast('Save an https webhook and turn it on first.'); return; }
+  toast('Sending a test…'); let r=null; try{ r=await q22bPost(c.hook.url,'Test alert to '+((state.wallets||[])[0]||'your wallets'),'This is a test from Ferret Deck. Real alerts name the wallet that received something.'); }catch(e){ r=null; }
+  if(!r) toast('The test could not reach the webhook, or its answer could not be read. Check the address and your connection.');
+  else if(r.ok) toast('The webhook took the test (answer '+r.status+').'+(r.discord?' Look in your Discord channel.':''));
+  else toast('The webhook turned the test down (answer '+r.status+')'+(r.why?': '+r.why:'')+'.'); }
+/* ---------- the bold collection name opens it on Market ---------- */
+function q22bMk(n){ n=String(n||'').trim().toLowerCase(); if(!waNameOk(n)) return; activateTab('market'); setTimeout(()=>{ const i=$('mk-coll'); if(i) i.value=n; try{ mkLoad(n,{reset:true}); }catch(e){} },30); }
+{ const _nr=nftRowHtml; nftRowHtml=function(r){ const h=_nr.apply(this,arguments); try{ if(!r||!waNameOk(String(r.id||''))) return h; const lbl=esc(r.name||r.id);
+    return h.replace('<span class="sym">'+lbl,'<a class="sym" href="#" role="button" data-q22b-mk="'+esc(r.id)+'" title="Open '+esc(r.id)+' on Market">'+lbl).replace(/(data-q22b-mk="[^"]*"[^>]*>[^<]*(?: ★)?)<\/span>/,'$1</a>'+(r.name&&r.name!==r.id?'':' <span class="meta">'+esc(r.id)+'</span>')); }catch(e){ return h; } }; }
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; const a=t.closest('[data-q22b-mk]'); if(!a) return; e.preventDefault(); q22bMk(a.getAttribute('data-q22b-mk')); });
+/* the Discord note under the webhook box */
+try{ const n=$('c20Discord'); if(n) n.textContent='Discord: paste the webhook address that Discord gives you (Channel settings → Integrations → Webhooks). Alerts arrive in Discord\u2019s own format, with the wallet that received something in bold. An address ending in /slack still works. Alerts can name your wallets, so send them only to a private channel.'; }catch(e){}
+/* searchable */
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Alerts for NFTs minted to you')) out.push({label:'Alerts for NFTs minted to you',where:'Settings › Alert rules',kind:'Feature',kw:'mint minted new nft alert rule discord webhook value floor price usd',run:()=>{ try{ xOpenSettings('Alert rules'); }catch(e){} }}); }catch(e){} return out; }; }
+try{ if(typeof SS==='object'&&SS) SS.t=0; }catch(e){}
+
+/* ===== 2026.12.22c: claims that take your own NFTs, a balance opened first when a claim needs it, and account-wide claims shown once.
+   1. When a contract records NFTs under your name by asset ID (for example a game's table of your stands), and AtomicAssets confirms
+      they are yours, an action that takes a list of asset IDs is also tried with that table's IDs, then with all of them.
+   2. When a claim fails its test run and the person it was learned from opened a token balance first in the same transaction,
+      it is test-run again with that open step for your account. Only a version that passes is offered.
+   3. A claim for your whole account is shown on the first row only; later rows say it is the same as above. ===== */
+const Q22C={grp:new Map(),rowT:new WeakMap(),open:new Map(),tk:new Map()};
+const q22cWant0=sxWant;
+sxWant=async function(found,c,who){ const w=await q22cWant0.apply(this,arguments);
+  try{ if(c&&who&&w&&w.ids&&w.ids.length){ const ok=new Set(w.ids.map(String)), G=Q22C.grp.get(c)||new Map();
+      (found||[]).forEach(f=>{ if(!f||!f.row||!(f.mine||f.byId)) return; const idf=(f.fields||[]).find(fd=>/^u?int64$/.test(String(fd.type))&&/asset|nft/i.test(fd.name)); if(!idf) return;
+        const id=String(f.row[idf.name]); if(!ok.has(id)) return; const L=G.get(f.table)||[]; if(!L.includes(id)) L.push(id); G.set(f.table,L); Q22C.rowT.set(f.row,{c,table:f.table,id}); });
+      Q22C.grp.set(c,G); } }catch(e){}
+  return w; };
+const q22cCands0=sxCands;
+sxCands=function(abi,name,row,who,examples){ const out=q22cCands0.apply(this,arguments);
+  try{ const t=row&&Q22C.rowT.get(row), G=t&&Q22C.grp.get(t.c), mine=G&&G.get(t.table); if(!mine||!mine.length) return out;
+    const at=waAbiActType(abi,name); if(!at) return out; const F=waAbiFields(abi,at); if(!F.length||!F.some(f=>sxKind(abi,f.type)==='uint64[]')) return out;
+    const all=[...new Set([].concat(...G.values()))], seen=new Set(out.map(o=>JSON.stringify(o)));
+    for(const ids of [all,mine]){ const o={}; let ok=true, named=false;
+      F.forEach(f=>{ if(!ok) return; const k=sxKind(abi,f.type);
+        if(k==='name'){ o[f.name]=who; named=true; return; }
+        if(k==='uint64[]'){ o[f.name]=ids.slice(0,100); return; }
+        if(/^u?int64$/.test(k)&&/asset|nft/i.test(f.name)){ o[f.name]=t.id; return; }
+        ok=false; });
+      const key=JSON.stringify(o); if(ok&&named&&!seen.has(key)){ seen.add(key); out.unshift(o); } } }catch(e){}
+  return out; };
+const q22cLearn0=sxLearn;
+sxLearn=async function(c,abi,want){ const ex=await q22cLearn0.apply(this,arguments);
+  try{ const txs=[...new Set((ex||[]).filter(e=>e.tx&&e.actor&&!('open' in e)).map(e=>e.tx))].slice(0,8);
+    for(const id of txs){ if(sxlStop()) break; let tx; try{ tx=await getTransaction(id); }catch(_){ continue; }
+      const tops=((tx&&tx.actions)||[]).filter(a=>!a.creator_action_ordinal&&a.act);
+      ex.filter(e=>e.tx===id).forEach(e=>{ const i=tops.findIndex(a=>a.act.account===(e.account||c)&&a.act.name===e.name);
+        const op=tops.slice(0,i<0?0:i).find(a=>a.act.name==='open'&&(a.act.authorization||[]).length&&a.act.authorization.every(z=>z.actor===e.actor));
+        e.open=op?{account:String(op.act.account),data:op.act.data||{},actor:e.actor}:null; if(e.open&&!Q22C.open.has(c)) Q22C.open.set(c,e.open); }); } }catch(e){}
+  return ex; };
+/* the open step for your account: every account it names must be yours */
+async function q22cOpenAct(tpl,who){ const ab=await sxAbi(tpl.account); if(!ab) return null; const at=waAbiActType(ab,'open'); if(!at) return null;
+  const d=sxSwap(tpl.data||{},tpl.actor,who), F=waAbiFields(ab,at); if(!F.length||F.some(f=>sxKind(ab,f.type)==='name'&&d[f.name]!==who)) return null;
+  return sxRaw(tpl.account,ab,'open',d); }
+const q22cTest0=sxTest1;
+sxTest1=async function(act,who,name,e,cur){ const r=await q22cTest0.apply(this,arguments);
+  try{ if(!r||!r.test||r.test.ok!==false||!act||name==='open') return r; const tpl=(e&&e.open)||Q22C.open.get(act.account); if(!tpl) return r;
+    const k=sxTxKey([act],who)+'|open'; if(Q22C.tk.has(k)){ const t=Q22C.tk.get(k); return t?{test:t,dup:true}:r; }
+    const op=await q22cOpenAct(tpl,who); if(!op){ Q22C.tk.set(k,null); return r; }
+    sxlCur('Test run: open then '+name); const t2=await sxRehearse([op,act],who);
+    if(t2&&t2.ok===true){ t2.q22cActs=[op,act]; t2.q22cOpen=true; Q22C.tk.set(k,t2); return {test:t2,dup:r.dup}; }
+    if(t2&&t2.ok===false) Q22C.tk.set(k,null); }catch(_){}
+  return r; };
+const q22cNote0=sxStepNote;
+sxStepNote=function(x){ if(x&&x.test&&x.test.q22cOpen&&x.acts&&x.acts.length===2){ const a=x.acts[0], s=String((a.raw&&a.raw.json&&a.raw.json.symbol)||'').split(',').pop();
+    return 'Opens your '+(s||'token')+' balance at '+a.account+' first, because '+x.acts[1].name+' fails its test run without it.'; }
+  return q22cNote0.apply(this,arguments); };
+/* account-wide claims once: a passing claim already shown on an earlier row of the same contract is not repeated */
+function q22cKey(x){ try{ return JSON.stringify((x.acts||[x.act]).map(a=>[a.account,a.name,a.raw?a.raw.json:a.data])); }catch(e){ return String(Math.random()); } }
+function q22cDedupe(F){ const shown=new Set();
+  F.forEach(f=>{ const L=f.sugg||[], pass=L.some(x=>x.test&&x.test.ok===true); if(!pass) return; const keep=[], also=[];
+    L.forEach(x=>{ if(!(x.test&&x.test.ok===true)){ keep.push(x); return; } const k=q22cKey(x); if(shown.has(k)){ const n=sxNm(x); if(!also.includes(n)) also.push(n); } else { shown.add(k); keep.push(x); } });
+    if(!also.length) return; f.q22cAlso=also; f.q22cPass=true; f.sugg=keep.some(x=>x.test&&x.test.ok===true)?keep:keep.filter(x=>!(x.test&&x.test.ok===false)); });
+  return F; }
 })();
 </script>
 </body>
