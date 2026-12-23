@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-MpNRx7Rr/4iHGJnTfzZQJ7PIjHHmwXrRJ4q09d5A62w=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u5XXDhOQm//h7awOwoXvjL7WdcpQ3hvotHKfiFBn1e0=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ferret Deck — WAX &amp; Antelope Wallet, Swap &amp; Recovery</title>
@@ -2633,7 +2633,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.22g</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.23a</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5063,7 +5063,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.22g';
+const APP_VERSION='2026.12.23a';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -13953,7 +13953,7 @@ function xCfgLoad(){ let o={}; try{ o=JSON.parse(localStorage.getItem(XCFGKEY)||
   return {rules:Array.isArray(o.rules)?o.rules.filter(xRuleOk).slice(0,60):[], ruleLast:(o.ruleLast&&typeof o.ruleLast==='object')?o.ruleLast:{}, ruleSeen:(o.ruleSeen&&typeof o.ruleSeen==='object')?o.ruleSeen:{},
     notify:!!o.notify, alcor:!!o.alcor, hook:{url:xHttpsOk(o.hook&&o.hook.url)?String(o.hook.url):'', on:!!(o.hook&&o.hook.on)},
     adapters:(o.adapters&&typeof o.adapters==='object')?o.adapters:{}, bridges:Array.isArray(o.bridges)?o.bridges.filter(b=>b&&waNameOk(String(b.acct||''))).slice(0,100):[],
-    unread:Array.isArray(o.unread)?o.unread.slice(0,50):[], queueTtl:Number(o.queueTtl)||86400000, seenOffers:Array.isArray(o.seenOffers)?o.seenOffers.slice(0,500):[] }; }
+    q22eUtc:(o.q22eUtc&&typeof o.q22eUtc==='object')?o.q22eUtc:{}, unread:Array.isArray(o.unread)?o.unread.slice(0,50):[], queueTtl:Number(o.queueTtl)||86400000, seenOffers:Array.isArray(o.seenOffers)?o.seenOffers.slice(0,500):[] }; }
 function xCfgSave(){ try{ localStorage.setItem(XCFGKEY,JSON.stringify(xc())); }catch(e){} }
 function xHttpsOk(u){ try{ const x=new URL(String(u||'')); return x.protocol==='https:'&&!x.username&&!x.password&&x.hostname.length>0; }catch(e){ return false; } }
 function xNum(v){ if(v==null||String(v).trim()==='') return null; const n=Number(v); return Number.isFinite(n)?n:null; }
@@ -14081,8 +14081,8 @@ function xRuleAdd(){ const type=$('xRuleType').value, target=String($('xRuleTarg
 function xResPct(acc){ const p=(u,m)=>{ u=Number(u); m=Number(m); return m>0&&Number.isFinite(u)?u/m*100:null; };
   return {cpu:p(acc.cpu_limit&&acc.cpu_limit.used,acc.cpu_limit&&acc.cpu_limit.max),net:p(acc.net_limit&&acc.net_limit.used,acc.net_limit&&acc.net_limit.max),ram:p(acc.ram_usage,acc.ram_quota)}; }
 var X_RULES_BUSY=false;
-async function xRulesRun(){ const c=xc(); if(X_RULES_BUSY||!c.rules.some(r=>r.on!==false)) return; X_RULES_BUSY=true;
-  try{ const now=Date.now(), fire=(r,sub,title,body)=>{ const k=r.id+(sub?':'+sub:''); const last=Number(c.ruleLast[k])||0; if(now-last<r.cool*60000) return; c.ruleLast[k]=now; alertOnce('rule:'+k+':'+now,title,body); };
+async function xRulesRun(){ const c=xc(); if(X_RULES_BUSY||!c.rules.some(r=>r.on!==false)) return; X_RULES_BUSY=true; q23aSync(c);
+  try{ const now=Date.now(), fire=(r,sub,title,body)=>{ const k=r.id+(sub?':'+sub:''); const last=Number(c.ruleLast[k])||0; if(now-last<r.cool*60000) return; if(q23aOnce(r,k,title,now)) return; c.ruleLast[k]=now; alertOnce('rule:'+k+':'+now,title,body); };
     const px=c.rules.some(r=>r.on!==false&&r.type.startsWith('tok_'))?await xPrices():null;
     const wallets=r=>r.target?[r.target]:(state.wallets||[]);
     for(const r of c.rules){ if(r.on===false) continue; const v=Number(r.value);
@@ -14098,7 +14098,7 @@ async function xRulesRun(){ const c=xc(); if(X_RULES_BUSY||!c.rules.some(r=>r.on
         else if(r.type==='res_above'){ wallets(r).forEach(n=>{ const d=dataCache[n]; if(!d||!d.account) return; const p=xResPct(d.account); ['cpu','net','ram'].forEach(k=>{ if(p[k]!=null&&p[k]>v) fire(r,n+':'+k,n+' '+k.toUpperCase()+' at '+p[k].toFixed(0)+'%','Above your '+v+'% limit'); }); }); }
         else if(r.type==='offer_in'){ await q22dOffers(c,r,fire); }
       }catch(e){} }
-    xCfgSave();
+    q23aDone(); xCfgSave();
   }finally{ X_RULES_BUSY=false; } }
 
 /* ---------- hide-list views ---------- */
@@ -21337,7 +21337,7 @@ function q22eMs(ts){ if(ts==null||ts==='') return 0; if(typeof ts==='number') re
 function q22eWhenL(ms){ ms=Number(ms)||0; if(!(ms>946684800000)) return []; const sec=Math.floor(ms/1000); return [{k:'When',v:new Date(ms).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'}),t:sec}]; }
 function q22eWhen(M,ms){ M.push(...q22eWhenL(ms)); }
 /* transfers were read as local time before 22e: move each saved "seen up to" time back to UTC once, so no transfer is skipped or repeated */
-function q22eTzFix(c,r){ try{ c.q22eUtc=c.q22eUtc||{}; if(c.q22eUtc[r.id]) return; c.q22eUtc[r.id]=1; const s=Number(c.ruleSeen[r.id]); if(s>0) c.ruleSeen[r.id]=s-new Date(s).getTimezoneOffset()*60000; }catch(e){} }
+function q22eTzFix(c,r){}
 /* ===== 22f: a name already written after an asset ID (even outside its link) is not added again ===== */
 function q22fAfter(n,end){ let s=String(n.nodeValue||'').slice(end), cur=n;
   for(let k=0;k<12&&s.length<120&&cur;k++){ if(cur.nextSibling){ cur=cur.nextSibling; s+=cur.textContent||''; } else { cur=cur.parentNode; if(!cur||(cur.matches&&cur.matches('div,li,td,th,p,section,article,ul,ol,table,tr'))) break; } }
@@ -21454,6 +21454,28 @@ document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.targ
   if(t.id==='q22g-cnm'){ copyText(N.name,'Account name copied.'); return; }
   if(t.id==='q22g-watch'){ q22gWatch(N); return; } });
 { const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Create an account another wallet pays for')) out.push({label:'Create an account another wallet pays for',where:'Create › Wallet tools › Create an account',kind:'Feature',kw:'new account create another wallet pays request qr link anchor ram price cost memo by hand manual watch',run:()=>{ try{ xpGo('newaccount',''); }catch(e){} }}); }catch(e){} return out; }; }
+/* 23a: an alert for one transfer, mint or trade offer goes out once, across reloads and across tabs.
+   Before 23a the one-time "move the saved time to UTC" step of 22e ran on every load, because its done-flag was not
+   kept when the settings were read back, so each load moved the incoming-transfer rule's saved time back by the
+   time zone offset and old transfers were sent again. */
+const Q23A_KEY='wax-alerts-sent-v1', Q23A_ONE={inflow:1,mint_in:1,offer_in:1};
+q22eTzFix=function(c,r){ try{ c.q22eUtc=c.q22eUtc||{}; c.q22eUtc[r.id]=1; }catch(e){} };
+function q23aSent(){ let o=null; try{ o=JSON.parse(localStorage.getItem(Q23A_KEY)||'null'); }catch(e){ o=null; } if(!o||typeof o!=='object'||!o.k||typeof o.k!=='object') o={v:0,k:{}}; return o; }
+function q23aSave(o){ try{ const lim=Date.now()-14*86400000; let ks=Object.keys(o.k); ks.forEach(k=>{ if(!(Number(o.k[k])>lim)) delete o.k[k]; }); ks=Object.keys(o.k);
+    if(ks.length>3000) ks.sort((a,b)=>o.k[a]-o.k[b]).slice(0,ks.length-3000).forEach(k=>delete o.k[k]); localStorage.setItem(Q23A_KEY,JSON.stringify(o)); }catch(e){} }
+/* true when this alert already went out (here or in another tab); otherwise records it as sent and returns false */
+function q23aOnce(r,k,title,now){ if(!r||!Q23A_ONE[r.type]) return false; const S=q23aSent(); if(S.k[k]) return true;
+  if(!S.v&&r.type==='inflow'){ /* first run of 23a: a transfer older than the last "Incoming to" alert already in the alert log was sent before */
+    const ts=Number(String(k).split(':')[2])||0; let last=0; try{ (al.log||[]).forEach(e=>{ if(e&&e.title===title) last=Math.max(last,Number(e.t)||0); }); }catch(e){}
+    if(ts&&last&&ts<=last){ S.k[k]=now; q23aSave(S); return true; } }
+  S.k[k]=now; q23aSave(S); return false; }
+function q23aDone(){ const S=q23aSent(); if(!S.v){ S.v=1; q23aSave(S); } }
+/* another tab may have sent alerts since this one read the settings: take the newer "seen" marks from storage first */
+function q23aSync(c){ try{ const o=JSON.parse(localStorage.getItem(XCFGKEY)||'{}')||{};
+    const mx=(a,b)=>{ if(!b||typeof b!=='object') return; Object.keys(b).forEach(k=>{ const v=Number(b[k]); if(Number.isFinite(v)&&!(Number(a[k])>=v)) a[k]=v; }); };
+    mx(c.ruleSeen=c.ruleSeen||{},o.ruleSeen); mx(c.ruleLast=c.ruleLast||{},o.ruleLast);
+    if(Array.isArray(o.seenOffers)){ const S=new Set(c.seenOffers||[]); c.seenOffers=(c.seenOffers||[]).concat(o.seenOffers.filter(id=>!S.has(id))).slice(0,500); }
+    if(o.q22eUtc&&typeof o.q22eUtc==='object') c.q22eUtc=Object.assign({},o.q22eUtc,c.q22eUtc||{}); }catch(e){} }
 })();
 </script>
 </body>
