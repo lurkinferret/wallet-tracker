@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-u5XXDhOQm//h7awOwoXvjL7WdcpQ3hvotHKfiFBn1e0=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zxg1Lnscd2epO4P/yZfDjgMjvAmQHN078xs4/yPauS8=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ferret Deck — WAX &amp; Antelope Wallet, Swap &amp; Recovery</title>
@@ -2410,6 +2410,7 @@ span.act-now,td .act-now{display:block}
       <div class="wa-f"><label class="anc-l" for="xHookUrl">Webhook (optional): https address that receives each alert as JSON</label><input type="url" id="xHookUrl" class="wa-in" placeholder="https://" autocomplete="off" spellcheck="false"></div>
       <label class="toggle-row"><input type="checkbox" id="xHookChk" /> Send alerts to this webhook (it receives the alert title and text, which can name your wallets)</label>
       <div class="toolbar" style="margin:6px 0 0"><button type="button" class="secondary" id="xHookSave">Save</button><button type="button" class="secondary" id="xHookTest">Send a test</button></div>
+      <div id="q24aBox"></div>
   </div></details>
 
   <details class="settings-group"><summary>Spam hide-list</summary><div class="panel-card-body">
@@ -2633,7 +2634,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.23a</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.24b</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5063,7 +5064,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.23a';
+const APP_VERSION='2026.12.24b';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -5269,7 +5270,7 @@ function openAcct(name){
   const bd=$('acctBackdrop'); if(!bd) return; activateTab('lookup'); xpMode('acct');
   name=String(name||'').trim().toLowerCase(); if(!name) xpSetHash('','');
   if(name&&isValidName(name)) loadAcct(name);
-  else { $('acctBody').innerHTML=emptyHtml('⌕','Search WAX','Type an account, transaction ID, block number, public key, token (like alien.worlds:TLM), NFT asset ID or collection. Nothing is saved unless you tap Track.')+'<div class="xp-chips" style="justify-content:center;margin-top:10px">'+xpA('network','','Network dashboard')+' '+xpA('producers','','Block producers')+' '+xpA('proxies','','Voting proxies')+'</div>'; if($('xpAcct')) $('xpAcct').innerHTML=''; if($('acctInput')){ $('acctInput').value=''; setTimeout(()=>$('acctInput').focus(),50); } }
+  else { $('acctBody').innerHTML=emptyHtml('⌕','Search WAX','Type an account, transaction ID, block number, public key, token (like alien.worlds:TLM), NFT asset ID or collection. Nothing is saved unless you tap Track.')+'<div class="xp-chips" style="justify-content:center;margin-top:10px">'+xpA('network','','Network dashboard')+' '+xpA('live','','Live transactions')+' '+xpA('producers','','Block producers')+' '+xpA('proxies','','Voting proxies')+'</div>'; if($('xpAcct')) $('xpAcct').innerHTML=''; if($('acctInput')){ $('acctInput').value=''; setTimeout(()=>$('acctInput').focus(),50); } }
 }
 function initAcct(){
   const bd=$('acctBackdrop'); if(!bd) return;
@@ -13953,7 +13954,7 @@ function xCfgLoad(){ let o={}; try{ o=JSON.parse(localStorage.getItem(XCFGKEY)||
   return {rules:Array.isArray(o.rules)?o.rules.filter(xRuleOk).slice(0,60):[], ruleLast:(o.ruleLast&&typeof o.ruleLast==='object')?o.ruleLast:{}, ruleSeen:(o.ruleSeen&&typeof o.ruleSeen==='object')?o.ruleSeen:{},
     notify:!!o.notify, alcor:!!o.alcor, hook:{url:xHttpsOk(o.hook&&o.hook.url)?String(o.hook.url):'', on:!!(o.hook&&o.hook.on)},
     adapters:(o.adapters&&typeof o.adapters==='object')?o.adapters:{}, bridges:Array.isArray(o.bridges)?o.bridges.filter(b=>b&&waNameOk(String(b.acct||''))).slice(0,100):[],
-    q22eUtc:(o.q22eUtc&&typeof o.q22eUtc==='object')?o.q22eUtc:{}, unread:Array.isArray(o.unread)?o.unread.slice(0,50):[], queueTtl:Number(o.queueTtl)||86400000, seenOffers:Array.isArray(o.seenOffers)?o.seenOffers.slice(0,500):[] }; }
+    q22eUtc:(o.q22eUtc&&typeof o.q22eUtc==='object')?o.q22eUtc:{}, drops:q24aSan(o.drops), unread:Array.isArray(o.unread)?o.unread.slice(0,50):[], queueTtl:Number(o.queueTtl)||86400000, seenOffers:Array.isArray(o.seenOffers)?o.seenOffers.slice(0,500):[] }; }
 function xCfgSave(){ try{ localStorage.setItem(XCFGKEY,JSON.stringify(xc())); }catch(e){} }
 function xHttpsOk(u){ try{ const x=new URL(String(u||'')); return x.protocol==='https:'&&!x.username&&!x.password&&x.hostname.length>0; }catch(e){ return false; } }
 function xNum(v){ if(v==null||String(v).trim()==='') return null; const n=Number(v); return Number.isFinite(n)?n:null; }
@@ -14955,10 +14956,10 @@ document.addEventListener('input',e=>{ const t=e.target; if(!t||!t.id) return;
    Read-only: every lookup goes to the same public WAX nodes, Hyperion history, Light API and AtomicAssets
    endpoints the app already used. Nothing here signs or sends anything. ---------- */
 var XP={mode:'acct',kind:'',arg:'',seq:0,h:null,t:null,ready:false};
-const XP_KINDS=['account','tx','block','key','token','asset','template','schema','collection','contract','table','msig','producer','network','producers','proxies','newtoken','newaccount','keygen','multisend'];
-const XP_NOARG=['network','producers','proxies','newtoken','newaccount','keygen','multisend'];
+const XP_KINDS=['account','tx','block','key','token','asset','template','schema','collection','contract','table','msig','producer','network','producers','proxies','newtoken','newaccount','keygen','multisend','live'];
+const XP_NOARG=['network','producers','proxies','newtoken','newaccount','keygen','multisend','live'];
 const XP_KS=XP_KINDS.join('|');
-const XP_LABEL={account:'Account',tx:'Transaction',block:'Block',key:'Public key',token:'Token',asset:'NFT asset',template:'Template',schema:'Schema',collection:'Collection',contract:'Contract',table:'Contract table',msig:'Multisig',producer:'Producer',network:'Network',producers:'Producers',proxies:'Voting proxies',newtoken:'Create a token',newaccount:'Create an account',keygen:'Key pair',multisend:'Send to many'};
+const XP_LABEL={account:'Account',tx:'Transaction',block:'Block',key:'Public key',token:'Token',asset:'NFT asset',template:'Template',schema:'Schema',collection:'Collection',contract:'Contract',table:'Contract table',msig:'Multisig',producer:'Producer',network:'Network',producers:'Producers',proxies:'Voting proxies',newtoken:'Create a token',newaccount:'Create an account',keygen:'Key pair',multisend:'Send to many',live:'Live transactions'};
 function xpLink(kind,arg){ return (arg==null||arg==='')?'#'+kind:'#'+kind+'='+encodeURIComponent(String(arg)); }
 function xpA(kind,arg,text,cls){ return '<a href="'+esc(xpLink(kind,arg))+'" class="xp-a'+(cls?' '+cls:'')+'" data-xp="'+esc(kind)+'" data-xp-arg="'+esc(arg)+'">'+esc(text==null?arg:text)+'</a>'; }
 function xpShareUrl(kind,arg){ return String(location.href).split('#')[0]+xpLink(kind,arg); }
@@ -15047,11 +15048,11 @@ function xpGo(kind,arg){
   activateTab('lookup'); xpMode('xp'); XP.kind=kind; XP.arg=arg; xpSetHash(kind,arg);
   const inp=$('acctInput'); if(inp) inp.value=kind==='token'?arg:arg;
   const my=++XP.seq, b=$('xpBody'); if(!b) return; b.innerHTML=skelRows(5);
-  const run={tx:xpTxPage,block:xpBlockPage,key:xpKeyPage,token:xpTokenPage,asset:xpAssetPage,template:xpTemplatePage,schema:xpSchemaPage,collection:xpCollectionPage,contract:xpContractPage,table:xpTablePage,msig:xpMsigPage,producer:xpProdPage,network:xpNetPage,producers:xpProdsPage,proxies:xpProxiesPage,newtoken:xpNtPage,newaccount:xpNaPage,keygen:xpKeygenPage,multisend:xpMsPage}[kind];
+  const run={tx:xpTxPage,block:xpBlockPage,key:xpKeyPage,token:xpTokenPage,asset:xpAssetPage,template:xpTemplatePage,schema:xpSchemaPage,collection:xpCollectionPage,contract:xpContractPage,table:xpTablePage,msig:xpMsigPage,producer:xpProdPage,network:xpNetPage,producers:xpProdsPage,proxies:xpProxiesPage,newtoken:xpNtPage,newaccount:xpNaPage,keygen:xpKeygenPage,multisend:xpMsPage,live:lvPage}[kind];
   Promise.resolve().then(()=>run(arg,my)).then(h=>{ if(my===XP.seq&&typeof h==='string') b.innerHTML=h; if(my===XP.seq) xpAfter(kind,arg,b); })
     .catch(e=>{ if(my===XP.seq) b.innerHTML=xpHead(kind,arg,xpShort(arg,40))+xpErr(e); });
 }
-function xpAfter(kind,arg,b){ if(kind==='tx'&&typeof fillTxNfts==='function'){ try{ fillTxNfts(b); }catch(e){} } if(kind==='table') xpTblInit(); if(kind==='network') xpNetStart(); if(kind==='producers') xpProdsFill(); if(kind==='proxies') xpProxiesFill(); if(kind==='msig') xpMsigAfter(); if(kind==='producer') xpProdAfter(arg); if(kind==='newtoken'){ if(XP.nt&&XP.nt.acct) xpNtCheck(); else xpNtPaint(); } if(kind==='newaccount'){ xpNaPaint(); if(XP.na&&XP.na.name) xpNaCheck(); } }
+function xpAfter(kind,arg,b){ if(kind==='tx'&&typeof fillTxNfts==='function'){ try{ fillTxNfts(b); }catch(e){} } if(kind==='table') xpTblInit(); if(kind==='network') xpNetStart(); if(kind==='live') lvStart(); if(kind==='producers') xpProdsFill(); if(kind==='proxies') xpProxiesFill(); if(kind==='msig') xpMsigAfter(); if(kind==='producer') xpProdAfter(arg); if(kind==='newtoken'){ if(XP.nt&&XP.nt.acct) xpNtCheck(); else xpNtPaint(); } if(kind==='newaccount'){ xpNaPaint(); if(XP.na&&XP.na.name) xpNaCheck(); } }
 
 /* ---- transaction ---- */
 async function xpTxPage(id){
@@ -15451,7 +15452,7 @@ function xpNetPage(){ XP.net={blocks:new Map(),timer:null,head:0,busy:false};
     '<div class="xp-split"><div class="xp-card"><div class="meta">Latest block</div><div class="xp-big" id="xp-n-head">…</div></div><div class="xp-card"><div class="meta">Confirmed (irreversible)</div><div class="xp-big" id="xp-n-lib">…</div></div>'+
     '<div class="xp-card"><div class="meta">Transactions per second</div><div class="xp-big" id="xp-n-tps">…</div><div class="meta" id="xp-n-tpsm"></div></div><div class="xp-card"><div class="meta">Producing now</div><div class="xp-big" id="xp-n-prod">…</div><div class="meta" id="xp-n-next"></div></div></div>'+
     '<div class="section-title" style="margin-top:12px">Staking and RAM</div><div id="xp-n-res">'+skelRows(3)+'</div>'+
-    '<div class="xp-chips" style="margin-top:12px">'+xpA('producers','','Block producers')+' '+xpA('proxies','','Voting proxies')+'</div>';
+    '<div class="xp-chips" style="margin-top:12px">'+xpA('live','','Live transactions')+' '+xpA('producers','','Block producers')+' '+xpA('proxies','','Voting proxies')+'</div>';
 }
 function xpNetStart(){ const N=XP.net; if(!N) return; xpNetTick(true); xpNetRes();
   N.timer=setInterval(()=>{ if(XP.net!==N||XP.kind!=='network'||XP.mode!=='xp'||curTabName()!=='lookup'||!$('xp-n-head')){ clearInterval(N.timer); if(XP.net===N) XP.net=null; return; } if(!document.hidden) xpNetTick(false); },5000); }
@@ -15637,7 +15638,7 @@ function xpCrRender(kind,body){
 function xpCrOff(){ if(typeof XP!=='object'||!XP) return; if(xpCrIs(XP.kind)){ XP.kind=''; XP.arg=''; try{ if(xpOwnHash()) xpSetHash('',''); }catch(e){} } xpKgDrop(); }
 /* Look up opened with nothing on it shows what it can search, instead of an empty page */
 function xpLookupIdle(){ if(typeof XP!=='object'||!XP||XP.mode==='xp') return; const a=document.getElementById('acctBody'); if(!a||a.children.length||String(a.textContent||'').trim()) return;
-  a.innerHTML=emptyHtml('⌕','Search WAX','Type an account, transaction ID, block number, public key, token (like alien.worlds:TLM), NFT asset ID or collection. Nothing is saved unless you tap Track.')+'<div class="xp-chips" style="justify-content:center;margin-top:10px">'+xpA('network','','Network dashboard')+' '+xpA('producers','','Block producers')+' '+xpA('proxies','','Voting proxies')+'</div>'; }
+  a.innerHTML=emptyHtml('⌕','Search WAX','Type an account, transaction ID, block number, public key, token (like alien.worlds:TLM), NFT asset ID or collection. Nothing is saved unless you tap Track.')+'<div class="xp-chips" style="justify-content:center;margin-top:10px">'+xpA('network','','Network dashboard')+' '+xpA('live','','Live transactions')+' '+xpA('producers','','Block producers')+' '+xpA('proxies','','Voting proxies')+'</div>'; }
 function xpMe(){ return (typeof SIGN==='object'&&SIGN&&SIGN.actor)||''; }
 function xpIn(id,label,val,ph,hint,attrs){ return '<label class="xp-f"><span>'+label+'</span><input type="text" id="'+id+'" class="wa-in" value="'+esc(val==null?'':val)+'" placeholder="'+esc(ph||'')+'" autocapitalize="off" autocomplete="off" spellcheck="false"'+(attrs||'')+'>'+(hint?'<span class="meta">'+hint+'</span>':'')+'</label>'; }
 function xpV(id){ const e=$(id); return e?String(e.value||'').trim():''; }
@@ -21476,6 +21477,183 @@ function q23aSync(c){ try{ const o=JSON.parse(localStorage.getItem(XCFGKEY)||'{}
     mx(c.ruleSeen=c.ruleSeen||{},o.ruleSeen); mx(c.ruleLast=c.ruleLast||{},o.ruleLast);
     if(Array.isArray(o.seenOffers)){ const S=new Set(c.seenOffers||[]); c.seenOffers=(c.seenOffers||[]).concat(o.seenOffers.filter(id=>!S.has(id))).slice(0,500); }
     if(o.q22eUtc&&typeof o.q22eUtc==='object') c.q22eUtc=Object.assign({},o.q22eUtc,c.q22eUtc||{}); }catch(e){} }
+/* 24a: drop alerts. When switched on, every new drop listed on NeftyBlocks, AtomicDrops, NFTHive or WaxDAO goes to the
+   alert list and the webhook, once. Every collection is included until you leave some out, or pick only some.
+   Drops already listed when it is switched on are not sent. It checks every 2 minutes while the page is open. */
+const Q24A_EVERY=120000, Q24A_MAX=20, Q24A_COLL=/^[a-z1-5.]{1,13}$/;
+function q24aSan(o){ const L=a=>Array.isArray(a)?[...new Set(a.map(x=>String(x).toLowerCase().trim()).filter(x=>/^[a-z1-5.]{1,13}$/.test(x)))].slice(0,300):[];
+  const b={}; if(o&&o.base&&typeof o.base==='object') Object.keys(o.base).forEach(k=>{ if(DR_SRC[k]&&/^\d{1,20}$/.test(String(o.base[k]))) b[k]=String(o.base[k]); });
+  return {on:!!(o&&o.on),mode:o&&o.mode==='only'?'only':'all',exc:L(o&&o.exc),inc:L(o&&o.inc),base:b,last:Number(o&&o.last)||0,sent:Number(o&&o.sent)||0}; }
+function q24aD(){ const c=xc(); if(!c.drops||typeof c.drops!=='object') c.drops=q24aSan(null); return c.drops; }
+function q24aWants(D,coll){ coll=String(coll||'').toLowerCase(); return D.mode==='only'?D.inc.includes(coll):!D.exc.includes(coll); }
+function q24aOnce(key){ const S=q23aSent(); if(S.k[key]) return true; S.k[key]=Date.now(); q23aSave(S); return false; }
+function q24aLines(d){ const L=[{k:'Collection',b:true,v:d.coll||'?'}];
+  try{ L.push({k:'Price',v:drPriceTxt(d)}); }catch(e){}
+  const now=Math.floor(Date.now()/1000), dt=s=>new Date(s*1000).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'});
+  if(d.start&&d.start>now) L.push({k:'Starts',tk:'Starts',t:Math.floor(d.start),v:dt(d.start)}); else L.push({k:'Starts',v:'now'});
+  if(d.end) L.push({k:'Ends',tk:'Ends',t:Math.floor(d.end),v:dt(d.end)});
+  L.push({k:'Supply',v:(d.max?Number(d.max).toLocaleString()+' in total':'no limit')+(d.limit?' · '+d.limit+' per account':'')});
+  L.push({k:'Drop',v:drSrcName(d.src)+' #'+d.num});
+  L.push({link:'Open drop on Ferret Deck',href:'#drop='+d.id}); return L; }
+{ const _dc=q22dDisc; q22dDisc=function(L){ return (L||[]).filter(Boolean).map(x=>x.tk&&Number.isInteger(x.t)&&x.t>0?x.tk+': <t:'+x.t+':R> · <t:'+x.t+':f>':_dc([x])).filter(Boolean).join('\n'); }; }
+let Q24A_BUSY=false;
+async function q24aRun(){ const c=xc(), D=q24aD(); if(!D.on||Q24A_BUSY) return; Q24A_BUSY=true;
+  try{ /* another tab may have moved on already: take its newer marks */
+    try{ const o=JSON.parse(localStorage.getItem(XCFGKEY)||'{}')||{}, sd=o.drops&&o.drops.base; if(o.drops&&o.drops.on===false){ D.on=false; return; }
+      if(sd) Object.keys(sd).forEach(k=>{ if(DR_SRC[k]&&/^\d{1,20}$/.test(String(sd[k]))&&(D.base[k]==null||BigInt(sd[k])>BigInt(D.base[k]))) D.base[k]=String(sd[k]); }); }catch(e){}
+    let sent=0;
+    for(const src of DR_SRCS){ let rows=[];
+      try{ const r=await drRows({table:'drops',reverse:true,limit:50},src); rows=(Array.isArray(r.rows)?r.rows:[]).map(x=>{ try{ return drMap(x,src); }catch(e){ return null; } }).filter(d=>d&&/^\d{1,20}$/.test(String(d.num))&&d.id); }catch(e){ continue; }
+      if(!rows.length) continue; let top=rows.reduce((m,d)=>BigInt(d.num)>BigInt(m)?d.num:m,rows[0].num);
+      if(D.base[src]==null){ D.base[src]=String(top); continue; } /* first check after switching on: start from here */
+      const base=BigInt(D.base[src]), fresh=rows.filter(d=>BigInt(d.num)>base).sort((a,b)=>BigInt(a.num)<BigInt(b.num)?-1:1);
+      for(const d of fresh){ if(d.hidden||!q24aWants(D,d.coll)) continue; if(sent>=Q24A_MAX) break; if(q24aOnce('drop:'+d.id)) continue;
+        const title='New drop: '+(d.name||'Drop #'+d.num)+' · '+(d.coll||'?'); alertOnce('drop:'+d.id,title,q22dSet(title,q24aLines(d))); sent++; }
+      if(BigInt(top)>base) D.base[src]=String(top); }
+    D.last=Date.now(); D.sent=(D.sent||0)+sent; xCfgSave(); q24aStatus();
+  }finally{ Q24A_BUSY=false; } }
+function q24aHtml(){ const D=q24aD(), c=xc(), L=D.mode==='only'?D.inc:D.exc, hook=c.hook.on&&xHttpsOk(c.hook.url);
+  return '<hr style="border:none;border-top:1px solid var(--border-soft);margin:12px 0"><div class="section-title">Drop alerts</div>'+
+    '<label class="toggle-row"><input type="checkbox" id="q24aOn"'+(D.on?' checked':'')+'> Send every new WAX drop to the alert list and the webhook (NeftyBlocks, AtomicDrops, NFTHive and WaxDAO)</label>'+
+    '<div class="meta">Every collection is included until you change it below. The page checks for new drops every 2 minutes while it is open, in any tab. Drops already listed when you switch this on are not sent, and each drop is sent once.</div>'+
+    (D.on&&!hook?'<div class="meta" style="color:var(--warn,#c90)">The webhook above is not saved and switched on, so drop alerts only go to the 🔔 list.</div>':'')+
+    '<div class="toolbar" style="flex-wrap:wrap;gap:6px;margin:6px 0"><label class="meta"><input type="radio" name="q24aMode" value="all"'+(D.mode!=='only'?' checked':'')+'> All collections, except the ones I leave out</label><label class="meta"><input type="radio" name="q24aMode" value="only"'+(D.mode==='only'?' checked':'')+'> Only the collections I pick</label></div>'+
+    '<div class="toolbar" style="flex-wrap:wrap;gap:6px"><input type="text" id="q24aColl" class="wa-in" placeholder="collection name" maxlength="13" autocomplete="off" spellcheck="false" style="max-width:200px" aria-label="Collection name"><button type="button" class="secondary" id="q24aAdd">'+(D.mode==='only'?'Add':'Leave out')+'</button></div>'+
+    '<div class="meta" style="margin-top:4px">'+(D.mode==='only'?(L.length?'Only these collections are sent:':'No collections picked yet, so nothing is sent.'):(L.length?'Left out:':'Every collection is included.'))+'</div>'+
+    (L.length?'<div class="toolbar" style="flex-wrap:wrap;gap:6px;margin-top:4px">'+L.map(x=>'<button type="button" class="secondary" data-q24a-rm="'+esc(x)+'" title="Remove '+esc(x)+'">'+esc(x)+' ×</button>').join('')+'</div>':'')+
+    '<div class="meta" id="q24aStat" style="margin-top:6px"></div>'; }
+function q24aStatus(){ const el=$('q24aStat'); if(!el) return; const D=q24aD(); el.textContent=D.on?(D.last?'Last checked '+new Date(D.last).toLocaleTimeString(undefined,{timeStyle:'short'})+(D.sent?' · '+D.sent+' drop'+(D.sent>1?'s':'')+' sent since switched on':''):'Checks start within a minute.'):''; }
+function q24aRender(){ const b=$('q24aBox'); if(!b) return; b.innerHTML=q24aHtml(); q24aStatus(); }
+function q24aAdd(){ const i=$('q24aColl'); if(!i) return; const v=String(i.value||'').toLowerCase().trim(); if(!Q24A_COLL.test(v)){ toast('Type a collection name: up to 13 letters a to z, numbers 1 to 5 and dots.'); return; }
+  const D=q24aD(), L=D.mode==='only'?D.inc:D.exc; if(!L.includes(v)) L.push(v); xCfgSave(); q24aRender(); toast(D.mode==='only'?'Drops from '+v+' will be sent.':'Drops from '+v+' will be left out.'); }
+document.addEventListener('change',e=>{ const t=e.target; if(!t) return;
+  if(t.id==='q24aOn'){ const D=q24aD(); D.on=!!t.checked; if(D.on){ D.base={}; D.sent=0; D.last=0; } xCfgSave(); q24aRender(); if(D.on){ toast('Drop alerts on. Drops listed from now on will be sent.'); setTimeout(()=>q24aRun().catch(()=>{}),1500); } return; }
+  if(t.name==='q24aMode'){ const D=q24aD(); D.mode=t.value==='only'?'only':'all'; xCfgSave(); q24aRender(); } });
+document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.target.closest('button'):null; if(!t) return;
+  if(t.id==='q24aAdd'){ q24aAdd(); return; }
+  const rm=t.getAttribute('data-q24a-rm'); if(rm){ const D=q24aD(); D.exc=D.exc.filter(x=>x!==rm); D.inc=D.inc.filter(x=>x!==rm); xCfgSave(); q24aRender(); return; }
+  if(t.id==='xHookSave') setTimeout(q24aRender,50); });
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target&&e.target.id==='q24aColl'){ e.preventDefault(); q24aAdd(); } });
+q24aRender(); setTimeout(()=>q24aRun().catch(()=>{}),15000); setInterval(()=>q24aRun().catch(()=>{}),Q24A_EVERY);
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Drop alerts to the webhook')) out.push({label:'Drop alerts to the webhook',where:'Settings › Safety & Privacy › Alert rules',kind:'Feature',kw:'drop drops new drop alert webhook discord collection include exclude leave out only neftyblocks atomicdrops nfthive waxdao',run:()=>{ try{ const b=$('q24aBox'); const d=b&&b.closest('details'); if(d) d.open=true; activateTab('settings'); setTimeout(()=>{ const x=$('q24aOn'); if(x) x.scrollIntoView({block:'center'}); },200); }catch(e){} }}); }catch(e){} return out; }; }
+/* 24b: Live transactions. Reads every new block from the public WAX nodes about twice a second and shows each
+   transaction in it, newest at the top, with filters that show only or leave out contracts, actions, accounts and
+   memo words. Pause holds the rows on screen exactly as they are. Read-only: it signs and sends nothing. */
+const LV_KEY='wax-live-v1', LV_ROWS=400, LV_BUF=3000, LV_BEHIND=60, LV_KINDS={contract:'Contract',action:'Action',account:'Account',memo:'Memo word'};
+var LV=null;
+function lvLoad(){ let o={}; try{ o=JSON.parse(localStorage.getItem(LV_KEY)||'{}')||{}; }catch(e){ o={}; }
+  const f=(Array.isArray(o.f)?o.f:[]).map(x=>({k:String(x&&x.k||''),v:String(x&&x.v||''),inc:!!(x&&x.inc)})).filter(x=>LV_KINDS[x.k]&&lvValid(x.k,x.v)).slice(0,100);
+  return {f}; }
+function lvSave(){ try{ localStorage.setItem(LV_KEY,JSON.stringify({f:LV.f})); }catch(e){} }
+function lvValid(k,v){ v=String(v||''); if(k==='contract'||k==='account') return /^[a-z1-5.]{1,13}$/.test(v); if(k==='action') return /^([a-z1-5.]{1,13}::)?[a-z1-5.]{1,13}$/.test(v); if(k==='memo') return v.length>=1&&v.length<=40; return false; }
+function lvNorm(k,v){ v=String(v||'').trim(); return k==='memo'?v.toLowerCase():v.toLowerCase().replace(/\s+/g,''); }
+/* one action against one filter */
+function lvHit(a,f){ const v=f.v;
+  if(f.k==='contract') return a.c===v;
+  if(f.k==='action') return v.indexOf('::')>0?(a.c+'::'+a.n)===v:a.n===v;
+  if(f.k==='account'){ if(a.auth.indexOf(v)>=0) return true; const d=a.d; if(d&&typeof d==='object') for(const key in d){ const x=d[key]; if(x===v) return true; if(Array.isArray(x)&&x.length<=50&&x.indexOf(v)>=0) return true; } return false; }
+  if(f.k==='memo') return typeof a.memo==='string'&&a.memo.toLowerCase().indexOf(v)>=0;
+  return false; }
+/* an action passes when, for each kind that has "only" filters, it matches one of them, and it matches no "leave out" filter */
+function lvPass(a,F){ if(!F.length) return true; const need={};
+  for(const f of F){ if(!f.inc){ if(lvHit(a,f)) return false; } else { need[f.k]=need[f.k]||lvHit(a,f); } }
+  for(const k in need) if(!need[k]) return false; return true; }
+function lvTx(t,blk,time){ const o=t&&t.trx; const id=typeof o==='string'?o:(o&&o.id)||''; const raw=(o&&o.transaction&&Array.isArray(o.transaction.actions))?o.transaction.actions:[];
+  const acts=raw.map(a=>{ const d=(a&&a.data&&typeof a.data==='object')?a.data:null; return {c:String(a&&a.account||''),n:String(a&&a.name||''),auth:Array.isArray(a&&a.authorization)?a.authorization.map(x=>String(x&&x.actor||'')):[],d,memo:d&&typeof d.memo==='string'?d.memo:null,hex:!d&&a&&typeof a.data==='string'?a.data:(a&&a.hex_data)||''}; });
+  return {id,blk,time,st:String(t&&t.status||''),cpu:t&&t.cpu_usage_us,acts,def:typeof o==='string'}; }
+function lvKeep(tx){ const F=LV.f; if(!F.length) return tx; if(tx.def) return F.some(f=>f.inc)?null:tx; const ok=tx.acts.filter(a=>lvPass(a,F)); return ok.length?Object.assign({},tx,{hit:ok}):null; }
+function lvSum(a){ const d=a.d; if(!d) return a.hex?'data not decoded':'';
+  if(typeof d.from==='string'&&typeof d.to==='string'&&(d.quantity!=null||d.asset_ids!=null)) return esc(d.from)+' → '+esc(d.to)+(d.quantity!=null?' · '+esc(xpShort(xpVal(d.quantity),40)):'')+(Array.isArray(d.asset_ids)?' · '+d.asset_ids.length+' NFT'+(d.asset_ids.length===1?'':'s'):'')+(d.memo?' · “'+esc(xpShort(d.memo,60))+'”':'');
+  const keys=Object.keys(d).slice(0,3); return keys.map(k=>esc(k)+' '+esc(xpShort(xpVal(d[k]),28))).join(' · ')+(Object.keys(d).length>3?' …':''); }
+function lvRow(tx){ if(tx.gap) return '<div class="lv-gap" data-lv-gap>'+esc(tx.gap)+'</div>';
+  const A=tx.hit||tx.acts, more=tx.acts.length-A.length, by=[...new Set(A.flatMap(a=>a.auth))].filter(Boolean).slice(0,2);
+  const t=tx.time?new Date(tx.time).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'';
+  return '<div class="lv-row" data-lv-id="'+esc(tx.id)+'" data-lv-b="'+tx.blk+'" tabindex="0" role="button" aria-expanded="false"><div class="lv-top"><span class="lv-t mono">'+esc(t)+'</span>'+
+    (tx.def?'<span class="src-badge">deferred</span>':A.slice(0,3).map(a=>'<span class="lv-a"><b>'+esc(a.c)+'</b>::'+esc(a.n)+'</span>').join(''))+(A.length>3?'<span class="meta">+'+(A.length-3)+'</span>':'')+(more>0?'<span class="meta">+'+more+' other</span>':'')+
+    (by.length?'<span class="meta lv-by">by '+by.map(esc).join(', ')+'</span>':'')+(tx.st&&tx.st!=='executed'?'<span class="src-badge">'+esc(tx.st)+'</span>':'')+'</div>'+
+    (A[0]&&!tx.def?'<div class="meta lv-s">'+lvSum(A[0])+'</div>':'')+'</div>'; }
+function lvDetail(tx){ const acts=tx.acts.slice(0,20).map(a=>{ let j=''; try{ j=JSON.stringify(a.d!=null?a.d:a.hex,null,1)||''; }catch(e){} if(j.length>3000) j=j.slice(0,3000)+'…';
+    return '<div class="lv-da"><div><b>'+esc(a.c)+'</b>::'+esc(a.n)+(a.auth.length?' <span class="meta">by '+a.auth.map(esc).join(', ')+'</span>':'')+'</div><pre class="lv-pre">'+esc(j)+'</pre>'+
+      '<div class="toolbar" style="gap:4px;flex-wrap:wrap"><button type="button" class="secondary icon" data-lv-f="contract:'+esc(a.c)+':1">Only '+esc(a.c)+'</button><button type="button" class="secondary icon" data-lv-f="contract:'+esc(a.c)+':0">Leave out '+esc(a.c)+'</button><button type="button" class="secondary icon" data-lv-f="action:'+esc(a.c+'::'+a.n)+':0">Leave out '+esc(a.n)+'</button></div></div>'; }).join('');
+  return '<div class="lv-d">'+(tx.def?'<div class="meta">A deferred transaction. Its actions are not in the block, so open it to see them.</div>':acts)+(tx.acts.length>20?'<div class="meta">First 20 of '+tx.acts.length+' actions.</div>':'')+
+    '<div class="meta">'+xpA('block',String(tx.blk),'Block '+Number(tx.blk).toLocaleString())+(tx.cpu!=null?' · CPU '+tx.cpu+' µs':'')+'</div>'+
+    '<div class="toolbar" style="gap:6px;margin-top:4px"><button type="button" class="secondary icon" data-tx-full="'+esc(tx.id)+'">Open transaction</button><button type="button" class="secondary icon" data-tx-copy="'+esc(tx.id)+'">Copy ID</button></div></div>'; }
+function lvPage(){ if(LV&&LV.timer) clearInterval(LV.timer); const S=lvLoad();
+  LV={f:S.f,timer:null,busy:false,next:0,head:0,paused:false,buf:[],bufFull:false,q:[],shown:new Map(),order:[],open:'',flushAt:0,stats:{t0:Date.now(),blocks:0,txs:0,shown:0,skipped:0,win:[]},lastInfo:0,err:''};
+  if(!$('lv-css')){ const st=document.createElement('style'); st.id='lv-css'; st.textContent='.lv-list{max-height:68vh;overflow:auto;border:1px solid var(--border-soft);border-radius:10px;padding:2px 6px;overflow-anchor:auto}.lv-row{padding:5px 2px;border-bottom:1px solid var(--border-soft);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 40px;min-width:0}.lv-row.lv-new{animation:lvIn .5s ease-out}@keyframes lvIn{from{background:var(--accent-soft,rgba(120,120,255,.18))}to{background:transparent}}@media (prefers-reduced-motion:reduce){.lv-row.lv-new{animation:none}}.lv-top{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;min-width:0}.lv-t{font-size:.72rem;color:var(--muted)}.lv-a{font-size:.8rem;overflow-wrap:anywhere}.lv-s{overflow-wrap:anywhere;font-size:.74rem}.lv-gap{padding:6px 2px;border-bottom:1px dashed var(--border-soft);font-size:.74rem;color:var(--warn,#c90)}.lv-d{padding:6px 0 2px;cursor:auto}.lv-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.7rem;max-height:220px;overflow:auto;margin:4px 0}.lv-da{margin-bottom:6px}.lv-chip{display:inline-flex;gap:4px;align-items:center}.lv-stat{display:flex;gap:12px;flex-wrap:wrap}.lv-stat b{font-variant-numeric:tabular-nums}'; document.head.appendChild(st); }
+  return xpHead('live','','Live transactions','Every transaction in each new WAX block, newest at the top, read from public nodes about twice a second.')+
+    '<div class="toolbar" style="gap:6px;flex-wrap:wrap;margin:6px 0"><button type="button" id="lv-pause">Pause</button><span class="meta" id="lv-wait" aria-live="polite"></span></div>'+
+    '<div class="lv-stat meta" id="lv-stat" aria-live="off">Starting…</div>'+
+    '<details class="xp-sec" id="lv-fbox" style="margin:8px 0"'+(LV.f.length?' open':'')+'><summary>Filters'+(LV.f.length?' · '+LV.f.length:'')+'</summary><div class="xp-sec-b">'+
+      '<div class="toolbar" style="gap:6px;flex-wrap:wrap"><select id="lv-fk" aria-label="What to filter by">'+Object.keys(LV_KINDS).map(k=>'<option value="'+k+'">'+LV_KINDS[k]+'</option>').join('')+'</select>'+
+      '<input type="text" id="lv-fv" class="wa-in" placeholder="for example farmersworld" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:220px" aria-label="Filter value">'+
+      '<button type="button" class="secondary" id="lv-inc">Show only</button><button type="button" class="secondary" id="lv-exc">Leave out</button></div>'+
+      '<div id="lv-chips" style="margin-top:6px"></div>'+
+      '<div class="meta" style="margin-top:6px">An action shows when it matches one of the “only” filters of each kind you set, and none of the “leave out” ones. With no “only” filters, everything shows except what you leave out. Accounts match whoever signed the action and any account named in it, like the sender or receiver. Memo words match anywhere in a memo, in any case. Actions can be written as <span class="mono">mine</span> or <span class="mono">m.federation::mine</span>. Changing filters removes rows that no longer match; it can’t bring back rows it didn’t keep.</div></div></details>'+
+    '<div class="lv-list" id="lv-list" aria-label="Live transactions"><div class="empty" id="lv-empty">Waiting for the next block…</div></div>'+
+    '<div class="meta" style="margin-top:8px">What this shows: every transaction in each block the page reads, up to the newest '+LV_ROWS+' on screen. Actions that contracts run by themselves (inline actions, such as the tokens a game pays out) aren’t listed in blocks, so they don’t show here; open a transaction to see them. If the nodes or your connection fall behind by more than 30 seconds, the page skips ahead to stay live and adds a line saying which blocks it skipped. It stops reading while the page is in the background. Tap a row to see its details; that also pauses the feed.</div>'+
+    '<div class="xp-chips" style="margin-top:12px">'+xpA('network','','Network dashboard')+' '+xpA('producers','','Block producers')+'</div>'; }
+function lvLive(){ return LV&&XP.kind==='live'&&XP.mode==='xp'&&curTabName()==='lookup'&&$('lv-list'); }
+function lvStart(){ const L=LV; if(!L) return; lvChips(); lvBtn(); lvTick();
+  L.timer=setInterval(()=>{ if(LV!==L||!lvLive()){ clearInterval(L.timer); if(LV===L) LV=null; return; } if(!document.hidden) lvTick(); },500); }
+function lvGap(L,a,b,why){ if(b<a) return; L.stats.skipped+=b-a+1; lvPush(L,{gap:'Skipped blocks '+Number(a).toLocaleString()+(b>a?' to '+Number(b).toLocaleString():'')+' ('+(b-a+1)+' block'+(b>a?'s':'')+') '+why+'.',blk:b}); }
+async function lvTick(){ const L=LV; if(!L||L.busy) return; if(L.paused&&L.bufFull) return; L.busy=true;
+  try{ const now=Date.now();
+    if(now-L.lastInfo>=900||L.next>L.head){ const info=await rpcPost('/v1/chain/get_info',{},6000); if(LV!==L) return; L.lastInfo=Date.now(); L.head=Number(info&&info.head_block_num)||L.head; L.err=''; }
+    if(!L.head) return; if(!L.next) L.next=L.head;
+    if(L.head-L.next>LV_BEHIND){ lvGap(L,L.next,L.head-3,L.hid?'while the page was in the background':'because reading fell behind'); L.next=L.head-2; }
+    L.hid=false; const want=[]; for(let b=L.next;b<=L.head&&want.length<12;b++) want.push(b); if(!want.length) return;
+    const got=new Array(want.length); await xpPool(want,4,async(b,i)=>{ got[i]=await rpcPost('/v1/chain/get_block',{block_num_or_id:b},8000); });
+    if(LV!==L) return;
+    for(let i=0;i<want.length;i++){ const r=got[i]; if(!r||!r.id) break; /* keep order: stop at the first block that didn't load, and try it again next time */
+      const time=Date.parse(String(r.timestamp||'')+(/Z$/.test(String(r.timestamp||''))?'':'Z'))||0, txs=Array.isArray(r.transactions)?r.transactions:[];
+      L.stats.blocks++; L.stats.txs+=txs.length; L.stats.win.push([Date.now(),txs.length,0]);
+      for(const t of txs){ const tx=lvKeep(lvTx(t,want[i],time)); if(tx){ L.stats.shown++; L.stats.win[L.stats.win.length-1][2]++; lvPush(L,tx); } }
+      L.next=want[i]+1; L.lastBlk=want[i]; L.lastTime=time; }
+  }catch(e){ if(LV===L) L.err=friendlyError((e&&e.message)||String(e)); }
+  finally{ if(LV===L){ L.busy=false; lvStat(); if(L.paused) lvBtn(); else lvFlush(); } } }
+function lvPush(L,tx){ if(L.paused){ if(L.buf.length>=LV_BUF){ L.bufFull=true; return; } L.buf.push(tx); return; } L.q.push(tx); }
+/* draw what came in, a few times a second, in one go */
+function lvFlush(force){ const L=LV, el=$('lv-list'); if(!L||!el||L.paused||!L.q.length) return; const now=Date.now(); if(!force&&now-L.flushAt<200){ if(!L.fq){ L.fq=setTimeout(()=>{ L.fq=0; lvFlush(true); },220); } return; } L.flushAt=now;
+  const Q=L.q.splice(0); const keep=Q.slice(-LV_ROWS); const e=$('lv-empty'); if(e) e.remove();
+  el.querySelectorAll('.lv-new').forEach(x=>x.classList.remove('lv-new'));
+  keep.forEach(tx=>{ if(tx.id&&!tx.gap){ L.shown.set(tx.id+'@'+tx.blk,tx); } });
+  el.insertAdjacentHTML('afterbegin',keep.slice().reverse().map(lvRow).join('').replace(/class="lv-row"/g,'class="lv-row lv-new"'));
+  let n=el.children.length; while(n-->LV_ROWS){ const last=el.lastElementChild; if(!last) break; if(last.getAttribute('data-lv-id')) L.shown.delete(last.getAttribute('data-lv-id')+'@'+last.getAttribute('data-lv-b')); last.remove(); } }
+function lvRate(){ const W=LV.stats.win, cut=Date.now()-10000; while(W.length&&W[0][0]<cut) W.shift(); if(!W.length) return null; const span=Math.max(2,Math.min(10,(Date.now()-LV.stats.t0)/1000)); return {net:W.reduce((a,x)=>a+x[1],0)/span,shown:W.reduce((a,x)=>a+x[2],0)/span}; }
+function lvStat(){ const L=LV, el=$('lv-stat'); if(!L||!el) return; const r=lvRate(), lag=L.head&&L.lastBlk?Math.max(0,(L.head-L.lastBlk)*0.5):null;
+  el.innerHTML=(L.lastBlk?'<span>Block <b>'+xpA('block',String(L.lastBlk),Number(L.lastBlk).toLocaleString())+'</b></span>':'')+
+    (r?'<span>Network: <b>'+r.net.toFixed(0)+'</b> transactions a second</span>'+(L.f.length?'<span>Matching your filters: <b>'+r.shown.toFixed(r.shown<10?1:0)+'</b> a second</span>':''):'')+
+    (lag!=null?'<span>'+(lag<=1.5?'Live':'<b>'+lag.toFixed(0)+' s</b> behind')+'</span>':'')+(L.stats.skipped?'<span>'+L.stats.skipped.toLocaleString()+' blocks skipped</span>':'')+
+    (L.err?'<span style="color:var(--warn,#c90)">'+esc(L.err)+' Trying again…</span>':'');
+  const em=$('lv-empty'); if(em&&L.stats.blocks) em.textContent=L.f.length?'No transaction has matched your filters yet. '+L.stats.txs.toLocaleString()+' checked in '+L.stats.blocks.toLocaleString()+' blocks.':'Waiting for transactions…'; }
+function lvBtn(){ const L=LV, b=$('lv-pause'), w=$('lv-wait'); if(!L||!b) return; b.textContent=L.paused?'Resume':'Pause'; b.setAttribute('aria-pressed',L.paused?'true':'false');
+  if(w) w.textContent=L.paused?(L.buf.length?L.buf.length.toLocaleString()+(L.bufFull?'+':'')+' new while paused'+(L.bufFull?'; resuming jumps to live':''):'Paused. The rows stay exactly as they are.'):''; }
+function lvPause(on,why){ const L=LV; if(!L) return; if(on===L.paused) return; L.paused=on;
+  if(!on){ const B=L.buf.splice(0); const full=L.bufFull; L.bufFull=false; L.q.push(...B); if(full&&L.head){ /* stopped reading when the buffer filled: jump to live */ const from=L.next; L.next=L.head; if(L.head>from) lvGap(L,from,L.head-1,'while the feed was paused'); } lvFlush(true); }
+  lvBtn(); if(why) toast(why); }
+function lvChips(){ const L=LV, el=$('lv-chips'); if(!L||!el) return; const sm=document.querySelector('#lv-fbox summary'); if(sm) sm.textContent='Filters'+(L.f.length?' · '+L.f.length:'');
+  el.innerHTML=L.f.length?'<div class="toolbar" style="gap:6px;flex-wrap:wrap">'+L.f.map((f,i)=>'<button type="button" class="secondary icon lv-chip" data-lv-rm="'+i+'" title="Remove this filter">'+(f.inc?'Only ':'Leave out ')+esc(LV_KINDS[f.k].toLowerCase())+' <b>'+esc(f.v)+'</b> ×</button>').join('')+'<button type="button" class="secondary icon" id="lv-clear">Clear all</button></div>':'<div class="meta">No filters, so every transaction shows.</div>'; }
+function lvAdd(k,v,inc){ const L=LV; if(!L) return; v=lvNorm(k,v); if(!lvValid(k,v)){ toast(k==='memo'?'Type a memo word, up to 40 characters.':k==='action'?'Type an action name, like mine or m.federation::mine.':'Type an account name: up to 13 letters a to z, numbers 1 to 5 and dots.'); return false; }
+  L.f=L.f.filter(f=>!(f.k===k&&f.v===v)); L.f.push({k,v,inc:!!inc}); if(L.f.length>100) L.f.shift(); lvSave(); lvChips(); lvRefilter(); return true; }
+function lvRefilter(){ const L=LV, el=$('lv-list'); if(!L||!el) return; el.querySelectorAll('.lv-row').forEach(row=>{ const k=row.getAttribute('data-lv-id')+'@'+row.getAttribute('data-lv-b'), tx=L.shown.get(k); if(!tx) return; const raw=Object.assign({},tx); delete raw.hit; const nt=lvKeep(raw);
+    if(!nt){ L.shown.delete(k); row.remove(); return; } L.shown.set(k,nt); const open=row.classList.contains('lv-open'); row.outerHTML=lvRow(nt); if(open){ const nr=el.querySelector('[data-lv-id="'+CSS.escape(nt.id)+'"][data-lv-b="'+nt.blk+'"]'); if(nr) lvToggle(nr); } });
+  L.q=L.q.map(tx=>{ if(tx.gap) return tx; const raw=Object.assign({},tx); delete raw.hit; return lvKeep(raw); }).filter(Boolean); lvStat(); }
+function lvToggle(row){ const L=LV; if(!L) return; const k=row.getAttribute('data-lv-id')+'@'+row.getAttribute('data-lv-b'), tx=L.shown.get(k); if(!tx) return;
+  const d=row.querySelector(':scope > .lv-d'); if(d){ d.remove(); row.classList.remove('lv-open'); row.setAttribute('aria-expanded','false'); return; }
+  row.insertAdjacentHTML('beforeend',lvDetail(tx)); row.classList.add('lv-open'); row.setAttribute('aria-expanded','true'); if(!L.paused) lvPause(true,'Paused so this transaction stays put. Tap Resume to carry on.'); }
+document.addEventListener('click',e=>{ if(!LV) return; const t=e.target; if(!t||!t.closest) return;
+  if(t.closest('#lv-pause')){ lvPause(!LV.paused); return; }
+  if(t.closest('#lv-inc')||t.closest('#lv-exc')){ const k=($('lv-fk')||{}).value||'contract', i=$('lv-fv'); if(lvAdd(k,i&&i.value,!!t.closest('#lv-inc'))&&i) i.value=''; return; }
+  if(t.closest('#lv-clear')){ LV.f=[]; lvSave(); lvChips(); lvStat(); return; }
+  const rm=t.closest('[data-lv-rm]'); if(rm){ LV.f.splice(Number(rm.getAttribute('data-lv-rm')),1); lvSave(); lvChips(); lvRefilter(); return; }
+  const qf=t.closest('[data-lv-f]'); if(qf){ const p=qf.getAttribute('data-lv-f').split(':'), inc=p.pop()==='1', k=p.shift(); lvAdd(k,p.join(':'),inc); toast((inc?'Showing only ':'Leaving out ')+p.join(':')+'.'); return; }
+  if(t.closest('a,button,input,select,textarea,pre,.lv-d')) return;
+  const row=t.closest('.lv-row'); if(row&&row.closest('#lv-list')) lvToggle(row); });
+document.addEventListener('keydown',e=>{ if(!LV||!e.target) return; if(e.key==='Enter'&&e.target.id==='lv-fv'){ e.preventDefault(); const k=($('lv-fk')||{}).value||'contract'; if(lvAdd(k,e.target.value,false)) e.target.value=''; return; }
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('lv-row')){ e.preventDefault(); lvToggle(e.target); } });
+document.addEventListener('visibilitychange',()=>{ if(LV&&document.hidden) LV.hid=true; });
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Live transactions')) out.push({label:'Live transactions',where:'Explore › Live transactions',kind:'Feature',kw:'live transactions feed stream real time realtime blocks network activity pause resume filter include exclude memo contract action account',run:()=>xpGo('live','')}); }catch(e){} return out; }; }
 })();
 </script>
 </body>
