@@ -1,6 +1,6 @@
 /* Ferret Deck service worker: opens the app instantly and offline. Balances come from the app's own saved cache; node, market and price requests are never cached here.
    Each saved app file carries the time it was fetched (x-wt-fetched-at), and the page can ask for those times to show how fresh the app files are. */
-const CACHE='wax-tracker-shell-2026.12.25-a1';
+const CACHE='wax-tracker-shell-2026.12.25-b1';
 function stamp(res){ return res.blob().then(b=>{ const h=new Headers(res.headers); h.set('x-wt-fetched-at',String(Date.now())); return new Response(b,{status:res.status,statusText:res.statusText,headers:h}); }); }
 const SHELL=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-maskable-192.png','icon-maskable-512.png','adapters/example-adapter.js'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>Promise.all(SHELL.map(u=>fetch(u,{cache:'no-store'}).then(r=>r&&r.ok?stamp(r).then(x=>c.put(u,x)):null).catch(()=>{})))).then(()=>self.skipWaiting())); });
