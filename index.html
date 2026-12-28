@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zkThVU8LONiTzrRz7nKTWVKz1yzyGbv/i7PpFgIksWA=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-AfUvHw2ssEDEqhuBAGiOXF8LSbwFiPRGazDeFTaGht4=' https://esm.sh https://cdn.jsdelivr.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https: wss:; worker-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests" />
 <meta name="referrer" content="no-referrer" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ferret Deck — WAX &amp; Antelope Wallet, Swap &amp; Recovery</title>
@@ -2643,7 +2643,7 @@ span.act-now,td .act-now{display:block}
       <div class="empty" id="updStatus" role="status" style="padding:6px 0 0"></div>
   </div></details>
 
-  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.27a</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
+  <details class="settings-group" id="readmeGroup"><summary>Read me</summary><div class="panel-card-body readme-body" id="readmeBody"><p><b>Ferret Deck</b> is a private, browser-only tracker for WAX wallets: balances, staking, tokens, NFTs, activity, name bids and an AtomicMarket browser, with optional wallet actions. Includes a Creator Studio for collections, schemas, templates, holder snapshots, allowlists and chunked airdrops.</p><p><b>Version 2026.12.27b</b></p><h4>Privacy and safety</h4><ul><li>Runs entirely in your browser. No server, no account, no analytics or tracking.</li><li>Your wallets, settings and saved accounts are stored only on your device (browser storage). Backups are files you save yourself.</li><li>Data is read from public WAX API nodes, AtomicAssets / AtomicMarket and price feeds. You can change the nodes in Settings → Endpoints.</li><li><b>This page never signs anything and never sees private keys.</b> Every action opens a review first, then your wallet (Anchor, Yellowstone or another Anchor-compatible wallet, or My Cloud Wallet) shows the transaction and asks you to approve.</li><li><b>Drops</b> are read straight from the NeftyBlocks drops contract (neftyblocksd) on chain. A drop key you paste (or a keyed link) unlocks that drop: the key signs the claim inside your browser, is never sent, and is never saved. Never paste your wallet's own private key.</li><li>Signing in is optional. It only tells the page which account will sign. A wallet session (WharfKit) is kept in your browser until you forget that account, and it is never included in backups.</li><li>The wallet connector is WharfKit, loaded only when you use a wallet, from pinned versions (WharfKit 4.0.2: session, web-renderer, wallet-plugin-anchor and wallet-plugin-cloudwallet). My Cloud Wallet signs in a pop-up from mycloudwallet.com, so allow pop-ups for this site. A Content Security Policy only allows the page's own script and that library to run.</li></ul><h4>Install on your phone</h4><p>Open the site in Safari (iPhone) or Chrome (Android), then Share → <b>Add to Home Screen</b>. It opens like an app and works offline with your last loaded data.</p><h4>Files</h4><table><thead><tr><th>File</th><th>What it is</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>The whole app</td></tr><tr><td><code>sw.js</code></td><td>Offline support and updates</td></tr><tr><td><code>manifest.webmanifest</code>, <code>icon-*.png</code></td><td>Home-screen app name and icons</td></tr><tr><td><code>.nojekyll</code></td><td>Tells GitHub Pages to serve the files as they are</td></tr><tr><td><code>README.md</code></td><td>This read-me (also inside the site under Settings → Read me)</td></tr></tbody></table><h4>Backups</h4><p>Settings → Backup → Export saves one JSON file (on a phone, use the share sheet's <b>Save to Files</b>). Import → <b>Choose backup file…</b> restores wallets, labels, notes, folders, snapshots, settings, nodes, watchlists, Market and Drops choices and saved sign-in accounts. Wallet sessions are never in a backup; wallet accounts ask the wallet once after a restore.</p><h4>Updating</h4><p>Replace the files with a new release. Open apps show "A new version is ready" with a Reload button. Settings → About shows the version you have.</p><h4>Local data and optional add-ons</h4><ul><li>The ledger, time machine values, NFT index, saved graphs, queued requests and Creator notes are kept in this browser's IndexedDB. Settings → Storage shows what is stored and can prune old records. Clearing site data removes them.</li><li>Off until you switch them on: browser notifications, the alert webhook (sends alert text to an https address you enter), Alcor token prices, and each protocol adapter.</li><li>Protocol adapters live in <code>adapters/</code>. See <code>adapters/README.md</code> before adding one.</li><li><code>_headers</code> is optional. Hosts that read it (Netlify, Cloudflare Pages) will send stronger security headers. GitHub Pages ignores it.</li></ul></div></details>
 
   <details class="settings-group"><summary>Shortcuts</summary><div class="panel-card-body">
       <div class="empty" style="padding:0">
@@ -5073,7 +5073,7 @@ function initOffline(){
 }
 
 /* ---- version and updates ---- */
-const APP_VERSION='2026.12.27a';
+const APP_VERSION='2026.12.27b';
 let SW_REG=null;
 function showUpdateBar(){ if($('updBar')) return; const b=document.createElement('div'); b.id='updBar'; b.className='upd-bar'; b.setAttribute('role','status');
   b.innerHTML='<span>A new version is ready.</span><button type="button" id="updReload">Reload</button><button type="button" class="secondary" id="updLater" aria-label="Later">Later</button>';
@@ -21954,6 +21954,60 @@ document.addEventListener('click',e=>{ const t=e.target&&e.target.closest?e.targ
     add('Webhook','Settings','webhook discord address url test send limit per minute kind mints drops',()=>{ activateTab('settings'); q25bShow($('xHookUrl')); });
     add('Refresh Activity (new items only)','Activity','refresh activity new since last folders only quick',()=>{ activateTab('activity'); q25bShow($('activityRefreshBtn')); });
   }catch(e){} return out; }; }
+/* 27b: every page, tab, view and settings group has its own link, like #actions/namebids or #nfts/blends/packs.
+   The address updates as you move around, and opening a link (or reloading) brings you back to the same place.
+   Older links (#account=…, #drop=…, #offers, #tracked and the rest) keep working as before. */
+const Q27B_EXTRA={pending:'wallets',dropcal:'nfts',settings:'settings'};
+const Q27B_VIEWS={nfts:['data-ng-mode',()=>NG.mode,'collections'],blends:['data-bl-src',()=>BL.src,''],creator:['data-cr-mode',()=>CR.mode,''],actions:['data-wa-act',()=>WA.act,''],activity:['data-view',()=>actView,'list']};
+const Q27B_PAGE={pending:'Pending & Recovery',dropcal:'Drop calendar',settings:'Settings'};
+function q27bSlug(s){ return String(s||'').toLowerCase().replace(/&/g,' ').replace(/[^a-z0-9]+/g,''); }
+function q27bSec(t){ return secOf(t)||Q27B_EXTRA[t]||''; }
+function q27bSecLabel(id){ const s=secList().find(x=>x[0]===id); return s?s[2]:(id==='settings'?'Settings':id); }
+function q27bTabs(){ return [...document.querySelectorAll('.tab-panel[id^="panel-"]')].map(p=>p.id.slice(6)); }
+function q27bPageSlug(t){ return q27bSlug(Q27B_PAGE[t]||secSubLabel(t)); }
+/* the link for a page and view */
+function q27bRoute(t,view){ const sec=q27bSec(t); if(!sec) return ''; if(t==='lookup') return '#explore';
+  if(t==='settings') return '#settings'+(view?'/'+q27bSlug(view):'');
+  return '#'+q27bSlug(q27bSecLabel(sec))+'/'+q27bPageSlug(t)+(view?'/'+q27bSlug(view):''); }
+function q27bGroupName(g){ const sm=g&&g.querySelector('summary'); if(!sm) return ''; const c=sm.cloneNode(true); c.querySelectorAll('small,.meta').forEach(x=>x.remove()); return String(c.textContent||'').replace(/\s+/g,' ').trim(); }
+function q27bCurView(t){ if(t==='settings'){ const g=[...document.querySelectorAll('#panel-settings details.settings-group[open]')].pop(); return g?q27bGroupName(g):''; }
+  const V=Q27B_VIEWS[t]; if(!V) return ''; let v=''; try{ v=String(V[1]()||''); }catch(e){} return v&&v!==V[2]?v:''; }
+function q27bForeign(h){ if(!h||h==='#') return ''; try{ if(xpParseHash(h)) return 'lookup'; }catch(e){} if(/[#&]drop=/.test(h)) return 'drops'; if(h==='#offers') return 'nfts'; const m=/^#([a-z]+)$/.exec(h); if(m&&typeof O22_HASH==='object'&&O22_HASH[m[1]]) return O22_HASH[m[1]]; return ''; }
+let Q27B_LOCK=0;
+function q27bSync(){ if(Date.now()<Q27B_LOCK) return; const t=curTabName(); if(!t) return; const h=location.hash||'', f=q27bForeign(h);
+  if(f&&(f===t||t==='lookup')) return; /* an older link for the page that's showing: leave it */
+  if(typeof XP==='object'&&XP&&XP.kind&&(t==='lookup'||f==='lookup')) return; /* an explorer page or tool that has its own link */
+  const r=q27bRoute(t,q27bCurView(t)); if(!r||r===h) return; try{ history.replaceState(history.state,'',location.pathname+location.search+r); }catch(e){} }
+/* open a link: section, page, then view */
+function q27bFind(h){ const m=/^#([a-z0-9]+)(?:\/([a-z0-9]+))?(?:\/([a-z0-9]+))?$/.exec(String(h||'')); if(!m) return null; const [ ,a,b,c]=m;
+  if(a==='settings') return {t:'settings',view:b||''};
+  if(a==='explore'&&!b) return {t:'lookup',view:''};
+  const tabs=q27bTabs();
+  if(b){ const t=tabs.find(x=>q27bSlug(q27bSecLabel(q27bSec(x)))===a&&q27bPageSlug(x)===b); if(t) return {t,view:c||''}; }
+  if(!b){ const s=secList().find(x=>q27bSlug(x[2])===a); if(s) return {sec:s[0]}; const t=tabs.filter(x=>q27bPageSlug(x)===a); if(t.length===1) return {t:t[0],view:''}; }
+  return null; }
+function q27bOpen(h){ const p=q27bFind(h); if(!p) return false; Q27B_LOCK=Date.now()+400;
+  if(p.sec){ secGo(p.sec); setTimeout(()=>{ Q27B_LOCK=0; q27bSync(); },450); return true; }
+  try{ activateTab(p.t); }catch(e){ return false; }
+  const after=()=>{ Q27B_LOCK=0; q27bSync(); };
+  if(p.view){ setTimeout(()=>{ if(p.t==='settings'){ const g=[...document.querySelectorAll('#panel-settings details.settings-group')].find(x=>q27bSlug(q27bGroupName(x))===p.view); if(g){ g.open=true; try{ g.scrollIntoView({block:'start'}); }catch(e){} } after(); return; }
+      const V=Q27B_VIEWS[p.t], panel=$('panel-'+p.t); const b=V&&panel?[...panel.querySelectorAll('['+V[0]+']')].find(x=>q27bSlug(x.getAttribute(V[0]))===p.view):null;
+      if(b){ b.click(); }
+      setTimeout(after,120); },80); }
+  else setTimeout(after,120);
+  return true; }
+{ const _at=activateTab; activateTab=function(){ const r=_at.apply(this,arguments); setTimeout(q27bSync,0); return r; }; }
+document.addEventListener('click',e=>{ const t=e.target; if(!t||!t.closest) return; if(t.closest('[data-ng-mode],[data-bl-src],[data-cr-mode],[data-wa-act],[data-view]')) setTimeout(q27bSync,80); });
+document.addEventListener('toggle',e=>{ const g=e.target; if(g&&g.matches&&g.matches('#panel-settings details.settings-group')) setTimeout(q27bSync,0); },true);
+/* Back and Forward through the site's own steps are handled by its history code; the link then just follows */
+let Q27B_POP=0; window.addEventListener('popstate',e=>{ if(e.state&&e.state.wtNav){ Q27B_POP=Date.now(); setTimeout(q27bSync,350); setTimeout(q27bSync,900); } });
+window.addEventListener('hashchange',()=>{ if(Date.now()-Q27B_POP<1200) return; const h=location.hash||''; if(q27bFind(h)&&!q27bForeign(h)){ const p=q27bFind(h); if(p.t&&p.t===curTabName()&&(p.view||'')===q27bSlug(q27bCurView(p.t))) return; q27bOpen(h); } });
+setTimeout(()=>{ const h=location.hash||''; if(h&&!q27bForeign(h)&&q27bFind(h)) q27bOpen(h); else q27bSync(); },500);
+/* a button to copy the link to what's showing, for when there's no address bar (the app on a phone's Home Screen) */
+function q27bLink(){ q27bSync(); return location.href; }
+(function(){ const st=document.getElementById('hdrSettings'); if(!st||$('q27bCopy')) return; const b=document.createElement('button'); b.id='q27bCopy'; b.type='button'; b.className='hdr-settings'; b.title='Copy a link to this page'; b.setAttribute('aria-label','Copy a link to this page'); b.textContent='🔗\uFE0E'; st.parentNode.insertBefore(b,st);
+  b.addEventListener('click',()=>{ const u=q27bLink(); copyText(u,'Link copied: '+String(location.hash||'').slice(0,40)); }); })();
+{ const _si=ssIndex; ssIndex=function(){ const out=_si.apply(this,arguments); try{ if(!out.some(x=>x.label==='Copy a link to this page')) out.push({label:'Copy a link to this page',where:'Header',kind:'Feature',kw:'link share url address bookmark copy link page tab deep link',run:()=>{ const u=q27bLink(); copyText(u,'Link copied.'); }}); }catch(e){} return out; }; }
 })();
 </script>
 </body>
